@@ -124,7 +124,7 @@ Core architecture features ==highlighted text=={t-a1b2c3d4} with an attached thr
       Updated with extra specifications.
 
       ::: reactions
-        - 👍 Alice
+        - 👍 Alice Smith {alice}, Bob {8812031}
       :::
     :::
   :::
@@ -138,6 +138,23 @@ Core architecture features ==highlighted text=={t-a1b2c3d4} with an attached thr
 * A page can have several `::: threads` blocks. All of them are read. New threads go into the last block; a block is added at the end of the page only when the page has none. A `::: threads` example inside a code fence, like the one above, is ignored.
 
 Older pages without `by`, `review` or `::: anchor` still parse as before.
+
+### Reactions in the Markdown
+
+A `::: reactions` block holds one line per emoji. Each reactor is stored as a display name and the identity key in braces:
+
+```markdown
+::: reactions
+- 👍 Alice Smith {alice}, Bob {8812031}
+- 🎉 Alice Smith {alice}
+:::
+```
+
+The key tells two people with the same name apart, and a rename keeps your reactions. A `\`, `,`, `{` or `}` inside a name or key is escaped with a backslash. The UI shows names only.
+
+Older lines that carry names only (`- 👍 Alice, Bob`) are still read. Those reactors have no key, so their names are not linked. Such lines are not rewritten in bulk.
+
+A comment body may not contain a line that is a `:::` container fence, because it could break the page's markup. It is refused with `threads/invalid`.
 
 ## Drafts and reviews
 
@@ -170,6 +187,161 @@ The next review starts with an empty title and summary.
 * **A published review**: its author, or an admin, can discard it from the Reviews tab. The threads it started are removed with their replies and highlights. Replies it added are removed. Its edits, deletes, resolves and reactions are undone. The review stays in the list, marked Discarded.
 
 Under `docmd dev` anyone can discard any review.
+
+## Editing, reacting and deleting
+
+* **Edit** is offered on your own comments. In a review, an edit is a draft like any other: the comment shows it as a pending change until you publish, and a published edit is marked "edited". Under `docmd serve`, an admin may also edit anyone's comment.
+* **Delete** is offered on your own comments, on your drafts and to admins. See [Permissions](#under-docmd-serve-permissions).
+* **Reactions** appear on every comment. Click an emoji to add your reaction and click it again to take it back. Hover over a reaction to see who reacted. Reactions are drafts too, so they go out with your next review.
+
+## Reactions
+
+Choose which emoji people can react with in `plugins.threads.reactions`:
+
+```json "docmd.config.json"
+{
+  "plugins": {
+    "threads": {
+      "reactions": {
+        "emoji": ["👍", "👎", "😄", "🎉", "😕", "❤️", "🚀", "👀"],
+        "restricted": false
+      }
+    }
+  }
+}
+```
+
+Both values shown are the defaults.
+
+* `emoji` is the quick list, shown on every comment. It holds 1 to 20 distinct single emoji (skin tones, flags and joined emoji count as one).
+* With `restricted: false`, a **+** button after the reactions opens a full emoji picker, so people can react with any emoji. The picker and its data are served with your site, with no CDN, and load on the first click.
+* With `restricted: true`, only the emoji in `emoji` are offered, there is no **+** button, and the server refuses any other emoji with `threads/reaction-not-allowed`. A reaction that is already on a comment can always be taken back, even when its emoji is no longer on the list.
+
+To allow only three emoji:
+
+```json "docmd.config.json"
+{
+  "plugins": {
+    "threads": {
+      "reactions": { "emoji": ["👍", "❤️", "🎉"], "restricted": true }
+    }
+  }
+}
+```
+
+## Profile links
+
+Set `plugins.threads.profileUrl` to turn people's names into links to their profiles. The names are the comment author, the people who reacted and the review author.
+
+```json "docmd.config.json"
+{
+  "plugins": {
+    "threads": {
+      "profileUrl": "https://github.com/{id}"
+    }
+  }
+}
+```
+
+The value is an absolute `http:` or `https:` URL that contains `{id}`. `{id}` is replaced by the person's author key, URL-encoded. The default is `null`: no automatic links.
+
+Set it only when author keys come from your identity provider, for example GitHub user names behind a trusted-header proxy. Under `docmd dev` the browser picks the key, so an automatic link would point at whatever was typed.
+
+* Links are worked out when the page renders, from `authors.json` and the pattern. The Markdown never stores a link.
+* "Resolved by" shows a name only, never a link.
+* Every link has `rel="nofollow noopener ugc"`.
+* The page built without JavaScript carries the same links, as of the last build of that page.
+
+### The Profile link setting
+
+Each person chooses, in the identity panel, where their own name links to:
+
+| Choice | Effect |
+| :--- | :--- |
+| Automatic | Uses `profileUrl`, when the site sets it. |
+| Custom link | Their own `http:` or `https:` URL, at most 2048 characters. |
+| No link | Their name is never a link. |
+
+The choice is saved in `.threads/authors.json` as `link`, and applies wherever their name appears. Absent means automatic, a string is the custom link and `false` means no link. A custom link is the person's own claim and is not verified.
+
+```json ".threads/authors.json"
+{
+  "alice": { "name": "Alice", "link": "https://example.com/alice" },
+  "bob": { "name": "Bob", "link": false }
+}
+```
+
+## Theming
+
+The UI is built from web components that render in shadow DOM, so your site's CSS does not leak into it. It is themed with `--threads-*` CSS custom properties. The plugin maps them from docmd's template and theme variables, in light and dark mode, so threads follow your template and theme with no setup.
+
+Override any token on `:root`, `body`, `threads-app` or any ancestor:
+
+```css
+:root {
+  --threads-accent: #7c3aed;
+  --threads-radius: 2px;
+  --threads-panel-width: 420px;
+}
+```
+
+The tokens come in these groups:
+
+| Group | Tokens |
+| :--- | :--- |
+| Surfaces | `--threads-surface`, `-surface-raised`, `-surface-muted` |
+| Text | `--threads-fg`, `-fg-strong`, `-fg-muted` |
+| Borders and focus | `--threads-border`, `-border-strong`, `-focus` |
+| Accent and state | `--threads-accent`, `-accent-strong`, `-accent-soft`, `-on-accent`, `-danger`, `-danger-soft`, `-draft` |
+| Highlights | `--threads-hl-<colour>` and `-hl-<colour>-strong`, for yellow, blue, green, pink, purple, orange and neutral |
+| Type | `--threads-font`, `-font-mono`, `-font-size`, `-font-size-sm`, `-line-height` |
+| Shape | `--threads-radius`, `-radius-lg`, `-shadow`, `-shadow-lg`, `-control-height`, `-control-height-sm` |
+| Layout | `--threads-panel-width`, `-z-panel`, `-z-fab` |
+
+For finer changes, each component exposes `::part()` hooks:
+
+```css
+threads-comment::part(author) { font-weight: 700; }
+threads-button::part(base) { text-transform: uppercase; }
+```
+
+Each component's parts are listed in the [package README](https://github.com/docmd-io/docmd/blob/main/packages/plugins/threads/README.md#theming).
+
+::: callout warning "Breaking change for sites that override the old variables" icon:triangle-alert
+The `--tc-*` variables are removed, and Shoelace is no longer used or loaded. If your site sets `--tc-*` variables or styles Shoelace parts for the threads UI, switch to the `--threads-*` tokens.
+:::
+
+## Using the components elsewhere
+
+The building blocks of the UI (`threads-button`, `threads-dialog`, `threads-editor`, `threads-reactions` and `threads-comment`) are standard custom elements. You can use them outside docmd, in any framework:
+
+```js
+import '@docmd/plugin-threads/components';
+import '@docmd/plugin-threads/threads.css'; // optional: maps the tokens from your theme
+```
+
+Without the stylesheet, each component falls back to built-in light values. You can also set the `--threads-*` tokens yourself. Each tag is registered only if it is not defined yet, so loading two copies on one page does not throw.
+
+* Data goes in as properties (`comment`, `bodyHtml`, `reactions`, `viewer`, `options`).
+* Actions come out as `threads-*` events, such as `threads-submit`, `threads-react`, `threads-reply`, `threads-edit` and `threads-delete`.
+* `bodyHtml` is trusted: `threads-comment` renders it as HTML without sanitising. If you pass your own, sanitise it first.
+
+React 19 and newer use the elements directly. React 18 and older set everything as attributes and cannot listen to custom events, so wrap each element with `@lit/react`:
+
+```jsx
+import React from 'react';
+import { createComponent } from '@lit/react';
+import { ThreadsReactions } from '@docmd/plugin-threads/components';
+
+export const Reactions = createComponent({
+  tagName: 'threads-reactions',
+  elementClass: ThreadsReactions,
+  react: React,
+  events: { onReact: 'threads-react' },
+});
+```
+
+The package does not ship wrappers. The other frameworks are covered in the [package README](https://github.com/docmd-io/docmd/blob/main/packages/plugins/threads/README.md#using-the-components-without-docmd). The floor for browsers is Chrome and Edge 114, Safari 17 and Firefox 125.
 
 ## The review drawer
 
@@ -321,6 +493,9 @@ All options go under `plugins.threads`. An invalid value is reported as a `threa
 | `permissions.resolve` | `"anyone"` or `"author"` | `"anyone"` | Who may resolve a thread under `docmd serve`. |
 | `limits.maxCommentChars` | `integer` | `5000` | Longest comment body, in characters. Must be positive. |
 | `limits.commentsPerMinute` | `integer` | `10` | New threads and replies per author key per minute. Must be positive. |
+| `reactions.emoji` | `string[]` | GitHub's eight: 👍 👎 😄 🎉 😕 ❤️ 🚀 👀 | The quick list: 1 to 20 distinct single emoji. See [Reactions](#reactions). |
+| `reactions.restricted` | `boolean` | `false` | `true` offers only the listed emoji and refuses any other. `false` adds a **+** any-emoji picker. |
+| `profileUrl` | `string` or `null` | `null` | Absolute `http` or `https` URL with `{id}` that names link to. See [Profile links](#profile-links). |
 | `git` | object or `null` | `null` | [Git sync](#git-sync), under `docmd serve` only. Off when absent or `null`. |
 | `git.branch` | `string` | none (required) | Branch to commit to and pull from. |
 | `git.remote` | `string` | `"origin"` | Remote to fetch from and push to. |
@@ -389,6 +564,7 @@ Errors returned to the page start with `threads/<code>: `.
 | `threads/empty-review` | Publish was called with nothing to publish. |
 | `threads/push-failed` | Git sync could not fetch, commit or push. The review is unchanged and can be published again. |
 | `threads/limit-chars` | The comment is longer than `limits.maxCommentChars`. |
+| `threads/reaction-not-allowed` | The emoji is not in `reactions.emoji` and `reactions.restricted` is `true`. |
 | `threads/rate-limited` | The author added more than `limits.commentsPerMinute` threads and replies in the last minute. |
 
 ## Files the plugin writes
@@ -399,7 +575,7 @@ All under the docs source, in `.threads/`:
 | :--- | :--- | :--- |
 | `.threads/drafts/` | One draft journal per commenter. | No: the folder has its own `.gitignore`. |
 | `.threads/reviews/<id>.json` | One record per published review: author, title, summary, dates, and what it changed, so it can be listed and discarded. | Yes |
-| `.threads/authors.json` | Display name and avatar per author key. Embedded in every page. | Yes |
+| `.threads/authors.json` | Display name, avatar and [profile link setting](#the-profile-link-setting) per author key. Embedded in every page. | Yes |
 
 ```json ".threads/authors.json"
 {
@@ -431,4 +607,4 @@ The page talks to the server through these [plugin actions](../development/build
 | `threads:discard-review` | Discard the caller's open review, or a published review. |
 | `threads:list-reviews` | Every review, newest first. |
 | `threads:get-authors` | The contents of `authors.json`. |
-| `threads:upsert-author` | Set the caller's display name and avatar. |
+| `threads:upsert-author` | Set the caller's display name, avatar and profile link setting. |
