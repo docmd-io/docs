@@ -1,0 +1,29 @@
+{
+  "title": "lite-matter",
+  "url": "https://docs.docmd.io/lite-matter",
+  "src": "docs",
+  "logo": {
+    "light": "assets/images/docmd-logo-dark.png",
+    "dark": "assets/images/docmd-logo-light.png",
+    "alt": "lite-matter",
+    "href": "https://docs.docmd.io/lite-matter"
+  },
+  "favicon": "assets/favicon.ico",
+  "theme": {
+    "template": "summer"
+  },
+  "layout": {
+    "titleSeparator": "-",
+    "footer": {
+      "copyright": "© 2026 docmd.io"
+    }
+  },
+  "plugins": {
+    "search": {
+      "semantic": false
+    },
+    "seo": {
+      "defaultDescription": "Fast, hardened YAML frontmatter extractor for Markdown with O(1) fast-path and prototype-pollution guards."
+    }
+  }
+}

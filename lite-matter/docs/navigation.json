@@ -1,0 +1,5 @@
+[
+  { "title": "Overview", "path": "/", "icon": "home" },
+  { "title": "API & Security", "path": "/api", "icon": "shield-check" },
+  { "title": "GitHub", "path": "https://github.com/docmd-io/lite-matter", "icon": "github", "external": true }
+]

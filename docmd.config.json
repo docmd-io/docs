@@ -19,6 +19,36 @@
         "title": "docmd search",
         "prefix": "/search",
         "src": "docmd-search"
+      },
+      {
+        "title": "lite-template",
+        "prefix": "/lite-template",
+        "src": "lite-template"
+      },
+      {
+        "title": "lite-matter",
+        "prefix": "/lite-matter",
+        "src": "lite-matter"
+      },
+      {
+        "title": "lite-hl",
+        "prefix": "/lite-hl",
+        "src": "lite-hl"
+      },
+      {
+        "title": "lite-mdx",
+        "prefix": "/lite-mdx",
+        "src": "lite-mdx"
+      },
+      {
+        "title": "embed-lite",
+        "prefix": "/embed-lite",
+        "src": "embed-lite"
+      },
+      {
+        "title": "aiplug",
+        "prefix": "/aiplug",
+        "src": "aiplug"
       }
     ]
   },

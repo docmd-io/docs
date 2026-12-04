@@ -1,0 +1,29 @@
+{
+  "title": "lite-template",
+  "url": "https://docs.docmd.io/lite-template",
+  "src": "docs",
+  "logo": {
+    "light": "assets/images/docmd-logo-dark.png",
+    "dark": "assets/images/docmd-logo-light.png",
+    "alt": "lite-template",
+    "href": "https://docs.docmd.io/lite-template"
+  },
+  "favicon": "assets/favicon.ico",
+  "theme": {
+    "template": "summer"
+  },
+  "layout": {
+    "titleSeparator": "-",
+    "footer": {
+      "copyright": "© 2026 docmd.io"
+    }
+  },
+  "plugins": {
+    "search": {
+      "semantic": false
+    },
+    "seo": {
+      "defaultDescription": "Zero-dependency async EJS-compatible template engine with LRU caching and path-traversal guards."
+    }
+  }
+}

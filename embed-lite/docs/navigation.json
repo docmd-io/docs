@@ -1,0 +1,5 @@
+[
+  { "title": "Overview", "path": "/", "icon": "home" },
+  { "title": "Providers & Privacy", "path": "/providers", "icon": "shield-check" },
+  { "title": "GitHub", "path": "https://github.com/mgks/embed-lite", "icon": "github", "external": true }
+]

@@ -1,0 +1,29 @@
+{
+  "title": "lite-mdx",
+  "url": "https://docs.docmd.io/lite-mdx",
+  "src": "docs",
+  "logo": {
+    "light": "assets/images/docmd-logo-dark.png",
+    "dark": "assets/images/docmd-logo-light.png",
+    "alt": "lite-mdx",
+    "href": "https://docs.docmd.io/lite-mdx"
+  },
+  "favicon": "assets/favicon.ico",
+  "theme": {
+    "template": "summer"
+  },
+  "layout": {
+    "titleSeparator": "-",
+    "footer": {
+      "copyright": "© 2026 docmd.io"
+    }
+  },
+  "plugins": {
+    "search": {
+      "semantic": false
+    },
+    "seo": {
+      "defaultDescription": "Zero-dependency MDX and JSX compiler with sandboxed expression evaluation for Node.js and browsers."
+    }
+  }
+}
