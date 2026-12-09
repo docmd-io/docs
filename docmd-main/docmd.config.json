@@ -54,7 +54,7 @@
     },
     "footer": {
       "style": "complete",
-      "description": "Documentation for humans and machines. One Markdown source, one command.",
+      "description": "Documentation for humans and AI agents. One Markdown source, one command.",
       "copyright": "© 2025-present docmd.io",
       "columns": [
         {

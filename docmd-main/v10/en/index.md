@@ -1,5 +1,5 @@
 ---
-title: "docmd Docs — Official Documentation, Guides & API Reference"
+title: "docmd Docs - Official Documentation, Guides & API Reference"
 description: "Open-source documentation compiler. One Markdown source, one command, generates website, search, AI context, agent protocols, and knowledge formats together."
 titleAppend: false
 ---
@@ -8,7 +8,7 @@ titleAppend: false
 
 # docmd
 
-Documentation for humans and machines. One command compiles Markdown into a website, search index, AI context, and knowledge formats, zero configuration.
+Documentation for humans and AI agents. One command compiles Markdown into a website, search index, AI context, and knowledge formats, zero configuration.
 
 ::: button "Get Started" ./getting-started/quick-start.md icon:rocket ::: /button ::: button "GitHub" external:https://github.com/docmd-io/docmd color:#24292e icon:github ::: /button
 
