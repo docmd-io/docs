@@ -127,6 +127,28 @@ Cree guías y tutoriales de instalación paso a paso numerados:
 </Steps>
 ```
 
+## Componentes Personalizados y Ámbito (`scope`)
+
+Para registrar componentes JSX personalizados o exponer variables compartidas a `{ expresiones }`, utilice un archivo de configuración en JavaScript (`docmd.config.js` o `docmd.config.mjs`):
+
+```js
+export default {
+  plugins: {
+    mdx: {
+      components: {
+        Highlight: (props, children) =>
+          `<div class="highlight" data-tone="${props.tone || 'info'}">${children || ''}</div>`
+      },
+      scope: {
+        productName: 'docmd'
+      }
+    }
+  }
+};
+```
+
+Después podrá usar `<Highlight tone="accent">...</Highlight>` y `{productName}` en cualquier archivo `.md` o `.mdx`. Los componentes personalizados sobrescriben los integrados cuando comparten el mismo nombre.
+
 ## Comparación de Sintaxis
 
 Puede elegir entre la sintaxis de contenedores nativos y las etiquetas JSX según sus preferencias o convenciones de proyecto:

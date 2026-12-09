@@ -127,6 +127,28 @@ Create numbered step-by-step installation guides and tutorials:
 </Steps>
 ```
 
+## Custom Components & Scope
+
+To register custom JSX components or expose shared variables to `{ expressions }`, use a JavaScript configuration file (`docmd.config.js` or `docmd.config.mjs`):
+
+```js
+export default {
+  plugins: {
+    mdx: {
+      components: {
+        Highlight: (props, children) =>
+          `<div class="highlight" data-tone="${props.tone || 'info'}">${children || ''}</div>`
+      },
+      scope: {
+        productName: 'docmd'
+      }
+    }
+  }
+};
+```
+
+You can then invoke `<Highlight tone="accent">...</Highlight>` and `{productName}` in any `.md` or `.mdx` page. Custom components override built-in mappings when given the same name.
+
 ## Syntax Comparison
 
 You can choose between native container syntax and JSX tags based on personal preference or existing project conventions:

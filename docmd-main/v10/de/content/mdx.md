@@ -127,6 +127,28 @@ Erstellen Sie nummerierte Schritt-für-Schritt-Installationsanleitungen und Tuto
 </Steps>
 ```
 
+## Eigene Komponenten & Scope
+
+Um eigene JSX-Komponenten zu registrieren oder gemeinsame Variablen für `{ Ausdrücke }` bereitzustellen, verwenden Sie eine JavaScript-Konfigurationsdatei (`docmd.config.js` oder `docmd.config.mjs`):
+
+```js
+export default {
+  plugins: {
+    mdx: {
+      components: {
+        Highlight: (props, children) =>
+          `<div class="highlight" data-tone="${props.tone || 'info'}">${children || ''}</div>`
+      },
+      scope: {
+        productName: 'docmd'
+      }
+    }
+  }
+};
+```
+
+Danach lassen sich `<Highlight tone="accent">...</Highlight>` und `{productName}` in jeder `.md`- oder `.mdx`-Seite verwenden. Eigene Komponenten überschreiben bei gleichem Namen die eingebauten Mappings.
+
 ## Syntaxvergleich
 
 Sie können je nach persönlicher Vorliebe oder bestehenden Projektkonventionen zwischen nativer Container-Syntax und JSX-Tags wählen:

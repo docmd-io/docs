@@ -127,6 +127,28 @@ docmd add mdx
 </Steps>
 ```
 
+## 自定义组件与作用域 (`scope`)
+
+如需注册自定义 JSX 组件或向 `{ 表达式 }` 注入共享变量，请使用 JavaScript 配置文件（`docmd.config.js` 或 `docmd.config.mjs`）：
+
+```js
+export default {
+  plugins: {
+    mdx: {
+      components: {
+        Highlight: (props, children) =>
+          `<div class="highlight" data-tone="${props.tone || 'info'}">${children || ''}</div>`
+      },
+      scope: {
+        productName: 'docmd'
+      }
+    }
+  }
+};
+```
+
+配置后即可在任意 `.md` 或 `.mdx` 页面中使用 `<Highlight tone="accent">...</Highlight>` 与 `{productName}`；与内置组件同名时，自定义组件会优先覆盖内置映射。
+
 ## 语法对比
 
 你可以根据个人习惯或现有项目规范自由选择原生容器语法或 JSX 标签：
