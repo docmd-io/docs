@@ -596,8 +596,8 @@
     "collapsible": true,
     "children": [
       {
-        "title": "v0.10.3-beta.0 - Compiler Performance, Engine Parity & Hardening",
-        "path": "/release-notes/0-10-3-beta-0"
+        "title": "v0.10.3 - Compiler Performance, 20-Tool Migrator & Hardening",
+        "path": "/release-notes/0-10-3"
       },
       {
         "title": "v0.10.2 - Threads v2, Dev Save Deferral & Bridge Reconnect",
