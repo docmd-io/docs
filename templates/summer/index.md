@@ -1,11 +1,11 @@
 ---
 title: "Summer Template"
-description: "Bright, spacious documentation template packaged as @docmd/template-summer with a top search bar and warm halo accents."
+description: "Complete documentation for @docmd/template-summer, a bright top-bar documentation layout with warm halo accents."
 ---
 
 # Summer Template
 
-`@docmd/template-summer` is a bright, open documentation layout with a full-width top bar, centered search pill, warm citrus accent (`#fe551b`), and clean three-column reading grid.
+`@docmd/template-summer` provides a bright, spacious three-column layout with a full-width top bar, centered search pill, sub-navigation menubar below the logo bar, and warm citrus accents (`#fe551b`).
 
 ## Installation & Setup
 
@@ -17,22 +17,48 @@ npx @docmd/core add template-summer
 {
   "template": "summer",
   "theme": {
-    "appearance": "system"
+    "appearance": "system",
+    "palette": "default",
+    "font": "default"
   }
 }
 ```
 
-## Explore Summer
+## Template Descriptor & Capabilities
 
-::: cards
-::: card "Customization" /customization
-Combine Summer with built-in palettes, custom accent colors, and font presets.
-:::
-::: card "CSS Variables" /css-variables
-Complete reference of `--summer-*` design tokens.
-:::
-::: card "Components" /components
-Preview callouts, tabs, code blocks, steps, and tables live in Summer.
-:::
-:::
+| Property | Value |
+| :--- | :--- |
+| npm package | `@docmd/template-summer` |
+| Config key | `"template": "summer"` |
+| Overridden slots | `layout`, `404`, `menubar`, `footer`, `toc`, `options-menu` |
+| Declared palettes | `default`, `ocean`, `emerald`, `indigo`, `rose`, `violet`, `amber`, `slate` |
+| Declared fonts | `default`, `editorial`, `mono`, `geometric` |
+| Palette stylesheet | Single `summer-palettes.css` loaded automatically via `PluginDescriptor.paletteCss` |
+| Extra CSS on default | `0` extra requests when `palette` and `font` are `"default"` |
+
+## Explore Summer Template
+
+::: grids
+    ::: grid
+        ::: card title:"Palettes & Fonts" icon:palette
+        Swap Summer accent palettes, custom accent colors, and typography presets.
+
+        ::: button "Palettes & Fonts" /palettes-and-fonts
+        ::: /card
+    ::: /grid
+    ::: grid
+        ::: card title:"Layout Options" icon:layout-template
+        Understand Summer top bar, sub-navigation, search placement, and footer layout.
+
+        ::: button "Layout Options" /layout-options
+        ::: /card
+    ::: /grid
+    ::: grid
+        ::: card title:"CSS Variables" icon:sliders
+        Complete reference of --summer-* design tokens.
+
+        ::: button "CSS Variables" /css-variables
+        ::: /card
+    ::: /grid
+::: /grids
 

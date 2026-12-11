@@ -36,8 +36,18 @@ The root `docmd.config.json` file uses the `workspace` key to declare projects. 
 {
   "workspace": {
     "projects": [
-      { "prefix": "/",    "src": "main-docs", "title": "Docs",          "group": "Ecosystem" },
-      { "prefix": "/sdk", "src": "sdk-docs",  "title": "SDK Reference", "group": "Libraries" }
+      {
+        "group": "Core",
+        "items": [
+          { "prefix": "/", "src": "main-docs", "title": "Docs" }
+        ]
+      },
+      {
+        "group": "Libraries",
+        "items": [
+          { "prefix": "/sdk", "src": "sdk-docs", "title": "SDK Reference" }
+        ]
+      }
     ],
     "switcher": {
       "enabled": true,
@@ -60,8 +70,15 @@ The root `docmd.config.json` file uses the `workspace` key to declare projects. 
 
 | Property | Type | Description |
 | :--- | :--- | :--- |
-| `projects` | `Array` | List of project entries. Exactly one project must assign `prefix: "/"`. |
-| `switcher` | `Object` | Controls the [Project Switcher](#project-switcher) position and rendering. |
+| `projects` | `Array` | Flat project entries or grouped `{ group, items }` blocks. Exactly one project must assign `prefix: "/"`. |
+| `switcher` | `Object` | Controls the [Project Switcher](#the-project-switcher-ui) position and rendering. |
+
+### Group Block Fields
+
+| Field | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `group` | `String` | Yes | Section heading defined once in the switcher dropdown (prevents duplicate group typos). |
+| `items` | `Array` | Yes | Array of project entries belonging to this group. |
 
 ### Project Entry Fields
 
@@ -70,7 +87,6 @@ The root `docmd.config.json` file uses the `workspace` key to declare projects. 
 | `prefix` | `String` | Yes | URL route prefix. Use `"/"` for the root project. |
 | `src` | `String` | Yes | Subdirectory path containing project content and optional `docmd.config.json`. |
 | `title` | `String` | No | Display name rendered in the Project Switcher UI dropdown. |
-| `group` | `String` | No | Optional section heading to organize projects into groups inside the switcher dropdown. |
 | `hidden` | `Boolean` | No | Builds the project normally without listing it in the switcher dropdown (shown only while active). |
 
 ## Project-Level Overrides

@@ -1,25 +1,23 @@
 ---
 title: "Palettes & Fonts"
-description: "Built-in color palettes, custom accent objects, and typography presets for the Default template."
+description: "Built-in color palettes, custom palette objects, and typography presets for the Default template."
 ---
 
 # Palettes & Fonts
 
-Customize the Default template colors and typography in `docmd.config.json` without writing custom CSS.
+The Default template exposes its colors and heading typography through CSS custom properties. Selecting any non-default palette or font emits `data-palette` and `data-font` attributes on `<html>` and loads a single lightweight `docmd-palettes.css` stylesheet automatically.
 
 ## Built-in Color Palettes
 
-Set `theme.palette` to any of the built-in presets. When set to `"default"`, docmd skips linking `docmd-palettes.css` for zero extra CSS overhead.
-
-| Palette | Light Accent | Dark Accent | Best For |
-| :--- | :--- | :--- | :--- |
-| `default` | `#0969da` | `#58a6ff` | General technical documentation |
-| `indigo` | `#4f46e5` | `#818cf8` | Developer platforms and APIs |
-| `emerald` | `#059669` | `#34d399` | Climate, data, and open-source tools |
-| `amber` | `#d97706` | `#fbbf24` | Editorial guides and creative tools |
-| `rose` | `#e11d48` | `#fb7185` | Consumer products and design systems |
-| `violet` | `#7c3aed` | `#a78bfa` | AI tools and SDKs |
-| `slate` | `#0f172a` | `#f1f5f9` | Minimal monochrome docs |
+| Palette | Light Accent | Dark Accent | Active Sidebar Tint | Best For |
+| :--- | :--- | :--- | :--- | :--- |
+| `default` | `#0969da` | `#58a6ff` | Soft cobalt | General engineering docs |
+| `indigo` | `#4f46e5` | `#818cf8` | Soft indigo | Developer platforms and APIs |
+| `emerald` | `#059669` | `#34d399` | Soft emerald | Open-source tools and infrastructure |
+| `amber` | `#d97706` | `#fbbf24` | Soft amber | Editorial guides and creative tools |
+| `rose` | `#e11d48` | `#fb7185` | Soft rose | Consumer apps and design systems |
+| `violet` | `#7c3aed` | `#a78bfa` | Soft violet | AI products and SDKs |
+| `slate` | `#0f172a` | `#f1f5f9` | Neutral slate | Minimal monochrome documentation |
 
 ```json "docmd.config.json"
 {
@@ -33,7 +31,14 @@ Set `theme.palette` to any of the built-in presets. When set to `"default"`, doc
 
 ## Custom Palette Object
 
-Pass an object to `theme.palette` to inject your own brand colors in both light and dark modes:
+Provide an object to `theme.palette` to inject brand colors directly without adding a custom stylesheet:
+
+| Field | Accepted Formats | Description |
+| :--- | :--- | :--- |
+| `accent` | Hex, `rgb()`, `hsl()`, `oklch()` | Primary accent and link color in light mode |
+| `accentDark` | Hex, `rgb()`, `hsl()`, `oklch()` | Primary accent in dark mode (falls back to `accent`) |
+| `bg` | Hex, `rgb()`, `hsl()`, `oklch()` | Reading canvas background in light mode |
+| `bgDark` | Hex, `rgb()`, `hsl()`, `oklch()` | Reading canvas background in dark mode |
 
 ```json "docmd.config.json"
 {
@@ -50,14 +55,14 @@ Pass an object to `theme.palette` to inject your own brand colors in both light 
 
 ## Typography Presets
 
-Set `theme.font` to change the heading and body typography character:
+Set `theme.font` to adjust heading and body typography cleanly:
 
-| Preset | Effect |
-| :--- | :--- |
-| `default` | Clean sans-serif stack (`Inter` + system UI) |
-| `editorial` | Serif headings (`Georgia`, `Iowan Old Style`, `Palatino`) paired with sans body |
-| `mono` | Monospace headings (`JetBrains Mono`, `SF Mono`) for technical manuals |
-| `geometric` | Geometric sans body stack (`Inter`, `Plus Jakarta Sans`) |
+| Preset | Heading Font Stack | Body Font Stack |
+| :--- | :--- | :--- |
+| `default` | `Inter`, system UI sans | `Inter`, system UI sans |
+| `editorial` | `Georgia`, `Iowan Old Style`, `Palatino`, serif | `Inter`, system UI sans |
+| `mono` | `JetBrains Mono`, `SF Mono`, monospace | `Inter`, system UI sans |
+| `geometric` | `Inter`, `Plus Jakarta Sans`, sans | `Inter`, `Plus Jakarta Sans`, sans |
 
 ```json "docmd.config.json"
 {

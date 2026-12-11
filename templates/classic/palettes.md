@@ -1,47 +1,65 @@
 ---
-title: "Classic Palettes"
-description: "Configure and preview the Sky, Ruby, and Retro palettes bundled inside @docmd/template-classic."
+title: "Palettes & Fonts"
+description: "Configure and preview the Sky, Ruby, and Retro palettes declared by @docmd/template-classic."
 ---
 
-# Classic Palettes
+# Classic Palettes & Fonts
 
-`@docmd/template-classic` includes three dedicated palettes alongside its default look. Only the active palette stylesheet is linked on each page.
+`@docmd/template-classic` declares its palettes in its `PluginDescriptor`. When you pick a non-default palette or font preset, docmd sets `data-palette` / `data-font` on `<html>` and loads `classic-palettes.css` automatically right after `docmd-classic.css`.
 
 ## Live Previews
 
-::: cards
-::: card "Classic Default" /
-Standard neutral Classic sidebar layout (currently active).
-:::
-::: card "Classic: Sky" ../classic-sky/
-Cool blue accents, soft pill sidebar groups, and curved content sheet.
-:::
-::: card "Classic: Ruby" ../classic-ruby/
-Playfair Display serif headings, crimson accents, and gradient hover underlines.
-:::
-::: card "Classic: Retro" ../classic-retro/
-IBM amber light mode, phosphor green dark mode, and IBM Plex Mono typography.
-:::
-:::
+::: grids
+    ::: grid
+        ::: card title:"Classic: Sky" icon:cloud
+        Cool blue accents, soft slate sidebar, and crisp sky-tinted code surfaces.
 
-## Configuration
+        ::: button "Preview Sky" ../classic-sky/
+        ::: /card
+    ::: /grid
+    ::: grid
+        ::: card title:"Classic: Ruby" icon:gem
+        Warm serif headings, deep crimson accents, and a ruby underline rule on H1.
 
-Set `template: "classic"` and pick a `theme.palette`:
+        ::: button "Preview Ruby" ../classic-ruby/
+        ::: /card
+    ::: /grid
+    ::: grid
+        ::: card title:"Classic: Retro" icon:terminal
+        Solarized amber light mode, phosphor green dark mode, and monospace callout prefixes.
+
+        ::: button "Preview Retro" ../classic-retro/
+        ::: /card
+    ::: /grid
+::: /grids
+
+## Palette Reference
+
+| Palette | Light Canvas / Accent | Dark Canvas / Accent | Signature Details |
+| :--- | :--- | :--- | :--- |
+| `default` | `#ffffff` / `#068ad5` | `#0d0d0f` / `#38bdf8` | Neutral grey chrome, zero extra palette CSS |
+| `sky` | `#ffffff` / `#0097ff` | `#0f172a` / `#3b82f6` | Cool blue-slate sidebar and blue-tinted inline code |
+| `ruby` | `#ffffff` / `#b30000` | `#1a0a0a` / `#ff5252` | Serif headings and crimson-to-plum H1 rule |
+| `retro` | `#fdf6e3` / `#916400` | `#111311` / `#33ff33` | Monospace headings, sharp `3px` radii, `:: INFO ::` callout prefixes |
 
 ```json "docmd.config.json"
 {
   "template": "classic",
   "theme": {
-    "palette": "sky",
-    "appearance": "light"
+    "palette": "retro",
+    "appearance": "dark"
   }
 }
 ```
 
-| Palette | Typography | Visual Character |
-| :--- | :--- | :--- |
-| `default` | Inter + JetBrains Mono | Neutral grey chrome, cobalt links |
-| `sky` | Inter + JetBrains Mono | Curved sheet, sky-blue pill nav groups |
-| `ruby` | Playfair Display + Source Sans Pro | Serif headings, crimson & purple gradient accents |
-| `retro` | IBM Plex Mono + Fira Code | Solarized amber light / phosphor green terminal dark |
+## Typography Presets
+
+Classic also supports `theme.font` (`default`, `editorial`, `mono`, `geometric`) inside `classic-palettes.css`:
+
+| Preset | Effect |
+| :--- | :--- |
+| `default` | `Inter` headings and body |
+| `editorial` | Serif headings (`Georgia`, `Iowan Old Style`, `Palatino`) |
+| `mono` | Monospace headings (`JetBrains Mono`, `SF Mono`) |
+| `geometric` | Geometric sans stack (`Inter`, `Plus Jakarta Sans`) |
 

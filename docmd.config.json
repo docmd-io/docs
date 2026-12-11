@@ -6,97 +6,97 @@
     },
     "projects": [
       {
-        "title": "docmd",
-        "prefix": "/",
-        "src": "docmd-main",
-        "group": "Ecosystem"
+        "group": "Core",
+        "items": [
+          {
+            "title": "docmd",
+            "prefix": "/",
+            "src": "docmd-main"
+          },
+          {
+            "title": "docmd assistant",
+            "prefix": "/assistant",
+            "src": "docmd-assistant"
+          },
+          {
+            "title": "docmd search",
+            "prefix": "/search",
+            "src": "docmd-search"
+          }
+        ]
       },
       {
-        "title": "docmd assistant",
-        "prefix": "/assistant",
-        "src": "docmd-assistant",
-        "group": "Ecosystem"
+        "group": "Libraries",
+        "items": [
+          {
+            "title": "lite-template",
+            "prefix": "/lite-template",
+            "src": "lite-template"
+          },
+          {
+            "title": "lite-matter",
+            "prefix": "/lite-matter",
+            "src": "lite-matter"
+          },
+          {
+            "title": "lite-hl",
+            "prefix": "/lite-hl",
+            "src": "lite-hl"
+          },
+          {
+            "title": "lite-mdx",
+            "prefix": "/lite-mdx",
+            "src": "lite-mdx"
+          },
+          {
+            "title": "embed-lite",
+            "prefix": "/embed-lite",
+            "src": "embed-lite"
+          },
+          {
+            "title": "aiplug",
+            "prefix": "/aiplug",
+            "src": "aiplug"
+          }
+        ]
       },
       {
-        "title": "docmd search",
-        "prefix": "/search",
-        "src": "docmd-search",
-        "group": "Ecosystem"
-      },
-      {
-        "title": "lite-template",
-        "prefix": "/lite-template",
-        "src": "lite-template",
-        "group": "Independent Libraries"
-      },
-      {
-        "title": "lite-matter",
-        "prefix": "/lite-matter",
-        "src": "lite-matter",
-        "group": "Independent Libraries"
-      },
-      {
-        "title": "lite-hl",
-        "prefix": "/lite-hl",
-        "src": "lite-hl",
-        "group": "Independent Libraries"
-      },
-      {
-        "title": "lite-mdx",
-        "prefix": "/lite-mdx",
-        "src": "lite-mdx",
-        "group": "Independent Libraries"
-      },
-      {
-        "title": "embed-lite",
-        "prefix": "/embed-lite",
-        "src": "embed-lite",
-        "group": "Independent Libraries"
-      },
-      {
-        "title": "aiplug",
-        "prefix": "/aiplug",
-        "src": "aiplug",
-        "group": "Independent Libraries"
-      },
-      {
-        "title": "Default Template",
-        "prefix": "/templates/default",
-        "src": "templates/default",
-        "group": "Templates"
-      },
-      {
-        "title": "Classic Template",
-        "prefix": "/templates/classic",
-        "src": "templates/classic",
-        "group": "Templates"
-      },
-      {
-        "title": "Summer Template",
-        "prefix": "/templates/summer",
-        "src": "templates/summer",
-        "group": "Templates"
-      },
-      {
-        "title": "Classic: Sky",
-        "prefix": "/templates/classic-sky",
-        "src": "templates/classic-sky",
         "group": "Templates",
-        "hidden": true
-      },
-      {
-        "title": "Classic: Ruby",
-        "prefix": "/templates/classic-ruby",
-        "src": "templates/classic-ruby",
-        "group": "Templates",
-        "hidden": true
-      },
-      {
-        "title": "Classic: Retro",
-        "prefix": "/templates/classic-retro",
-        "src": "templates/classic-retro",
-        "group": "Templates",
-        "hidden": true
+        "items": [
+          {
+            "title": "Default",
+            "prefix": "/templates/default",
+            "src": "templates/default"
+          },
+          {
+            "title": "Classic",
+            "prefix": "/templates/classic",
+            "src": "templates/classic"
+          },
+          {
+            "title": "Summer",
+            "prefix": "/templates/summer",
+            "src": "templates/summer"
+          },
+          {
+            "title": "Classic: Sky",
+            "prefix": "/templates/classic-sky",
+            "src": "templates/classic-sky",
+            "hidden": true
+          },
+          {
+            "title": "Classic: Ruby",
+            "prefix": "/templates/classic-ruby",
+            "src": "templates/classic-ruby",
+            "hidden": true
+          },
+          {
+            "title": "Classic: Retro",
+            "prefix": "/templates/classic-retro",
+            "src": "templates/classic-retro",
+            "hidden": true
+          }
+        ]
       }
     ]
   },

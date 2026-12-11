@@ -1,25 +1,37 @@
 ---
 title: "Templates"
-description: "How docmd templates work, resolution priority, layout slots, and official template documentation."
+description: "How docmd templates work, resolution priority, layout slots, and links to official template documentation."
 ---
 
-In `docmd`, **Templates** control the HTML layout architecture (header, sidebar, TOC, footer, navigation, and slots) as standalone packages. Each official template owns its own design tokens, color palettes, and font options.
+In `docmd`, **Templates** control the HTML layout architecture (header, sidebar, TOC, footer, navigation, and slots) as standalone packages. Each template declares its own palettes, typography presets, and CSS tokens via its plugin descriptor.
 
 ## Official Templates
 
-Every official template has its own dedicated documentation project with live previews, palette guides, and CSS variable references:
+Every official template has its own dedicated documentation project in the **Templates** group of the project switcher:
 
-::: cards
-::: card "Default Template" /templates/default/
-Built into `@docmd/ui`. Modern layout with curated palettes, typography presets, and zero extra packages.
-:::
-::: card "Classic Template" /templates/classic/
-Packaged as `@docmd/template-classic`. Preserved pre-0.10.4 sidebar layout with Sky, Ruby, and Retro palettes.
-:::
-::: card "Summer Template" /templates/summer/
-Packaged as `@docmd/template-summer`. Bright layout with a top search bar and warm halo accents.
-:::
-:::
+::: grids
+    ::: grid
+        ::: card title:"Default Template" icon:sparkles
+        Built into `@docmd/ui`. Modern layout with curated palettes, typography presets, and zero extra packages.
+
+        ::: button "Open Default Docs" /templates/default/
+        ::: /card
+    ::: /grid
+    ::: grid
+        ::: card title:"Classic Template" icon:layout-template
+        Packaged as `@docmd/template-classic`. Preserved pre-0.10.4 sidebar layout with Sky, Ruby, and Retro palettes.
+
+        ::: button "Open Classic Docs" /templates/classic/
+        ::: /card
+    ::: /grid
+    ::: grid
+        ::: card title:"Summer Template" icon:sun
+        Packaged as `@docmd/template-summer`. Bright top-bar layout with centered search and warm halo accents.
+
+        ::: button "Open Summer Docs" /templates/summer/
+        ::: /card
+    ::: /grid
+::: /grids
 
 ## Selecting a Template
 
@@ -36,14 +48,15 @@ npx @docmd/core add template-summer
   "template": "default",
   "theme": {
     "appearance": "system",
-    "palette": "default"
+    "palette": "default",
+    "font": "default"
   }
 }
 ```
 
 ### Page-Level & Section Overrides
 
-Override templates for specific sections using `templates` globs or for individual pages in frontmatter:
+Override templates for specific URL globs via `templates` in config, or per page in frontmatter:
 
 ```markdown
 ---
@@ -87,12 +100,12 @@ Pages with `noStyle: true` bypass active templates completely and render with th
 
 ## Cascade Order
 
-1. **Template CSS**: `docmd-main.css` (default) or the active template bundle (`docmd-classic.css`, `summer.css`).
-2. **Palette & Font CSS**: Loaded only when a non-default palette or font preset is configured.
+1. **Template CSS**: `docmd-main.css` (default) or the active template stylesheet (`docmd-classic.css`, `summer.css`).
+2. **Palette & Font CSS**: Single lightweight stylesheet declared via `PluginDescriptor.paletteCss`, loaded automatically only when a non-default palette or font is active.
 3. **Custom CSS and JS**: `theme.customCss` and `customJs` always load last.
 
 ## Related Resources
 
-- [Building Custom Templates](../development/building-templates.md): Author and publish your own template package.
+- [Building Custom Templates](../development/building-templates.md): Author and publish your own template package with custom palettes.
 - [Custom Styles & Scripts](custom-css-js.md): Layer custom CSS or JS on top of any template.
 - [Light & Dark Appearance](light-dark-mode.md): Configure `theme.appearance`.

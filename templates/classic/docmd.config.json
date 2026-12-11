@@ -45,7 +45,7 @@
     },
     "ai": false,
     "seo": {
-      "defaultDescription": "Documentation for @docmd/template-classic: installation, Sky/Ruby/Retro palettes, CSS custom properties, and live previews."
+      "defaultDescription": "Complete reference for @docmd/template-classic: installation, Sky/Ruby/Retro palettes, layout options, CSS variables, and live previews."
     }
   },
   "navigation": [
@@ -55,9 +55,14 @@
       "icon": "home"
     },
     {
-      "title": "Palettes (Sky, Ruby, Retro)",
+      "title": "Palettes & Fonts",
       "path": "/palettes",
       "icon": "palette"
+    },
+    {
+      "title": "Layout Options",
+      "path": "/layout-options",
+      "icon": "layout-template"
     },
     {
       "title": "CSS Variables",

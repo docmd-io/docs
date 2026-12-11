@@ -45,7 +45,7 @@
     },
     "ai": false,
     "seo": {
-      "defaultDescription": "Documentation for the built-in docmd Default template: palettes, typography presets, CSS custom properties, and live component showcase."
+      "defaultDescription": "Complete reference for the built-in docmd Default template: configuration options, palettes, typography presets, CSS variables, and components."
     }
   },
   "navigation": [
@@ -58,6 +58,11 @@
       "title": "Palettes & Fonts",
       "path": "/palettes-and-fonts",
       "icon": "palette"
+    },
+    {
+      "title": "Layout Options",
+      "path": "/layout-options",
+      "icon": "layout-template"
     },
     {
       "title": "CSS Variables",

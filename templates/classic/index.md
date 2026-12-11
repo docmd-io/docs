@@ -1,11 +1,11 @@
 ---
 title: "Classic Template"
-description: "The preserved pre-0.10.4 docmd documentation layout, packaged as @docmd/template-classic with built-in Sky, Ruby, and Retro palettes."
+description: "Complete documentation for @docmd/template-classic, the preserved pre-0.10.4 docmd layout with Sky, Ruby, and Retro palettes."
 ---
 
 # Classic Template
 
-`@docmd/template-classic` preserves the original pre-0.10.4 docmd layout and bundles the classic **Sky**, **Ruby**, and **Retro** palettes.
+`@docmd/template-classic` preserves the classic pre-0.10.4 docmd documentation layout as a standalone template package and bundles the **Sky**, **Ruby**, and **Retro** palettes inside a single lightweight `classic-palettes.css` file.
 
 ## Installation & Setup
 
@@ -17,27 +17,52 @@ npx @docmd/core add template-classic
 {
   "template": "classic",
   "theme": {
+    "appearance": "system",
     "palette": "default",
-    "appearance": "system"
+    "font": "default"
   }
 }
 ```
 
 ::: callout info "Migrating from @docmd/themes"
-`@docmd/themes` was retired in v0.10.4. Existing configs using `theme.name: "sky"`, `"ruby"`, or `"retro"` automatically route to `@docmd/template-classic` with the matching palette.
+`@docmd/themes` was retired in v0.10.4. Any existing site configured with `theme.name: "sky"`, `"ruby"`, or `"retro"` automatically routes to `@docmd/template-classic` with the matching palette.
 :::
 
-## Explore Classic
+## Template Descriptor & Capabilities
 
-::: cards
-::: card "Sky, Ruby & Retro Palettes" /palettes
-Configure and preview the three built-in Classic palettes live.
-:::
-::: card "CSS Variables" /css-variables
-Customize Classic layout variables and palette tokens.
-:::
-::: card "Components" /components
-Inspect callouts, tabs, code blocks, steps, and tables in Classic.
-:::
-:::
+| Property | Value |
+| :--- | :--- |
+| npm package | `@docmd/template-classic` |
+| Config key | `"template": "classic"` |
+| Overridden slots | `layout` (inherits all shared `@docmd/ui` partials) |
+| Declared palettes | `default`, `sky`, `ruby`, `retro` |
+| Declared fonts | `default`, `editorial`, `mono`, `geometric` |
+| Palette stylesheet | Single `classic-palettes.css` loaded automatically via `PluginDescriptor.paletteCss` |
+| Extra CSS on default | `0` extra requests when `palette` and `font` are `"default"` |
+
+## Explore Classic Template
+
+::: grids
+    ::: grid
+        ::: card title:"Sky, Ruby & Retro Palettes" icon:palette
+        Compare palettes, configure fonts, and open live previews of Sky, Ruby, and Retro.
+
+        ::: button "Palettes & Previews" /palettes
+        ::: /card
+    ::: /grid
+    ::: grid
+        ::: card title:"Layout Options" icon:layout-template
+        Supported sidebar, header, menubar, banner, and footer configuration options.
+
+        ::: button "Layout Options" /layout-options
+        ::: /card
+    ::: /grid
+    ::: grid
+        ::: card title:"CSS Variables" icon:sliders
+        Complete reference of Classic surface, ink, and spacing tokens.
+
+        ::: button "CSS Variables" /css-variables
+        ::: /card
+    ::: /grid
+::: /grids
 

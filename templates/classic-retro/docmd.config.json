@@ -37,7 +37,7 @@
     },
     "banners": {
       "top": {
-        "content": "Live preview of **Classic: Retro**. [Back to Classic Template Docs](../classic/palettes/)",
+        "content": "Live preview of **Classic: Retro**. [Back to Classic Palettes](../classic/palettes/)",
         "type": "info",
         "dismissible": false
       }

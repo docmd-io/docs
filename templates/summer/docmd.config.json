@@ -45,7 +45,7 @@
     },
     "ai": false,
     "seo": {
-      "defaultDescription": "Documentation for @docmd/template-summer: installation, customization, CSS custom properties, and live showcase."
+      "defaultDescription": "Complete reference for @docmd/template-summer: installation, palettes, layout options, CSS variables, and live showcase."
     }
   },
   "navigation": [
@@ -55,9 +55,14 @@
       "icon": "home"
     },
     {
-      "title": "Customization",
-      "path": "/customization",
+      "title": "Palettes & Fonts",
+      "path": "/palettes-and-fonts",
       "icon": "palette"
+    },
+    {
+      "title": "Layout Options",
+      "path": "/layout-options",
+      "icon": "layout-template"
     },
     {
       "title": "CSS Variables",

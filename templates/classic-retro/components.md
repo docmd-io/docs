@@ -5,25 +5,44 @@ description: "Live components in Classic: Retro."
 
 # Component Showcase
 
-See how headings, callouts, tabs, code blocks, cards, steps, and tables render in **Classic: Retro**.
+Live preview of Markdown containers, code blocks, tables, and interactive elements rendered with **Classic: Retro**.
 
 ## Callouts
 
-::: callout info "Note"
-Informational callout with inline `code` and a [return link](/).
+::: callout info "Information"
+Informational callout with inline `code` and a [home link](/).
 :::
 
 ::: callout tip "Tip"
-Helpful advice highlighted in a tip container.
+Helpful recommendation highlighted with semantic styling.
 :::
 
 ::: callout warning "Warning"
-Important caveat before making changes in production.
+Important note to check before deploying configuration changes.
 :::
 
 ::: callout danger "Danger"
-Destructive action warning with clear visual emphasis.
+High-priority alert for destructive or irreversible operations.
 :::
+
+## Grids & Cards
+
+::: grids
+    ::: grid
+        ::: card title:"Fast Static Output" icon:zap
+        Zero framework hydration overhead and instant navigation.
+
+        ::: button "Overview" /
+        ::: /card
+    ::: /grid
+    ::: grid
+        ::: card title:"CSS Token Driven" icon:sliders
+        Customize colors, spacing, and typography via CSS variables.
+
+        ::: button "CSS Variables" /css-variables
+        ::: /card
+    ::: /grid
+::: /grids
 
 ## Tabs
 
@@ -47,18 +66,25 @@ npx @docmd/core dev
 ## Steps
 
 ::: steps
-1. Install `@docmd/core` or run directly with `npx`.
-2. Write Markdown pages inside `docs/`.
-3. Configure `template` and `theme` in `docmd.config.json`.
+1. Install `@docmd/core` or run with `npx`.
+2. Author Markdown files inside `docs/`.
+3. Configure `template`, `theme.palette`, and `theme.font` in `docmd.config.json`.
+:::
+
+## Collapsible
+
+::: collapsible "Expand technical details"
+Collapsible sections keep long configuration examples and troubleshooting steps compact until needed.
 :::
 
 ## Tables & Blockquotes
 
-> Good documentation disappears into the task so the reader finds an answer in seconds.
+> Good documentation disappears into the task so readers reach answers immediately.
 
-| Feature | Default | Configurable |
-| :--- | :--- | :--- |
-| Dark mode | System preference | `theme.appearance` |
-| Palettes | Built-in CSS tokens | `theme.palette` |
-| Typography | System + Inter stack | `theme.font` |
+| Property | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `template` | `string` | `"default"` | Active layout template package or built-in name |
+| `theme.appearance` | `"system" \| "light" \| "dark"` | `"system"` | Initial color scheme preference |
+| `theme.palette` | `string \| object` | `"default"` | Named palette preset or custom color object |
+| `theme.font` | `string` | `"default"` | Typography preset key |
 
