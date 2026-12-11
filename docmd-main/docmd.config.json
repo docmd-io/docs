@@ -21,7 +21,6 @@
   ],
 
   "theme": {
-    "name": "default",
     "appearance": "light",
     "codeHighlight": true,
     "customCss": [

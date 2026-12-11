@@ -1,0 +1,63 @@
+{
+  "title": "Classic Ruby",
+  "url": "https://docs.docmd.io/preview/classic-ruby",
+  "src": ".",
+  "template": "classic",
+  "logo": {
+    "light": "assets/images/docmd-logo-dark.png",
+    "dark": "assets/images/docmd-logo-light.png",
+    "alt": "docmd Logo",
+    "href": "https://docs.docmd.io"
+  },
+  "favicon": "assets/favicon.ico",
+  "copyCode": true,
+  "pageNavigation": true,
+  "theme": {
+    "appearance": "light",
+    "palette": "ruby",
+    "codeHighlight": true
+  },
+  "layout": {
+    "spa": true,
+    "breadcrumbs": true,
+    "header": {
+      "enabled": true
+    },
+    "sidebar": {
+      "collapsible": true,
+      "defaultCollapsed": false
+    },
+    "optionsMenu": {
+      "position": "header",
+      "components": {
+        "search": true,
+        "themeSwitch": true
+      }
+    },
+    "banners": {
+      "top": {
+        "content": "Previewing **Classic (Ruby)** template. [Back to Templates Guide](../../theming/templates/)",
+        "type": "info",
+        "dismissible": false
+      }
+    }
+  },
+  "plugins": {
+    "search": {
+      "semantic": false
+    },
+    "ai": false
+  },
+  "navigation": [
+    {
+      "title": "Overview",
+      "path": "/",
+      "icon": "home"
+    },
+    {
+      "title": "Components",
+      "path": "/components",
+      "icon": "layout-grid"
+    }
+  ]
+}

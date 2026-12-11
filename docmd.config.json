@@ -49,6 +49,36 @@
         "title": "aiplug",
         "prefix": "/aiplug",
         "src": "aiplug"
+      },
+      {
+        "title": "Preview: Classic",
+        "prefix": "/preview/classic",
+        "src": "previews/classic",
+        "hidden": true
+      },
+      {
+        "title": "Preview: Classic Sky",
+        "prefix": "/preview/classic-sky",
+        "src": "previews/classic-sky",
+        "hidden": true
+      },
+      {
+        "title": "Preview: Classic Ruby",
+        "prefix": "/preview/classic-ruby",
+        "src": "previews/classic-ruby",
+        "hidden": true
+      },
+      {
+        "title": "Preview: Classic Retro",
+        "prefix": "/preview/classic-retro",
+        "src": "previews/classic-retro",
+        "hidden": true
+      },
+      {
+        "title": "Preview: Summer",
+        "prefix": "/preview/summer",
+        "src": "previews/summer",
+        "hidden": true
       }
     ]
   },
