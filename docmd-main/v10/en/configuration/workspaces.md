@@ -36,15 +36,16 @@ The root `docmd.config.json` file uses the `workspace` key to declare projects. 
 {
   "workspace": {
     "projects": [
-      { "prefix": "/",    "src": "main-docs", "title": "Docs" },
-      { "prefix": "/sdk", "src": "sdk-docs",  "title": "SDK Reference" }
+      { "prefix": "/",    "src": "main-docs", "title": "Docs",          "group": "Ecosystem" },
+      { "prefix": "/sdk", "src": "sdk-docs",  "title": "SDK Reference", "group": "Libraries" }
     ],
     "switcher": {
       "enabled": true,
       "position": "sidebar-top"
     }
   },
-  "theme": { "name": "default", "appearance": "system" },
+  "template": "default",
+  "theme": { "appearance": "system", "palette": "default" },
   "logo": {
     "light": "assets/logo-dark.svg",
     "dark": "assets/logo-light.svg"
@@ -69,6 +70,8 @@ The root `docmd.config.json` file uses the `workspace` key to declare projects. 
 | `prefix` | `String` | Yes | URL route prefix. Use `"/"` for the root project. |
 | `src` | `String` | Yes | Subdirectory path containing project content and optional `docmd.config.json`. |
 | `title` | `String` | No | Display name rendered in the Project Switcher UI dropdown. |
+| `group` | `String` | No | Optional section heading to organize projects into groups inside the switcher dropdown. |
+| `hidden` | `Boolean` | No | Builds the project normally without listing it in the switcher dropdown (shown only while active). |
 
 ## Project-Level Overrides
 

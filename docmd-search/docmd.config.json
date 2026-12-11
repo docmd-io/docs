@@ -2,37 +2,50 @@
   "title": "docmd search",
   "url": "https://docs.docmd.io/search",
   "src": ".",
-
   "logo": {
     "light": "assets/images/docmd-logo-dark.png",
     "dark": "assets/images/docmd-logo-light.png",
     "alt": "docmd search",
-    "href": "https://docmd.io/search"
+    "href": "https://docs.docmd.io/search"
   },
   "favicon": "assets/favicon.ico",
-
   "theme": {
-    "template": "summer"
+    "appearance": "light",
+    "palette": "default",
+    "codeHighlight": true
   },
-
   "layout": {
     "titleSeparator": "-",
     "footer": {
       "copyright": "© 2026 docmd.io"
     }
   },
-
   "i18n": {
     "default": "en",
     "position": "sidebar-top",
     "locales": [
-      { "id": "en", "label": "English", "dir": "ltr" },
-      { "id": "zh", "label": "中文", "dir": "ltr" },
-      { "id": "de", "label": "Deutsch", "dir": "ltr" },
-      { "id": "es", "label": "Español", "dir": "ltr" }
+      {
+        "id": "en",
+        "label": "English",
+        "dir": "ltr"
+      },
+      {
+        "id": "zh",
+        "label": "中文",
+        "dir": "ltr"
+      },
+      {
+        "id": "de",
+        "label": "Deutsch",
+        "dir": "ltr"
+      },
+      {
+        "id": "es",
+        "label": "Español",
+        "dir": "ltr"
+      }
     ]
   },
-
   "plugins": {
     "search": {
       "semantic": true,
@@ -59,5 +72,6 @@
         "cardType": "summary_large_image"
       }
     }
-  }
+  },
+  "template": "default"
 }

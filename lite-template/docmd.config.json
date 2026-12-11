@@ -10,7 +10,9 @@
   },
   "favicon": "assets/favicon.ico",
   "theme": {
-    "template": "summer"
+    "appearance": "light",
+    "palette": "default",
+    "codeHighlight": true
   },
   "layout": {
     "titleSeparator": "-",
@@ -25,5 +27,6 @@
     "seo": {
       "defaultDescription": "Zero-dependency async EJS-compatible template engine with LRU caching and path-traversal guards."
     }
-  }
+  },
+  "template": "default"
 }

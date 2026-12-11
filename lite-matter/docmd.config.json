@@ -10,7 +10,9 @@
   },
   "favicon": "assets/favicon.ico",
   "theme": {
-    "template": "summer"
+    "appearance": "light",
+    "palette": "default",
+    "codeHighlight": true
   },
   "layout": {
     "titleSeparator": "-",
@@ -25,5 +27,6 @@
     "seo": {
       "defaultDescription": "Fast, hardened YAML frontmatter extractor for Markdown with O(1) fast-path and prototype-pollution guards."
     }
-  }
+  },
+  "template": "default"
 }

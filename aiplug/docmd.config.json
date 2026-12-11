@@ -10,7 +10,9 @@
   },
   "favicon": "assets/favicon.ico",
   "theme": {
-    "template": "summer"
+    "appearance": "light",
+    "palette": "default",
+    "codeHighlight": true
   },
   "layout": {
     "titleSeparator": "-",
@@ -25,5 +27,6 @@
     "seo": {
       "defaultDescription": "Lightweight universal AI runtime unifying 490+ providers behind one OpenAI-compatible SDK, CLI, and local HTTP server."
     }
-  }
+  },
+  "template": "default"
 }

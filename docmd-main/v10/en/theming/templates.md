@@ -1,45 +1,29 @@
 ---
-title: "Templates & Palettes"
-description: "Configure documentation layout templates, color palettes, and typography presets in docmd."
+title: "Templates"
+description: "How docmd templates work, resolution priority, layout slots, and official template documentation."
 ---
 
-In `docmd`, **Templates** control the full HTML layout architecture (header, sidebar, TOC, footer, navigation, and slots), while **Palettes** and **Font Presets** customize color tokens and typography via CSS custom properties.
+In `docmd`, **Templates** control the HTML layout architecture (header, sidebar, TOC, footer, navigation, and slots) as standalone packages. Each official template owns its own design tokens, color palettes, and font options.
 
-::: callout info "Templates vs. Palettes" icon:info
-* **Templates**: Control structural HTML layout (`default`, `classic`, `summer`, or custom `@docmd/template-*` packages).
-* **Palettes**: Customize colors and surfaces without swapping templates. Built-in default palettes (`indigo`, `emerald`, `amber`, `rose`, `violet`, `slate`) work with the default template; legacy palettes (`sky`, `ruby`, `retro`) belong to `@docmd/template-classic`.
-:::
+## Official Templates
 
-## Live Template Previews
-
-Explore each official template and classic palette running live as an isolated workspace project:
+Every official template has its own dedicated documentation project with live previews, palette guides, and CSS variable references:
 
 ::: cards
-::: card "Default (v0.10.4)" /
-You are viewing the modern architectural default template right now.
+::: card "Default Template" /templates/default/
+Built into `@docmd/ui`. Modern layout with curated palettes, typography presets, and zero extra packages.
 :::
-::: card "Classic" /preview/classic/
-Preserved pre-0.10.4 sidebar documentation layout.
+::: card "Classic Template" /templates/classic/
+Packaged as `@docmd/template-classic`. Preserved pre-0.10.4 sidebar layout with Sky, Ruby, and Retro palettes.
 :::
-::: card "Classic: Sky" /preview/classic-sky/
-Classic layout with cool blue tones and a curved reading sheet.
-:::
-::: card "Classic: Ruby" /preview/classic-ruby/
-Classic layout with Playfair Display serif headings and crimson accents.
-:::
-::: card "Classic: Retro" /preview/classic-retro/
-Classic layout with IBM amber light mode, phosphor green dark mode, and monospace typography.
-:::
-::: card "Summer" /preview/summer/
-Bright, spacious layout with a top search bar and warm halo accents.
+::: card "Summer Template" /templates/summer/
+Packaged as `@docmd/template-summer`. Bright layout with a top search bar and warm halo accents.
 :::
 :::
 
-## Quickstart Guide
+## Selecting a Template
 
-### 1. Select a Template
-
-Use the top-level `template` field in `docmd.config.json`. The `default` template ships inside `@docmd/ui` with zero extra installs. For `classic` or `summer`, install the template package (or let `docmd` auto-install it on first build):
+Set the top-level `template` key in `docmd.config.json`. The `default` template works out of the box; install external templates with `docmd add`:
 
 ```bash
 npx @docmd/core add template-classic
@@ -49,108 +33,66 @@ npx @docmd/core add template-summer
 
 ```json "docmd.config.json"
 {
-  "template": "classic",
-  "theme": {
-    "palette": "sky",
-    "appearance": "system"
-  }
-}
-```
-
-### 2. Configure Default Template Palettes & Fonts
-
-The built-in `default` template supports six curated color palettes, three typography presets (`editorial`, `mono`, `geometric`), and custom accent objects:
-
-```json "docmd.config.json"
-{
   "template": "default",
   "theme": {
-    "palette": "indigo",
-    "font": "editorial",
-    "appearance": "system"
+    "appearance": "system",
+    "palette": "default"
   }
 }
 ```
 
-Or define a custom accent directly without writing CSS:
+### Page-Level & Section Overrides
 
-```json "docmd.config.json"
-{
-  "theme": {
-    "palette": {
-      "accent": "#7c3aed",
-      "accentDark": "#a78bfa"
-    }
-  }
-}
-```
-
-| Palette | Template | Visual Style |
-| :--- | :--- | :--- |
-| `default` | Default | Architectural neutral slate + cobalt blue accent |
-| `indigo`, `emerald`, `amber`, `rose`, `violet`, `slate` | Default / Summer | Curated light & dark CSS custom-property palettes |
-| `sky`, `ruby`, `retro` | Classic (`@docmd/template-classic`) | Full classic themes preserved inside `@docmd/template-classic` |
-
-::: callout tip "Backwards Compatibility" icon:sparkles
-Existing configs using `theme.name: "sky"`, `"ruby"`, or `"retro"` automatically route to `@docmd/template-classic` with the matching palette. Legacy `theme.template` continues to work alongside top-level `template`.
-:::
-
-### 3. Page-Level Template Overrides
-
-Switch templates for individual pages using frontmatter:
+Override templates for specific sections using `templates` globs or for individual pages in frontmatter:
 
 ```markdown
 ---
 title: "Release History"
 template: "classic"
 ---
-
-# Release History
 ```
 
 ## Resolution Priority Chain
 
-When rendering a page, `docmd` evaluates template selection in order:
-
-| Priority | Source | Syntax Example |
+| Priority | Source | Example |
 | :--- | :--- | :--- |
 | **1** | `frontmatter.template` | `template: "summer"` |
 | **2** | `config.templates[glob]` | `"blog/*": "template-blog"` |
-| **3** | `config.template` *(Preferred)* | `"template": "classic"` |
+| **3** | `config.template` | `"template": "classic"` |
 | **4** | `config.theme.template` *(Legacy alias)* | `"theme": { "template": "summer" }` |
-| **5** | Built-in Fallback | Default layout shipped inside `@docmd/ui` |
+| **5** | Built-in Fallback | Default template inside `@docmd/ui` |
 
 ## Supported Layout Slots
 
-Templates can override any of the 12 UI layout slots:
+Templates can override any of the 12 UI layout slots while inheriting the rest from `@docmd/ui`:
 
-| Slot | Default Partial Path | Technical Purpose |
+| Slot | Default Partial Path | Purpose |
 | :--- | :--- | :--- |
 | `layout` | `templates/layout.ejs` | Main HTML document shell |
 | `404` | `templates/404.ejs` | Not-Found error page |
-| `toc` | `templates/toc.ejs` | Table of contents sidebar navigation |
+| `toc` | `templates/toc.ejs` | Table of contents sidebar |
 | `navigation` | `templates/navigation.ejs` | Main sidebar navigation tree |
 | `footer` | `templates/partials/footer.ejs` | Site footer partial |
 | `menubar` | `templates/partials/menubar.ejs` | Top navigation menubar |
-| `options-menu` | `templates/partials/options-menu.ejs` | Search, theme, and profile control menu |
-| `project-switcher` | `templates/partials/project-switcher.ejs` | Multi-project monorepo switcher |
+| `options-menu` | `templates/partials/options-menu.ejs` | Search, theme, and action menu |
+| `project-switcher` | `templates/partials/project-switcher.ejs` | Grouped multi-project workspace switcher |
 | `version-dropdown` | `templates/partials/version-dropdown.ejs` | Version selector dropdown |
 | `language-switcher` | `templates/partials/language-switcher.ejs` | Locale language selector |
-| `banner` | `templates/partials/banner.ejs` | Site-wide announcement banner |
-| `cookie-consent` | `templates/partials/cookie-consent.ejs` | Cookie consent privacy dialogue |
+| `banner` | `templates/partials/banner.ejs` | Announcement banner |
+| `cookie-consent` | `templates/partials/cookie-consent.ejs` | Cookie consent banner |
 
-::: callout alert "No-Style Page Isolation" icon:alert-circle
-Pages configured with `noStyle: true` bypass active templates completely and render using the default `templates/no-style.ejs` layout.
+::: callout info "No-Style Page Isolation" icon:info
+Pages with `noStyle: true` bypass active templates completely and render with the minimal `no-style.ejs` shell.
 :::
 
 ## Cascade Order
 
-1. **Base / Template CSS**: `docmd-main.css` (default) or the active template stylesheet (`docmd-classic.css`, `summer.css`).
-2. **Palette & Typography CSS**: `docmd-palettes.css` (or classic palette CSS) loads only when a non-default palette or font preset is configured.
-3. **Custom CSS and JS**: Your `theme.customCss` and `customJs` load last and always take precedence.
+1. **Template CSS**: `docmd-main.css` (default) or the active template bundle (`docmd-classic.css`, `summer.css`).
+2. **Palette & Font CSS**: Loaded only when a non-default palette or font preset is configured.
+3. **Custom CSS and JS**: `theme.customCss` and `customJs` always load last.
 
 ## Related Resources
 
-- [Custom Styles & Scripts](custom-css-js.md): Layer custom CSS over active templates.
-- [Designing Custom Landing Pages](landing-pages.md): Customise home page layouts using Markdown containers.
 - [Building Custom Templates](../development/building-templates.md): Author and publish your own template package.
+- [Custom Styles & Scripts](custom-css-js.md): Layer custom CSS or JS on top of any template.
+- [Light & Dark Appearance](light-dark-mode.md): Configure `theme.appearance`.

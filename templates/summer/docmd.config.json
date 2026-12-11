@@ -1,0 +1,73 @@
+{
+  "title": "Summer Template",
+  "url": "https://docs.docmd.io/templates/summer",
+  "src": ".",
+  "template": "summer",
+  "logo": {
+    "light": "assets/images/docmd-logo-dark.png",
+    "dark": "assets/images/docmd-logo-light.png",
+    "alt": "Summer Template",
+    "href": "https://docs.docmd.io/templates/summer"
+  },
+  "favicon": "assets/favicon.ico",
+  "copyCode": true,
+  "pageNavigation": true,
+  "theme": {
+    "appearance": "light",
+    "palette": "default",
+    "codeHighlight": true
+  },
+  "layout": {
+    "titleSeparator": "-",
+    "spa": true,
+    "breadcrumbs": true,
+    "header": {
+      "enabled": true
+    },
+    "sidebar": {
+      "collapsible": true,
+      "defaultCollapsed": false
+    },
+    "optionsMenu": {
+      "position": "header",
+      "components": {
+        "search": true,
+        "themeSwitch": true
+      }
+    },
+    "footer": {
+      "copyright": "© 2026 docmd.io"
+    }
+  },
+  "plugins": {
+    "search": {
+      "semantic": false
+    },
+    "ai": false,
+    "seo": {
+      "defaultDescription": "Documentation for @docmd/template-summer: installation, customization, CSS custom properties, and live showcase."
+    }
+  },
+  "navigation": [
+    {
+      "title": "Overview",
+      "path": "/",
+      "icon": "home"
+    },
+    {
+      "title": "Customization",
+      "path": "/customization",
+      "icon": "palette"
+    },
+    {
+      "title": "CSS Variables",
+      "path": "/css-variables",
+      "icon": "sliders"
+    },
+    {
+      "title": "Components",
+      "path": "/components",
+      "icon": "layout-grid"
+    }
+  ]
+}

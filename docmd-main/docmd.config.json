@@ -16,12 +16,11 @@
   "copyCode": true,
   "pageNavigation": true,
 
-  "customJs": [
-    "/assets/js/theme-switcher.js"
-  ],
+  "template": "default",
 
   "theme": {
     "appearance": "light",
+    "palette": "default",
     "codeHighlight": true,
     "customCss": [
       "/assets/css/threads-preview.css"
@@ -69,7 +68,7 @@
           "links": [
             { "text": "Versioning", "url": "/configuration/versioning" },
             { "text": "Plugins", "url": "/plugins/overview" },
-            { "text": "Themes", "url": "/configuration/theming" },
+            { "text": "Templates", "url": "/theming/templates" },
             { "text": "Live Editor", "url": "/content/live-preview" }
           ]
         },
@@ -88,7 +87,7 @@
 
   "plugins": {
     "seo": {
-      "defaultDescription": "Open-source documentation compiler. One Markdown source, one command — generates website, search, AI context, agent protocols, and knowledge formats together.",
+      "defaultDescription": "Open-source documentation compiler. One Markdown source, one command - generates website, search, AI context, agent protocols, and knowledge formats together.",
       "aiBots": true,
       "openGraph": { "defaultImage": "assets/images/docmd-preview-en.webp" },
       "twitter": { "cardType": "summary_large_image" },

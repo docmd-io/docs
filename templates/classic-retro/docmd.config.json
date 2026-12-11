@@ -1,0 +1,67 @@
+{
+  "title": "Classic: Retro",
+  "url": "https://docs.docmd.io/templates/classic-retro",
+  "src": ".",
+  "template": "classic",
+  "logo": {
+    "light": "assets/images/docmd-logo-dark.png",
+    "dark": "assets/images/docmd-logo-light.png",
+    "alt": "Classic: Retro",
+    "href": "https://docs.docmd.io/templates/classic"
+  },
+  "favicon": "assets/favicon.ico",
+  "copyCode": true,
+  "pageNavigation": true,
+  "theme": {
+    "appearance": "light",
+    "palette": "retro",
+    "codeHighlight": true
+  },
+  "layout": {
+    "titleSeparator": "-",
+    "spa": true,
+    "breadcrumbs": true,
+    "header": {
+      "enabled": true
+    },
+    "sidebar": {
+      "collapsible": true,
+      "defaultCollapsed": false
+    },
+    "optionsMenu": {
+      "position": "header",
+      "components": {
+        "search": true,
+        "themeSwitch": true
+      }
+    },
+    "banners": {
+      "top": {
+        "content": "Live preview of **Classic: Retro**. [Back to Classic Template Docs](../classic/palettes/)",
+        "type": "info",
+        "dismissible": false
+      }
+    },
+    "footer": {
+      "copyright": "© 2026 docmd.io"
+    }
+  },
+  "plugins": {
+    "search": {
+      "semantic": false
+    },
+    "ai": false
+  },
+  "navigation": [
+    {
+      "title": "Overview",
+      "path": "/",
+      "icon": "home"
+    },
+    {
+      "title": "Components",
+      "path": "/components",
+      "icon": "layout-grid"
+    }
+  ]
+}
