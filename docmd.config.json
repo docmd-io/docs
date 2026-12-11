@@ -4,101 +4,29 @@
       "enabled": true,
       "position": "sidebar-top"
     },
-    "projects": [
-      {
-        "group": "Core",
-        "items": [
-          {
-            "title": "docmd",
-            "prefix": "/",
-            "src": "docmd-main"
-          },
-          {
-            "title": "docmd assistant",
-            "prefix": "/assistant",
-            "src": "docmd-assistant"
-          },
-          {
-            "title": "docmd search",
-            "prefix": "/search",
-            "src": "docmd-search"
-          }
-        ]
-      },
-      {
-        "group": "Libraries",
-        "items": [
-          {
-            "title": "lite-template",
-            "prefix": "/lite-template",
-            "src": "lite-template"
-          },
-          {
-            "title": "lite-matter",
-            "prefix": "/lite-matter",
-            "src": "lite-matter"
-          },
-          {
-            "title": "lite-hl",
-            "prefix": "/lite-hl",
-            "src": "lite-hl"
-          },
-          {
-            "title": "lite-mdx",
-            "prefix": "/lite-mdx",
-            "src": "lite-mdx"
-          },
-          {
-            "title": "embed-lite",
-            "prefix": "/embed-lite",
-            "src": "embed-lite"
-          },
-          {
-            "title": "aiplug",
-            "prefix": "/aiplug",
-            "src": "aiplug"
-          }
-        ]
-      },
-      {
-        "group": "Templates",
-        "items": [
-          {
-            "title": "Default",
-            "prefix": "/templates/default",
-            "src": "templates/default"
-          },
-          {
-            "title": "Classic",
-            "prefix": "/templates/classic",
-            "src": "templates/classic"
-          },
-          {
-            "title": "Summer",
-            "prefix": "/templates/summer",
-            "src": "templates/summer"
-          },
-          {
-            "title": "Classic: Sky",
-            "prefix": "/templates/classic-sky",
-            "src": "templates/classic-sky",
-            "hidden": true
-          },
-          {
-            "title": "Classic: Ruby",
-            "prefix": "/templates/classic-ruby",
-            "src": "templates/classic-ruby",
-            "hidden": true
-          },
-          {
-            "title": "Classic: Retro",
-            "prefix": "/templates/classic-retro",
-            "src": "templates/classic-retro",
-            "hidden": true
-          }
-        ]
-      }
-    ]
+    "projects": {
+      "Core": [
+        { "title": "docmd", "prefix": "/", "src": "docmd-main" },
+        { "title": "docmd assistant", "prefix": "/assistant", "src": "docmd-assistant" },
+        { "title": "docmd search", "prefix": "/search", "src": "docmd-search" }
+      ],
+      "Libraries": [
+        { "title": "lite-template", "prefix": "/lite-template", "src": "lite-template" },
+        { "title": "lite-matter", "prefix": "/lite-matter", "src": "lite-matter" },
+        { "title": "lite-hl", "prefix": "/lite-hl", "src": "lite-hl" },
+        { "title": "lite-mdx", "prefix": "/lite-mdx", "src": "lite-mdx" },
+        { "title": "embed-lite", "prefix": "/embed-lite", "src": "embed-lite" },
+        { "title": "aiplug", "prefix": "/aiplug", "src": "aiplug" }
+      ],
+      "Templates": [
+        { "title": "Default", "prefix": "/templates/default", "src": "templates/default" },
+        { "title": "Classic", "prefix": "/templates/classic", "src": "templates/classic" },
+        { "title": "Summer", "prefix": "/templates/summer", "src": "templates/summer" },
+        { "title": "Classic: Sky", "prefix": "/templates/classic-sky", "src": "templates/classic-sky", "hidden": true },
+        { "title": "Classic: Ruby", "prefix": "/templates/classic-ruby", "src": "templates/classic-ruby", "hidden": true },
+        { "title": "Classic: Retro", "prefix": "/templates/classic-retro", "src": "templates/classic-retro", "hidden": true }
+      ]
+    }
   },
   "cookie": {
     "enabled": false,

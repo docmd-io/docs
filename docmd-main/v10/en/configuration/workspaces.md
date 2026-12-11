@@ -35,20 +35,14 @@ The root `docmd.config.json` file uses the `workspace` key to declare projects. 
 ```json "docmd.config.json"
 {
   "workspace": {
-    "projects": [
-      {
-        "group": "Core",
-        "items": [
-          { "prefix": "/", "src": "main-docs", "title": "Docs" }
-        ]
-      },
-      {
-        "group": "Libraries",
-        "items": [
-          { "prefix": "/sdk", "src": "sdk-docs", "title": "SDK Reference" }
-        ]
-      }
-    ],
+    "projects": {
+      "Core": [
+        { "prefix": "/", "src": "main-docs", "title": "Docs" }
+      ],
+      "Libraries": [
+        { "prefix": "/sdk", "src": "sdk-docs", "title": "SDK Reference" }
+      ]
+    },
     "switcher": {
       "enabled": true,
       "position": "sidebar-top"
@@ -70,15 +64,8 @@ The root `docmd.config.json` file uses the `workspace` key to declare projects. 
 
 | Property | Type | Description |
 | :--- | :--- | :--- |
-| `projects` | `Array` | Flat project entries or grouped `{ group, items }` blocks. Exactly one project must assign `prefix: "/"`. |
+| `projects` | `Object \| Array` | Grouped map (`{ "Group Name": [...] }`) or flat array of project entries. Exactly one project must assign `prefix: "/"`. |
 | `switcher` | `Object` | Controls the [Project Switcher](#the-project-switcher-ui) position and rendering. |
-
-### Group Block Fields
-
-| Field | Type | Required | Description |
-| :--- | :--- | :--- | :--- |
-| `group` | `String` | Yes | Section heading defined once in the switcher dropdown (prevents duplicate group typos). |
-| `items` | `Array` | Yes | Array of project entries belonging to this group. |
 
 ### Project Entry Fields
 
