@@ -596,6 +596,10 @@
     "collapsible": true,
     "children": [
       {
+        "title": "v0.10.4 - Moderne UI, Cross-Boundary-SPA & Sicherheit (Beta)",
+        "path": "/release-notes/0-10-4"
+      },
+      {
         "title": "v0.10.3 - Compiler-Performance, 20-Tool-Migrator & Härtung",
         "path": "/release-notes/0-10-3"
       },
