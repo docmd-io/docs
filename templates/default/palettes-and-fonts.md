@@ -11,11 +11,11 @@ The Default template exposes its colors and heading typography through CSS custo
 
 | Palette | Light Accent | Dark Accent | Active Sidebar Tint | Best For |
 | :--- | :--- | :--- | :--- | :--- |
-| `default` | `#0969da` | `#58a6ff` | Soft cobalt | General engineering docs |
+| `default` | `#0369a1` | `#38bdf8` | Soft cobalt | General engineering docs |
 | `indigo` | `#4f46e5` | `#818cf8` | Soft indigo | Developer platforms and APIs |
-| `emerald` | `#059669` | `#34d399` | Soft emerald | Open-source tools and infrastructure |
-| `amber` | `#d97706` | `#fbbf24` | Soft amber | Editorial guides and creative tools |
-| `rose` | `#e11d48` | `#fb7185` | Soft rose | Consumer apps and design systems |
+| `emerald` | `#047857` | `#34d399` | Soft emerald | Open-source tools and infrastructure |
+| `amber` | `#b45309` | `#fbbf24` | Soft amber | Editorial guides and creative tools |
+| `rose` | `#be123c` | `#fb7185` | Soft rose | Consumer apps and design systems |
 | `violet` | `#7c3aed` | `#a78bfa` | Soft violet | AI products and SDKs |
 | `slate` | `#0f172a` | `#f1f5f9` | Neutral slate | Minimal monochrome documentation |
 
@@ -59,10 +59,10 @@ Set `theme.font` to adjust heading and body typography cleanly:
 
 | Preset | Heading Font Stack | Body Font Stack |
 | :--- | :--- | :--- |
-| `default` | `Inter`, system UI sans | `Inter`, system UI sans |
-| `editorial` | `Georgia`, `Iowan Old Style`, `Palatino`, serif | `Inter`, system UI sans |
-| `mono` | `JetBrains Mono`, `SF Mono`, monospace | `Inter`, system UI sans |
-| `geometric` | `Inter`, `Plus Jakarta Sans`, sans | `Inter`, `Plus Jakarta Sans`, sans |
+| `default` | `IBM Plex Sans`, system UI sans | `IBM Plex Sans`, system UI sans |
+| `editorial` | `Georgia`, `Iowan Old Style`, `Palatino`, serif | `IBM Plex Sans`, system UI sans |
+| `mono` | `IBM Plex Mono`, `JetBrains Mono`, monospace | `IBM Plex Sans`, system UI sans |
+| `geometric` | `Plus Jakarta Sans`, `Inter`, sans | `Plus Jakarta Sans`, `Inter`, sans |
 
 ```json "docmd.config.json"
 {

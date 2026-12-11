@@ -13,7 +13,7 @@
   "copyCode": true,
   "pageNavigation": true,
   "theme": {
-    "appearance": "light",
+    "appearance": "system",
     "palette": "default",
     "codeHighlight": true
   },
