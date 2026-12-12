@@ -19,7 +19,7 @@ Every official template has its own dedicated documentation project in the **Tem
     ::: /grid
     ::: grid
         ::: card title:"Classic Template" icon:layout-template
-        Packaged as `@docmd/template-classic`. Preserved pre-0.10.4 sidebar layout with Sky, Ruby, and Retro palettes.
+        Packaged as `@docmd/template-classic`. Preserved pre-0.11.0 sidebar layout with Sky, Ruby, and Retro palettes.
 
         ::: button "Open Classic Docs" /templates/classic/
         ::: /card

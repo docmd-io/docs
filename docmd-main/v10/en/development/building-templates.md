@@ -57,7 +57,7 @@ Declare your template metadata under the `"docmd"` block so the CLI, installer, 
     "fonts": ["default", "editorial", "mono"]
   },
   "devDependencies": {
-    "@docmd/api": "^0.10.4"
+    "@docmd/api": "^0.11.0"
   }
 }
 ```

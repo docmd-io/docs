@@ -561,8 +561,8 @@
     "collapsible": true,
     "children": [
       {
-        "title": "v0.10.4 - 现代 UI、跨边界 SPA 与安全加固（Beta）",
-        "path": "/release-notes/0-10-4"
+        "title": "v0.11.0 - 现代 UI、类型化配置与安全加固",
+        "path": "/release-notes/0-11-0"
       },
       {
         "title": "v0.10.3 - 编译器性能、20 平台迁移与安全加固",
