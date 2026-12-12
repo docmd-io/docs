@@ -24,6 +24,104 @@
     ]
   },
   {
+    "title": "对比",
+    "path": "/comparison",
+    "icon": "scale"
+  },
+  {
+    "title": "迁移",
+    "icon": "arrow-right-left",
+    "collapsible": true,
+    "children": [
+      {
+        "title": "概览",
+        "path": "/migration/overview"
+      },
+      {
+        "title": "Docusaurus",
+        "path": "/migration/docusaurus"
+      },
+      {
+        "title": "MkDocs",
+        "path": "/migration/mkdocs"
+      },
+      {
+        "title": "VitePress",
+        "path": "/migration/vitepress"
+      },
+      {
+        "title": "Astro Starlight",
+        "path": "/migration/starlight"
+      }
+    ]
+  },
+  {
+    "title": "配置",
+    "icon": "settings",
+    "collapsible": true,
+    "children": [
+      {
+        "title": "概览",
+        "path": "/configuration/overview"
+      },
+      {
+        "title": "零配置",
+        "path": "/configuration/zero-config"
+      },
+      {
+        "title": "布局与界面",
+        "path": "/configuration/layout-ui"
+      },
+      {
+        "title": "菜单栏",
+        "path": "/configuration/menubar"
+      },
+      {
+        "title": "站点横幅",
+        "path": "/configuration/site-banner"
+      },
+      {
+        "title": "导航",
+        "path": "/configuration/navigation"
+      },
+      {
+        "title": "国际化",
+        "path": "/configuration/localisation",
+        "collapsible": true,
+        "children": [
+          {
+            "title": "翻译后的内容",
+            "path": "/configuration/localisation/translated-content"
+          },
+          {
+            "title": "UI 字符串与 SEO",
+            "path": "/configuration/localisation/ui-strings"
+          }
+        ]
+      },
+      {
+        "title": "版本管理",
+        "path": "/configuration/versioning"
+      },
+      {
+        "title": "工作区",
+        "path": "/configuration/workspaces"
+      },
+      {
+        "title": "Cookie 同意",
+        "path": "/configuration/cookie-consent"
+      },
+      {
+        "title": "安全",
+        "path": "/configuration/security"
+      },
+      {
+        "title": "重定向",
+        "path": "/configuration/redirects"
+      }
+    ]
+  },
+  {
     "title": "内容编写",
     "icon": "pencil-line",
     "collapsible": true,
@@ -141,68 +239,29 @@
     ]
   },
   {
-    "title": "配置",
-    "icon": "settings",
+    "title": "变量与运行时",
+    "icon": "braces",
     "collapsible": true,
     "children": [
       {
-        "title": "概览",
-        "path": "/configuration/overview"
+        "title": "概览与语法",
+        "path": "/variables/overview"
       },
       {
-        "title": "零配置",
-        "path": "/configuration/zero-config"
+        "title": "内置变量",
+        "path": "/variables/built-in-variables"
       },
       {
-        "title": "布局与界面",
-        "path": "/configuration/layout-ui"
+        "title": "配置与自定义变量",
+        "path": "/variables/config-variables"
       },
       {
-        "title": "菜单栏",
-        "path": "/configuration/menubar"
+        "title": "环境变量",
+        "path": "/variables/environment-variables"
       },
       {
-        "title": "站点横幅",
-        "path": "/configuration/site-banner"
-      },
-      {
-        "title": "导航",
-        "path": "/configuration/navigation"
-      },
-      {
-        "title": "国际化",
-        "path": "/configuration/localisation",
-        "collapsible": true,
-        "children": [
-          {
-            "title": "翻译后的内容",
-            "path": "/configuration/localisation/translated-content"
-          },
-          {
-            "title": "UI 字符串与 SEO",
-            "path": "/configuration/localisation/ui-strings"
-          }
-        ]
-      },
-      {
-        "title": "版本管理",
-        "path": "/configuration/versioning"
-      },
-      {
-        "title": "工作区",
-        "path": "/configuration/workspaces"
-      },
-      {
-        "title": "Cookie 同意",
-        "path": "/configuration/cookie-consent"
-      },
-      {
-        "title": "安全",
-        "path": "/configuration/security"
-      },
-      {
-        "title": "重定向",
-        "path": "/configuration/redirects"
+        "title": "客户端运行时与个性化",
+        "path": "/variables/runtime-personalisation"
       }
     ]
   },
@@ -242,6 +301,10 @@
       {
         "title": "Favicon 与元数据",
         "path": "/theming/favicons-metadata"
+      },
+      {
+        "title": "自定义与变量",
+        "path": "/theming/customisation"
       }
     ]
   },
@@ -317,78 +380,33 @@
     ]
   },
   {
-    "title": "变量与运行时",
-    "icon": "braces",
-    "collapsible": true,
-    "children": [
-      {
-        "title": "概览与语法",
-        "path": "/variables/overview"
-      },
-      {
-        "title": "内置变量",
-        "path": "/variables/built-in-variables"
-      },
-      {
-        "title": "配置与自定义变量",
-        "path": "/variables/config-variables"
-      },
-      {
-        "title": "环境变量",
-        "path": "/variables/environment-variables"
-      },
-      {
-        "title": "客户端运行时与个性化",
-        "path": "/variables/runtime-personalisation"
-      }
-    ]
-  },
-  {
-    "title": "指南",
-    "icon": "book-open",
+    "title": "支撑底层库",
+    "icon": "boxes",
     "collapsible": true,
     "children": [
       {
         "title": "概览",
-        "path": "/guides/overview"
+        "path": "/supporting-libraries/"
       },
       {
-        "title": "AI 与自动化",
-        "collapsible": true,
-        "children": [
-          {
-            "title": "AI 助手配置",
-            "path": "/guides/ai/ai-assistant"
-          },
-          {
-            "title": "MCP 与 Agent Skills",
-            "path": "/guides/ai/mcp-and-agent-skills"
-          },
-          {
-            "title": "OKF 知识包",
-            "path": "/guides/ai/okf-bundles"
-          }
-        ]
+        "title": "lite-matter",
+        "path": "/supporting-libraries/lite-matter"
       },
       {
-        "title": "搜索",
-        "collapsible": true,
-        "children": [
-          {
-            "title": "语义搜索",
-            "path": "/guides/search/semantic-search"
-          }
-        ]
+        "title": "lite-mdx",
+        "path": "/supporting-libraries/lite-mdx"
       },
       {
-        "title": "集成",
-        "collapsible": true,
-        "children": [
-          {
-            "title": "OpenAPI 生成",
-            "path": "/guides/integrations/openapi-generation"
-          }
-        ]
+        "title": "lite-template",
+        "path": "/supporting-libraries/lite-template"
+      },
+      {
+        "title": "lite-hl",
+        "path": "/supporting-libraries/lite-hl"
+      },
+      {
+        "title": "embed-lite",
+        "path": "/supporting-libraries/embed-lite"
       }
     ]
   },
@@ -448,36 +466,9 @@
     ]
   },
   {
-    "title": "迁移",
-    "icon": "arrow-right-left",
-    "collapsible": true,
-    "children": [
-      {
-        "title": "概览",
-        "path": "/migration/overview"
-      },
-      {
-        "title": "Docusaurus",
-        "path": "/migration/docusaurus"
-      },
-      {
-        "title": "MkDocs",
-        "path": "/migration/mkdocs"
-      },
-      {
-        "title": "VitePress",
-        "path": "/migration/vitepress"
-      },
-      {
-        "title": "Astro Starlight",
-        "path": "/migration/starlight"
-      }
-    ]
-  },
-  {
     "title": "参考",
     "icon": "code-2",
-    "collapsible": true,
+    "collapsible": false,
     "children": [
       {
         "title": "CLI 命令",
@@ -502,6 +493,55 @@
       {
         "title": "Build API",
         "path": "/reference/build-api"
+      }
+    ]
+  },
+  {
+    "title": "指南",
+    "icon": "book-open",
+    "collapsible": true,
+    "children": [
+      {
+        "title": "概览",
+        "path": "/guides/overview"
+      },
+      {
+        "title": "AI 与自动化",
+        "collapsible": true,
+        "children": [
+          {
+            "title": "AI 助手配置",
+            "path": "/guides/ai/ai-assistant"
+          },
+          {
+            "title": "MCP 与 Agent Skills",
+            "path": "/guides/ai/mcp-and-agent-skills"
+          },
+          {
+            "title": "OKF 知识包",
+            "path": "/guides/ai/okf-bundles"
+          }
+        ]
+      },
+      {
+        "title": "搜索",
+        "collapsible": true,
+        "children": [
+          {
+            "title": "语义搜索",
+            "path": "/guides/search/semantic-search"
+          }
+        ]
+      },
+      {
+        "title": "集成",
+        "collapsible": true,
+        "children": [
+          {
+            "title": "OpenAPI 生成",
+            "path": "/guides/integrations/openapi-generation"
+          }
+        ]
       }
     ]
   },
@@ -551,19 +591,10 @@
     ]
   },
   {
-    "title": "对比",
-    "path": "/comparison",
-    "icon": "scale"
-  },
-  {
     "title": "发布说明",
     "icon": "package-check",
     "collapsible": true,
     "children": [
-      {
-        "title": "v0.11.0 - 现代 UI、类型化配置与安全加固",
-        "path": "/release-notes/0-11-0"
-      },
       {
         "title": "v0.10.3 - 编译器性能、20 平台迁移与安全加固",
         "path": "/release-notes/0-10-3"

@@ -35,21 +35,16 @@ The root `docmd.config.json` file uses the `workspace` key to declare projects. 
 ```json "docmd.config.json"
 {
   "workspace": {
-    "projects": {
-      "Core": [
-        { "prefix": "/", "src": "main-docs", "title": "Docs" }
-      ],
-      "Libraries": [
-        { "prefix": "/sdk", "src": "sdk-docs", "title": "SDK Reference" }
-      ]
-    },
+    "projects": [
+      { "prefix": "/",    "src": "main-docs", "title": "Docs" },
+      { "prefix": "/sdk", "src": "sdk-docs",  "title": "SDK Reference" }
+    ],
     "switcher": {
       "enabled": true,
       "position": "sidebar-top"
     }
   },
-  "template": "default",
-  "theme": { "appearance": "system", "palette": "default" },
+  "theme": { "name": "default", "appearance": "system" },
   "logo": {
     "light": "assets/logo-dark.svg",
     "dark": "assets/logo-light.svg"
@@ -64,8 +59,8 @@ The root `docmd.config.json` file uses the `workspace` key to declare projects. 
 
 | Property | Type | Description |
 | :--- | :--- | :--- |
-| `projects` | `Object \| Array` | Grouped map (`{ "Group Name": [...] }`) or flat array of project entries. Exactly one project must assign `prefix: "/"`. |
-| `switcher` | `Object` | Controls the [Project Switcher](#the-project-switcher-ui) position and rendering. |
+| `projects` | `Array` | List of project entries. Exactly one project must assign `prefix: "/"`. |
+| `switcher` | `Object` | Controls the [Project Switcher](#project-switcher) position and rendering. |
 
 ### Project Entry Fields
 
@@ -74,7 +69,6 @@ The root `docmd.config.json` file uses the `workspace` key to declare projects. 
 | `prefix` | `String` | Yes | URL route prefix. Use `"/"` for the root project. |
 | `src` | `String` | Yes | Subdirectory path containing project content and optional `docmd.config.json`. |
 | `title` | `String` | No | Display name rendered in the Project Switcher UI dropdown. |
-| `hidden` | `Boolean` | No | Builds the project normally without listing it in the switcher dropdown (shown only while active). |
 
 ## Project-Level Overrides
 

@@ -24,6 +24,104 @@
     ]
   },
   {
+    "title": "Comparison",
+    "path": "/comparison",
+    "icon": "scale"
+  },
+  {
+    "title": "Migration",
+    "icon": "arrow-right-left",
+    "collapsible": true,
+    "children": [
+      {
+        "title": "Overview",
+        "path": "/migration/overview"
+      },
+      {
+        "title": "Docusaurus",
+        "path": "/migration/docusaurus"
+      },
+      {
+        "title": "MkDocs",
+        "path": "/migration/mkdocs"
+      },
+      {
+        "title": "VitePress",
+        "path": "/migration/vitepress"
+      },
+      {
+        "title": "Astro Starlight",
+        "path": "/migration/starlight"
+      }
+    ]
+  },
+  {
+    "title": "Configuration",
+    "icon": "settings",
+    "collapsible": true,
+    "children": [
+      {
+        "title": "Overview",
+        "path": "/configuration/overview"
+      },
+      {
+        "title": "Zero-Config",
+        "path": "/configuration/zero-config"
+      },
+      {
+        "title": "Layout & UI",
+        "path": "/configuration/layout-ui"
+      },
+      {
+        "title": "Menubar",
+        "path": "/configuration/menubar"
+      },
+      {
+        "title": "Site Banner",
+        "path": "/configuration/site-banner"
+      },
+      {
+        "title": "Navigation",
+        "path": "/configuration/navigation"
+      },
+      {
+        "title": "Localisation",
+        "path": "/configuration/localisation",
+        "collapsible": true,
+        "children": [
+          {
+            "title": "Translated Content",
+            "path": "/configuration/localisation/translated-content"
+          },
+          {
+            "title": "UI Strings & SEO",
+            "path": "/configuration/localisation/ui-strings"
+          }
+        ]
+      },
+      {
+        "title": "Versioning",
+        "path": "/configuration/versioning"
+      },
+      {
+        "title": "Workspaces",
+        "path": "/configuration/workspaces"
+      },
+      {
+        "title": "Cookie Consent",
+        "path": "/configuration/cookie-consent"
+      },
+      {
+        "title": "Security",
+        "path": "/configuration/security"
+      },
+      {
+        "title": "Redirects",
+        "path": "/configuration/redirects"
+      }
+    ]
+  },
+  {
     "title": "Writing Content",
     "icon": "pencil-line",
     "collapsible": true,
@@ -141,68 +239,29 @@
     ]
   },
   {
-    "title": "Configuration",
-    "icon": "settings",
+    "title": "Variables & Runtime",
+    "icon": "braces",
     "collapsible": true,
     "children": [
       {
-        "title": "Overview",
-        "path": "/configuration/overview"
+        "title": "Overview & Syntax",
+        "path": "/variables/overview"
       },
       {
-        "title": "Zero-Config",
-        "path": "/configuration/zero-config"
+        "title": "Built-in Variables",
+        "path": "/variables/built-in-variables"
       },
       {
-        "title": "Layout & UI",
-        "path": "/configuration/layout-ui"
+        "title": "Config & Custom Variables",
+        "path": "/variables/config-variables"
       },
       {
-        "title": "Menubar",
-        "path": "/configuration/menubar"
+        "title": "Environment Variables",
+        "path": "/variables/environment-variables"
       },
       {
-        "title": "Site Banner",
-        "path": "/configuration/site-banner"
-      },
-      {
-        "title": "Navigation",
-        "path": "/configuration/navigation"
-      },
-      {
-        "title": "Localisation",
-        "path": "/configuration/localisation",
-        "collapsible": true,
-        "children": [
-          {
-            "title": "Translated Content",
-            "path": "/configuration/localisation/translated-content"
-          },
-          {
-            "title": "UI Strings & SEO",
-            "path": "/configuration/localisation/ui-strings"
-          }
-        ]
-      },
-      {
-        "title": "Versioning",
-        "path": "/configuration/versioning"
-      },
-      {
-        "title": "Workspaces",
-        "path": "/configuration/workspaces"
-      },
-      {
-        "title": "Cookie Consent",
-        "path": "/configuration/cookie-consent"
-      },
-      {
-        "title": "Security",
-        "path": "/configuration/security"
-      },
-      {
-        "title": "Redirects",
-        "path": "/configuration/redirects"
+        "title": "Client Runtime & Personalisation",
+        "path": "/variables/runtime-personalisation"
       }
     ]
   },
@@ -242,6 +301,10 @@
       {
         "title": "Favicons & Meta",
         "path": "/theming/favicons-metadata"
+      },
+      {
+        "title": "Customisation & Variables",
+        "path": "/theming/customisation"
       }
     ]
   },
@@ -317,78 +380,33 @@
     ]
   },
   {
-    "title": "Variables & Runtime",
-    "icon": "braces",
-    "collapsible": true,
-    "children": [
-      {
-        "title": "Overview & Syntax",
-        "path": "/variables/overview"
-      },
-      {
-        "title": "Built-in Variables",
-        "path": "/variables/built-in-variables"
-      },
-      {
-        "title": "Config & Custom Variables",
-        "path": "/variables/config-variables"
-      },
-      {
-        "title": "Environment Variables",
-        "path": "/variables/environment-variables"
-      },
-      {
-        "title": "Client Runtime & Personalisation",
-        "path": "/variables/runtime-personalisation"
-      }
-    ]
-  },
-  {
-    "title": "Guides",
-    "icon": "book-open",
+    "title": "Supporting Libraries",
+    "icon": "boxes",
     "collapsible": true,
     "children": [
       {
         "title": "Overview",
-        "path": "/guides/overview"
+        "path": "/supporting-libraries/"
       },
       {
-        "title": "AI & Automation",
-        "collapsible": true,
-        "children": [
-          {
-            "title": "AI Assistant Setup",
-            "path": "/guides/ai/ai-assistant"
-          },
-          {
-            "title": "MCP & Agent Skills",
-            "path": "/guides/ai/mcp-and-agent-skills"
-          },
-          {
-            "title": "OKF Knowledge Bundles",
-            "path": "/guides/ai/okf-bundles"
-          }
-        ]
+        "title": "lite-matter",
+        "path": "/supporting-libraries/lite-matter"
       },
       {
-        "title": "Search",
-        "collapsible": true,
-        "children": [
-          {
-            "title": "Semantic Search",
-            "path": "/guides/search/semantic-search"
-          }
-        ]
+        "title": "lite-mdx",
+        "path": "/supporting-libraries/lite-mdx"
       },
       {
-        "title": "Integrations",
-        "collapsible": true,
-        "children": [
-          {
-            "title": "OpenAPI Generation",
-            "path": "/guides/integrations/openapi-generation"
-          }
-        ]
+        "title": "lite-template",
+        "path": "/supporting-libraries/lite-template"
+      },
+      {
+        "title": "lite-hl",
+        "path": "/supporting-libraries/lite-hl"
+      },
+      {
+        "title": "embed-lite",
+        "path": "/supporting-libraries/embed-lite"
       }
     ]
   },
@@ -448,36 +466,9 @@
     ]
   },
   {
-    "title": "Migration",
-    "icon": "arrow-right-left",
-    "collapsible": true,
-    "children": [
-      {
-        "title": "Overview",
-        "path": "/migration/overview"
-      },
-      {
-        "title": "Docusaurus",
-        "path": "/migration/docusaurus"
-      },
-      {
-        "title": "MkDocs",
-        "path": "/migration/mkdocs"
-      },
-      {
-        "title": "VitePress",
-        "path": "/migration/vitepress"
-      },
-      {
-        "title": "Astro Starlight",
-        "path": "/migration/starlight"
-      }
-    ]
-  },
-  {
     "title": "Reference",
     "icon": "code-2",
-    "collapsible": true,
+    "collapsible": false,
     "children": [
       {
         "title": "CLI Commands",
@@ -502,6 +493,55 @@
       {
         "title": "Build API",
         "path": "/reference/build-api"
+      }
+    ]
+  },
+  {
+    "title": "Guides",
+    "icon": "book-open",
+    "collapsible": true,
+    "children": [
+      {
+        "title": "Overview",
+        "path": "/guides/overview"
+      },
+      {
+        "title": "AI & Automation",
+        "collapsible": true,
+        "children": [
+          {
+            "title": "AI Assistant Setup",
+            "path": "/guides/ai/ai-assistant"
+          },
+          {
+            "title": "MCP & Agent Skills",
+            "path": "/guides/ai/mcp-and-agent-skills"
+          },
+          {
+            "title": "OKF Knowledge Bundles",
+            "path": "/guides/ai/okf-bundles"
+          }
+        ]
+      },
+      {
+        "title": "Search",
+        "collapsible": true,
+        "children": [
+          {
+            "title": "Semantic Search",
+            "path": "/guides/search/semantic-search"
+          }
+        ]
+      },
+      {
+        "title": "Integrations",
+        "collapsible": true,
+        "children": [
+          {
+            "title": "OpenAPI Generation",
+            "path": "/guides/integrations/openapi-generation"
+          }
+        ]
       }
     ]
   },
@@ -551,19 +591,10 @@
     ]
   },
   {
-    "title": "Comparison",
-    "path": "/comparison",
-    "icon": "scale"
-  },
-  {
     "title": "Release Notes",
     "icon": "package-check",
     "collapsible": true,
     "children": [
-      {
-        "title": "v0.11.0 - Modern UI, Typed Config & Security",
-        "path": "/release-notes/0-11-0"
-      },
       {
         "title": "v0.10.3 - Compiler Performance, 20-Tool Migrator & Hardening",
         "path": "/release-notes/0-10-3"
