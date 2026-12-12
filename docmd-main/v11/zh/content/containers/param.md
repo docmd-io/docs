@@ -5,6 +5,10 @@ description: "使用结构化 param 容器编写 API 参数、配置选项、CLI
 
 `param` 容器（及其别名 `field`、`response-field`）用于以结构化样式展示 API 参数、SDK 选项、CLI 标志和配置字段，支持状态标签、位置标签与任意深度的子对象嵌套。
 
+::: callout info "Param 与 OpenAPI 插件的区别" icon:info
+如果你需要在 Markdown 中手写 CLI 标志、SDK 参数或配置项说明，请使用 `::: param`。如果你已经维护了 OpenAPI 3.x / Swagger 规范文件，请使用 [OpenAPI 插件](/zh/plugins/openapi)（`::: openapi ./spec.yaml /:::`）自动生成完整接口文档与交互式 API 控制台。
+:::
+
 ## 支持的属性
 
 | 属性 / 别名 | 默认值 | 说明 |

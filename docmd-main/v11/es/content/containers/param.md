@@ -5,6 +5,10 @@ description: "Documenta parámetros de API, opciones de configuración, banderas
 
 El contenedor `param` (junto con los alias `field` y `response-field`) renderiza definiciones estructuradas de propiedades con insignias de tipo, estado, ubicación y anidación arbitraria para objetos hijos.
 
+::: callout info "Param vs. Plugin OpenAPI" icon:info
+Usa `::: param` para documentar manualmente opciones de SDK, banderas CLI o campos de configuración en Markdown. Si ya tienes un archivo OpenAPI 3.x o Swagger, usa el [Plugin OpenAPI](/es/plugins/openapi) (`::: openapi ./spec.yaml /:::`) para generar automáticamente endpoints completos y una Consola API interactiva.
+:::
+
 ## Atributos Compatibles
 
 | Atributo / Alias | Por defecto | Descripción |

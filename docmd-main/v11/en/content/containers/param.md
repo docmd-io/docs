@@ -5,6 +5,10 @@ description: "Document API parameters, configuration options, CLI flags, and res
 
 The `param` container (along with aliases `field` and `response-field`) renders structured property definitions for API endpoints, SDK options, CLI flags, and configuration schemas. It supports rich Markdown descriptions, status pills, and arbitrary nesting for child object properties.
 
+::: callout info "Param vs. OpenAPI Plugin" icon:info
+Use `::: param` when documenting individual CLI flags, SDK options, or handwritten endpoint schemas directly in Markdown. If you already maintain an OpenAPI 3.x or Swagger spec file, use the [OpenAPI Plugin](/plugins/openapi) (`::: openapi ./spec.yaml /:::`) to generate full endpoint docs and an interactive API Console automatically.
+:::
+
 ## Container Syntax
 
 ### Named Attributes

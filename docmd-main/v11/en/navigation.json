@@ -7,7 +7,7 @@
   {
     "title": "Getting Started",
     "icon": "rocket",
-    "collapsible": false,
+    "collapsible": true,
     "children": [
       {
         "title": "Quick Start",
@@ -20,6 +20,10 @@
       {
         "title": "Project Structure",
         "path": "/getting-started/project-structure"
+      },
+      {
+        "title": "Comparison",
+        "path": "/comparison"
       }
     ]
   },
@@ -35,7 +39,6 @@
       {
         "title": "Syntax",
         "path": "/content/syntax/",
-        "collapsible": true,
         "children": [
           {
             "title": "Code Blocks",
@@ -60,97 +63,6 @@
         ]
       },
       {
-        "title": "Containers",
-        "path": "/content/containers/",
-        "collapsible": true,
-        "children": [
-          {
-            "title": "Callouts",
-            "path": "/content/containers/callouts"
-          },
-          {
-            "title": "Cards",
-            "path": "/content/containers/cards"
-          },
-          {
-            "title": "Grids",
-            "path": "/content/containers/grids"
-          },
-          {
-            "title": "Tabs",
-            "path": "/content/containers/tabs"
-          },
-          {
-            "title": "Code Groups",
-            "path": "/content/containers/code-group"
-          },
-          {
-            "title": "Diff Viewer",
-            "path": "/content/containers/diff"
-          },
-          {
-            "title": "Filetree",
-            "path": "/content/containers/filetree"
-          },
-          {
-            "title": "Parameters & Fields",
-            "path": "/content/containers/param"
-          },
-          {
-            "title": "Color Blocks",
-            "path": "/content/containers/colors"
-          },
-          {
-            "title": "Preview Tiles",
-            "path": "/content/containers/tile"
-          },
-          {
-            "title": "Playground",
-            "path": "/content/containers/playground"
-          },
-          {
-            "title": "Steps",
-            "path": "/content/containers/steps"
-          },
-          {
-            "title": "Collapsible",
-            "path": "/content/containers/collapsible"
-          },
-          {
-            "title": "Buttons",
-            "path": "/content/containers/buttons"
-          },
-          {
-            "title": "Tags",
-            "path": "/content/containers/tags"
-          },
-          {
-            "title": "Tooltips",
-            "path": "/content/containers/tooltip"
-          },
-          {
-            "title": "Mermaid Diagrams",
-            "path": "/content/containers/mermaid"
-          },
-          {
-            "title": "Hero Sections",
-            "path": "/content/containers/hero"
-          },
-          {
-            "title": "URL Embeds",
-            "path": "/content/containers/embed"
-          },
-          {
-            "title": "Changelogs",
-            "path": "/content/containers/changelogs"
-          },
-          {
-            "title": "Nested Containers",
-            "path": "/content/containers/nested-containers"
-          }
-        ]
-      },
-      {
         "title": "MDX Components",
         "path": "/content/mdx"
       },
@@ -161,6 +73,98 @@
       {
         "title": "Live Preview",
         "path": "/content/live-preview"
+      }
+    ]
+  },
+  {
+    "title": "Containers",
+    "path": "/content/containers/",
+    "icon": "blocks",
+    "collapsible": true,
+    "children": [
+      {
+        "title": "Callouts",
+        "path": "/content/containers/callouts"
+      },
+      {
+        "title": "Cards",
+        "path": "/content/containers/cards"
+      },
+      {
+        "title": "Grids",
+        "path": "/content/containers/grids"
+      },
+      {
+        "title": "Preview Tiles",
+        "path": "/content/containers/tile"
+      },
+      {
+        "title": "Tabs",
+        "path": "/content/containers/tabs"
+      },
+      {
+        "title": "Code Groups",
+        "path": "/content/containers/code-group"
+      },
+      {
+        "title": "Diff Viewer",
+        "path": "/content/containers/diff"
+      },
+      {
+        "title": "Filetree",
+        "path": "/content/containers/filetree"
+      },
+      {
+        "title": "Parameters & Fields",
+        "path": "/content/containers/param"
+      },
+      {
+        "title": "Color Blocks",
+        "path": "/content/containers/colors"
+      },
+      {
+        "title": "Steps",
+        "path": "/content/containers/steps"
+      },
+      {
+        "title": "Collapsible",
+        "path": "/content/containers/collapsible"
+      },
+      {
+        "title": "Playground",
+        "path": "/content/containers/playground"
+      },
+      {
+        "title": "Mermaid Diagrams",
+        "path": "/content/containers/mermaid"
+      },
+      {
+        "title": "Hero Sections",
+        "path": "/content/containers/hero"
+      },
+      {
+        "title": "Changelogs",
+        "path": "/content/containers/changelogs"
+      },
+      {
+        "title": "Buttons",
+        "path": "/content/containers/buttons"
+      },
+      {
+        "title": "Tags",
+        "path": "/content/containers/tags"
+      },
+      {
+        "title": "Tooltips",
+        "path": "/content/containers/tooltip"
+      },
+      {
+        "title": "URL Embeds",
+        "path": "/content/containers/embed"
+      },
+      {
+        "title": "Nested Containers",
+        "path": "/content/containers/nested-containers"
       }
     ]
   },
@@ -196,7 +200,6 @@
       {
         "title": "Localisation",
         "path": "/configuration/localisation",
-        "collapsible": true,
         "children": [
           {
             "title": "Translated Content",
@@ -217,16 +220,16 @@
         "path": "/configuration/workspaces"
       },
       {
+        "title": "Redirects",
+        "path": "/configuration/redirects"
+      },
+      {
         "title": "Cookie Consent",
         "path": "/configuration/cookie-consent"
       },
       {
         "title": "Security",
         "path": "/configuration/security"
-      },
-      {
-        "title": "Redirects",
-        "path": "/configuration/redirects"
       }
     ]
   },
@@ -244,6 +247,10 @@
         "path": "/theming/light-dark-mode"
       },
       {
+        "title": "Fonts & Branding",
+        "path": "/theming/fonts-branding"
+      },
+      {
         "title": "Custom CSS & JS",
         "path": "/theming/custom-css-js"
       },
@@ -258,10 +265,6 @@
       {
         "title": "Landing Pages",
         "path": "/theming/landing-pages"
-      },
-      {
-        "title": "Fonts & Branding",
-        "path": "/theming/fonts-branding"
       },
       {
         "title": "Favicons & Meta",
@@ -287,12 +290,40 @@
         "path": "/plugins/ai"
       },
       {
+        "title": "OpenAPI",
+        "path": "/plugins/openapi"
+      },
+      {
         "title": "Playground",
         "path": "/plugins/playground"
       },
       {
+        "title": "Mermaid",
+        "path": "/plugins/mermaid"
+      },
+      {
+        "title": "Math (KaTeX)",
+        "path": "/plugins/math"
+      },
+      {
+        "title": "Threads",
+        "path": "/plugins/threads"
+      },
+      {
         "title": "Git Integration",
         "path": "/plugins/git"
+      },
+      {
+        "title": "LLMs",
+        "path": "/plugins/llms"
+      },
+      {
+        "title": "OKF Bundle Plugin",
+        "path": "/plugins/okf"
+      },
+      {
+        "title": "Iconify (Icons)",
+        "path": "/plugins/iconify"
       },
       {
         "title": "SEO",
@@ -307,36 +338,8 @@
         "path": "/plugins/analytics"
       },
       {
-        "title": "LLMs",
-        "path": "/plugins/llms"
-      },
-      {
-        "title": "OpenAPI",
-        "path": "/plugins/openapi"
-      },
-      {
-        "title": "Mermaid",
-        "path": "/plugins/mermaid"
-      },
-      {
-        "title": "Iconify (Icons)",
-        "path": "/plugins/iconify"
-      },
-      {
-        "title": "Math (KaTeX)",
-        "path": "/plugins/math"
-      },
-      {
         "title": "PWA Support",
         "path": "/plugins/pwa"
-      },
-      {
-        "title": "Threads",
-        "path": "/plugins/threads"
-      },
-      {
-        "title": "OKF Bundle Plugin",
-        "path": "/plugins/okf"
       }
     ]
   },
@@ -417,61 +420,6 @@
     ]
   },
   {
-    "title": "Deployment",
-    "icon": "upload-cloud",
-    "collapsible": true,
-    "children": [
-      {
-        "title": "Overview",
-        "path": "/deployment"
-      },
-      {
-        "title": "Deployer",
-        "path": "/deployment/deployer"
-      },
-      {
-        "title": "Starter Template",
-        "path": "/deployment/starter-template"
-      },
-      {
-        "title": "GitHub Action",
-        "path": "/deployment/github-action"
-      },
-      {
-        "title": "Production Server",
-        "path": "/deployment/docmd-serve"
-      },
-      {
-        "title": "Docker Image",
-        "path": "/deployment/docker"
-      },
-      {
-        "title": "NGINX",
-        "path": "/deployment/nginx"
-      },
-      {
-        "title": "Caddy",
-        "path": "/deployment/caddy"
-      },
-      {
-        "title": "Vercel",
-        "path": "/deployment/vercel"
-      },
-      {
-        "title": "Netlify",
-        "path": "/deployment/netlify"
-      },
-      {
-        "title": "Cloudflare Pages",
-        "path": "/deployment/cloudflare-pages"
-      },
-      {
-        "title": "Firebase",
-        "path": "/deployment/firebase"
-      }
-    ]
-  },
-  {
     "title": "Migration",
     "icon": "arrow-right-left",
     "collapsible": true,
@@ -499,6 +447,61 @@
     ]
   },
   {
+    "title": "Deployment",
+    "icon": "upload-cloud",
+    "collapsible": true,
+    "children": [
+      {
+        "title": "Overview",
+        "path": "/deployment"
+      },
+      {
+        "title": "Deployer",
+        "path": "/deployment/deployer"
+      },
+      {
+        "title": "Cloudflare Pages",
+        "path": "/deployment/cloudflare-pages"
+      },
+      {
+        "title": "Vercel",
+        "path": "/deployment/vercel"
+      },
+      {
+        "title": "Netlify",
+        "path": "/deployment/netlify"
+      },
+      {
+        "title": "GitHub Action",
+        "path": "/deployment/github-action"
+      },
+      {
+        "title": "Production Server",
+        "path": "/deployment/docmd-serve"
+      },
+      {
+        "title": "Docker Image",
+        "path": "/deployment/docker"
+      },
+      {
+        "title": "NGINX",
+        "path": "/deployment/nginx"
+      },
+      {
+        "title": "Caddy",
+        "path": "/deployment/caddy"
+      },
+      {
+        "title": "Firebase",
+        "path": "/deployment/firebase"
+      },
+      {
+        "title": "Starter Template",
+        "path": "/deployment/starter-template"
+      }
+    ]
+  },
+  {
     "title": "Reference",
     "icon": "code-2",
     "collapsible": true,
@@ -506,6 +509,14 @@
       {
         "title": "CLI Commands",
         "path": "/reference/cli-commands"
+      },
+      {
+        "title": "Build API",
+        "path": "/reference/build-api"
+      },
+      {
+        "title": "MCP Server",
+        "path": "/reference/mcp-server"
       },
       {
         "title": "Browser API",
@@ -518,14 +529,6 @@
       {
         "title": "Live Editor",
         "path": "/reference/live-api"
-      },
-      {
-        "title": "MCP Server",
-        "path": "/reference/mcp-server"
-      },
-      {
-        "title": "Build API",
-        "path": "/reference/build-api"
       }
     ]
   },
@@ -535,8 +538,20 @@
     "collapsible": true,
     "children": [
       {
-        "title": "Setup",
-        "path": "/development/setup"
+        "title": "Building Templates",
+        "path": "/development/building-templates"
+      },
+      {
+        "title": "Building Plugins",
+        "path": "/development/building-plugins"
+      },
+      {
+        "title": "Plugin Examples",
+        "path": "/development/plugin-examples"
+      },
+      {
+        "title": "Node API Reference",
+        "path": "/development/node-api-reference"
       },
       {
         "title": "Engines & Architecture",
@@ -557,27 +572,10 @@
         ]
       },
       {
-        "title": "Building Plugins",
-        "path": "/development/building-plugins"
-      },
-      {
-        "title": "Plugin Examples",
-        "path": "/development/plugin-examples"
-      },
-      {
-        "title": "Building Templates",
-        "path": "/development/building-templates"
-      },
-      {
-        "title": "Node API Reference",
-        "path": "/development/node-api-reference"
+        "title": "Setup",
+        "path": "/development/setup"
       }
     ]
-  },
-  {
-    "title": "Comparison",
-    "path": "/comparison",
-    "icon": "scale"
   },
   {
     "title": "Release Notes",

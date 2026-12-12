@@ -5,6 +5,10 @@ description: "Dokumentieren Sie API-Parameter, Konfigurationsoptionen, CLI-Flags
 
 Der `param`-Container (mit den Aliasen `field` und `response-field`) stellt strukturierte Eigenschaftsdefinitionen für API-Endpunkte, SDK-Optionen, CLI-Flags und Konfigurationsschemata dar, inklusive Status-Badges und beliebiger Verschachtelung.
 
+::: callout info "Param vs. OpenAPI-Plugin" icon:info
+Verwenden Sie `::: param` für handgeschriebene CLI-Flags, SDK-Optionen oder einzelne Endpunkt-Felder direkt in Markdown. Wenn Sie bereits eine OpenAPI-3.x- oder Swagger-Datei pflegen, nutzen Sie das [OpenAPI-Plugin](/de/plugins/openapi) (`::: openapi ./spec.yaml /:::`) für automatische Endpunkt-Doku inklusive interaktiver API-Konsole.
+:::
+
 ## Unterstützte Attribute
 
 | Attribut / Alias | Standard | Beschreibung |

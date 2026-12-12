@@ -7,7 +7,7 @@
   {
     "title": "Primeros Pasos",
     "icon": "rocket",
-    "collapsible": false,
+    "collapsible": true,
     "children": [
       {
         "title": "Inicio Rápido",
@@ -20,6 +20,10 @@
       {
         "title": "Estructura del Proyecto",
         "path": "/getting-started/project-structure"
+      },
+      {
+        "title": "Comparativa",
+        "path": "/comparison"
       }
     ]
   },
@@ -35,7 +39,6 @@
       {
         "title": "Sintaxis",
         "path": "/content/syntax/",
-        "collapsible": true,
         "children": [
           {
             "title": "Bloques de Código",
@@ -60,97 +63,6 @@
         ]
       },
       {
-        "title": "Contenedores",
-        "path": "/content/containers/",
-        "collapsible": true,
-        "children": [
-          {
-            "title": "Avisos (Callouts)",
-            "path": "/content/containers/callouts"
-          },
-          {
-            "title": "Tarjetas",
-            "path": "/content/containers/cards"
-          },
-          {
-            "title": "Rejillas",
-            "path": "/content/containers/grids"
-          },
-          {
-            "title": "Pestañas",
-            "path": "/content/containers/tabs"
-          },
-          {
-            "title": "Grupos de Código",
-            "path": "/content/containers/code-group"
-          },
-          {
-            "title": "Visor Diff",
-            "path": "/content/containers/diff"
-          },
-          {
-            "title": "Árbol de Archivos",
-            "path": "/content/containers/filetree"
-          },
-          {
-            "title": "Parámetros y Campos",
-            "path": "/content/containers/param"
-          },
-          {
-            "title": "Bloques de Color",
-            "path": "/content/containers/colors"
-          },
-          {
-            "title": "Tarjetas de Vista Previa",
-            "path": "/content/containers/tile"
-          },
-          {
-            "title": "Playground",
-            "path": "/content/containers/playground"
-          },
-          {
-            "title": "Pasos",
-            "path": "/content/containers/steps"
-          },
-          {
-            "title": "Plegables",
-            "path": "/content/containers/collapsible"
-          },
-          {
-            "title": "Botones",
-            "path": "/content/containers/buttons"
-          },
-          {
-            "title": "Etiquetas",
-            "path": "/content/containers/tags"
-          },
-          {
-            "title": "Tooltips (Información Emergente)",
-            "path": "/content/containers/tooltip"
-          },
-          {
-            "title": "Diagramas Mermaid",
-            "path": "/content/containers/mermaid"
-          },
-          {
-            "title": "Secciones Hero",
-            "path": "/content/containers/hero"
-          },
-          {
-            "title": "Incrustar URL",
-            "path": "/content/containers/embed"
-          },
-          {
-            "title": "Registros de Cambios",
-            "path": "/content/containers/changelogs"
-          },
-          {
-            "title": "Contenedores Anidados",
-            "path": "/content/containers/nested-containers"
-          }
-        ]
-      },
-      {
         "title": "Componentes MDX",
         "path": "/content/mdx"
       },
@@ -161,6 +73,98 @@
       {
         "title": "Vista Previa en Vivo",
         "path": "/content/live-preview"
+      }
+    ]
+  },
+  {
+    "title": "Contenedores",
+    "path": "/content/containers/",
+    "icon": "blocks",
+    "collapsible": true,
+    "children": [
+      {
+        "title": "Avisos (Callouts)",
+        "path": "/content/containers/callouts"
+      },
+      {
+        "title": "Tarjetas",
+        "path": "/content/containers/cards"
+      },
+      {
+        "title": "Rejillas",
+        "path": "/content/containers/grids"
+      },
+      {
+        "title": "Tarjetas de Vista Previa",
+        "path": "/content/containers/tile"
+      },
+      {
+        "title": "Pestañas",
+        "path": "/content/containers/tabs"
+      },
+      {
+        "title": "Grupos de Código",
+        "path": "/content/containers/code-group"
+      },
+      {
+        "title": "Visor Diff",
+        "path": "/content/containers/diff"
+      },
+      {
+        "title": "Árbol de Archivos",
+        "path": "/content/containers/filetree"
+      },
+      {
+        "title": "Parámetros y Campos",
+        "path": "/content/containers/param"
+      },
+      {
+        "title": "Bloques de Color",
+        "path": "/content/containers/colors"
+      },
+      {
+        "title": "Pasos",
+        "path": "/content/containers/steps"
+      },
+      {
+        "title": "Plegables",
+        "path": "/content/containers/collapsible"
+      },
+      {
+        "title": "Playground",
+        "path": "/content/containers/playground"
+      },
+      {
+        "title": "Diagramas Mermaid",
+        "path": "/content/containers/mermaid"
+      },
+      {
+        "title": "Secciones Hero",
+        "path": "/content/containers/hero"
+      },
+      {
+        "title": "Registros de Cambios",
+        "path": "/content/containers/changelogs"
+      },
+      {
+        "title": "Botones",
+        "path": "/content/containers/buttons"
+      },
+      {
+        "title": "Etiquetas",
+        "path": "/content/containers/tags"
+      },
+      {
+        "title": "Tooltips (Información Emergente)",
+        "path": "/content/containers/tooltip"
+      },
+      {
+        "title": "Incrustar URL",
+        "path": "/content/containers/embed"
+      },
+      {
+        "title": "Contenedores Anidados",
+        "path": "/content/containers/nested-containers"
       }
     ]
   },
@@ -196,7 +200,6 @@
       {
         "title": "Localización",
         "path": "/configuration/localisation",
-        "collapsible": true,
         "children": [
           {
             "title": "Contenido Traducido",
@@ -217,16 +220,16 @@
         "path": "/configuration/workspaces"
       },
       {
+        "title": "Redirecciones",
+        "path": "/configuration/redirects"
+      },
+      {
         "title": "Consentimiento de Cookies",
         "path": "/configuration/cookie-consent"
       },
       {
         "title": "Seguridad",
         "path": "/configuration/security"
-      },
-      {
-        "title": "Redirecciones",
-        "path": "/configuration/redirects"
       }
     ]
   },
@@ -244,6 +247,10 @@
         "path": "/theming/light-dark-mode"
       },
       {
+        "title": "Fuentes e Identidad",
+        "path": "/theming/fonts-branding"
+      },
+      {
         "title": "CSS y JS Personalizados",
         "path": "/theming/custom-css-js"
       },
@@ -258,10 +265,6 @@
       {
         "title": "Páginas de Destino",
         "path": "/theming/landing-pages"
-      },
-      {
-        "title": "Fuentes e Identidad",
-        "path": "/theming/fonts-branding"
       },
       {
         "title": "Favicons y Metadatos",
@@ -287,12 +290,40 @@
         "path": "/plugins/ai"
       },
       {
+        "title": "OpenAPI",
+        "path": "/plugins/openapi"
+      },
+      {
         "title": "Playground",
         "path": "/plugins/playground"
       },
       {
+        "title": "Mermaid",
+        "path": "/plugins/mermaid"
+      },
+      {
+        "title": "Matemáticas (KaTeX)",
+        "path": "/plugins/math"
+      },
+      {
+        "title": "Threads",
+        "path": "/plugins/threads"
+      },
+      {
         "title": "Integración con Git",
         "path": "/plugins/git"
+      },
+      {
+        "title": "LLMs",
+        "path": "/plugins/llms"
+      },
+      {
+        "title": "Plugin Paquetes OKF",
+        "path": "/plugins/okf"
+      },
+      {
+        "title": "Iconify (Iconos)",
+        "path": "/plugins/iconify"
       },
       {
         "title": "SEO",
@@ -307,36 +338,8 @@
         "path": "/plugins/analytics"
       },
       {
-        "title": "LLMs",
-        "path": "/plugins/llms"
-      },
-      {
-        "title": "OpenAPI",
-        "path": "/plugins/openapi"
-      },
-      {
-        "title": "Mermaid",
-        "path": "/plugins/mermaid"
-      },
-      {
-        "title": "Iconify (Iconos)",
-        "path": "/plugins/iconify"
-      },
-      {
-        "title": "Matemáticas (KaTeX)",
-        "path": "/plugins/math"
-      },
-      {
         "title": "Soporte PWA",
         "path": "/plugins/pwa"
-      },
-      {
-        "title": "Threads",
-        "path": "/plugins/threads"
-      },
-      {
-        "title": "Plugin Paquetes OKF",
-        "path": "/plugins/okf"
       }
     ]
   },
@@ -417,61 +420,6 @@
     ]
   },
   {
-    "title": "Despliegue",
-    "icon": "upload-cloud",
-    "collapsible": true,
-    "children": [
-      {
-        "title": "Visión General",
-        "path": "/deployment"
-      },
-      {
-        "title": "Desplegador",
-        "path": "/deployment/deployer"
-      },
-      {
-        "title": "Plantilla Inicial",
-        "path": "/deployment/starter-template"
-      },
-      {
-        "title": "GitHub Action",
-        "path": "/deployment/github-action"
-      },
-      {
-        "title": "Servidor de Producción",
-        "path": "/deployment/docmd-serve"
-      },
-      {
-        "title": "Imagen Docker",
-        "path": "/deployment/docker"
-      },
-      {
-        "title": "NGINX",
-        "path": "/deployment/nginx"
-      },
-      {
-        "title": "Caddy",
-        "path": "/deployment/caddy"
-      },
-      {
-        "title": "Vercel",
-        "path": "/deployment/vercel"
-      },
-      {
-        "title": "Netlify",
-        "path": "/deployment/netlify"
-      },
-      {
-        "title": "Cloudflare Pages",
-        "path": "/deployment/cloudflare-pages"
-      },
-      {
-        "title": "Firebase",
-        "path": "/deployment/firebase"
-      }
-    ]
-  },
-  {
     "title": "Migración",
     "icon": "arrow-right-left",
     "collapsible": true,
@@ -499,6 +447,61 @@
     ]
   },
   {
+    "title": "Despliegue",
+    "icon": "upload-cloud",
+    "collapsible": true,
+    "children": [
+      {
+        "title": "Visión General",
+        "path": "/deployment"
+      },
+      {
+        "title": "Desplegador",
+        "path": "/deployment/deployer"
+      },
+      {
+        "title": "Cloudflare Pages",
+        "path": "/deployment/cloudflare-pages"
+      },
+      {
+        "title": "Vercel",
+        "path": "/deployment/vercel"
+      },
+      {
+        "title": "Netlify",
+        "path": "/deployment/netlify"
+      },
+      {
+        "title": "GitHub Action",
+        "path": "/deployment/github-action"
+      },
+      {
+        "title": "Servidor de Producción",
+        "path": "/deployment/docmd-serve"
+      },
+      {
+        "title": "Imagen Docker",
+        "path": "/deployment/docker"
+      },
+      {
+        "title": "NGINX",
+        "path": "/deployment/nginx"
+      },
+      {
+        "title": "Caddy",
+        "path": "/deployment/caddy"
+      },
+      {
+        "title": "Firebase",
+        "path": "/deployment/firebase"
+      },
+      {
+        "title": "Plantilla Inicial",
+        "path": "/deployment/starter-template"
+      }
+    ]
+  },
+  {
     "title": "Referencia",
     "icon": "code-2",
     "collapsible": true,
@@ -506,6 +509,14 @@
       {
         "title": "Comandos CLI",
         "path": "/reference/cli-commands"
+      },
+      {
+        "title": "API de Construcción",
+        "path": "/reference/build-api"
+      },
+      {
+        "title": "Servidor MCP",
+        "path": "/reference/mcp-server"
       },
       {
         "title": "API del Navegador",
@@ -518,14 +529,6 @@
       {
         "title": "Editor en Vivo",
         "path": "/reference/live-api"
-      },
-      {
-        "title": "Servidor MCP",
-        "path": "/reference/mcp-server"
-      },
-      {
-        "title": "API de Construcción",
-        "path": "/reference/build-api"
       }
     ]
   },
@@ -535,8 +538,20 @@
     "collapsible": true,
     "children": [
       {
-        "title": "Configuración Inicial",
-        "path": "/development/setup"
+        "title": "Creación de Plantillas",
+        "path": "/development/building-templates"
+      },
+      {
+        "title": "Creación de Plugins",
+        "path": "/development/building-plugins"
+      },
+      {
+        "title": "Ejemplos de Plugins",
+        "path": "/development/plugin-examples"
+      },
+      {
+        "title": "Referencia API Node",
+        "path": "/development/node-api-reference"
       },
       {
         "title": "Motores y Arquitectura",
@@ -557,27 +572,10 @@
         ]
       },
       {
-        "title": "Creación de Plugins",
-        "path": "/development/building-plugins"
-      },
-      {
-        "title": "Ejemplos de Plugins",
-        "path": "/development/plugin-examples"
-      },
-      {
-        "title": "Creación de Plantillas",
-        "path": "/development/building-templates"
-      },
-      {
-        "title": "Referencia API Node",
-        "path": "/development/node-api-reference"
+        "title": "Configuración Inicial",
+        "path": "/development/setup"
       }
     ]
-  },
-  {
-    "title": "Comparativa",
-    "path": "/comparison",
-    "icon": "scale"
   },
   {
     "title": "Notas de Versión",

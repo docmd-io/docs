@@ -7,7 +7,7 @@
   {
     "title": "入门指南",
     "icon": "rocket",
-    "collapsible": false,
+    "collapsible": true,
     "children": [
       {
         "title": "快速开始",
@@ -20,6 +20,10 @@
       {
         "title": "项目结构",
         "path": "/getting-started/project-structure"
+      },
+      {
+        "title": "对比",
+        "path": "/comparison"
       }
     ]
   },
@@ -35,7 +39,6 @@
       {
         "title": "语法",
         "path": "/content/syntax/",
-        "collapsible": true,
         "children": [
           {
             "title": "代码块",
@@ -60,97 +63,6 @@
         ]
       },
       {
-        "title": "容器",
-        "path": "/content/containers/",
-        "collapsible": true,
-        "children": [
-          {
-            "title": "标注",
-            "path": "/content/containers/callouts"
-          },
-          {
-            "title": "卡片",
-            "path": "/content/containers/cards"
-          },
-          {
-            "title": "网格",
-            "path": "/content/containers/grids"
-          },
-          {
-            "title": "选项卡",
-            "path": "/content/containers/tabs"
-          },
-          {
-            "title": "代码组 (Code Group)",
-            "path": "/content/containers/code-group"
-          },
-          {
-            "title": "差异对比 (Diff)",
-            "path": "/content/containers/diff"
-          },
-          {
-            "title": "文件树 (Filetree)",
-            "path": "/content/containers/filetree"
-          },
-          {
-            "title": "参数与字段 (Param)",
-            "path": "/content/containers/param"
-          },
-          {
-            "title": "色块 (Colors)",
-            "path": "/content/containers/colors"
-          },
-          {
-            "title": "预览卡片 (Tile)",
-            "path": "/content/containers/tile"
-          },
-          {
-            "title": "Playground 演练场",
-            "path": "/content/containers/playground"
-          },
-          {
-            "title": "步骤",
-            "path": "/content/containers/steps"
-          },
-          {
-            "title": "可折叠",
-            "path": "/content/containers/collapsible"
-          },
-          {
-            "title": "按钮",
-            "path": "/content/containers/buttons"
-          },
-          {
-            "title": "标签",
-            "path": "/content/containers/tags"
-          },
-          {
-            "title": "提示工具",
-            "path": "/content/containers/tooltip"
-          },
-          {
-            "title": "Mermaid 图表",
-            "path": "/content/containers/mermaid"
-          },
-          {
-            "title": "Hero 区块",
-            "path": "/content/containers/hero"
-          },
-          {
-            "title": "URL 嵌入",
-            "path": "/content/containers/embed"
-          },
-          {
-            "title": "更新日志",
-            "path": "/content/containers/changelogs"
-          },
-          {
-            "title": "嵌套容器",
-            "path": "/content/containers/nested-containers"
-          }
-        ]
-      },
-      {
         "title": "MDX 组件",
         "path": "/content/mdx"
       },
@@ -161,6 +73,98 @@
       {
         "title": "实时预览",
         "path": "/content/live-preview"
+      }
+    ]
+  },
+  {
+    "title": "容器与组件",
+    "path": "/content/containers/",
+    "icon": "blocks",
+    "collapsible": true,
+    "children": [
+      {
+        "title": "标注",
+        "path": "/content/containers/callouts"
+      },
+      {
+        "title": "卡片",
+        "path": "/content/containers/cards"
+      },
+      {
+        "title": "网格",
+        "path": "/content/containers/grids"
+      },
+      {
+        "title": "预览卡片 (Tile)",
+        "path": "/content/containers/tile"
+      },
+      {
+        "title": "选项卡",
+        "path": "/content/containers/tabs"
+      },
+      {
+        "title": "代码组 (Code Group)",
+        "path": "/content/containers/code-group"
+      },
+      {
+        "title": "差异对比 (Diff)",
+        "path": "/content/containers/diff"
+      },
+      {
+        "title": "文件树 (Filetree)",
+        "path": "/content/containers/filetree"
+      },
+      {
+        "title": "参数与字段 (Param)",
+        "path": "/content/containers/param"
+      },
+      {
+        "title": "色块 (Colors)",
+        "path": "/content/containers/colors"
+      },
+      {
+        "title": "步骤",
+        "path": "/content/containers/steps"
+      },
+      {
+        "title": "可折叠",
+        "path": "/content/containers/collapsible"
+      },
+      {
+        "title": "Playground 演练场",
+        "path": "/content/containers/playground"
+      },
+      {
+        "title": "Mermaid 图表",
+        "path": "/content/containers/mermaid"
+      },
+      {
+        "title": "Hero 区块",
+        "path": "/content/containers/hero"
+      },
+      {
+        "title": "更新日志",
+        "path": "/content/containers/changelogs"
+      },
+      {
+        "title": "按钮",
+        "path": "/content/containers/buttons"
+      },
+      {
+        "title": "标签",
+        "path": "/content/containers/tags"
+      },
+      {
+        "title": "提示工具",
+        "path": "/content/containers/tooltip"
+      },
+      {
+        "title": "URL 嵌入",
+        "path": "/content/containers/embed"
+      },
+      {
+        "title": "嵌套容器",
+        "path": "/content/containers/nested-containers"
       }
     ]
   },
@@ -196,7 +200,6 @@
       {
         "title": "国际化",
         "path": "/configuration/localisation",
-        "collapsible": true,
         "children": [
           {
             "title": "翻译后的内容",
@@ -217,16 +220,16 @@
         "path": "/configuration/workspaces"
       },
       {
+        "title": "重定向",
+        "path": "/configuration/redirects"
+      },
+      {
         "title": "Cookie 同意",
         "path": "/configuration/cookie-consent"
       },
       {
         "title": "安全",
         "path": "/configuration/security"
-      },
-      {
-        "title": "重定向",
-        "path": "/configuration/redirects"
       }
     ]
   },
@@ -244,6 +247,10 @@
         "path": "/theming/light-dark-mode"
       },
       {
+        "title": "字体与品牌",
+        "path": "/theming/fonts-branding"
+      },
+      {
         "title": "自定义 CSS 与 JS",
         "path": "/theming/custom-css-js"
       },
@@ -258,10 +265,6 @@
       {
         "title": "登录页",
         "path": "/theming/landing-pages"
-      },
-      {
-        "title": "字体与品牌",
-        "path": "/theming/fonts-branding"
       },
       {
         "title": "Favicon 与元数据",
@@ -287,12 +290,40 @@
         "path": "/plugins/ai"
       },
       {
+        "title": "OpenAPI",
+        "path": "/plugins/openapi"
+      },
+      {
         "title": "Playground 演练场",
         "path": "/plugins/playground"
       },
       {
+        "title": "Mermaid",
+        "path": "/plugins/mermaid"
+      },
+      {
+        "title": "数学公式 (KaTeX)",
+        "path": "/plugins/math"
+      },
+      {
+        "title": "Threads",
+        "path": "/plugins/threads"
+      },
+      {
         "title": "Git 集成",
         "path": "/plugins/git"
+      },
+      {
+        "title": "LLMs",
+        "path": "/plugins/llms"
+      },
+      {
+        "title": "OKF Bundles",
+        "path": "/plugins/okf"
+      },
+      {
+        "title": "Iconify (图标)",
+        "path": "/plugins/iconify"
       },
       {
         "title": "SEO",
@@ -307,36 +338,8 @@
         "path": "/plugins/analytics"
       },
       {
-        "title": "LLMs",
-        "path": "/plugins/llms"
-      },
-      {
-        "title": "OpenAPI",
-        "path": "/plugins/openapi"
-      },
-      {
-        "title": "Mermaid",
-        "path": "/plugins/mermaid"
-      },
-      {
-        "title": "Iconify (图标)",
-        "path": "/plugins/iconify"
-      },
-      {
-        "title": "数学公式 (KaTeX)",
-        "path": "/plugins/math"
-      },
-      {
         "title": "PWA 支持",
         "path": "/plugins/pwa"
-      },
-      {
-        "title": "Threads",
-        "path": "/plugins/threads"
-      },
-      {
-        "title": "OKF Bundles",
-        "path": "/plugins/okf"
       }
     ]
   },
@@ -417,61 +420,6 @@
     ]
   },
   {
-    "title": "部署",
-    "icon": "upload-cloud",
-    "collapsible": true,
-    "children": [
-      {
-        "title": "概览",
-        "path": "/deployment"
-      },
-      {
-        "title": "Deployer",
-        "path": "/deployment/deployer"
-      },
-      {
-        "title": "入门模板",
-        "path": "/deployment/starter-template"
-      },
-      {
-        "title": "GitHub Action",
-        "path": "/deployment/github-action"
-      },
-      {
-        "title": "生产服务器",
-        "path": "/deployment/docmd-serve"
-      },
-      {
-        "title": "Docker 镜像",
-        "path": "/deployment/docker"
-      },
-      {
-        "title": "NGINX",
-        "path": "/deployment/nginx"
-      },
-      {
-        "title": "Caddy",
-        "path": "/deployment/caddy"
-      },
-      {
-        "title": "Vercel",
-        "path": "/deployment/vercel"
-      },
-      {
-        "title": "Netlify",
-        "path": "/deployment/netlify"
-      },
-      {
-        "title": "Cloudflare Pages",
-        "path": "/deployment/cloudflare-pages"
-      },
-      {
-        "title": "Firebase",
-        "path": "/deployment/firebase"
-      }
-    ]
-  },
-  {
     "title": "迁移",
     "icon": "arrow-right-left",
     "collapsible": true,
@@ -499,6 +447,61 @@
     ]
   },
   {
+    "title": "部署",
+    "icon": "upload-cloud",
+    "collapsible": true,
+    "children": [
+      {
+        "title": "概览",
+        "path": "/deployment"
+      },
+      {
+        "title": "Deployer",
+        "path": "/deployment/deployer"
+      },
+      {
+        "title": "Cloudflare Pages",
+        "path": "/deployment/cloudflare-pages"
+      },
+      {
+        "title": "Vercel",
+        "path": "/deployment/vercel"
+      },
+      {
+        "title": "Netlify",
+        "path": "/deployment/netlify"
+      },
+      {
+        "title": "GitHub Action",
+        "path": "/deployment/github-action"
+      },
+      {
+        "title": "生产服务器",
+        "path": "/deployment/docmd-serve"
+      },
+      {
+        "title": "Docker 镜像",
+        "path": "/deployment/docker"
+      },
+      {
+        "title": "NGINX",
+        "path": "/deployment/nginx"
+      },
+      {
+        "title": "Caddy",
+        "path": "/deployment/caddy"
+      },
+      {
+        "title": "Firebase",
+        "path": "/deployment/firebase"
+      },
+      {
+        "title": "入门模板",
+        "path": "/deployment/starter-template"
+      }
+    ]
+  },
+  {
     "title": "参考",
     "icon": "code-2",
     "collapsible": true,
@@ -506,6 +509,14 @@
       {
         "title": "CLI 命令",
         "path": "/reference/cli-commands"
+      },
+      {
+        "title": "Build API",
+        "path": "/reference/build-api"
+      },
+      {
+        "title": "MCP 服务器",
+        "path": "/reference/mcp-server"
       },
       {
         "title": "浏览器 API",
@@ -518,14 +529,6 @@
       {
         "title": "实时编辑器",
         "path": "/reference/live-api"
-      },
-      {
-        "title": "MCP 服务器",
-        "path": "/reference/mcp-server"
-      },
-      {
-        "title": "Build API",
-        "path": "/reference/build-api"
       }
     ]
   },
@@ -535,8 +538,20 @@
     "collapsible": true,
     "children": [
       {
-        "title": "环境设置",
-        "path": "/development/setup"
+        "title": "开发模板",
+        "path": "/development/building-templates"
+      },
+      {
+        "title": "开发插件",
+        "path": "/development/building-plugins"
+      },
+      {
+        "title": "插件示例",
+        "path": "/development/plugin-examples"
+      },
+      {
+        "title": "Node API 参考",
+        "path": "/development/node-api-reference"
       },
       {
         "title": "引擎与架构",
@@ -557,27 +572,10 @@
         ]
       },
       {
-        "title": "开发插件",
-        "path": "/development/building-plugins"
-      },
-      {
-        "title": "插件示例",
-        "path": "/development/plugin-examples"
-      },
-      {
-        "title": "开发模板",
-        "path": "/development/building-templates"
-      },
-      {
-        "title": "Node API 参考",
-        "path": "/development/node-api-reference"
+        "title": "环境设置",
+        "path": "/development/setup"
       }
     ]
-  },
-  {
-    "title": "对比",
-    "path": "/comparison",
-    "icon": "scale"
   },
   {
     "title": "发布说明",
