@@ -7,7 +7,7 @@
   {
     "title": "Getting Started",
     "icon": "rocket",
-    "collapsible": true,
+    "collapsible": false,
     "children": [
       {
         "title": "Quick Start",
