@@ -76,6 +76,6 @@ assets/docmd-api.json
 | 多态 `oneOf` / `anyOf` | 渲染为联合类型 |
 | 已弃用的操作 | 原生支持内联标记 |
 
-## 容器语法、参考模式与 Try It 调试面板
+## 容器语法、参考模式与交互式 API 控制台
 
-从 v0.11.0 起支持 `::: openapi ./assets/openapi.yaml [METHOD /path] /:::` 容器语法及单端点过滤。含 OpenAPI 块的页面自动进入双栏 `layout: reference` 布局，右侧吸顶提供多语言同步代码片段（`cURL`、`JavaScript`、`Python`、`Go`）以及同时支持 **Live** 真实请求和基于 Schema 自动合成 **Mock** 响应的 **Try It** 面板。
+从 v0.11.0 起支持 `::: openapi ./assets/openapi.yaml [METHOD /path] /:::` 容器语法及单端点过滤。含 OpenAPI 块的页面自动进入双栏 `layout: reference` 布局，右侧吸顶提供多语言同步代码片段（`cURL`、`JavaScript`、`Python`、`Go`）以及同时支持 **Live** 真实请求和基于 Schema 自动合成 **Mock** 响应的 **API 控制台**。

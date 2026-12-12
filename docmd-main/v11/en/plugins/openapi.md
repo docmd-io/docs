@@ -14,7 +14,7 @@ Configure global OpenAPI rendering parameters in `docmd.config.json`:
 | `info` | `boolean` | `true` | Display API title, version, and description from the specification `info` block. |
 | `download` | `boolean` | `false` | Add a direct download link for the raw JSON/YAML specification file. |
 | `summaryOnly` | `boolean` | `false` | Render high-level method and path summaries without full parameter schemas. |
-| `tryIt` | `boolean` | `true` | Render the sticky multi-language code snippet tabs (`cURL`, `JavaScript`, `Python`, `Go`) and interactive **Live / Mock** Try It client panel alongside each endpoint. |
+| `console` | `boolean` | `true` | Render the sticky multi-language code snippet tabs (`cURL`, `JavaScript`, `Python`, `Go`) and interactive **Live / Mock** API Console panel alongside each endpoint (`tryIt` also accepted as an alias). |
 | `allowRawHtml` | `boolean` | `false` | Permit unescaped raw HTML within specification description strings. |
 
 ### Global Configuration Example
@@ -53,17 +53,17 @@ assets/openapi.json
 ```
 ````
 
-## API Reference Mode (`layout: reference`) & Try It Console
+## API Reference Mode (`layout: reference`) & API Console
 
 Any page containing an OpenAPI block automatically enters **API Reference Mode** (or you can enable it manually on custom pages with `layout: reference` in frontmatter). Reference mode hides the narrow right-hand TOC rail and widens the canvas into a 2-column split across Default, Classic, and Summer templates:
 
 - **Left Column**: Method badge, copyable endpoint path, parameter tables, request body schemas, and expandable response models.
 - **Right Sticky Column**:
   - **Synced Code Samples**: Auto-generated `cURL`, `JavaScript`, `Python`, and `Go` snippets synced across endpoints via `localStorage`.
-  - **Interactive Try It Client**: Switch between **Mock** mode (synthesizing realistic JSON responses directly from your OpenAPI `examples` and `schema` so static sites work 100% offline with zero CORS issues) and **Live** mode (real browser `fetch()` with editable server URL, Bearer token, path/query/header parameters, JSON body, HTTP status badge, and measured latency).
+  - **Interactive API Console**: Switch between **Mock** mode (synthesizing realistic JSON responses directly from your OpenAPI `examples` and `schema` so static sites work 100% offline with zero CORS issues) and **Live** mode (real browser `fetch()` with editable server URL, Bearer token, path/query/header parameters, JSON body, HTTP status badge, and measured latency).
 
 ::: callout tip "Conditional Zero-Bloat Asset Loading" icon:zap
-OpenAPI stylesheets and the interactive Try It client script are injected ONLY on pages that actually render an OpenAPI block. Non-API pages ship zero extra CSS or JavaScript.
+OpenAPI stylesheets and the interactive API Console script are injected ONLY on pages that actually render an OpenAPI block. Non-API pages ship zero extra CSS or JavaScript.
 :::
 
 ### Live Rendered Output

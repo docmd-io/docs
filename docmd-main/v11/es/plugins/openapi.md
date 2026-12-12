@@ -76,6 +76,6 @@ Todas las especificaciones OpenAPI se analizan y generan como HTML estático dur
 | Polimorfismo `oneOf` / `anyOf` | Renderizado como tipos unión |
 | Operaciones obsoletas | Soportadas en línea |
 
-## Sintaxis de Contenedor, Modo Referencia y Consola Try It
+## Sintaxis de Contenedor, Modo Referencia y Consola API
 
-Desde v0.11.0 puedes usar `::: openapi ./assets/openapi.yaml [METHOD /path] /:::` (incluyendo filtrado por endpoint individual). Cada página OpenAPI activa el diseño de dos columnas `layout: reference` con fragmentos sincronizados (`cURL`, `JavaScript`, `Python`, `Go`) y una consola **Try It** interactiva con modo **Live** y **Mock** automático.
+Desde v0.11.0 puedes usar `::: openapi ./assets/openapi.yaml [METHOD /path] /:::` (incluyendo filtrado por endpoint individual). Cada página OpenAPI activa el diseño de dos columnas `layout: reference` con fragmentos sincronizados (`cURL`, `JavaScript`, `Python`, `Go`) y una **Consola API** interactiva con modo **Live** y **Mock** automático.

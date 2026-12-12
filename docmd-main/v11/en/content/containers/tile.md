@@ -46,7 +46,7 @@ Language-agnostic tabbed code blocks that remember reader preferences across pag
 :::
 ::: grid
 ::: tile "OpenAPI Reference" url:"/plugins/openapi" icon:"terminal" badge:"Interactive" cta:"Inspect OpenAPI"
-Wide two-column endpoint documentation with synced code samples and Live or Mock Try It requests.
+Wide two-column endpoint documentation with synced code samples and an interactive Live or Mock API Console.
 :::
 :::
 :::

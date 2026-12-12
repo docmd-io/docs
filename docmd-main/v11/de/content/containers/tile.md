@@ -28,7 +28,7 @@ Sprachunabhängige, synchronisierte Code-Tabs über mehrere Seiten hinweg.
 :::
 ::: grid
 ::: tile "OpenAPI-Referenz" url:"/de/plugins/openapi" icon:"terminal" badge:"Interaktiv" cta:"OpenAPI ansehen"
-Zweispaltige Endpunkt-Dokumentation mit Code-Beispielen und Try-It-Client.
+Zweispaltige Endpunkt-Dokumentation mit Code-Beispielen und interaktiver API-Konsole.
 :::
 :::
 :::

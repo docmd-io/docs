@@ -28,7 +28,7 @@ Pestañas de código sincronizadas entre páginas sin depender de un solo ecosis
 :::
 ::: grid
 ::: tile "Referencia OpenAPI" url:"/es/plugins/openapi" icon:"terminal" badge:"Interactivo" cta:"Explorar OpenAPI"
-Documentación en dos columnas con ejemplos sincronizados y cliente Try It en vivo o simulado.
+Documentación en dos columnas con ejemplos sincronizados y Consola API en vivo o simulada.
 :::
 :::
 :::

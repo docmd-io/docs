@@ -78,4 +78,4 @@ Alle OpenAPI-Spezifikationen werden während der Kompilierung in statisches HTML
 
 ## Container-Syntax, Referenzmodus & Try-It-Konsole
 
-Seit v0.11.0 unterstützt OpenAPI neben `openapi`-Codeblöcken auch die kompakte Container-Syntax `::: openapi ./assets/openapi.yaml [METHOD /path] /:::` (inklusive Einzel-Endpunkt-Filter). Jede OpenAPI-Seite wechselt automatisch in das zweispaltige `layout: reference`-Layout mit synchronisierten Code-Snippets (`cURL`, `JavaScript`, `Python`, `Go`) sowie einer interaktiven **Try It**-Konsole mit **Live**- und automatischem **Mock**-Modus.
+Seit v0.11.0 unterstützt OpenAPI neben `openapi`-Codeblöcken auch die kompakte Container-Syntax `::: openapi ./assets/openapi.yaml [METHOD /path] /:::` (inklusive Einzel-Endpunkt-Filter). Jede OpenAPI-Seite wechselt automatisch in das zweispaltige `layout: reference`-Layout mit synchronisierten Code-Snippets (`cURL`, `JavaScript`, `Python`, `Go`) sowie einer interaktiven **API-Konsole** mit **Live**- und automatischem **Mock**-Modus.
