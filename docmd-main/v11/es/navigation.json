@@ -97,8 +97,8 @@
             "path": "/content/containers/param"
           },
           {
-            "title": "Muestras de Color",
-            "path": "/content/containers/swatch"
+            "title": "Bloques de Color",
+            "path": "/content/containers/colors"
           },
           {
             "title": "Tarjetas de Vista Previa",

@@ -97,8 +97,8 @@
             "path": "/content/containers/param"
           },
           {
-            "title": "Farbmuster (Swatch)",
-            "path": "/content/containers/swatch"
+            "title": "Farbblöcke (Colors)",
+            "path": "/content/containers/colors"
           },
           {
             "title": "Vorschaukacheln (Tile)",

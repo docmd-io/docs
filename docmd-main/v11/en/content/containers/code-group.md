@@ -15,25 +15,27 @@ npm install @docmd/core
 ```bash [pnpm]
 pnpm add @docmd/core
 ```
-```python [Python]
+```python title="Python SDK"
 pip install docmd-sdk
 ```
 :::
 ````
 
-## Features & Attributes
+## Options & Attributes
 
-| Attribute / Syntax | Description |
-| :--- | :--- |
-| ```` ```lang [Label] ```` | Sets the tab label using bracket notation (stripped before syntax highlighting). |
-| ```` ```lang title="Label" ```` | Alternative tab label using the standard code block `title` attribute. |
-| ```` ```lang ```` | Automatically maps common languages (`ts` -> `TypeScript`, `py` -> `Python`, `rs` -> `Rust`, `go` -> `Go`, `sh` -> `Shell`, etc.). |
-| `group:"key"` | Optional named sync group. Blocks sharing a group key sync together; omitted defaults to automatic label sync. |
-| `no-sync` or `sync:false` | Opts a specific code group out of cross-block synchronization. |
+| Option / Syntax | Default | Description |
+| :--- | :--- | :--- |
+| ```` ```lang [Label] ```` | Language name | Sets the tab label using bracket notation (stripped before syntax highlighting). |
+| ```` ```lang title="Label" ```` | Language name | Sets the tab label using the standard fenced block `title` attribute. |
+| ```` ```lang ```` | Auto-mapped | Maps common short names automatically (`ts` -> `TypeScript`, `py` -> `Python`, `rs` -> `Rust`, `go` -> `Go`, `sh` -> `Shell`). |
+| `group:"key"` | `"default"` | Named sync channel. Groups sharing a key switch together and persist in `localStorage`. |
+| `no-sync` / `sync:false` | Synced | Keeps a specific code group independent so clicking its tabs never affects other blocks. |
 
-## Live Synced Example
+## Live Examples
 
-Switching a tab in the first block immediately updates the second block without jumping your scroll position:
+### Synced Package Manager Tabs
+
+Switch a tab in the first block and watch the second block update immediately without scrolling:
 
 ::: code-group group:"install"
 ```bash [npm]
@@ -44,6 +46,9 @@ pnpm add @docmd/core
 ```
 ```bash [yarn]
 yarn add @docmd/core
+```
+```bash [bun]
+bun add @docmd/core
 ```
 :::
 
@@ -57,9 +62,12 @@ pnpm exec docmd dev
 ```bash [yarn]
 yarn docmd dev
 ```
+```bash [bun]
+bunx docmd dev
+```
 :::
 
-## Multi-Language SDK Example
+### Multi-Language SDK Tabs (Auto Labels + `title="..."`)
 
 ::: code-group group:"sdk"
 ```typescript
@@ -70,8 +78,24 @@ await build('./docmd.config.json');
 import requests
 res = requests.get("https://api.example.com/v1/docs")
 ```
+```rust title="Rust (reqwest)"
+let res = reqwest::get("https://api.example.com/v1/docs").await?;
+```
 ```go
 resp, err := http.Get("https://api.example.com/v1/docs")
+```
+:::
+
+### Independent Block (`no-sync`)
+
+This block uses `no-sync`, so switching between `Linux` and `macOS` does not change any other tab group on the page:
+
+::: code-group no-sync
+```bash [macOS]
+brew install docmd
+```
+```bash [Linux]
+curl -fsSL https://docmd.io/install.sh | sh
 ```
 :::
 

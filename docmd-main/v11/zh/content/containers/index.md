@@ -83,5 +83,5 @@ description: "docmd 结构化 UI 容器和交互组件的完整指南与目录�
 | **[差异对比](diff.md)** | `diff` | 从内联代码块或项目文件渲染单栏/双栏代码差异视图。 |
 | **[文件树](filetree.md)** | `filetree` | 从缩进 Markdown 列表渲染清晰的目录与文件结构树。 |
 | **[参数与字段](param.md)** | `param`, `field`, `response-field` | 结构化 API、CLI 与配置参数块，支持嵌套子字段。 |
-| **[色卡](swatch.md)** | `swatch` | 自动计算 WCAG 对比度并支持一键复制的设计色板卡。 |
+| **[色块](colors.md)** | `color`, `colors` | 自动计算 WCAG 对比度并支持一键复制的设计色板卡片与紧凑胶囊。 |
 | **[预览卡片](tile.md)** | `tile` | 带图标或 16:9 封面图的整卡链接预览，支持网格等高对齐。 |

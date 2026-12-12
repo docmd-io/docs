@@ -1,39 +1,55 @@
 ---
 title: "参数与字段 (Param)"
-description: "使用结构化 param 容器清晰记录 API 参数、配置项、CLI 标志和响应字段。"
+description: "使用结构化 param 容器编写 API 参数、配置选项、CLI 标志与响应字段文档。"
 ---
 
-`param` 容器（及别名 `field`、`response-field`）用于渲染结构化的 API 参数、SDK 选项、CLI 标志和配置字段，支持丰富的 Markdown 描述以及嵌套子字段。
-
-## 容器语法
-
-```markdown
-::: param name="apiKey" type="string" required in="header" default="env.API_KEY"
-通过 `Authorization: Bearer` 请求头传入的项目认证密钥。
-:::
-```
+`param` 容器（及其别名 `field`、`response-field`）用于以结构化样式展示 API 参数、SDK 选项、CLI 标志和配置字段，支持状态标签、位置标签与任意深度的子对象嵌套。
 
 ## 支持的属性
 
-| 属性 | 说明 |
-| :--- | :--- |
-| `name` | 等宽字体显示的属性名（第 1 个位置参数）。 |
-| `type` | 类型标签，如 `string`、`number`、`boolean`、`object`（第 2 个位置参数）。 |
-| `in` | 可选位置标签（`path`、`query`、`header`、`body`、`cookie`）。 |
-| `required` / `optional` / `deprecated` | 语义化状态徽章。 |
-| `default` | 默认值标签。 |
-| 别名 | `::: field` 与 `::: response-field`。 |
+| 属性 / 别名 | 默认值 | 说明 |
+| :--- | :--- | :--- |
+| `name` | 第 1 位置参数 | 粗体等宽字体显示的属性名。 |
+| `type` | 第 2 位置参数 | 数据类型胶囊（`string`、`number`、`boolean`、`object`、`string[]` 等）。 |
+| `in` | 无 | 可选位置标签（`path`、`query`、`header`、`body`、`cookie`）。 |
+| `required` / `optional` / `deprecated` | 关闭 | 语义化状态徽章（必填红、可选灰、废弃琥珀）。 |
+| `default` | 无 | 浅色默认值标签（例如 `default="5000"`）。 |
+| `::: field` / `::: response-field` | 别名 | 与 `::: param` 语法完全一致，适用于配置字段和响应体。 |
 
 ## 实时示例
 
-::: param name="apiKey" type="string" required in="header" default="env.DOCMD_KEY"
-项目 API 密钥，通过 `Authorization: Bearer` 请求头发送。
+### 请求参数（请求头、查询参数、嵌套对象与已废弃参数）
+
+::: param name="Authorization" type="string" required in="header"
+格式为 `Bearer <token>` 的 API 访问令牌。
+:::
+
+::: param limit number optional in="query" default="25"
+每页返回的最大记录数（`1` 到 `100`）。
 :::
 
 ::: param name="options" type="object" optional
-可选的请求配置对象。
+可选的请求行为覆盖项。
 
 ::: param name="timeoutMs" type="number" optional default="5000"
-请求超时时间（毫秒）。
+中止请求前的最大等待毫秒数。
 :::
+
+::: param name="retries" type="integer" optional default="2"
+遇到 `5xx` 响应时的自动重试次数。
+:::
+:::
+
+::: param name="legacyMode" type="boolean" deprecated default="false"
+仅为兼容 v0.9 客户端保留，请迁移至 `options.mode`。
+:::
+
+### 响应字段（`::: response-field` 与 `::: field`）
+
+::: response-field name="status" type="string"
+任务被接收后返回 `"ok"`。
+:::
+
+::: field name="jobId" type="string"
+用于通过 `GET /jobs/{jobId}` 查询构建进度的唯一 UUID。
 :::

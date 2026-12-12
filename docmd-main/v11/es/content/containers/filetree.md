@@ -1,38 +1,48 @@
 ---
-title: "Árbol de Archivos (Filetree)"
-description: "Representa estructuras de directorios y archivos a partir de listas Markdown con sangría en docmd."
+title: "Árbol de Archivos"
+description: "Muestra estructuras visuales de carpetas y archivos a partir de listas Markdown sangradas en docmd."
 ---
 
-El contenedor `filetree` convierte listas Markdown con sangría en árboles visuales con iconos de carpetas y archivos, guías de nivel, entradas resaltadas y comentarios alineados a la derecha.
+El contenedor `filetree` transforma listas Markdown sangradas en árboles visuales de proyecto con iconos de carpeta, código y archivo, líneas guía, elementos destacados y comentarios alineados a la derecha.
 
-## Sintaxis
+## Reglas de Formato
 
-```markdown
-::: filetree "Estructura del proyecto"
-- docs/ # Raíz de documentación
-  - **index.md** # Página principal (resaltada)
-  - guides/
-    - quickstart.md
-    - configuration.md
-  - ... # Archivos adicionales
-- assets/
-  - logo.svg
-- docmd.config.json # Configuración
-:::
-```
+| Patrón / Opción | Resultado |
+| :--- | :--- |
+| `::: filetree "Título"` | Barra superior opcional (omite el título para un árbol minimalista). |
+| `/` final o elementos hijos | Se muestra como carpeta con icono de directorio. |
+| Extensiones de código (`.ts`, `.js`, `.json`, `.rs`, `.py`, `.css`) | Usan automáticamente un icono de archivo de código. |
+| `**nombre**` o `*nombre*` | Resalta la fila con el color de acento de la plantilla. |
+| `# comentario` | Añade una nota atenuada alineada a la derecha. |
+| `...` | Fila de elipsis para archivos omitidos. |
 
-## Ejemplo en vivo
+## Ejemplos en Vivo
 
-::: filetree "Estructura de Workspace"
-- docs/ # Archivos Markdown
-  - **index.md** # Punto de entrada
-  - content/
+### Árbol con Título y Comentarios
+
+::: filetree "Estructura del Workspace"
+- docs/ # Fuentes Markdown
+  - **index.md** # Página inicial
+  - **content/** # Carpeta destacada
     - frontmatter.md
     - containers/
       - code-group.md
       - diff.md
+      - colors.md
   - ... # Más páginas
 - assets/
   - logo.svg
-- docmd.config.json # Manifiesto de configuración
+- scripts/
+  - build.ts # Script TypeScript
+- docmd.config.json # Configuración
+:::
+
+### Árbol Minimalista sin Título
+
+::: filetree
+- src/
+  - index.ts
+  - **router.ts** # Punto de entrada
+- package.json
+- README.md
 :::

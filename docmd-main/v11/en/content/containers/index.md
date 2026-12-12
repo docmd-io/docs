@@ -35,7 +35,7 @@ It supports **Markdown**, imagery, and deep component nesting.
 | **[Playground](playground.md)** | `playground` | Interactive live code runner, component preview sandbox, and script sourcing. |
 | **[Steps](steps.md)** | `steps` | Visual numbered timelines with explicit `::: step` items. |
 | **[Collapsibles & Accordions](collapsible.md)** | `collapsible`, `accordion` | Interactive accordion toggles and grouped `::: accordion-group` stacks (with optional `exclusive` mode). |
-| **[Color Swatches](swatch.md)** | `swatch` | Auto-contrasted WCAG color palette cards with RGB readouts and click-to-copy hex chips. |
+| **[Color Blocks](colors.md)** | `color`, `colors` | Auto-contrasted WCAG color palette cards and compact pills with RGB readouts and click-to-copy chips. |
 | **[Preview Tiles](tile.md)** | `tile` | Full-card linked previews with icons or cover banners that stretch cleanly in grids. |
 | **[Buttons](buttons.md)** | `button` | Self-closing, prominent call-to-action navigation links. |
 | **[Tags](tags.md)** | `tag` | Self-closing, coloured badges for version tags or status labels. |

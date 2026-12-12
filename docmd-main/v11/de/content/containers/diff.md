@@ -1,44 +1,22 @@
 ---
 title: "Diff-Viewer"
-description: "Stellen Sie interaktive Unified- und Split-Diffs aus Inline-Codeblöcken oder Projektdateien in docmd dar."
+description: "Interaktive zeilenweise Diffs in Unified- und Split-Ansicht aus Inline-Codeblöcken oder Projektdateien."
 ---
 
-Der `diff`-Container berechnet zur Build-Zeit einen deterministischen zeilenweisen Diff mit Zeilennummern, `+`/`-`-Zählern und einem interaktiven **Unified / Split**-Umschalter.
+Der `diff`-Container berechnet deterministische Zeilen-Diffs zur Build-Zeit und stellt Hinzufügungen, Löschungen, Zeilennummern sowie einen interaktiven **Unified / Split**-Umschalter dar.
 
-## Container-Syntax
+## Optionen & Attribute
 
-### Inline-Codeblöcke
+| Attribut | Standard | Beschreibung |
+| :--- | :--- | :--- |
+| `title:"..."` | Optional | Überschrift in der Kopfzeile des Diff-Viewers. |
+| `view:unified` \| `view:split` | `unified` | Startansicht; Leser können jederzeit umschalten. |
+| `before` / `after` | Keine | Relative Dateipfade innerhalb des Projekts (Aliase `from` / `to`). |
+| ```` ```lang [Label] ```` | `Before` / `After` | Benutzerdefinierte Spaltentitel im Split-Modus. |
 
-Platzieren Sie zwei Codeblöcke innerhalb von `::: diff` (erster Block = **Vorher**, zweiter Block = **Nachher**):
+## Live-Beispiele
 
-````markdown
-::: diff title="docmd.config.json" [view:split]
-```json [Vorher]
-{ "theme": { "name": "sky" } }
-```
-```json [Nachher]
-{ "template": "default", "theme": { "palette": "ocean" } }
-```
-:::
-````
-
-### Dateibasierter Diff
-
-Vergleichen Sie zwei Dateien innerhalb des Projektverzeichnisses mit `before` und `after` (oder `from` und `to`):
-
-```markdown
-::: diff before="./examples/v10.config.json" after="./examples/v11.config.json" title="Konfigurations-Migration" /:::
-```
-
-## Funktionen & Attribute
-
-| Attribut | Beschreibung |
-| :--- | :--- |
-| `title:"..."` | Optionaler Titel in der Kopfleiste des Diff-Viewers. |
-| `before` / `after` | Relative Dateipfade innerhalb des Projekt-Roots (Aliase: `from` / `to`). |
-| `view:unified` \| `view:split` | Legt den Startmodus fest (Standard: `unified`). |
-
-## Live-Beispiel
+### Unified-Ansicht (Standard)
 
 ::: diff title="docmd.config.json"
 ```json [v0.10]
@@ -62,6 +40,26 @@ Vergleichen Sie zwei Dateien innerhalb des Projektverzeichnisses mit `before` un
 ```
 :::
 
-::: callout info "Projekt-Root-Sicherheit" icon:shield-check
-Dateibasierte Diffs validieren `before`- und `after`-Pfade strikt über `realpathSync` gegen das Projektverzeichnis und blockieren sensible Dateien (`.env`, private Schlüssel, `.git`, `package.json`, `docmd.config.*`).
+### Nebeneinander-Ansicht (`view:split`)
+
+::: diff title="Navigation Handler" view:split
+```ts [Vorher]
+export function navigate(url: string) {
+  window.location.href = url;
+}
+```
+```ts [Nachher]
+export async function navigate(url: string) {
+  if (isSameProject(url)) return swapDom(url);
+  window.location.assign(url);
+}
+```
+:::
+
+### Dateibasierter Live-Diff (`before` & `after`)
+
+::: diff before="assets/snippets/v10-theme.json" after="assets/snippets/v11-theme.json" title="v10-theme.json -> v11-theme.json" /:::
+
+::: callout info "Sicherheitsbegrenzung auf das Projektverzeichnis" icon:shield-check
+Dateibasierte Diffs prüfen Pfade mit `realpathSync` strikt innerhalb des Projektwurzelverzeichnisses und blockieren sensible Dateien (`.env`, private Schlüssel, `.git`, `package.json`, `docmd.config.*`).
 :::

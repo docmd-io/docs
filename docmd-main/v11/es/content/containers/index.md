@@ -83,5 +83,5 @@ Los contenedores proporcionan algo más que un acabado visual; entregan **Señal
 | **[Visor Diff](diff.md)** | `diff` | Diferencias línea a línea en modo Unificado o Dividido desde bloques o archivos. |
 | **[Árbol de Archivos](filetree.md)** | `filetree` | Árboles visuales de directorios a partir de listas con sangría. |
 | **[Parámetros y Campos](param.md)** | `param`, `field`, `response-field` | Propiedades estructuradas de API, CLI y configuración con anidamiento. |
-| **[Muestras de Color](swatch.md)** | `swatch` | Tarjetas de color con contraste WCAG automático, RGB y copia con un clic. |
+| **[Bloques de Color](colors.md)** | `color`, `colors` | Tarjetas de color y píldoras compactas con contraste WCAG automático, RGB y copia con un clic. |
 | **[Tarjetas de Vista Previa](tile.md)** | `tile` | Tarjetas clicables con iconos o portada 16:9 equilibradas en cuadrículas. |

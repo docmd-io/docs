@@ -1,0 +1,8 @@
+{
+  "title": "Acme Docs",
+  "theme": {
+    "name": "sky",
+    "defaultMode": "light",
+    "enableModeToggle": true
+  }
+}

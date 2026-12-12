@@ -1,39 +1,55 @@
 ---
 title: "Parameter & Felder"
-description: "Dokumentieren Sie API-Parameter, Konfigurationsoptionen, CLI-Flags und Antwortfelder strukturiert in docmd."
+description: "Dokumentieren Sie API-Parameter, Konfigurationsoptionen, CLI-Flags und Response-Felder mit strukturierten param-Containern."
 ---
 
-Der `param`-Container (samt der Aliase `field` und `response-field`) stellt Eigenschaften für API-Endpunkte, SDK-Optionen, CLI-Flags und Konfigurationsschemas strukturiert dar und unterstützt verschachtelte Kind-Felder.
-
-## Container-Syntax
-
-```markdown
-::: param name="apiKey" type="string" required in="header" default="env.API_KEY"
-Authentifizierungs-Token im Header `Authorization: Bearer`.
-:::
-```
+Der `param`-Container (mit den Aliasen `field` und `response-field`) stellt strukturierte Eigenschaftsdefinitionen für API-Endpunkte, SDK-Optionen, CLI-Flags und Konfigurationsschemata dar, inklusive Status-Badges und beliebiger Verschachtelung.
 
 ## Unterstützte Attribute
 
-| Attribut | Beschreibung |
-| :--- | :--- |
-| `name` | Eigenschaftsname in Monospace (1. Positionsargument). |
-| `type` | Typ-Badge wie `string`, `number`, `boolean`, `object` (2. Positionsargument). |
-| `in` | Optionale Position (`path`, `query`, `header`, `body`, `cookie`). |
-| `required` / `optional` / `deprecated` | Semantische Status-Badges. |
-| `default` | Standardwert als dezenter Hinweis. |
-| Aliase | `::: field` und `::: response-field` teilen dieselbe Syntax. |
+| Attribut / Alias | Standard | Beschreibung |
+| :--- | :--- | :--- |
+| `name` | 1. Position | Eigenschaftsname in fettgedruckter Monospace-Schrift. |
+| `type` | 2. Position | Typ-Pill wie `string`, `number`, `boolean`, `object` oder `string[]`. |
+| `in` | Keine | Optionale Position (`path`, `query`, `header`, `body`, `cookie`). |
+| `required` / `optional` / `deprecated` | Aus | Semantische Status-Badges (rot, neutral, gelb). |
+| `default` | Keine | Standardwert als kompakte Pill (z. B. `default="5000"`). |
+| `::: field` / `::: response-field` | Aliase | Identische Syntax für Konfigurations- und Antwortfelder. |
 
-## Live-Beispiel
+## Live-Beispiele
 
-::: param name="apiKey" type="string" required in="header" default="env.DOCMD_KEY"
-Ihr Projekt-API-Schlüssel im Header `Authorization: Bearer`.
+### Anfrageparameter (Header, Query, Verschachtelt, Veraltet)
+
+::: param name="Authorization" type="string" required in="header"
+Bearer-API-Token im Format `Bearer <token>`.
+:::
+
+::: param limit number optional in="query" default="25"
+Maximale Anzahl an Einträgen pro Seite (`1` bis `100`).
 :::
 
 ::: param name="options" type="object" optional
-Optionale Anfrage-Einstellungen.
+Optionale Überschreibungen für das Anfrageverhalten.
 
 ::: param name="timeoutMs" type="number" optional default="5000"
-Maximales Zeitlimit in Millisekunden.
+Maximale Wartezeit in Millisekunden vor Abbruch.
 :::
+
+::: param name="retries" type="integer" optional default="2"
+Anzahl automatischer Wiederholungen bei `5xx`-Antworten.
+:::
+:::
+
+::: param name="legacyMode" type="boolean" deprecated default="false"
+Nur aus Kompatibilitätsgründen erhalten. Bitte auf `options.mode` umstellen.
+:::
+
+### Antwortfelder (`::: response-field` & `::: field`)
+
+::: response-field name="status" type="string"
+Gibt `"ok"` zurück, sobald der Auftrag angenommen wurde.
+:::
+
+::: field name="jobId" type="string"
+Eindeutige UUID zum Abrufen des Build-Fortschritts über `GET /jobs/{jobId}`.
 :::

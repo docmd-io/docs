@@ -1,40 +1,59 @@
 ---
-title: "Tarjetas de Vista Previa (Tile)"
-description: "Crea tarjetas enlazadas con iconos, imágenes de portada, insignias y alturas equilibradas en cuadrículas en docmd."
+title: "Tarjetas de Vista Previa"
+description: "Crea tarjetas de navegación enlazadas con iconos, imágenes de portada, insignias y cuadrículas equilibradas en docmd."
 ---
 
-El contenedor `tile` (alias `preview-tile`) genera tarjetas clicables con icono Lucide o imagen de portada 16:9, insignia opcional, descripción en Markdown y enlace inferior alineado. Se expanden al ancho completo de forma individual o se igualan en altura dentro de `::: grids`.
+El contenedor `tile` (alias `preview-tile`) genera tarjetas completamente clicables con icono Lucide o banner 16:9, insignia opcional, descripción en Markdown y pie alineado al fondo. Ocupan todo el ancho de forma independiente o se equilibran en altura dentro de `::: grids`.
 
-## Sintaxis
+## Atributos Compatibles
 
-```markdown
-::: tile "Inicio Rápido" url:"/getting-started/quick-start" icon:"rocket" badge:"Guía" cta:"Leer guía"
-Instala docmd y publica tu primer sitio en menos de 30 segundos.
-:::
-```
+| Atributo | Por defecto | Descripción |
+| :--- | :--- | :--- |
+| `title` | 1.º posicional | Encabezado de la tarjeta. |
+| `url` / `href` / `link` | 2.º posicional | URL de destino (omite para tarjeta estática; enlaces externos abren en nueva pestaña con `↗`). |
+| `icon` | Ninguno | Icono Lucide en una insignia con tinte de acento. |
+| `image` / `img` / `cover` | Ninguno | Imagen de portada en un banner superior 16:9. |
+| `badge` / `tag` | Ninguno | Píldora de estado opcional arriba a la derecha. |
+| `cta` | `Explore` / `Open` | Texto personalizado del pie de acción. |
 
-## Atributos soportados
+## Ejemplos en Vivo
 
-| Atributo | Descripción |
-| :--- | :--- |
-| `title` | Título de la tarjeta (1.er argumento posicional). |
-| `url` / `href` / `link` | URL de destino (2.º argumento posicional). |
-| `icon` | Icono Lucide opcional con fondo de acento. |
-| `image` / `img` / `cover` | Imagen superior 16:9 opcional. |
-| `badge` / `tag` | Insignia de estado en la esquina superior derecha. |
-| `cta` | Texto inferior del enlace (`Explore` u `Open` por defecto). |
-
-## Ejemplo en vivo
+### Cuadrícula Equilibrada de Tarjetas con Iconos
 
 ::: grids
 ::: grid
-::: tile "Grupos de Código" url:"/content/containers/code-group" icon:"code-2" badge:"Nuevo"
-Pestañas de código sincronizadas entre páginas para cualquier lenguaje.
+::: tile "Grupos de Código" url:"/es/content/containers/code-group" icon:"code-2" badge:"Nuevo"
+Pestañas de código sincronizadas entre páginas sin depender de un solo ecosistema.
 :::
 :::
 ::: grid
-::: tile "Referencia OpenAPI" url:"/plugins/openapi" icon:"terminal" badge:"Interactivo"
-Documentación en dos columnas con ejemplos sincronizados y Try It en modo Live o Mock.
+::: tile "Referencia OpenAPI" url:"/es/plugins/openapi" icon:"terminal" badge:"Interactivo" cta:"Explorar OpenAPI"
+Documentación en dos columnas con ejemplos sincronizados y cliente Try It en vivo o simulado.
 :::
 :::
+:::
+
+### Banner con Imagen de Portada y Enlace Externo
+
+::: grids
+::: grid
+::: tile "Vista Previa de Documentación" url:"/templates/default/" image:"/assets/images/docmd-preview-en.webp" badge:"Plantilla" cta:"Ver plantilla"
+Espaciado editorial limpio, paletas en vivo y navegación sin configuración.
+:::
+:::
+::: grid
+::: tile "docmd en GitHub" url:"https://github.com/docmd-io/docmd" icon:"github" badge:"Código Abierto" cta:"Ver repositorio"
+Explora el código fuente del monorepo, notas de versión y plugins en GitHub.
+:::
+:::
+:::
+
+### Tarjeta de Ancho Completo y Tarjeta Estática
+
+::: tile "Árbol de Archivos y Visor Diff" url:"/es/content/containers/diff" icon:"git-compare" cta:"Comparar diffs"
+Las tarjetas independientes se expanden limpiamente al ancho de la columna principal.
+:::
+
+::: tile "Tarjeta Estática (Sin Enlace)" icon:"layers" badge:"Info"
+Omite `url` cuando quieras destacar una capacidad sin enlazar a otra página.
 :::

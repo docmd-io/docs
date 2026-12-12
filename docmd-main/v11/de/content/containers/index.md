@@ -83,5 +83,5 @@ Container bieten mehr als nur visuellen Feinschliff; sie liefern hochpräzise **
 | **[Diff-Viewer](diff.md)** | `diff` | Interaktive Unified- und Split-Diffs aus Inline-Blöcken oder Projektdateien. |
 | **[Dateibaum](filetree.md)** | `filetree` | Visuelle Verzeichnis- und Projektbäume aus eingerückten Listen. |
 | **[Parameter & Felder](param.md)** | `param`, `field`, `response-field` | Strukturierte API-, CLI- und Konfigurations-Parameter mit Verschachtelung. |
-| **[Farbmuster](swatch.md)** | `swatch` | Farbkarten mit WCAG-Kontrast, RGB-Anzeige und Klick-zum-Kopieren. |
+| **[Farbblöcke](colors.md)** | `color`, `colors` | Farbkarten und kompakte Pills mit WCAG-Kontrast, RGB-Anzeige und Klick-zum-Kopieren. |
 | **[Vorschaukacheln](tile.md)** | `tile` | Klickbare Karten mit Icons oder 16:9-Bildern und ausgewogenen Grid-Höhen. |

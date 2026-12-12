@@ -1,37 +1,23 @@
 ---
 title: "Grupos de Código"
-description: "Agrupa bloques de código en pestañas sincronizadas independientes del lenguaje que recuerdan la preferencia entre páginas en docmd."
+description: "Agrupa bloques de código en pestañas sincronizadas e independientes del lenguaje en docmd."
 ---
 
-El contenedor `code-group` convierte bloques de código estándar en pestañas limpias sincronizadas en la página actual y entre páginas mediante `localStorage`. Al comparar etiquetas normalizadas, funciona con cualquier lenguaje, gestor de paquetes o sistema operativo.
+El contenedor `code-group` convierte bloques de código estándar en pestañas sincronizadas que recuerdan la preferencia del lector entre páginas mediante `localStorage`. Funciona para cualquier lenguaje, CLI, gestor de paquetes o sistema operativo.
 
-## Sintaxis
+## Opciones y Atributos
 
-````markdown
-::: code-group [group:"sync-key"] [no-sync]
-```bash [npm]
-npm install @docmd/core
-```
-```bash [pnpm]
-pnpm add @docmd/core
-```
-```python [Python]
-pip install docmd-sdk
-```
-:::
-````
+| Opción / Sintaxis | Por defecto | Descripción |
+| :--- | :--- | :--- |
+| ```` ```lang [Etiqueta] ```` | Nombre del lenguaje | Define la etiqueta entre corchetes (eliminada antes del resaltado). |
+| ```` ```lang title="Etiqueta" ```` | Nombre del lenguaje | Etiqueta alternativa mediante el atributo `title`. |
+| ```` ```lang ```` | Automático | Asigna nombres legibles (`ts` -> `TypeScript`, `py` -> `Python`, `rs` -> `Rust`, `go` -> `Go`). |
+| `group:"clave"` | `"default"` | Canal de sincronización compartido entre varios bloques. |
+| `no-sync` / `sync:false` | Sincronizado | Mantiene el bloque independiente del resto de la página. |
 
-## Atributos
+## Ejemplos en Vivo
 
-| Atributo / Sintaxis | Descripción |
-| :--- | :--- |
-| ```` ```lang [Etiqueta] ```` | Define la etiqueta de la pestaña entre corchetes. |
-| ```` ```lang title="Etiqueta" ```` | Etiqueta alternativa mediante el atributo `title`. |
-| ```` ```lang ```` | Mapea lenguajes comunes automáticamente (`ts` -> `TypeScript`, `py` -> `Python`, `rs` -> `Rust`, `go` -> `Go`). |
-| `group:"key"` | Clave opcional de sincronización por grupo. |
-| `no-sync` o `sync:false` | Desactiva la sincronización para un grupo concreto. |
-
-## Ejemplo en vivo
+### Pestañas Sincronizadas de Gestor de Paquetes
 
 ::: code-group group:"install"
 ```bash [npm]
@@ -42,6 +28,9 @@ pnpm add @docmd/core
 ```
 ```bash [yarn]
 yarn add @docmd/core
+```
+```bash [bun]
+bun add @docmd/core
 ```
 :::
 
@@ -55,8 +44,37 @@ pnpm exec docmd dev
 ```bash [yarn]
 yarn docmd dev
 ```
+```bash [bun]
+bunx docmd dev
+```
 :::
 
-::: callout tip "¿Necesitas Markdown completo dentro de pestañas?" icon:layers
-Usa [`::: tabs`](./tabs.md) con `::: tabs sync` o `::: tabs group:"nombre"` cuando las pestañas incluyan texto, imágenes o contenedores anidados.
+### SDK Multilenguaje
+
+::: code-group group:"sdk"
+```typescript
+import { build } from '@docmd/core';
+await build('./docmd.config.json');
+```
+```python
+import requests
+res = requests.get("https://api.example.com/v1/docs")
+```
+```rust title="Rust (reqwest)"
+let res = reqwest::get("https://api.example.com/v1/docs").await?;
+```
+```go
+resp, err := http.Get("https://api.example.com/v1/docs")
+```
+:::
+
+### Bloque Independiente (`no-sync`)
+
+::: code-group no-sync
+```bash [macOS]
+brew install docmd
+```
+```bash [Linux]
+curl -fsSL https://docmd.io/install.sh | sh
+```
 :::

@@ -97,8 +97,8 @@
             "path": "/content/containers/param"
           },
           {
-            "title": "色卡 (Swatch)",
-            "path": "/content/containers/swatch"
+            "title": "色块 (Colors)",
+            "path": "/content/containers/colors"
           },
           {
             "title": "预览卡片 (Tile)",

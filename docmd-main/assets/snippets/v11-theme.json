@@ -1,0 +1,9 @@
+{
+  "title": "Acme Docs",
+  "template": "default",
+  "theme": {
+    "palette": "ocean",
+    "appearance": "light",
+    "modeToggle": true
+  }
+}

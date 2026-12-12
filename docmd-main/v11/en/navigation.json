@@ -97,8 +97,8 @@
             "path": "/content/containers/param"
           },
           {
-            "title": "Color Swatches",
-            "path": "/content/containers/swatch"
+            "title": "Color Blocks",
+            "path": "/content/containers/colors"
           },
           {
             "title": "Preview Tiles",
