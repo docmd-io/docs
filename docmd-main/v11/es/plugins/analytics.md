@@ -1,47 +1,99 @@
 ---
-title: "Plugin de analíticas"
-description: "Integre Google Analytics 4 (GA4) o Universal Analytics clásico con seguimiento automático de eventos."
+title: "Analytics Plugin"
+description: "Integrate privacy-first or product analytics (GA4, Plausible, Umami, Cloudflare, PostHog, Fathom, Simple Analytics, Clarity) with unified automatic event tracking."
 ---
 
-El plugin `@docmd/plugin-analytics` incorpora scripts de seguimiento de Google Analytics en sus páginas de documentación. Es compatible con Google Analytics 4 (GA4) y Universal Analytics (UA), ofreciendo métricas de interacción automáticas pensadas para sitios de documentación técnica.
+The `@docmd/plugin-analytics` plugin injects strictly validated analytics scripts into your documentation pages and forwards interaction events (`autoEvents`) automatically across supported providers.
 
-## Opciones de configuración
+## Supported Providers
 
-Configure los identificadores de seguimiento en `docmd.config.json`:
+Configure one or more providers under `plugins.analytics` in `docmd.config.json`:
 
-| Opción | Tipo | Por defecto | Descripción |
-| :--- | :--- | :--- | :--- |
-| `googleV4` | `object` | `null` | Objeto de configuración para Google Analytics 4 (requiere `measurementId`). |
-| `googleUA` | `object` | `null` | Objeto de configuración para Universal Analytics clásico (requiere `trackingId`). |
-| `autoEvents` | `boolean` | `true` | Registra automáticamente enlaces salientes, descargas, clics en anclas y navegación por la tabla de contenidos. |
-| `trackSearch` | `boolean` | `true` | Captura automáticamente los términos introducidos en el modal de búsqueda. |
+| Provider Key | Required Field | Privacy / Notes |
+| :--- | :--- | :--- |
+| `googleV4` | `measurementId` (`G-...`) | Google Analytics 4 (`gtag.js`). |
+| `googleUA` | `trackingId` (`UA-...`) | Legacy Universal Analytics. |
+| `plausible` | `domain` | Cookie-free, privacy-first; supports custom self-hosted `src`. |
+| `umami` | `websiteId` | Open-source, cookie-free; supports self-hosted `src` and `domains`. |
+| `cloudflare` | `token` | Cloudflare Web Analytics beacon. |
+| `posthog` | `apiKey` (`phc_...`) | Product analytics; supports EU/self-hosted `apiHost`. |
+| `fathom` | `siteId` | Privacy-first analytics; supports custom `src`. |
+| `simpleAnalytics` | `true` or `{ collectDnt, hostname }` | Zero-cookie script with optional DNT collection. |
+| `clarity` | `projectId` | Microsoft Clarity heatmaps and session insights. |
 
-### Ejemplo de configuración global
+## Configuration Examples
 
-```json "docmd.config.json"
+::: code-group
+```json "Plausible"
 {
   "plugins": {
     "analytics": {
-      "googleV4": {
-        "measurementId": "G-XXXXXXX"
+      "plausible": {
+        "domain": "docs.example.com"
       },
-      "autoEvents": true,
-      "trackSearch": true
+      "autoEvents": true
     }
   }
 }
 ```
+```json "Umami"
+{
+  "plugins": {
+    "analytics": {
+      "umami": {
+        "websiteId": "12345678-1234-1234-1234-123456789abc",
+        "src": "https://analytics.example.com/script.js"
+      }
+    }
+  }
+}
+```
+```json "Cloudflare"
+{
+  "plugins": {
+    "analytics": {
+      "cloudflare": {
+        "token": "0123456789abcdef0123456789abcdef"
+      }
+    }
+  }
+}
+```
+```json "PostHog"
+{
+  "plugins": {
+    "analytics": {
+      "posthog": {
+        "apiKey": "phc_your_project_api_key",
+        "apiHost": "https://eu.i.posthog.com"
+      }
+    }
+  }
+}
+```
+```json "Google Analytics 4"
+{
+  "plugins": {
+    "analytics": {
+      "googleV4": {
+        "measurementId": "G-XXXXXXXXXX"
+      }
+    }
+  }
+}
+```
+:::
 
-## Eventos registrados automáticamente
+## Automatically Tracked Events
 
-Cuando `autoEvents` es `true`, el plugin captura las siguientes interacciones sin requerir scripts adicionales:
+When `autoEvents` is enabled (default `true`), `@docmd/plugin-analytics` forwards key documentation interactions to whichever loaded provider supports custom events (`gtag`, `plausible`, `umami.track`, `posthog.capture`):
 
-* **Enlaces salientes externos**: Clics dirigidos a dominios externos.
-* **Descargas de archivos**: Clics en enlaces con el atributo `download` o extensiones binarias habituales (`.zip`, `.pdf`, `.gz`).
-* **Interacción con la tabla de contenidos**: Clics de navegación en el panel de navegación derecho.
-* **Anclas de encabezados**: Clics sobre los enlaces de encabezado.
-* **Términos de búsqueda**: Palabras clave consultadas en el buscador modal (con intervalo de espera de 1 segundo).
+- **External Outbound Links** (`click_external`): Clicks to external domains.
+- **File Downloads** (`download`): Links with `download` attributes or archive/binary extensions.
+- **TOC Navigation** (`toc_click`): Jumps using the right-hand Table of Contents.
+- **Heading Permalinks** (`permalink_click`): Clicks on heading anchor icons.
+- **Search Queries** (`search`): Debounced search terms when `trackSearch` is not disabled.
 
-::: callout info "Privacidad y protección de datos" icon:shield-check
-Google Analytics 4 anonimiza las direcciones IP de manera predeterminada. Si su organización exige avisos de consentimiento de cookies conforme al RGPD, puede inyectar scripts personalizados mediante hooks de plugins.
+::: callout info "Strict Input Validation" icon:shield-check
+Every provider ID, token, domain, and custom script URL (`https://` only) is strictly validated before script emission to prevent configuration-based script injection.
 :::

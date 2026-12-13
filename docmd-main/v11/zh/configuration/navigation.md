@@ -32,6 +32,7 @@ description: "构建侧边栏、为链接分类，并为读者与搜索引擎配
 | `children` | `Array` | 否 | 一组嵌套的导航条目，用于建立子菜单。 |
 | `collapsible`| `Boolean`| 否 | 为 `true` 时，用户可展开或收起该分组。 |
 | `external` | `Boolean`| 否 | 为 `true` 时，在新浏览器标签页中打开链接。 |
+| `badge` | `String \| Object` | No | Pill badge or HTTP method tag rendered on the right edge (alias: `tag`). |
 
 ## 3. 组织分区分组
 
@@ -114,3 +115,20 @@ my-project/
 ::: callout tip "优化侧边栏标签" icon:sparkles
 保持侧边栏标题清晰且具有描述性。简洁的导航结构让 AI 智能体能够轻松从编译后的 `llms.txt` 订阅中解析您的站点地图。
 :::
+
+## Navigation Badges & HTTP Method Tags
+
+Attach a `badge` (or `tag`) to any item in `navigation.json` to highlight new pages, beta features, or API HTTP methods across Default, Classic, and Summer templates:
+
+```json "navigation.json"
+[
+  { "title": "Blog", "path": "/blog/", "badge": "New" },
+  { "title": "List Users", "path": "/api/users", "badge": "GET" },
+  { "title": "Create User", "path": "/api/create", "badge": "POST" },
+  { "title": "Delete User", "path": "/api/delete", "badge": "DELETE" },
+  { "title": "Custom Color", "path": "/v2", "badge": { "text": "v2", "color": "#e11d48" } }
+]
+```
+
+- **Automatic HTTP Method Styling**: `GET` (green), `POST` (blue), `PUT`/`PATCH` (amber), `DELETE` (red), and `WS`/`SSE` (purple) render as monospace method tags automatically.
+- **Preset & Custom Colors**: Pass `{ "text": "Beta", "color": "purple" }` using `accent`, `green`, `blue`, `amber`, `red`, `purple`, `gray`, or any `#hex` color.

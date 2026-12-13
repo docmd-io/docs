@@ -32,6 +32,7 @@ Cada elemento del array de navegación admite las siguientes propiedades:
 | `children` | `Array` | No | Array de elementos de navegación anidados que definen un submenú. |
 | `collapsible`| `Boolean`| No | Cuando es `true`, permite expandir o colapsar grupos de categorías. |
 | `external` | `Boolean`| No | Cuando es `true`, abre el enlace de destino en una nueva pestaña del navegador. |
+| `badge` | `String \| Object` | No | Pill badge or HTTP method tag rendered on the right edge (alias: `tag`). |
 
 ## Organización de grupos de navegación
 
@@ -115,3 +116,20 @@ Durante la resolución de respaldo del Nivel 2 o 3, el motor comprueba si los ar
 ::: callout tip "Optimización de etiquetas de la barra lateral para motores de IA" icon:sparkles
 Mantenga los títulos de la barra lateral claros y concisos. Un árbol de navegación estructurado ayuda a los agentes de IA a analizar eficientemente la estructura de su documentación a través del extremo compilado `llms.txt`.
 :::
+
+## Navigation Badges & HTTP Method Tags
+
+Attach a `badge` (or `tag`) to any item in `navigation.json` to highlight new pages, beta features, or API HTTP methods across Default, Classic, and Summer templates:
+
+```json "navigation.json"
+[
+  { "title": "Blog", "path": "/blog/", "badge": "New" },
+  { "title": "List Users", "path": "/api/users", "badge": "GET" },
+  { "title": "Create User", "path": "/api/create", "badge": "POST" },
+  { "title": "Delete User", "path": "/api/delete", "badge": "DELETE" },
+  { "title": "Custom Color", "path": "/v2", "badge": { "text": "v2", "color": "#e11d48" } }
+]
+```
+
+- **Automatic HTTP Method Styling**: `GET` (green), `POST` (blue), `PUT`/`PATCH` (amber), `DELETE` (red), and `WS`/`SSE` (purple) render as monospace method tags automatically.
+- **Preset & Custom Colors**: Pass `{ "text": "Beta", "color": "purple" }` using `accent`, `green`, `blue`, `amber`, `red`, `purple`, `gray`, or any `#hex` color.

@@ -1,24 +1,24 @@
 [
   {
-    "title": "Visión General",
+    "title": "Introduccion",
     "path": "/",
     "icon": "home"
   },
   {
-    "title": "Primeros Pasos",
+    "title": "Primeros pasos",
     "icon": "rocket",
     "collapsible": false,
     "children": [
       {
-        "title": "Inicio Rápido",
+        "title": "Inicio rapido",
         "path": "/getting-started/quick-start"
       },
       {
-        "title": "Instalación",
+        "title": "Instalacion",
         "path": "/getting-started/installation"
       },
       {
-        "title": "Estructura del Proyecto",
+        "title": "Estructura del proyecto",
         "path": "/getting-started/project-structure"
       },
       {
@@ -28,51 +28,62 @@
     ]
   },
   {
-    "title": "Redacción de Contenido",
+    "title": "Escribir contenido",
     "icon": "pencil-line",
-    "collapsible": true,
+    "collapsible": false,
     "children": [
       {
         "title": "Frontmatter",
         "path": "/content/frontmatter"
       },
       {
-        "title": "Sintaxis",
-        "path": "/content/syntax/",
-        "children": [
-          {
-            "title": "Bloques de Código",
-            "path": "/content/syntax/code"
-          },
-          {
-            "title": "Imágenes",
-            "path": "/content/syntax/images"
-          },
-          {
-            "title": "Enlaces",
-            "path": "/content/syntax/linking"
-          },
-          {
-            "title": "Formato Avanzado",
-            "path": "/content/syntax/advanced"
-          },
-          {
-            "title": "Sintaxis MDX",
-            "path": "/content/syntax/mdx"
-          }
-        ]
+        "title": "Sintaxis Markdown",
+        "path": "/content/syntax/"
+      },
+      {
+        "title": "Bloques de codigo",
+        "path": "/content/syntax/code"
+      },
+      {
+        "title": "Imagenes",
+        "path": "/content/syntax/images"
+      },
+      {
+        "title": "Enlaces",
+        "path": "/content/syntax/linking"
+      },
+      {
+        "title": "Formato avanzado",
+        "path": "/content/syntax/advanced"
       },
       {
         "title": "Componentes MDX",
         "path": "/content/mdx"
+      }
+    ]
+  },
+  {
+    "title": "Disenos de pagina",
+    "path": "/layouts/",
+    "icon": "layout-template",
+    "badge": "New",
+    "collapsible": true,
+    "children": [
+      {
+        "title": "Referencia API",
+        "path": "/layouts/reference"
       },
       {
-        "title": "Páginas Sin Estilo",
-        "path": "/content/no-style-pages"
+        "title": "Articulos y Blog",
+        "path": "/layouts/article"
       },
       {
-        "title": "Vista Previa en Vivo",
-        "path": "/content/live-preview"
+        "title": "Paginas de destino",
+        "path": "/layouts/landing"
+      },
+      {
+        "title": "En blanco (No-Style)",
+        "path": "/layouts/blank"
       }
     ]
   },
@@ -91,35 +102,40 @@
         "path": "/content/containers/cards"
       },
       {
-        "title": "Rejillas",
+        "title": "Cuadriculas",
         "path": "/content/containers/grids"
       },
       {
-        "title": "Tarjetas de Vista Previa",
+        "title": "Mosaicos (Tiles)",
         "path": "/content/containers/tile"
       },
       {
-        "title": "Pestañas",
+        "title": "Blogs y Articulos",
+        "path": "/content/containers/blogs",
+        "badge": "New"
+      },
+      {
+        "title": "Pestanas",
         "path": "/content/containers/tabs"
       },
       {
-        "title": "Grupos de Código",
+        "title": "Grupos de codigo",
         "path": "/content/containers/code-group"
       },
       {
-        "title": "Visor Diff",
+        "title": "Visor de Diff",
         "path": "/content/containers/diff"
       },
       {
-        "title": "Árbol de Archivos",
+        "title": "Arbol de archivos",
         "path": "/content/containers/filetree"
       },
       {
-        "title": "Parámetros y Campos",
+        "title": "Parametros y Campos",
         "path": "/content/containers/param"
       },
       {
-        "title": "Bloques de Color",
+        "title": "Bloques de color",
         "path": "/content/containers/colors"
       },
       {
@@ -127,7 +143,7 @@
         "path": "/content/containers/steps"
       },
       {
-        "title": "Plegables",
+        "title": "Desplegables y Acordeones",
         "path": "/content/containers/collapsible"
       },
       {
@@ -143,7 +159,7 @@
         "path": "/content/containers/hero"
       },
       {
-        "title": "Registros de Cambios",
+        "title": "Changelogs",
         "path": "/content/containers/changelogs"
       },
       {
@@ -155,68 +171,63 @@
         "path": "/content/containers/tags"
       },
       {
-        "title": "Tooltips (Información Emergente)",
+        "title": "Tooltips",
         "path": "/content/containers/tooltip"
       },
       {
-        "title": "Incrustar URL",
+        "title": "Incrustaciones URL",
         "path": "/content/containers/embed"
       },
       {
-        "title": "Contenedores Anidados",
+        "title": "Contenedores anidados",
         "path": "/content/containers/nested-containers"
       }
     ]
   },
   {
-    "title": "Configuración",
+    "title": "Configuracion",
+    "path": "/configuration/overview",
     "icon": "settings",
     "collapsible": true,
     "children": [
       {
-        "title": "Visión General",
-        "path": "/configuration/overview"
-      },
-      {
-        "title": "Cero Configuración",
+        "title": "Zero-Config",
         "path": "/configuration/zero-config"
       },
       {
-        "title": "Diseño y UI",
+        "title": "Diseno e Interfaz",
         "path": "/configuration/layout-ui"
       },
       {
-        "title": "Barra de Menú",
+        "title": "Barra de menu",
         "path": "/configuration/menubar"
       },
       {
-        "title": "Banner del Sitio",
+        "title": "Banner del sitio",
         "path": "/configuration/site-banner"
       },
       {
-        "title": "Navegación",
+        "title": "Navegacion",
         "path": "/configuration/navigation"
       },
       {
-        "title": "Localización",
-        "path": "/configuration/localisation",
-        "children": [
-          {
-            "title": "Contenido Traducido",
-            "path": "/configuration/localisation/translated-content"
-          },
-          {
-            "title": "Textos de UI y SEO",
-            "path": "/configuration/localisation/ui-strings"
-          }
-        ]
+        "title": "Localizacion",
+        "path": "/configuration/localisation"
+      },
+      {
+        "title": "Contenido traducido",
+        "path": "/configuration/localisation/translated-content"
+      },
+      {
+        "title": "Textos UI y SEO",
+        "path": "/configuration/localisation/ui-strings"
       },
       {
         "title": "Versionado",
         "path": "/configuration/versioning"
       },
       {
-        "title": "Espacios de Trabajo",
+        "title": "Espacios de trabajo",
         "path": "/configuration/workspaces"
       },
       {
@@ -224,7 +235,7 @@
         "path": "/configuration/redirects"
       },
       {
-        "title": "Consentimiento de Cookies",
+        "title": "Consentimiento de cookies",
         "path": "/configuration/cookie-consent"
       },
       {
@@ -234,7 +245,7 @@
     ]
   },
   {
-    "title": "Personalización y Temas",
+    "title": "Temas",
     "icon": "palette",
     "collapsible": true,
     "children": [
@@ -243,15 +254,15 @@
         "path": "/theming/templates"
       },
       {
-        "title": "Modo Claro y Oscuro",
+        "title": "Modo claro y oscuro",
         "path": "/theming/light-dark-mode"
       },
       {
-        "title": "Fuentes e Identidad",
+        "title": "Fuentes y Marca",
         "path": "/theming/fonts-branding"
       },
       {
-        "title": "CSS y JS Personalizados",
+        "title": "CSS y JS personalizados",
         "path": "/theming/custom-css-js"
       },
       {
@@ -259,12 +270,8 @@
         "path": "/theming/icons"
       },
       {
-        "title": "Gestión de Recursos",
+        "title": "Gestion de recursos",
         "path": "/theming/assets-management"
-      },
-      {
-        "title": "Páginas de Destino",
-        "path": "/theming/landing-pages"
       },
       {
         "title": "Favicons y Metadatos",
@@ -274,19 +281,16 @@
   },
   {
     "title": "Plugins",
+    "path": "/plugins/usage",
     "icon": "puzzle",
     "collapsible": true,
     "children": [
       {
-        "title": "Visión General",
-        "path": "/plugins/usage"
-      },
-      {
-        "title": "Búsqueda",
+        "title": "Busqueda",
         "path": "/plugins/search"
       },
       {
-        "title": "Asistente de IA",
+        "title": "Asistente IA",
         "path": "/plugins/ai"
       },
       {
@@ -298,11 +302,11 @@
         "path": "/plugins/playground"
       },
       {
-        "title": "Mermaid",
+        "title": "Diagramas Mermaid",
         "path": "/plugins/mermaid"
       },
       {
-        "title": "Matemáticas (KaTeX)",
+        "title": "Matematicas (KaTeX)",
         "path": "/plugins/math"
       },
       {
@@ -310,7 +314,7 @@
         "path": "/plugins/threads"
       },
       {
-        "title": "Integración con Git",
+        "title": "Integracion Git",
         "path": "/plugins/git"
       },
       {
@@ -318,7 +322,7 @@
         "path": "/plugins/llms"
       },
       {
-        "title": "Plugin Paquetes OKF",
+        "title": "Paquete OKF",
         "path": "/plugins/okf"
       },
       {
@@ -330,11 +334,11 @@
         "path": "/plugins/seo"
       },
       {
-        "title": "Mapa del Sitio (Sitemap)",
+        "title": "Sitemap",
         "path": "/plugins/sitemap"
       },
       {
-        "title": "Analítica",
+        "title": "Analitica",
         "path": "/plugins/analytics"
       },
       {
@@ -344,90 +348,41 @@
     ]
   },
   {
-    "title": "Variables y Tiempo de Ejecución",
+    "title": "Variables y Runtime",
+    "path": "/variables/overview",
     "icon": "braces",
     "collapsible": true,
     "children": [
       {
-        "title": "Resumen y Sintaxis",
-        "path": "/variables/overview"
-      },
-      {
-        "title": "Variables Integradas",
+        "title": "Variables integradas",
         "path": "/variables/built-in-variables"
       },
       {
-        "title": "Variables de Configuración y Personalizadas",
+        "title": "Variables de configuracion",
         "path": "/variables/config-variables"
       },
       {
-        "title": "Variables de Entorno",
+        "title": "Variables de entorno",
         "path": "/variables/environment-variables"
       },
       {
-        "title": "Tiempo de Ejecución y Personalización",
+        "title": "Runtime del cliente",
         "path": "/variables/runtime-personalisation"
       }
     ]
   },
   {
-    "title": "Guías",
-    "icon": "book-open",
-    "collapsible": true,
-    "children": [
-      {
-        "title": "Visión General",
-        "path": "/guides/overview"
-      },
-      {
-        "title": "IA y Automatización",
-        "collapsible": true,
-        "children": [
-          {
-            "title": "Configuración del Asistente de IA",
-            "path": "/guides/ai/ai-assistant"
-          },
-          {
-            "title": "MCP y Agent Skills",
-            "path": "/guides/ai/mcp-and-agent-skills"
-          },
-          {
-            "title": "Paquetes de Conocimiento OKF",
-            "path": "/guides/ai/okf-bundles"
-          }
-        ]
-      },
-      {
-        "title": "Búsqueda",
-        "collapsible": true,
-        "children": [
-          {
-            "title": "Búsqueda Semántica",
-            "path": "/guides/search/semantic-search"
-          }
-        ]
-      },
-      {
-        "title": "Integraciones",
-        "collapsible": true,
-        "children": [
-          {
-            "title": "Generación de OpenAPI",
-            "path": "/guides/integrations/openapi-generation"
-          }
-        ]
-      }
-    ]
+    "title": "Blog",
+    "path": "/blog/",
+    "icon": "newspaper",
+    "badge": "New"
   },
   {
-    "title": "Migración",
+    "title": "Migracion",
+    "path": "/migration/overview",
     "icon": "arrow-right-left",
     "collapsible": true,
     "children": [
-      {
-        "title": "Visión General",
-        "path": "/migration/overview"
-      },
       {
         "title": "Docusaurus",
         "path": "/migration/docusaurus"
@@ -448,15 +403,12 @@
   },
   {
     "title": "Despliegue",
+    "path": "/deployment",
     "icon": "upload-cloud",
     "collapsible": true,
     "children": [
       {
-        "title": "Visión General",
-        "path": "/deployment"
-      },
-      {
-        "title": "Desplegador",
+        "title": "Deployer",
         "path": "/deployment/deployer"
       },
       {
@@ -476,7 +428,7 @@
         "path": "/deployment/github-action"
       },
       {
-        "title": "Servidor de Producción",
+        "title": "Servidor de produccion",
         "path": "/deployment/docmd-serve"
       },
       {
@@ -496,7 +448,7 @@
         "path": "/deployment/firebase"
       },
       {
-        "title": "Plantilla Inicial",
+        "title": "Plantilla inicial",
         "path": "/deployment/starter-template"
       }
     ]
@@ -511,7 +463,7 @@
         "path": "/reference/cli-commands"
       },
       {
-        "title": "API de Construcción",
+        "title": "API de compilacion",
         "path": "/reference/build-api"
       },
       {
@@ -519,15 +471,15 @@
         "path": "/reference/mcp-server"
       },
       {
-        "title": "API del Navegador",
+        "title": "API del navegador",
         "path": "/reference/browser-api"
       },
       {
-        "title": "Eventos del Cliente",
+        "title": "Eventos del cliente",
         "path": "/reference/client-side-events"
       },
       {
-        "title": "Editor en Vivo",
+        "title": "Editor en vivo",
         "path": "/reference/live-api"
       }
     ]
@@ -538,58 +490,52 @@
     "collapsible": true,
     "children": [
       {
-        "title": "Creación de Plantillas",
+        "title": "Crear plantillas",
         "path": "/development/building-templates"
       },
       {
-        "title": "Creación de Plugins",
+        "title": "Crear plugins",
         "path": "/development/building-plugins"
       },
       {
-        "title": "Ejemplos de Plugins",
+        "title": "Ejemplos de plugins",
         "path": "/development/plugin-examples"
       },
       {
-        "title": "Referencia API Node",
+        "title": "Referencia Node API",
         "path": "/development/node-api-reference"
       },
       {
-        "title": "Motores y Arquitectura",
-        "collapsible": true,
-        "children": [
-          {
-            "title": "Visión General de Motores",
-            "path": "/development/engines/overview"
-          },
-          {
-            "title": "Motor JavaScript",
-            "path": "/development/engines/js"
-          },
-          {
-            "title": "Motor Rust",
-            "path": "/development/engines/rust"
-          }
-        ]
+        "title": "Motores (Resumen)",
+        "path": "/development/engines/overview"
       },
       {
-        "title": "Configuración Inicial",
+        "title": "Motor JavaScript",
+        "path": "/development/engines/js"
+      },
+      {
+        "title": "Motor Rust",
+        "path": "/development/engines/rust"
+      },
+      {
+        "title": "Configuracion local",
         "path": "/development/setup"
       }
     ]
   },
   {
-    "title": "Notas de Versión",
+    "title": "Notas de version",
     "icon": "package-check",
     "collapsible": true,
     "children": [
       {
-        "title": "v0.11.0 - Nueva UI, Config Tipada y Seguridad",
+        "title": "v0.11.0 - UI moderna, disenos y seguridad",
         "path": "/release-notes/0-11-0"
       }
     ]
   },
   {
-    "title": "Contribución",
+    "title": "Contribuir",
     "path": "https://github.com/docmd-io/docmd?tab=contributing-ov-file",
     "icon": "git-pull-request",
     "external": true
@@ -607,7 +553,7 @@
     "external": true
   },
   {
-    "title": "Discusiones",
+    "title": "Debates",
     "path": "https://github.com/orgs/docmd-io/discussions",
     "icon": "message-circle",
     "external": true

@@ -32,6 +32,7 @@ Every item in the navigation array supports the following properties:
 | `children` | `Array` | No | Array of nested navigation items defining a submenu. |
 | `collapsible`| `Boolean`| No | When `true`, enables expanding or collapsing category groups. |
 | `external` | `Boolean`| No | When `true`, opens the destination link in a new browser tab. |
+| `badge` | `String \| Object` | No | Pill badge or HTTP method tag rendered on the right edge (alias: `tag`). |
 
 ## Organising Navigation Groups
 
@@ -115,3 +116,20 @@ During Level 2 or 3 fallback resolution, the engine checks whether targeted file
 ::: callout tip "Optimising Sidebar Labels for AI Engines" icon:sparkles
 Keep sidebar titles clear and concise. A structured navigation tree helps AI agents parse your documentation structure efficiently via the compiled `llms.txt` endpoint.
 :::
+
+## Navigation Badges & HTTP Method Tags
+
+Attach a `badge` (or `tag`) to any item in `navigation.json` to highlight new pages, beta features, or API HTTP methods across Default, Classic, and Summer templates:
+
+```json "navigation.json"
+[
+  { "title": "Blog", "path": "/blog/", "badge": "New" },
+  { "title": "List Users", "path": "/api/users", "badge": "GET" },
+  { "title": "Create User", "path": "/api/create", "badge": "POST" },
+  { "title": "Delete User", "path": "/api/delete", "badge": "DELETE" },
+  { "title": "Custom Color", "path": "/v2", "badge": { "text": "v2", "color": "#e11d48" } }
+]
+```
+
+- **Automatic HTTP Method Styling**: `GET` (green), `POST` (blue), `PUT`/`PATCH` (amber), `DELETE` (red), and `WS`/`SSE` (purple) render as monospace method tags automatically.
+- **Preset & Custom Colors**: Pass `{ "text": "Beta", "color": "purple" }` using `accent`, `green`, `blue`, `amber`, `red`, `purple`, `gray`, or any `#hex` color.

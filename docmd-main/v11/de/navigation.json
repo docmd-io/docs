@@ -1,6 +1,6 @@
 [
   {
-    "title": "Übersicht",
+    "title": "Uebersicht",
     "path": "/",
     "icon": "home"
   },
@@ -30,49 +30,60 @@
   {
     "title": "Inhalte schreiben",
     "icon": "pencil-line",
-    "collapsible": true,
+    "collapsible": false,
     "children": [
       {
         "title": "Frontmatter",
         "path": "/content/frontmatter"
       },
       {
-        "title": "Syntax",
-        "path": "/content/syntax/",
-        "children": [
-          {
-            "title": "Code-Blöcke",
-            "path": "/content/syntax/code"
-          },
-          {
-            "title": "Bilder",
-            "path": "/content/syntax/images"
-          },
-          {
-            "title": "Verlinken",
-            "path": "/content/syntax/linking"
-          },
-          {
-            "title": "Erweiterte Formatierung",
-            "path": "/content/syntax/advanced"
-          },
-          {
-            "title": "MDX-Syntax",
-            "path": "/content/syntax/mdx"
-          }
-        ]
+        "title": "Markdown-Syntax",
+        "path": "/content/syntax/"
+      },
+      {
+        "title": "Codebloecke",
+        "path": "/content/syntax/code"
+      },
+      {
+        "title": "Bilder",
+        "path": "/content/syntax/images"
+      },
+      {
+        "title": "Verlinkung",
+        "path": "/content/syntax/linking"
+      },
+      {
+        "title": "Erweiterte Formatierung",
+        "path": "/content/syntax/advanced"
       },
       {
         "title": "MDX-Komponenten",
         "path": "/content/mdx"
+      }
+    ]
+  },
+  {
+    "title": "Seitenlayouts",
+    "path": "/layouts/",
+    "icon": "layout-template",
+    "badge": "New",
+    "collapsible": true,
+    "children": [
+      {
+        "title": "API-Referenz",
+        "path": "/layouts/reference"
       },
       {
-        "title": "Seiten ohne Stil",
-        "path": "/content/no-style-pages"
+        "title": "Artikel & Blog",
+        "path": "/layouts/article"
       },
       {
-        "title": "Live-Vorschau",
-        "path": "/content/live-preview"
+        "title": "Landingpages",
+        "path": "/layouts/landing"
+      },
+      {
+        "title": "Leere Seiten (No-Style)",
+        "path": "/layouts/blank"
       }
     ]
   },
@@ -83,7 +94,7 @@
     "collapsible": true,
     "children": [
       {
-        "title": "Hinweise",
+        "title": "Callouts",
         "path": "/content/containers/callouts"
       },
       {
@@ -91,12 +102,17 @@
         "path": "/content/containers/cards"
       },
       {
-        "title": "Raster",
+        "title": "Raster (Grids)",
         "path": "/content/containers/grids"
       },
       {
-        "title": "Vorschaukacheln (Tile)",
+        "title": "Vorschau-Kacheln",
         "path": "/content/containers/tile"
+      },
+      {
+        "title": "Blogs & Artikel",
+        "path": "/content/containers/blogs",
+        "badge": "New"
       },
       {
         "title": "Tabs",
@@ -107,11 +123,11 @@
         "path": "/content/containers/code-group"
       },
       {
-        "title": "Diff-Viewer",
+        "title": "Diff-Ansicht",
         "path": "/content/containers/diff"
       },
       {
-        "title": "Dateibaum (Filetree)",
+        "title": "Dateibaum",
         "path": "/content/containers/filetree"
       },
       {
@@ -119,7 +135,7 @@
         "path": "/content/containers/param"
       },
       {
-        "title": "Farbblöcke (Colors)",
+        "title": "Farbbloecke",
         "path": "/content/containers/colors"
       },
       {
@@ -127,7 +143,7 @@
         "path": "/content/containers/steps"
       },
       {
-        "title": "Einklappbar",
+        "title": "Klappbereiche & Akkordeons",
         "path": "/content/containers/collapsible"
       },
       {
@@ -147,7 +163,7 @@
         "path": "/content/containers/changelogs"
       },
       {
-        "title": "Schaltflächen",
+        "title": "Schaltflaechen",
         "path": "/content/containers/buttons"
       },
       {
@@ -170,13 +186,10 @@
   },
   {
     "title": "Konfiguration",
+    "path": "/configuration/overview",
     "icon": "settings",
     "collapsible": true,
     "children": [
-      {
-        "title": "Übersicht",
-        "path": "/configuration/overview"
-      },
       {
         "title": "Zero-Config",
         "path": "/configuration/zero-config"
@@ -186,11 +199,11 @@
         "path": "/configuration/layout-ui"
       },
       {
-        "title": "Menüleiste",
+        "title": "Menueleiste",
         "path": "/configuration/menubar"
       },
       {
-        "title": "Site-Banner",
+        "title": "Seitenbanner",
         "path": "/configuration/site-banner"
       },
       {
@@ -199,17 +212,15 @@
       },
       {
         "title": "Lokalisierung",
-        "path": "/configuration/localisation",
-        "children": [
-          {
-            "title": "Übersetzte Inhalte",
-            "path": "/configuration/localisation/translated-content"
-          },
-          {
-            "title": "UI-Strings & SEO",
-            "path": "/configuration/localisation/ui-strings"
-          }
-        ]
+        "path": "/configuration/localisation"
+      },
+      {
+        "title": "Uebersetzte Inhalte",
+        "path": "/configuration/localisation/translated-content"
+      },
+      {
+        "title": "UI-Texte & SEO",
+        "path": "/configuration/localisation/ui-strings"
       },
       {
         "title": "Versionierung",
@@ -224,7 +235,7 @@
         "path": "/configuration/redirects"
       },
       {
-        "title": "Cookie-Zustimmung",
+        "title": "Cookie-Hinweis",
         "path": "/configuration/cookie-consent"
       },
       {
@@ -243,15 +254,15 @@
         "path": "/theming/templates"
       },
       {
-        "title": "Light & Dark Mode",
+        "title": "Hell- & Dunkelmodus",
         "path": "/theming/light-dark-mode"
       },
       {
-        "title": "Fonts & Branding",
+        "title": "Schriften & Branding",
         "path": "/theming/fonts-branding"
       },
       {
-        "title": "Custom CSS & JS",
+        "title": "Eigenes CSS & JS",
         "path": "/theming/custom-css-js"
       },
       {
@@ -259,12 +270,8 @@
         "path": "/theming/icons"
       },
       {
-        "title": "Assets Management",
+        "title": "Asset-Verwaltung",
         "path": "/theming/assets-management"
-      },
-      {
-        "title": "Landing-Pages",
-        "path": "/theming/landing-pages"
       },
       {
         "title": "Favicons & Meta",
@@ -274,13 +281,10 @@
   },
   {
     "title": "Plugins",
+    "path": "/plugins/usage",
     "icon": "puzzle",
     "collapsible": true,
     "children": [
-      {
-        "title": "Übersicht",
-        "path": "/plugins/usage"
-      },
       {
         "title": "Suche",
         "path": "/plugins/search"
@@ -298,11 +302,11 @@
         "path": "/plugins/playground"
       },
       {
-        "title": "Mermaid",
+        "title": "Mermaid-Diagramme",
         "path": "/plugins/mermaid"
       },
       {
-        "title": "Math (KaTeX)",
+        "title": "Mathematik (KaTeX)",
         "path": "/plugins/math"
       },
       {
@@ -318,7 +322,7 @@
         "path": "/plugins/llms"
       },
       {
-        "title": "OKF-Bundles",
+        "title": "OKF-Bundle",
         "path": "/plugins/okf"
       },
       {
@@ -334,30 +338,27 @@
         "path": "/plugins/sitemap"
       },
       {
-        "title": "Analyse",
+        "title": "Analytics",
         "path": "/plugins/analytics"
       },
       {
-        "title": "PWA-Unterstützung",
+        "title": "PWA-Unterstuetzung",
         "path": "/plugins/pwa"
       }
     ]
   },
   {
     "title": "Variablen & Laufzeit",
+    "path": "/variables/overview",
     "icon": "braces",
     "collapsible": true,
     "children": [
-      {
-        "title": "Übersicht & Syntax",
-        "path": "/variables/overview"
-      },
       {
         "title": "Integrierte Variablen",
         "path": "/variables/built-in-variables"
       },
       {
-        "title": "Konfigurations- & benutzerdefinierte Variablen",
+        "title": "Konfigurationsvariablen",
         "path": "/variables/config-variables"
       },
       {
@@ -365,69 +366,23 @@
         "path": "/variables/environment-variables"
       },
       {
-        "title": "Client-Laufzeit & Personalisierung",
+        "title": "Client-Laufzeit",
         "path": "/variables/runtime-personalisation"
       }
     ]
   },
   {
-    "title": "Leitfäden",
-    "icon": "book-open",
-    "collapsible": true,
-    "children": [
-      {
-        "title": "Übersicht",
-        "path": "/guides/overview"
-      },
-      {
-        "title": "KI & Automatisierung",
-        "collapsible": true,
-        "children": [
-          {
-            "title": "Einrichtung des KI-Assistenten",
-            "path": "/guides/ai/ai-assistant"
-          },
-          {
-            "title": "MCP & Agent Skills",
-            "path": "/guides/ai/mcp-and-agent-skills"
-          },
-          {
-            "title": "OKF-Wissenspakete",
-            "path": "/guides/ai/okf-bundles"
-          }
-        ]
-      },
-      {
-        "title": "Suche",
-        "collapsible": true,
-        "children": [
-          {
-            "title": "Semantische Suche",
-            "path": "/guides/search/semantic-search"
-          }
-        ]
-      },
-      {
-        "title": "Integrationen",
-        "collapsible": true,
-        "children": [
-          {
-            "title": "OpenAPI-Generierung",
-            "path": "/guides/integrations/openapi-generation"
-          }
-        ]
-      }
-    ]
+    "title": "Blog",
+    "path": "/blog/",
+    "icon": "newspaper",
+    "badge": "New"
   },
   {
     "title": "Migration",
+    "path": "/migration/overview",
     "icon": "arrow-right-left",
     "collapsible": true,
     "children": [
-      {
-        "title": "Übersicht",
-        "path": "/migration/overview"
-      },
       {
         "title": "Docusaurus",
         "path": "/migration/docusaurus"
@@ -447,14 +402,11 @@
     ]
   },
   {
-    "title": "Bereitstellung",
+    "title": "Deployment",
+    "path": "/deployment",
     "icon": "upload-cloud",
     "collapsible": true,
     "children": [
-      {
-        "title": "Übersicht",
-        "path": "/deployment"
-      },
       {
         "title": "Deployer",
         "path": "/deployment/deployer"
@@ -496,7 +448,7 @@
         "path": "/deployment/firebase"
       },
       {
-        "title": "Starter-Template",
+        "title": "Starter-Vorlage",
         "path": "/deployment/starter-template"
       }
     ]
@@ -523,7 +475,7 @@
         "path": "/reference/browser-api"
       },
       {
-        "title": "Client-seitige Events",
+        "title": "Client-Events",
         "path": "/reference/client-side-events"
       },
       {
@@ -538,11 +490,11 @@
     "collapsible": true,
     "children": [
       {
-        "title": "Templates entwickeln",
+        "title": "Templates erstellen",
         "path": "/development/building-templates"
       },
       {
-        "title": "Plugins entwickeln",
+        "title": "Plugins erstellen",
         "path": "/development/building-plugins"
       },
       {
@@ -554,36 +506,30 @@
         "path": "/development/node-api-reference"
       },
       {
-        "title": "Engines & Architektur",
-        "collapsible": true,
-        "children": [
-          {
-            "title": "Engines-Übersicht",
-            "path": "/development/engines/overview"
-          },
-          {
-            "title": "JavaScript-Engine",
-            "path": "/development/engines/js"
-          },
-          {
-            "title": "Rust-Engine",
-            "path": "/development/engines/rust"
-          }
-        ]
+        "title": "Engines-Uebersicht",
+        "path": "/development/engines/overview"
       },
       {
-        "title": "Setup",
+        "title": "JavaScript-Engine",
+        "path": "/development/engines/js"
+      },
+      {
+        "title": "Rust-Engine",
+        "path": "/development/engines/rust"
+      },
+      {
+        "title": "Einrichtung",
         "path": "/development/setup"
       }
     ]
   },
   {
-    "title": "Release Notes",
+    "title": "Versionshinweise",
     "icon": "package-check",
     "collapsible": true,
     "children": [
       {
-        "title": "v0.11.0 - Moderne UI, Typisierte Konfiguration & Sicherheit",
+        "title": "v0.11.0 - Modernes UI, Layouts & Sicherheit",
         "path": "/release-notes/0-11-0"
       }
     ]
@@ -607,7 +553,7 @@
     "external": true
   },
   {
-    "title": "Discussions",
+    "title": "Diskussionen",
     "path": "https://github.com/orgs/docmd-io/discussions",
     "icon": "message-circle",
     "external": true

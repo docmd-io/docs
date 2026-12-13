@@ -93,3 +93,13 @@ Customise menubar styling by overriding CSS custom properties in your custom sty
   --menubar-text: var(--text-color);
 }
 ```
+
+## Unified Top Header Integration (Default Template)
+
+In the Default Template (`v0.11.0+`), enabling `layout.menubar` merges your menubar items directly into the **single sticky top header** instead of stacking a second bar:
+
+- **Left items** appear immediately after your brand logo and project switcher, separated by a crisp `/` divider, with floating nested dropdown menus.
+- **Right items** render cleanly before Search, Theme Switch, and other header options, separated by a subtle vertical rule.
+- **Mobile drawer**: On screens narrower than `1024px`, all menubar links and dropdown groups collapse into the slide-out navigation drawer automatically.
+
+Classic and Summer templates continue to honour standalone `position: "top"` and `position: "header"` bars.

@@ -32,6 +32,7 @@ Jedes Element im Navigations-Array unterstützt die folgenden Eigenschaften:
 | `children` | `Array` | Nein | Array verschachtelter Navigationselemente, die ein Untermenü definieren. |
 | `collapsible`| `Boolean`| Nein | Bei `true` wird das Auf- und Einklappen von Kategoriegruppen aktiviert. |
 | `external` | `Boolean`| Nein | Bei `true` wird der Ziel-Link in einem neuen Browser-Tab geöffnet. |
+| `badge` | `String \| Object` | No | Pill badge or HTTP method tag rendered on the right edge (alias: `tag`). |
 
 ## Organisieren von Navigationsgruppen
 
@@ -115,3 +116,20 @@ Während der Fallback-Auflösung von Level 2 oder 3 prüft die Engine, ob die Zi
 ::: callout tip "Optimieren von Sidebar-Beschriftungen für KI-Engines" icon:sparkles
 Halten Sie Sidebar-Titel klar und prägnant. Ein strukturierter Navigationsbaum hilft KI-Agenten, Ihre Dokumentationsstruktur über den kompilierten `llms.txt`-Endpunkt effizient zu parsen.
 :::
+
+## Navigation Badges & HTTP Method Tags
+
+Attach a `badge` (or `tag`) to any item in `navigation.json` to highlight new pages, beta features, or API HTTP methods across Default, Classic, and Summer templates:
+
+```json "navigation.json"
+[
+  { "title": "Blog", "path": "/blog/", "badge": "New" },
+  { "title": "List Users", "path": "/api/users", "badge": "GET" },
+  { "title": "Create User", "path": "/api/create", "badge": "POST" },
+  { "title": "Delete User", "path": "/api/delete", "badge": "DELETE" },
+  { "title": "Custom Color", "path": "/v2", "badge": { "text": "v2", "color": "#e11d48" } }
+]
+```
+
+- **Automatic HTTP Method Styling**: `GET` (green), `POST` (blue), `PUT`/`PATCH` (amber), `DELETE` (red), and `WS`/`SSE` (purple) render as monospace method tags automatically.
+- **Preset & Custom Colors**: Pass `{ "text": "Beta", "color": "purple" }` using `accent`, `green`, `blue`, `amber`, `red`, `purple`, `gray`, or any `#hex` color.

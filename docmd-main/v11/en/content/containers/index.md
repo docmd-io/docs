@@ -37,6 +37,7 @@ It supports **Markdown**, imagery, and deep component nesting.
 | **[Collapsibles & Accordions](collapsible.md)** | `collapsible`, `accordion` | Interactive accordion toggles and grouped `::: accordion-group` stacks (with optional `exclusive` mode). |
 | **[Color Blocks](colors.md)** | `color`, `colors` | Auto-contrasted WCAG color palette cards and compact pills with RGB readouts and click-to-copy chips. |
 | **[Preview Tiles](tile.md)** | `tile` | Full-card linked previews with icons or cover banners that stretch cleanly in grids. |
+| **[Blogs & Articles](blogs.md)** | `blogs`, `articles` | Dynamic, filterable, paginated article grids and editorial lists. |
 | **[Buttons](buttons.md)** | `button` | Self-closing, prominent call-to-action navigation links. |
 | **[Tags](tags.md)** | `tag` | Self-closing, coloured badges for version tags or status labels. |
 | **[Hero Sections](hero.md)** | `hero` | High-impact landing page headers with split and `::: slide` support. |

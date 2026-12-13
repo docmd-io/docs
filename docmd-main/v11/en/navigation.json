@@ -30,49 +30,60 @@
   {
     "title": "Writing Content",
     "icon": "pencil-line",
-    "collapsible": true,
+    "collapsible": false,
     "children": [
       {
         "title": "Frontmatter",
         "path": "/content/frontmatter"
       },
       {
-        "title": "Syntax",
-        "path": "/content/syntax/",
-        "children": [
-          {
-            "title": "Code Blocks",
-            "path": "/content/syntax/code"
-          },
-          {
-            "title": "Images",
-            "path": "/content/syntax/images"
-          },
-          {
-            "title": "Linking",
-            "path": "/content/syntax/linking"
-          },
-          {
-            "title": "Advanced Formatting",
-            "path": "/content/syntax/advanced"
-          },
-          {
-            "title": "MDX Syntax",
-            "path": "/content/syntax/mdx"
-          }
-        ]
+        "title": "Markdown Syntax",
+        "path": "/content/syntax/"
+      },
+      {
+        "title": "Code Blocks",
+        "path": "/content/syntax/code"
+      },
+      {
+        "title": "Images",
+        "path": "/content/syntax/images"
+      },
+      {
+        "title": "Linking",
+        "path": "/content/syntax/linking"
+      },
+      {
+        "title": "Advanced Formatting",
+        "path": "/content/syntax/advanced"
       },
       {
         "title": "MDX Components",
         "path": "/content/mdx"
+      }
+    ]
+  },
+  {
+    "title": "Page Layouts",
+    "path": "/layouts/",
+    "icon": "layout-template",
+    "badge": "New",
+    "collapsible": true,
+    "children": [
+      {
+        "title": "API Reference",
+        "path": "/layouts/reference"
       },
       {
-        "title": "No-Style Pages",
-        "path": "/content/no-style-pages"
+        "title": "Articles & Blog",
+        "path": "/layouts/article"
       },
       {
-        "title": "Live Preview",
-        "path": "/content/live-preview"
+        "title": "Landing Pages",
+        "path": "/layouts/landing"
+      },
+      {
+        "title": "Blank (No-Style)",
+        "path": "/layouts/blank"
       }
     ]
   },
@@ -97,6 +108,11 @@
       {
         "title": "Preview Tiles",
         "path": "/content/containers/tile"
+      },
+      {
+        "title": "Blogs & Articles",
+        "path": "/content/containers/blogs",
+        "badge": "New"
       },
       {
         "title": "Tabs",
@@ -127,7 +143,7 @@
         "path": "/content/containers/steps"
       },
       {
-        "title": "Collapsible",
+        "title": "Collapsible & Accordions",
         "path": "/content/containers/collapsible"
       },
       {
@@ -170,13 +186,10 @@
   },
   {
     "title": "Configuration",
+    "path": "/configuration/overview",
     "icon": "settings",
     "collapsible": true,
     "children": [
-      {
-        "title": "Overview",
-        "path": "/configuration/overview"
-      },
       {
         "title": "Zero-Config",
         "path": "/configuration/zero-config"
@@ -199,17 +212,15 @@
       },
       {
         "title": "Localisation",
-        "path": "/configuration/localisation",
-        "children": [
-          {
-            "title": "Translated Content",
-            "path": "/configuration/localisation/translated-content"
-          },
-          {
-            "title": "UI Strings & SEO",
-            "path": "/configuration/localisation/ui-strings"
-          }
-        ]
+        "path": "/configuration/localisation"
+      },
+      {
+        "title": "Translated Content",
+        "path": "/configuration/localisation/translated-content"
+      },
+      {
+        "title": "UI Strings & SEO",
+        "path": "/configuration/localisation/ui-strings"
       },
       {
         "title": "Versioning",
@@ -263,10 +274,6 @@
         "path": "/theming/assets-management"
       },
       {
-        "title": "Landing Pages",
-        "path": "/theming/landing-pages"
-      },
-      {
         "title": "Favicons & Meta",
         "path": "/theming/favicons-metadata"
       }
@@ -274,13 +281,10 @@
   },
   {
     "title": "Plugins",
+    "path": "/plugins/usage",
     "icon": "puzzle",
     "collapsible": true,
     "children": [
-      {
-        "title": "Overview",
-        "path": "/plugins/usage"
-      },
       {
         "title": "Search",
         "path": "/plugins/search"
@@ -298,7 +302,7 @@
         "path": "/plugins/playground"
       },
       {
-        "title": "Mermaid",
+        "title": "Mermaid Diagrams",
         "path": "/plugins/mermaid"
       },
       {
@@ -318,7 +322,7 @@
         "path": "/plugins/llms"
       },
       {
-        "title": "OKF Bundle Plugin",
+        "title": "OKF Bundle",
         "path": "/plugins/okf"
       },
       {
@@ -345,13 +349,10 @@
   },
   {
     "title": "Variables & Runtime",
+    "path": "/variables/overview",
     "icon": "braces",
     "collapsible": true,
     "children": [
-      {
-        "title": "Overview & Syntax",
-        "path": "/variables/overview"
-      },
       {
         "title": "Built-in Variables",
         "path": "/variables/built-in-variables"
@@ -365,69 +366,23 @@
         "path": "/variables/environment-variables"
       },
       {
-        "title": "Client Runtime & Personalisation",
+        "title": "Client Runtime",
         "path": "/variables/runtime-personalisation"
       }
     ]
   },
   {
-    "title": "Guides",
-    "icon": "book-open",
-    "collapsible": true,
-    "children": [
-      {
-        "title": "Overview",
-        "path": "/guides/overview"
-      },
-      {
-        "title": "AI & Automation",
-        "collapsible": true,
-        "children": [
-          {
-            "title": "AI Assistant Setup",
-            "path": "/guides/ai/ai-assistant"
-          },
-          {
-            "title": "MCP & Agent Skills",
-            "path": "/guides/ai/mcp-and-agent-skills"
-          },
-          {
-            "title": "OKF Knowledge Bundles",
-            "path": "/guides/ai/okf-bundles"
-          }
-        ]
-      },
-      {
-        "title": "Search",
-        "collapsible": true,
-        "children": [
-          {
-            "title": "Semantic Search",
-            "path": "/guides/search/semantic-search"
-          }
-        ]
-      },
-      {
-        "title": "Integrations",
-        "collapsible": true,
-        "children": [
-          {
-            "title": "OpenAPI Generation",
-            "path": "/guides/integrations/openapi-generation"
-          }
-        ]
-      }
-    ]
+    "title": "Blog",
+    "path": "/blog/",
+    "icon": "newspaper",
+    "badge": "New"
   },
   {
     "title": "Migration",
+    "path": "/migration/overview",
     "icon": "arrow-right-left",
     "collapsible": true,
     "children": [
-      {
-        "title": "Overview",
-        "path": "/migration/overview"
-      },
       {
         "title": "Docusaurus",
         "path": "/migration/docusaurus"
@@ -448,13 +403,10 @@
   },
   {
     "title": "Deployment",
+    "path": "/deployment",
     "icon": "upload-cloud",
     "collapsible": true,
     "children": [
-      {
-        "title": "Overview",
-        "path": "/deployment"
-      },
       {
         "title": "Deployer",
         "path": "/deployment/deployer"
@@ -554,22 +506,16 @@
         "path": "/development/node-api-reference"
       },
       {
-        "title": "Engines & Architecture",
-        "collapsible": true,
-        "children": [
-          {
-            "title": "Engines Overview",
-            "path": "/development/engines/overview"
-          },
-          {
-            "title": "JavaScript Engine",
-            "path": "/development/engines/js"
-          },
-          {
-            "title": "Rust Engine",
-            "path": "/development/engines/rust"
-          }
-        ]
+        "title": "Engines Overview",
+        "path": "/development/engines/overview"
+      },
+      {
+        "title": "JavaScript Engine",
+        "path": "/development/engines/js"
+      },
+      {
+        "title": "Rust Engine",
+        "path": "/development/engines/rust"
       },
       {
         "title": "Setup",
@@ -583,7 +529,7 @@
     "collapsible": true,
     "children": [
       {
-        "title": "v0.11.0 - Modern UI, Typed Config & Security",
+        "title": "v0.11.0 - Modern UI, Layouts & Security",
         "path": "/release-notes/0-11-0"
       }
     ]
