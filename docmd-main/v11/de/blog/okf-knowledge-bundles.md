@@ -3,7 +3,6 @@ title: "OKF-Bundles, Deep Dive"
 description: "So organisieren Sie Ihre docmd-Inhalte für das beste OKF-Bundle, typisierte Konzepte, Querverweise und die Disziplin für eine KI-agentenfreundliche Wissensbasis."
 layout: article
 date: "2026-12-02"
-author: "docmd Team"
 tags: ["AI", "OKF"]
 backLabel: "Zurueck zum Blog"
 ---

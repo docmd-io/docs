@@ -3,7 +3,6 @@ title: "MCP 与 Agent Skills"
 description: "为 docmd 工作区配置 Model Context Protocol (MCP) 服务端与 AI 智能体技能。"
 layout: article
 date: "2026-12-06"
-author: "docmd Team"
 tags: ["AI", "MCP"]
 backLabel: "返回博客"
 ---

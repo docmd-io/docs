@@ -3,7 +3,6 @@ title: "AI 助手配置与集成"
 description: "如何配置和部署 docmd 的交互式 AI 助手，以获得 RAG 驱动的文档支持。"
 layout: article
 date: "2026-12-10"
-author: "docmd Team"
 tags: ["AI", "Guide"]
 backLabel: "返回博客"
 ---

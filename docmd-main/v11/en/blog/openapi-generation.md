@@ -3,7 +3,6 @@ title: "OpenAPI Generation"
 description: "Integrate OpenAPI and Swagger REST schemas into docmd workflows for automated API documentation rendering."
 layout: article
 date: "2026-11-18"
-author: "docmd Team"
 tags: ["API", "OpenAPI"]
 backLabel: "Back to Blog"
 ---

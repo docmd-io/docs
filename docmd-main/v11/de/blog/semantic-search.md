@@ -3,7 +3,6 @@ title: "Semantische Suche Integration"
 description: "Konfigurieren und deployen Sie clientseitige hybride semantische Suche in docmd mit lokalen Vektor-Embeddings."
 layout: article
 date: "2026-11-26"
-author: "docmd Team"
 tags: ["Search", "Engineering"]
 backLabel: "Zurueck zum Blog"
 ---

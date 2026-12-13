@@ -3,7 +3,6 @@ title: "MCP y habilidades de agente"
 description: "Configure servidores del Protocolo de Contexto de Modelo (MCP) y habilidades de agentes de IA para espacios de trabajo de docmd."
 layout: article
 date: "2026-12-06"
-author: "docmd Team"
 tags: ["AI", "MCP"]
 backLabel: "Volver al Blog"
 ---

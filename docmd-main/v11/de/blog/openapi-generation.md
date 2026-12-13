@@ -3,7 +3,6 @@ title: "OpenAPI-Generierung"
 description: "Integrieren Sie OpenAPI- und Swagger-REST-Schemas in docmd-Workflows für automatisierte API-Dokumentations-Renderings."
 layout: article
 date: "2026-11-18"
-author: "docmd Team"
 tags: ["API", "OpenAPI"]
 backLabel: "Zurueck zum Blog"
 ---

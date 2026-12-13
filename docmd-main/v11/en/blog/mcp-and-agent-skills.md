@@ -3,7 +3,6 @@ title: "MCP & Agent Skills"
 description: "Configure Model Context Protocol (MCP) servers and AI agent skills for docmd workspaces."
 layout: article
 date: "2026-12-06"
-author: "docmd Team"
 tags: ["AI", "MCP"]
 backLabel: "Back to Blog"
 ---

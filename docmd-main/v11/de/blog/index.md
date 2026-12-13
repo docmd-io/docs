@@ -1,11 +1,14 @@
 ---
-title: "Blog & Leitfaeden"
-description: "Vertiefende Leitfaeden, Architektur-Notizen und Releases des docmd-Teams."
+title: "Blog"
+description: "Technische Artikel, Architektur-Einblicke und Updates rund um docmd."
 layout: landing
+pageNavigation: false
+copyWidgets: false
+footerActions: false
 ---
 
-# Blog & Leitfaeden
+# Blog
 
-Vertiefende Leitfaeden und technische Artikel mit `layout: article`, dynamisch gerendert ueber `::: blogs`.
+Technische Artikel, Architektur-Einblicke und Updates rund um Dokumentation, Suche und KI-Workflows.
 
 ::: blogs view:grid limit:6 cols:2 filter:true /:::

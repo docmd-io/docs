@@ -3,7 +3,6 @@ title: "Configuración e integración del Asistente de IA"
 description: "Cómo configurar y desplegar el Asistente de IA interactivo de docmd para soporte de documentación impulsado por RAG."
 layout: article
 date: "2026-12-10"
-author: "docmd Team"
 tags: ["AI", "Guide"]
 backLabel: "Volver al Blog"
 ---

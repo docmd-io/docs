@@ -3,7 +3,6 @@ title: "OpenAPI 生成"
 description: "将 OpenAPI 和 Swagger REST Schema 集成到 docmd 工作流中，实现自动化 API 文档渲染。"
 layout: article
 date: "2026-11-18"
-author: "docmd Team"
 tags: ["API", "OpenAPI"]
 backLabel: "返回博客"
 ---

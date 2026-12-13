@@ -3,7 +3,6 @@ title: "KI-Assistent Einrichtung & Integration"
 description: "So konfigurieren und deployen Sie docmds interaktiven KI-Assistenten für RAG-gestützte Dokumentationsunterstützung."
 layout: article
 date: "2026-12-10"
-author: "docmd Team"
 tags: ["AI", "Guide"]
 backLabel: "Zurueck zum Blog"
 ---

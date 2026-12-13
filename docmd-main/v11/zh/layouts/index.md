@@ -1,5 +1,5 @@
 ---
-title: "页面布局"
+title: "布局"
 description: "通过 frontmatter 中的 layout 字段为每个页面选择合适的展示外壳。"
 ---
 
@@ -21,6 +21,20 @@ layout: article
 | `article` | `blog`, `post` | Hidden | Hidden | Editorial articles, engineering blogs, and release essays. |
 | `landing` | `page`, `full` | Hidden | Hidden | Full-width product landing pages and blog indexes with header and footer intact. |
 | `blank` | `raw`, `noStyle: true` | Hidden | Hidden | Chrome-free raw HTML, Tailwind, or custom web apps. |
+
+## Per-Page Frontmatter Controls
+
+Fine-tune chrome per document regardless of layout:
+
+| Key | Default | Description |
+| :--- | :--- | :--- |
+| `sidebar` | Layout default | Force left sidebar on (`true`) or off (`false`). |
+| `toc` | Layout default | Force right Table of Contents on (`true`) or off (`false`). |
+| `pageNavigation` | `false` on `landing`, site default elsewhere | Show or hide Previous / Next footer links (`prevNext` alias). |
+| `copyWidgets` | `false` on `landing`, site default elsewhere | Show or hide Copy / Export / Ask AI page action buttons (`pageActions` alias). |
+| `footerActions` | `false` on `landing`, `true` elsewhere | Show or hide Git last-updated & Edit link bar (`git` alias). |
+| `articleList` | `true` on `article` | Show or hide the borderless left blog-post list rail. |
+| `share` | `true` on `article` | Show or hide the sticky right social-share rail. |
 
 ## Explicit Per-Page Overrides
 

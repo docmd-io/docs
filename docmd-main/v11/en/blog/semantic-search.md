@@ -3,7 +3,6 @@ title: "Semantic Search Integration"
 description: "Configure and deploy client-side hybrid semantic search in docmd using local vector embeddings."
 layout: article
 date: "2026-11-26"
-author: "docmd Team"
 tags: ["Search", "Engineering"]
 backLabel: "Back to Blog"
 ---

@@ -1,11 +1,14 @@
 ---
-title: "Blog & Guides"
-description: "Deep-dive guides, architecture notes, and release essays from the docmd team."
+title: "Blog"
+description: "Engineering notes, architecture deep dives, and updates from docmd."
 layout: landing
+pageNavigation: false
+copyWidgets: false
+footerActions: false
 ---
 
-# Blog & Guides
+# Blog
 
-Deep-dive guides, architecture notes, and engineering walkthroughs built with `layout: article` and rendered dynamically with `::: blogs`.
+Engineering notes, architecture deep dives, and updates on documentation tooling, search, and AI workflows.
 
 ::: blogs view:grid limit:6 cols:2 filter:true /:::

@@ -3,7 +3,6 @@ title: "AI Assistant Setup & Integration"
 description: "How to configure and deploy docmd's interactive AI Assistant for RAG-powered documentation support."
 layout: article
 date: "2026-12-10"
-author: "docmd Team"
 tags: ["AI", "Guide"]
 backLabel: "Back to Blog"
 ---

@@ -3,7 +3,6 @@ title: "Integración de búsqueda semántica"
 description: "Configure y despliegue la búsqueda semántica híbrida del lado del cliente en docmd utilizando incrustaciones de vectores locales."
 layout: article
 date: "2026-11-26"
-author: "docmd Team"
 tags: ["Search", "Engineering"]
 backLabel: "Volver al Blog"
 ---

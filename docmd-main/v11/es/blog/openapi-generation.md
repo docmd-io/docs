@@ -3,7 +3,6 @@ title: "Generación de OpenAPI"
 description: "Integre esquemas REST OpenAPI y Swagger en los flujos de trabajo de docmd para el renderizado automatizado de la documentación de API."
 layout: article
 date: "2026-11-18"
-author: "docmd Team"
 tags: ["API", "OpenAPI"]
 backLabel: "Volver al Blog"
 ---

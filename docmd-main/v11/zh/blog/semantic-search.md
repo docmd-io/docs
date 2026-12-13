@@ -3,7 +3,6 @@ title: "语义搜索集成"
 description: "在 docmd 中配置并部署使用本地向量嵌入的客户端混合语义搜索。"
 layout: article
 date: "2026-11-26"
-author: "docmd Team"
 tags: ["Search", "Engineering"]
 backLabel: "返回博客"
 ---

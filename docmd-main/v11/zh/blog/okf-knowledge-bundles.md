@@ -3,7 +3,6 @@ title: "OKF 知识包, 深度解析"
 description: "如何为最佳 OKF 知识包组织 docmd 内容：类型化概念、交叉链接以及打造 AI 智能体友好知识库的规范。"
 layout: article
 date: "2026-12-02"
-author: "docmd Team"
 tags: ["AI", "OKF"]
 backLabel: "返回博客"
 ---

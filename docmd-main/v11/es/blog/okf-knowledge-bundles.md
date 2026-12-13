@@ -3,7 +3,6 @@ title: "Paquetes OKF, Análisis detallado"
 description: "Cómo organizar su contenido en docmd para obtener el mejor paquete OKF: conceptos tipificados, enlaces cruzados y la disciplina que hace que una base de conocimientos sea amigable con los agentes de IA."
 layout: article
 date: "2026-12-02"
-author: "docmd Team"
 tags: ["AI", "OKF"]
 backLabel: "Volver al Blog"
 ---

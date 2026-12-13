@@ -3,7 +3,6 @@ title: "OKF Bundles, Deep Dive"
 description: "How to organise your docmd content for the best OKF bundle, typed concepts, cross-links, and the discipline that makes an AI-agent-friendly knowledge base."
 layout: article
 date: "2026-12-02"
-author: "docmd Team"
 tags: ["AI", "OKF"]
 backLabel: "Back to Blog"
 ---
