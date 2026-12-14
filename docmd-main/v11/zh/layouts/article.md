@@ -34,3 +34,25 @@ cover: "/assets/images/search-cover.webp"
 ## Listing Articles Anywhere
 
 Drop `::: blogs /:::` into any page (such as `/blog/index.md`) to display your articles in a responsive tile grid or clean list with tag filtering and pagination. See the [Blogs & Articles Container](/content/containers/blogs) or browse our live [Blog](/blog/).
+
+## Global Blog Config & Automatic RSS Feed
+
+Configure blog defaults globally under `blog` in `docmd.config.json` (any frontmatter key on an individual article overrides these defaults):
+
+```json "docmd.config.json"
+{
+  "blog": {
+    "title": "My Docs Blog",
+    "description": "Engineering notes and product updates.",
+    "path": "/blog",
+    "rss": true,
+    "rssInFooter": true,
+    "railLimit": 12,
+    "share": true,
+    "articleList": true,
+    "pageNavigation": true
+  }
+}
+```
+
+Whenever your site contains one or more articles, `docmd` automatically generates a valid RSS 2.0 feed at `/blog/feed.xml`, injects the `<link rel="alternate" type="application/rss+xml">` discovery tag in `<head>`, and displays an **RSS** link in the footer alongside `llms.txt`, `OKF`, and `Sitemap`.
