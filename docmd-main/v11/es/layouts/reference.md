@@ -3,6 +3,8 @@ title: "Diseno de Referencia API"
 description: "Diseno ancho de dos columnas para especificaciones OpenAPI y SDK."
 ---
 
+## Uso
+
 Use `layout: reference` (or alias `layout: api`) to expand a page into a wide two-column reference layout. The right Table of Contents rail is hidden automatically so OpenAPI request builders, schema trees, and side-by-side code samples have full breathing room.
 
 ```yaml

@@ -3,6 +3,8 @@ title: "落地页布局"
 description: "保留顶部导航与页脚的全宽画布，适合产品首页与专题展示。"
 ---
 
+## 使用方法
+
 Use `layout: landing` (or alias `layout: page`) when you want a full-width canvas while keeping the site's top header, search, theme toggle, and footer intact. Both the left sidebar and right TOC are hidden by default.
 
 ```yaml
@@ -31,3 +33,6 @@ Engineering deep dives and release notes.
 ```
 
 Our own [Blog Index](/blog/) uses `layout: landing` paired with `::: blogs view:grid limit:6 cols:2 filter:true /:::`.
+
+## 内置界面控制
+

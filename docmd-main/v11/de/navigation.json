@@ -71,7 +71,8 @@
     "children": [
       {
         "title": "API-Referenz",
-        "path": "/layouts/reference"
+        "path": "/layouts/reference",
+        "badge": "GET"
       },
       {
         "title": "Artikel & Blog",
@@ -295,7 +296,8 @@
       },
       {
         "title": "OpenAPI",
-        "path": "/plugins/openapi"
+        "path": "/plugins/openapi",
+        "badge": "POST"
       },
       {
         "title": "Playground",

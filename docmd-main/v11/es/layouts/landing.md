@@ -3,6 +3,8 @@ title: "Diseno Landing Page"
 description: "Lienzo de ancho completo conservando cabecera y pie de pagina."
 ---
 
+## Uso
+
 Use `layout: landing` (or alias `layout: page`) when you want a full-width canvas while keeping the site's top header, search, theme toggle, and footer intact. Both the left sidebar and right TOC are hidden by default.
 
 ```yaml
@@ -31,3 +33,6 @@ Engineering deep dives and release notes.
 ```
 
 Our own [Blog Index](/blog/) uses `layout: landing` paired with `::: blogs view:grid limit:6 cols:2 filter:true /:::`.
+
+## Controles integrados
+

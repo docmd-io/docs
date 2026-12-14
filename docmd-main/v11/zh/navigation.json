@@ -71,7 +71,8 @@
     "children": [
       {
         "title": "API 参考",
-        "path": "/layouts/reference"
+        "path": "/layouts/reference",
+        "badge": "GET"
       },
       {
         "title": "文章与博客",
@@ -295,7 +296,8 @@
       },
       {
         "title": "OpenAPI 文档",
-        "path": "/plugins/openapi"
+        "path": "/plugins/openapi",
+        "badge": "POST"
       },
       {
         "title": "交互演练场",

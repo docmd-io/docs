@@ -3,6 +3,8 @@ title: "Landing Page Layout"
 description: "Full-width canvas with site header and footer intact for product homepages and showcases."
 ---
 
+## Usage
+
 Use `layout: landing` (or alias `layout: page`) when you want a full-width canvas while keeping the site's top header, search, theme toggle, and footer intact. Both the left sidebar and right TOC are hidden by default.
 
 ```yaml
@@ -29,5 +31,11 @@ Engineering deep dives and release notes.
 :::
 :::
 ```
+
+## Built-in Chrome Controls
+
+By default, `layout: landing` keeps your site header, search trigger, theme switcher, and full-width footer while hiding page navigation and the floating AI prompt bar. You can override individual controls in frontmatter (`pageNavigation`, `copyWidgets`, `footerActions`).
+
+## Live Example
 
 Our own [Blog Index](/blog/) uses `layout: landing` paired with `::: blogs view:grid limit:6 cols:2 filter:true /:::`.

@@ -3,6 +3,8 @@ title: "API Reference Layout"
 description: "Expand pages into a wide two-column reference layout for OpenAPI and SDK docs."
 ---
 
+## Usage
+
 Use `layout: reference` (or alias `layout: api`) to expand a page into a wide two-column reference layout. The right Table of Contents rail is hidden automatically so OpenAPI request builders, schema trees, and side-by-side code samples have full breathing room.
 
 ```yaml
@@ -33,3 +35,7 @@ Combine `layout: reference` pages with `badge` entries in `navigation.json` so r
 ```
 
 Method names (`GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `WS`, `SSE`) receive semantic color coding automatically.
+
+## Combining with Parameter Blocks
+
+Pair `layout: reference` with `::: param` containers and `::: code-group` request snippets when documenting non-OpenAPI SDKs or GraphQL endpoints.

@@ -3,6 +3,8 @@ title: "API 参考布局"
 description: "为 OpenAPI 和 SDK 文档自动启用宽屏双栏参考布局。"
 ---
 
+## 使用方法
+
 Use `layout: reference` (or alias `layout: api`) to expand a page into a wide two-column reference layout. The right Table of Contents rail is hidden automatically so OpenAPI request builders, schema trees, and side-by-side code samples have full breathing room.
 
 ```yaml
