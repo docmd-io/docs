@@ -11,6 +11,7 @@
         { "title": "docmd search", "prefix": "/search", "src": "docmd-search" }
       ],
       "Libraries": [
+        { "title": "lite-audit", "prefix": "/lite-audit", "src": "lite-audit" },
         { "title": "lite-template", "prefix": "/lite-template", "src": "lite-template" },
         { "title": "lite-matter", "prefix": "/lite-matter", "src": "lite-matter" },
         { "title": "lite-hl", "prefix": "/lite-hl", "src": "lite-hl" },

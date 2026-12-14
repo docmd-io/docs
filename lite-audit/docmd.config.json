@@ -1,0 +1,32 @@
+{
+  "title": "lite-audit",
+  "url": "https://docs.docmd.io/lite-audit",
+  "src": "docs",
+  "logo": {
+    "light": "assets/images/docmd-logo-dark.png",
+    "dark": "assets/images/docmd-logo-light.png",
+    "alt": "lite-audit",
+    "href": "https://docs.docmd.io/lite-audit"
+  },
+  "favicon": "assets/favicon.ico",
+  "theme": {
+    "appearance": "light",
+    "palette": "default",
+    "codeHighlight": true
+  },
+  "layout": {
+    "titleSeparator": "-",
+    "footer": {
+      "copyright": "© 2026 docmd.io"
+    }
+  },
+  "plugins": {
+    "search": {
+      "semantic": false
+    },
+    "seo": {
+      "defaultDescription": "Ultra lightweight, CodeQL-aligned AST security, secret, privacy, and supply-chain scanner for JavaScript and TypeScript."
+    }
+  },
+  "template": "default"
+}

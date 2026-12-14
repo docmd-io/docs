@@ -1,0 +1,7 @@
+[
+  { "title": "Overview", "path": "/", "icon": "home" },
+  { "title": "CLI & CI Pipelines", "path": "/cli", "icon": "terminal" },
+  { "title": "Programmatic API", "path": "/api", "icon": "code-2" },
+  { "title": "Built-in Rules", "path": "/rules", "icon": "shield-check" },
+  { "title": "GitHub", "path": "https://github.com/docmd-io/lite-audit", "icon": "github", "external": true }
+]
