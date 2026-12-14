@@ -5,7 +5,7 @@ description: "Configure and preview the Sky, Ruby, and Retro palettes declared b
 
 # Classic Palettes & Fonts
 
-`@docmd/template-classic` declares its palettes in its `PluginDescriptor`. When you pick a non-default palette or font preset, docmd sets `data-palette` / `data-font` on `<html>` and loads `classic-palettes.css` automatically right after `docmd-classic.css`.
+`@docmd/template-classic` declares its palettes in its `PluginDescriptor`. When you pick a non-default palette or font preset, docmd sets `data-palette` / `data-font` on `<html>` and loads `classic-palettes.css` automatically right after `classic.css`.
 
 ## Live Previews
 

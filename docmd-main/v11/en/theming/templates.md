@@ -100,7 +100,7 @@ Pages with `noStyle: true` bypass active templates completely and render with th
 
 ## Cascade Order
 
-1. **Template CSS**: `docmd-main.css` (default) or the active template stylesheet (`docmd-classic.css`, `summer.css`).
+1. **Template CSS**: `docmd-main.css` (default) or the active template stylesheet (`classic.css`, `summer.css`).
 2. **Palette & Font CSS**: Single lightweight stylesheet declared via `PluginDescriptor.paletteCss`, loaded automatically only when a non-default palette or font is active.
 3. **Custom CSS and JS**: `theme.customCss` and `customJs` always load last.
 
