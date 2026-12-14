@@ -22,28 +22,31 @@ The `docmd.config.json` or `docmd.config.jsonc` file is the central configuratio
 }
 ```
 
-For dynamic setups requiring environment variables or programmatic logic, `docmd.config.ts` and `docmd.config.js` are fully supported:
+For dynamic setups requiring environment variables or programmatic logic, `docmd.config.ts` and `docmd.config.js` are fully supported.
+
+To use the examples below with autocomplete and type checking, install `@docmd/core` in your project with `npm install -D @docmd/core`. If you run docmd without a local installation, use the JSON or JSONC example above.
 
 ::: tabs
 == tab "TypeScript" icon:code-2
 ```typescript "docmd.config.ts"
-import { UserConfig } from '@docmd/api';
+import { defineConfig } from '@docmd/core';
 
-const config: UserConfig = {
+export default defineConfig({
   title: process.env.DOCS_TITLE || 'My Technical Docs',
   src: 'docs',
   out: 'site'
-};
-
-export default config;
+});
 ```
 == tab "JavaScript" icon:file-code
 ```javascript "docmd.config.js"
-module.exports = {
+/** @type {import('@docmd/core').UserConfig} */
+const config = {
   title: process.env.DOCS_TITLE || 'My Technical Docs',
   src: 'docs',
   out: 'site'
 };
+
+module.exports = config;
 ```
 :::
 
