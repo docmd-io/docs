@@ -22,28 +22,31 @@ description: "精通 docmd.config.json，管理 docmd 中的品牌、站点元�
 }
 ```
 
-对于需要环境变量或程序化逻辑的动态设置，完全支持 `docmd.config.ts` 和 `docmd.config.js`：
+对于需要环境变量或程序化逻辑的动态设置，完全支持 `docmd.config.ts` 和 `docmd.config.js`。
+
+要在以下示例中使用自动补全和类型检查，请运行 `npm install -D @docmd/core`，在项目中安装 `@docmd/core`。如果项目中没有安装 docmd，请使用上面的 JSON 或 JSONC 示例。
 
 ::: tabs
 == tab "TypeScript" icon:code-2
 ```typescript "docmd.config.ts"
-import { UserConfig } from '@docmd/api';
+import { defineConfig } from '@docmd/core';
 
-const config: UserConfig = {
+export default defineConfig({
   title: process.env.DOCS_TITLE || '我的技术文档',
   src: 'docs',
   out: 'site'
-};
-
-export default config;
+});
 ```
 == tab "JavaScript" icon:file-code
 ```javascript "docmd.config.js"
-module.exports = {
+/** @type {import('@docmd/core').UserConfig} */
+const config = {
   title: process.env.DOCS_TITLE || '我的技术文档',
   src: 'docs',
   out: 'site'
 };
+
+module.exports = config;
 ```
 :::
 
