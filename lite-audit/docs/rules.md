@@ -1,25 +1,26 @@
 ---
 title: "Built-in Rules"
-description: "Complete catalog of the 23 built-in CodeQL-aligned AST, secret, privacy, supply-chain, and GitHub Actions rules."
+description: "Complete catalog of the 24 built-in CodeQL-aligned AST, secret, privacy, supply-chain, and GitHub Actions rules."
 ---
 
 # Built-in Rules
 
-`lite-audit` includes **23 built-in rules** organized into five packs: `codeql`, `secrets`, `privacy`, `supply-chain`, and `actions`.
+`lite-audit` includes **24 built-in rules** organized into five packs: `codeql`, `secrets`, `privacy`, `supply-chain`, and `actions`.
 
 ## CodeQL-Aligned JS/TS/EJS AST Pack (`codeql`)
 
 | Rule ID | Severity | CWE | What It Detects & How to Fix |
 | :--- | :--- | :--- | :--- |
 | `js/bad-tag-filter` | HIGH | CWE-116 | HTML comment regexes matching `-->` without `--!?>`, or `<script>`/`<style>` filters missing `/i` or closing tag attributes (`</script foo>`). |
-| `js/incomplete-multi-character-sanitization` | HIGH | CWE-116 | Single-pass `.replace()` stripping of `<!--`, `<script`, `<[^>]+>`, `../`, or `on*=` outside a `do { ... } while (s !== prev)` convergence loop. |
+| `js/incomplete-multi-character-sanitization` | HIGH | CWE-116 | Single-pass `.replace()` stripping of `<!--`, `<script`, `<[^>]+>`, `../`, or `on*=`, plus chained regex HTML `<script>`/`on*=` stripping even inside convergence loops. |
 | `js/incomplete-sanitization` | HIGH | CWE-116 | Non-global `.replace('<', ...)` string calls (first match only) and quote backslash escapes (`\"`) missing backslash escaping (`\\`). |
 | `js/double-escaping` | HIGH | CWE-116 | Unescaping `&amp;` before `&lt;`/`&gt;`/`&quot;` (decoding `&amp;lt;` into `<`) or escaping `&` after `<`/`>`. |
 | `js/incomplete-html-attribute-sanitization` | MEDIUM | CWE-79 | Template expressions inside quoted HTML attributes (`attr="${x}"`) that escape `<`/`>` without escaping the attribute quote delimiter. |
-| `js/incomplete-url-substring-sanitization` | HIGH | CWE-20 | `.includes('example.com')`, `.indexOf()`, or unanchored `.startsWith()`/`.endsWith()` domain checks bypassable by attacker hostnames. |
+| `js/incomplete-url-substring-sanitization` | HIGH | CWE-20 | `.includes('example.com')`, `.includes('https://example.com/path')`, `.indexOf()`, or unanchored `.startsWith()`/`.endsWith()` domain checks bypassable by attacker hostnames. |
+| `js/path-injection` | HIGH | CWE-22 | HTTP request inputs (`req.url`, `req.params`, `req.query`, `req.path`) passed to Node.js `fs` sinks (`readFile`, `stat`, `realpath`, etc.) without an explicit `startsWith(root + path.sep)` barrier. |
 | `js/shell-command-injection` | CRITICAL | CWE-78 | Dynamic command strings passed to `exec`/`execSync` or `spawn`/`execFile` with `shell: true` and unvalidated dynamic arguments. |
 | `js/second-order-command-line-injection` | HIGH | CWE-88 | Dynamic arguments passed to `git` subcommands (`clone`, `fetch`, `checkout`, etc.) without a `"--"` separator or leading-`-` rejection. |
-| `js/polynomial-redos` | HIGH | CWE-1333 | Nested overlapping quantifiers (`(a+)+`) and unanchored trailing repetitions (`/-+$/`, `/\/+$/`, `/^-+|-+$/g`) causing quadratic/exponential backtracking. |
+| `js/polynomial-redos` | HIGH | CWE-1333 | Nested overlapping quantifiers (`(a+)+`), unanchored leading whitespace `(^|\s+)`, separator-wildcard overlaps, and trailing repetitions (`/-+$/`, `/\/+$/`). |
 | `js/code-injection` | CRITICAL | CWE-94 | `eval()`, `new Function()`, and string code passed to `setTimeout()` or `setInterval()`. |
 | `js/xss-dom-sink` | HIGH | CWE-79 | Unescaped dynamic expressions written to `.innerHTML`, `.outerHTML`, `.insertAdjacentHTML()`, or `document.write()`. |
 | `js/xss-through-dom` | HIGH | CWE-79 | DOM values (`.textContent`, `.value`, `getAttribute()`, `dataset`, `location.search`/`hash`) written back into HTML sinks unescaped. |
