@@ -14,11 +14,7 @@
     "preview": "npx serve site"
   },
   "dependencies": {
-    "@docmd/core": "0.11.0-beta.0",
-    "@docmd/plugin-iconify": "0.11.0-beta.0",
-    "@docmd/plugin-math": "0.11.0-beta.0",
-    "@docmd/template-classic": "0.11.0-beta.0",
-    "@docmd/template-summer": "0.11.0-beta.0"
+    "@docmd/core": "0.11.0-beta.0"
   },
   "allowScripts": {
     "@docmd/engine-rust": true

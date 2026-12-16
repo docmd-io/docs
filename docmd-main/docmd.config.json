@@ -26,8 +26,6 @@
     "/theming/landing-pages": "/layouts/landing"
   },
 
-  "template": "default",
-
   "theme": {
     "appearance": "light",
     "palette": "default",
