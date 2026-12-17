@@ -182,7 +182,7 @@
     "current": "11",
     "position": "sidebar-top",
     "all": [
-      { "id": "11", "dir": "v11", "label": "v0.11.0" },
+      { "id": "11", "dir": "v11", "label": "v0.11.0", "tag": "beta" },
       { "id": "10", "dir": "v10", "label": "v0.10.0" },
       { "id": "09", "dir": "v09", "label": "v0.9.0" },
       { "id": "08", "dir": "v08", "label": "v0.8.0" },
