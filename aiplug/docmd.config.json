@@ -25,7 +25,7 @@
       "semantic": false
     },
     "seo": {
-      "defaultDescription": "Lightweight universal AI runtime unifying 490+ providers behind one OpenAI-compatible SDK, CLI, and local HTTP server."
+      "defaultDescription": "Lightweight universal AI runtime unifying 430+ official providers behind one OpenAI-compatible SDK, CLI, and local HTTP server."
     }
   },
   "template": "default"

@@ -3,7 +3,7 @@ title: "URL-Einbettungen"
 description: "Betten Sie dynamische Video-, Social- und interaktive Inhalte sicher direkt in Ihre Dokumente ein."
 ---
 
-docmd wird nativ mit dem hochoptimierten **[embed-lite](external:https://github.com/mgks/embed-lite)**-Parser ausgeliefert. Er wandelt externe URLs automatisch in sichere, latenzfreie UI-Komponenten um.
+docmd wird nativ mit dem hochoptimierten **[embed-lite](external:https://github.com/docmd-io/embed-lite)**-Parser ausgeliefert. Er wandelt externe URLs automatisch in sichere, latenzfreie UI-Komponenten um.
 
 ## Container-Syntax
 

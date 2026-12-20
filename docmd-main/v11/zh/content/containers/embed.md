@@ -3,7 +3,7 @@ title: "URL 嵌入"
 description: "在文档中安全地嵌入动态视频、社交内容和交互式内容。"
 ---
 
-docmd 原生集成了经过高度优化的 **[embed-lite](external:https://github.com/mgks/embed-lite)** 解析器。它会自动将外部 URL 转换为安全、零延迟的 UI 组件。
+docmd 原生集成了经过高度优化的 **[embed-lite](external:https://github.com/docmd-io/embed-lite)** 解析器。它会自动将外部 URL 转换为安全、零延迟的 UI 组件。
 
 ## 容器语法 (Container Syntax)
 

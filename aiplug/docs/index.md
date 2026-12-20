@@ -1,11 +1,11 @@
 ---
 title: "aiplug"
-description: "Lightweight runtime unifying 490+ AI providers behind a single OpenAI-compatible SDK, CLI, and local server."
+description: "Lightweight runtime unifying 430+ official AI providers behind a single OpenAI-compatible SDK, CLI, and local server."
 ---
 
 # aiplug
 
-`aiplug` is a lightweight TypeScript runtime that connects your application to over 490 cloud and local AI providers (OpenAI, Anthropic, Google Gemini, Groq, Ollama, Bedrock, DeepSeek, MiniMax, and more) through one consistent interface. It powers BYOK and local LLM execution inside `docmd-assistant`, and works cleanly as a standalone library or local OpenAI-compatible gateway.
+`aiplug` is a lightweight TypeScript runtime that connects your application to over 430 official cloud and local AI providers (OpenAI, Anthropic, Google Gemini, Groq, Ollama, Bedrock, DeepSeek, MiniMax, and more) through one consistent interface. It powers BYOK and local LLM execution inside `docmd-assistant`, and works cleanly as a standalone library or local OpenAI-compatible gateway.
 
 ## Installation
 
