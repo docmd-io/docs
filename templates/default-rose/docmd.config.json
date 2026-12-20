@@ -1,0 +1,67 @@
+{
+  "title": "Default: Rose",
+  "url": "https://docs.docmd.io/templates/default-rose",
+  "src": ".",
+  "template": "default",
+  "logo": {
+    "light": "assets/images/docmd-logo-dark.png",
+    "dark": "assets/images/docmd-logo-light.png",
+    "alt": "Default: Rose",
+    "href": "https://docs.docmd.io/templates/default"
+  },
+  "favicon": "assets/favicon.ico",
+  "copyCode": true,
+  "pageNavigation": true,
+  "theme": {
+    "appearance": "system",
+    "palette": "rose",
+    "codeHighlight": true
+  },
+  "layout": {
+    "titleSeparator": "-",
+    "spa": true,
+    "breadcrumbs": true,
+    "header": {
+      "enabled": true
+    },
+    "sidebar": {
+      "collapsible": true,
+      "defaultCollapsed": false
+    },
+    "optionsMenu": {
+      "position": "header",
+      "components": {
+        "search": true,
+        "themeSwitch": true
+      }
+    },
+    "banners": {
+      "top": {
+        "content": "Live preview of **Default: Rose**. [Back to Default Palettes](../default/palettes-and-fonts/)",
+        "type": "info",
+        "dismissible": false
+      }
+    },
+    "footer": {
+      "copyright": "© 2026 docmd.io"
+    }
+  },
+  "plugins": {
+    "search": {
+      "semantic": false
+    },
+    "ai": false
+  },
+  "navigation": [
+    {
+      "title": "Overview",
+      "path": "/",
+      "icon": "home"
+    },
+    {
+      "title": "Components",
+      "path": "/components",
+      "icon": "layout-grid"
+    }
+  ]
+}

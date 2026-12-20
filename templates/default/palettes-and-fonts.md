@@ -7,17 +7,17 @@ description: "Built-in color palettes, custom palette objects, and typography pr
 
 The Default template exposes its colors and heading typography through CSS custom properties. Selecting any non-default palette or font emits `data-palette` and `data-font` attributes on `<html>` and loads a single lightweight `docmd-palettes.css` stylesheet automatically.
 
-## Built-in Color Palettes
+## Built-in Colour Palettes
 
-| Palette | Light Accent | Dark Accent | Active Sidebar Tint | Best For |
+| Palette | Light Accent | Dark Accent | Active Sidebar Tint | Live Preview |
 | :--- | :--- | :--- | :--- | :--- |
-| `default` | `#0369a1` | `#38bdf8` | Soft cobalt | General engineering docs |
-| `indigo` | `#4f46e5` | `#818cf8` | Soft indigo | Developer platforms and APIs |
-| `emerald` | `#047857` | `#34d399` | Soft emerald | Open-source tools and infrastructure |
-| `amber` | `#b45309` | `#fbbf24` | Soft amber | Editorial guides and creative tools |
-| `rose` | `#be123c` | `#fb7185` | Soft rose | Consumer apps and design systems |
-| `violet` | `#7c3aed` | `#a78bfa` | Soft violet | AI products and SDKs |
-| `slate` | `#0f172a` | `#f1f5f9` | Neutral slate | Minimal monochrome documentation |
+| `default` | `#0369a1` | `#38bdf8` | Soft cobalt | *(Active)* |
+| `indigo` | `#4f46e5` | `#818cf8` | Soft indigo | [Preview →](../default-indigo/) |
+| `emerald` | `#047857` | `#34d399` | Soft emerald | [Preview →](../default-emerald/) |
+| `amber` | `#b45309` | `#fbbf24` | Soft amber | [Preview →](../default-amber/) |
+| `rose` | `#be123c` | `#fb7185` | Soft rose | [Preview →](../default-rose/) |
+| `violet` | `#7c3aed` | `#a78bfa` | Soft violet | [Preview →](../default-violet/) |
+| `slate` | `#0f172a` | `#f1f5f9` | Neutral slate | [Preview →](../default-slate/) |
 
 ```json "docmd.config.json"
 {

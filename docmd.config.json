@@ -24,9 +24,22 @@
         { "title": "Default", "prefix": "/templates/default", "src": "templates/default" },
         { "title": "Classic", "prefix": "/templates/classic", "src": "templates/classic" },
         { "title": "Summer", "prefix": "/templates/summer", "src": "templates/summer" },
+        { "title": "Default: Indigo", "prefix": "/templates/default-indigo", "src": "templates/default-indigo", "hidden": true },
+        { "title": "Default: Emerald", "prefix": "/templates/default-emerald", "src": "templates/default-emerald", "hidden": true },
+        { "title": "Default: Amber", "prefix": "/templates/default-amber", "src": "templates/default-amber", "hidden": true },
+        { "title": "Default: Rose", "prefix": "/templates/default-rose", "src": "templates/default-rose", "hidden": true },
+        { "title": "Default: Violet", "prefix": "/templates/default-violet", "src": "templates/default-violet", "hidden": true },
+        { "title": "Default: Slate", "prefix": "/templates/default-slate", "src": "templates/default-slate", "hidden": true },
         { "title": "Classic: Sky", "prefix": "/templates/classic-sky", "src": "templates/classic-sky", "hidden": true },
         { "title": "Classic: Ruby", "prefix": "/templates/classic-ruby", "src": "templates/classic-ruby", "hidden": true },
-        { "title": "Classic: Retro", "prefix": "/templates/classic-retro", "src": "templates/classic-retro", "hidden": true }
+        { "title": "Classic: Retro", "prefix": "/templates/classic-retro", "src": "templates/classic-retro", "hidden": true },
+        { "title": "Summer: Ocean", "prefix": "/templates/summer-ocean", "src": "templates/summer-ocean", "hidden": true },
+        { "title": "Summer: Emerald", "prefix": "/templates/summer-emerald", "src": "templates/summer-emerald", "hidden": true },
+        { "title": "Summer: Indigo", "prefix": "/templates/summer-indigo", "src": "templates/summer-indigo", "hidden": true },
+        { "title": "Summer: Rose", "prefix": "/templates/summer-rose", "src": "templates/summer-rose", "hidden": true },
+        { "title": "Summer: Violet", "prefix": "/templates/summer-violet", "src": "templates/summer-violet", "hidden": true },
+        { "title": "Summer: Amber", "prefix": "/templates/summer-amber", "src": "templates/summer-amber", "hidden": true },
+        { "title": "Summer: Slate", "prefix": "/templates/summer-slate", "src": "templates/summer-slate", "hidden": true }
       ]
     }
   },

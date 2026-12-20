@@ -9,16 +9,16 @@ description: "Built-in palettes, custom accent colors, and font presets declared
 
 ## Built-in Palettes
 
-| Palette | Light Accent | Dark Accent | Ring / Tint |
-| :--- | :--- | :--- | :--- |
-| `default` | `#fe551b` | `#ff7340` | Warm citrus halo |
-| `ocean` | `#0284c7` | `#38bdf8` | Sky blue halo |
-| `emerald` | `#059669` | `#34d399` | Crisp emerald halo |
-| `indigo` | `#4f46e5` | `#818cf8` | Deep indigo halo |
-| `rose` | `#e11d48` | `#fb7185` | Vivid rose halo |
-| `violet` | `#7c3aed` | `#a78bfa` | Soft violet halo |
-| `amber` | `#d97706` | `#fbbf24` | Golden amber halo |
-| `slate` | `#0f172a` | `#f1f5f9` | Monochrome neutral |
+| Palette | Light Accent | Dark Accent | Ring / Tint | Live Preview |
+| :--- | :--- | :--- | :--- | :--- |
+| `default` | `#fe551b` | `#ff7340` | Warm citrus halo | *(Active)* |
+| `ocean` | `#0284c7` | `#38bdf8` | Sky blue halo | [Preview →](../summer-ocean/) |
+| `emerald` | `#059669` | `#34d399` | Crisp emerald halo | [Preview →](../summer-emerald/) |
+| `indigo` | `#4f46e5` | `#818cf8` | Deep indigo halo | [Preview →](../summer-indigo/) |
+| `rose` | `#e11d48` | `#fb7185` | Vivid rose halo | [Preview →](../summer-rose/) |
+| `violet` | `#7c3aed` | `#a78bfa` | Soft violet halo | [Preview →](../summer-violet/) |
+| `amber` | `#d97706` | `#fbbf24` | Golden amber halo | [Preview →](../summer-amber/) |
+| `slate` | `#0f172a` | `#f1f5f9` | Monochrome neutral | [Preview →](../summer-slate/) |
 
 ```json "docmd.config.json"
 {
