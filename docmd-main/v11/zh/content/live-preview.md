@@ -5,7 +5,7 @@ description: "使用 Live 架构在浏览器中完全运行引擎，无需后端
 
 编译器将文件系统操作与核心逻辑分离。因此核心引擎可以完全在浏览器中运行，为实时编辑器与 CMS 预览提供支持，无需 Node.js 后端。
 
-<img width="720" class="with-border" src="/assets/previews/live-editor-preview.webp">
+<img width="720" src="/assets/previews/live-editor-preview.webp">
 
 ::: button "打开 Live 编辑器" external:https://live.docmd.io
 

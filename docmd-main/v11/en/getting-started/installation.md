@@ -54,7 +54,7 @@ docker run -v $(pwd)/docs:/docs -v $(pwd)/site:/site ghcr.io/docmd-io/docmd:late
 See the [Docker Deployment Guide](../deployment/docker.md) for Docker Compose and Kubernetes configurations.
 :::
 
-<img width="500" class="with-border" src="/assets/previews/terminal-npx-init.webp">
+<img width="500" src="/assets/previews/terminal-npx-init.webp">
 
 ::: callout tip "Shorthand Scripts" icon:sparkles
 Once installed locally, you can use `npx docmd dev` to start the live preview server, or add build scripts directly to your `package.json`.

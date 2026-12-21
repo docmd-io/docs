@@ -5,7 +5,7 @@ description: "Run the docmd engine entirely in the browser using the @docmd/live
 
 The `docmd` compiler architecture decouples filesystem I/O operations from core Markdown parsing logic. The core engine can run entirely within the browser, powering live editors, CMS preview panes, and dynamic web applications without requiring a server backend.
 
-<img width="720" class="with-border" src="/assets/previews/live-editor-preview.webp" alt="docmd Live Editor Interface">
+<img width="720" src="/assets/previews/live-editor-preview.webp" alt="docmd Live Editor Interface">
 
 ::: button "Open Live Editor" external:https://live.docmd.io
 

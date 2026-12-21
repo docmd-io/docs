@@ -9,7 +9,7 @@ description: "Estructure la navegación de la barra lateral, organice categoría
 
 El array `navigation` en `docmd.config.json` controla la barra lateral. Cada objeto representa un enlace directo a una página o un grupo de categorías anidado:
 
-<img width="260" class="with-border" src="/assets/previews/navigation-hierarchy.webp">
+<img width="260" src="/assets/previews/navigation-hierarchy.webp">
 
 ```json "docmd.config.json"
 {
@@ -72,7 +72,7 @@ Omita la propiedad `path`. El encabezado de la categoría actúa como un título
 
 El motor resuelve las migas de pan contextuales para cada página dinámicamente, renderizándolas sobre el encabezado principal de la página:
 
-<img width="500" class="with-border" src="/assets/previews/navigation-breadcrumb.webp">
+<img width="500" src="/assets/previews/navigation-breadcrumb.webp">
 
 - **Rastreo automático de rutas**: El motor rastrea la ruta activa a través del árbol de navegación para construir los segmentos de migas de pan.
 - **Indicador de página activa**: El documento actual se muestra como el elemento final no enlazado.

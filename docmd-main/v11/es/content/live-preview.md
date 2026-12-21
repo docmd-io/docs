@@ -5,7 +5,7 @@ description: "Ejecute el motor docmd completamente en el navegador utilizando la
 
 La arquitectura del compilador `docmd` desacopla las operaciones de E/S del sistema de archivos de la lógica de análisis sintáctico principal de Markdown. El motor principal puede ejecutarse completamente dentro del navegador, impulsando editores en vivo, paneles de vista previa de CMS y aplicaciones web dinámicas sin requerir un servidor en el backend.
 
-<img width="720" class="with-border" src="/assets/previews/live-editor-preview.webp" alt="Interfaz del Editor en Vivo de docmd">
+<img width="720" src="/assets/previews/live-editor-preview.webp" alt="Interfaz del Editor en Vivo de docmd">
 
 ::: button "Abrir editor en vivo" external:https://live.docmd.io
 

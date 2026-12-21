@@ -18,7 +18,7 @@ my-project/
 
 ## Configuration Schema
 
-<img width="500" class="with-border" src="/assets/previews/menu-versioning.webp">
+<img width="500" src="/assets/previews/menu-versioning.webp">
 
 Configure versions in the `versions` block of `docmd.config.json`:
 

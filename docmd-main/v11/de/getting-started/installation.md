@@ -54,7 +54,7 @@ docker run -v $(pwd)/docs:/docs -v $(pwd)/site:/site ghcr.io/docmd-io/docmd:late
 Siehe den [Docker-Deployment-Leitfaden](../deployment/docker.md) für Docker Compose- und Kubernetes-Konfigurationen.
 :::
 
-<img width="500" class="with-border" src="/assets/previews/terminal-npx-init.webp">
+<img width="500" src="/assets/previews/terminal-npx-init.webp">
 
 ::: callout tip "Kurzbefehl-Skripte" icon:sparkles
 Sobald lokal installiert, können Sie `npx docmd dev` verwenden, um den Live-Vorschau-Server zu starten, oder Build-Skripte direkt zu Ihrer `package.json` hinzufügen.

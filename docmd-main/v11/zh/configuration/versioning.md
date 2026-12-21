@@ -18,7 +18,7 @@ my-project/
 
 ## 配置
 
-<img width="500" class="with-border" src="/assets/previews/menu-versioning.webp">
+<img width="500" src="/assets/previews/menu-versioning.webp">
 
 在 `versions` 对象中定义您的版本：
 

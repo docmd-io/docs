@@ -54,7 +54,7 @@ docker run -v $(pwd)/docs:/docs -v $(pwd)/site:/site ghcr.io/docmd-io/docmd:late
 查阅 [Docker 部署指南](../deployment/docker.md) 获取 Docker Compose 与 Kubernetes 配置说明。
 :::
 
-<img width="500" class="with-border" src="/assets/previews/terminal-npx-init.webp">
+<img width="500" src="/assets/previews/terminal-npx-init.webp">
 
 ::: callout tip "快捷脚本" icon:sparkles
 本地安装完成后，你可以使用 `npx docmd dev` 启动实时预览服务器，或将构建脚本直接添加到 `package.json` 中。

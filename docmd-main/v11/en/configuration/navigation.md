@@ -9,7 +9,7 @@ description: "Structure sidebar navigation, organise categories, and configure i
 
 The `navigation` array in `docmd.config.json` controls the sidebar. Each object represents a direct page link or a nested category group:
 
-<img width="260" class="with-border" src="/assets/previews/navigation-hierarchy.webp">
+<img width="260" src="/assets/previews/navigation-hierarchy.webp">
 
 ```json "docmd.config.json"
 {
@@ -72,7 +72,7 @@ Omit the `path` property. The category header acts as a non-clickable title grou
 
 The engine resolves contextual breadcrumbs for every page dynamically, rendering them above the main page header:
 
-<img width="500" class="with-border" src="/assets/previews/navigation-breadcrumb.webp">
+<img width="500" src="/assets/previews/navigation-breadcrumb.webp">
 
 - **Automatic Path Tracing**: The engine traces the active route through the navigation tree to build breadcrumb segments.
 - **Active Page Indicator**: The current document is displayed as the unlinked final item.

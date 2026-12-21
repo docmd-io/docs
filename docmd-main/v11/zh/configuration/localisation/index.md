@@ -62,7 +62,7 @@ description: "以本地化优先的路由、翻译后的导航与自动回退，
 
 ## 定位语言切换器
 
-<img width="500" class="with-border" src="/assets/previews/menu-i18n.webp">
+<img width="500" src="/assets/previews/menu-i18n.webp">
 
 使用 `position` 选项控制语言切换器出现的位置：
 

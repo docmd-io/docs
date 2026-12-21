@@ -5,7 +5,7 @@ description: "Führen Sie die docmd-Engine vollständig im Browser aus unter Ver
 
 Die `docmd`-Compiler-Architektur entkoppelt Dateisystem-I/O-Operationen von der zentralen Markdown-Parsing-Logik. Die Core-Engine kann vollständig im Browser ausgeführt werden und treibt Live-Editoren, CMS-Vorschaufenster und dynamische Webanwendungen an, ohne ein Server-Backend zu erfordern.
 
-<img width="720" class="with-border" src="/assets/previews/live-editor-preview.webp" alt="docmd Live Editor Interface">
+<img width="720" src="/assets/previews/live-editor-preview.webp" alt="docmd Live Editor Interface">
 
 ::: button "Live-Editor öffnen" external:https://live.docmd.io
 

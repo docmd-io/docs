@@ -62,7 +62,7 @@ Dies verhindert 404-Fehler, wenn Sie geplante Sprachen auflisten, bevor deren In
 
 ## Sprachumschalter positionieren
 
-<img width="500" class="with-border" src="/assets/previews/menu-i18n.webp">
+<img width="500" src="/assets/previews/menu-i18n.webp">
 
 Steuern Sie mit der `position`-Option, wo der Sprachumschalter erscheint:
 

@@ -62,7 +62,7 @@ Esto evita errores 404 cuando enumera idiomas planificados antes de que su conte
 
 ## Posicionar el selector de idiomas
 
-<img width="500" class="with-border" src="/assets/previews/menu-i18n.webp">
+<img width="500" src="/assets/previews/menu-i18n.webp">
 
 Controle dónde aparece el selector de idiomas mediante la opción `position`:
 

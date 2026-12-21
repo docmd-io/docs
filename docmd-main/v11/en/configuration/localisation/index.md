@@ -62,7 +62,7 @@ This prevents 404 errors when you list planned languages before their content is
 
 ## Position the language switcher
 
-<img width="500" class="with-border" src="/assets/previews/menu-i18n.webp">
+<img width="500" src="/assets/previews/menu-i18n.webp">
 
 Control where the language switcher appears using the `position` option:
 

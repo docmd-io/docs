@@ -9,7 +9,7 @@ description: "Strukturieren Sie die Sidebar-Navigation, organisieren Sie Kategor
 
 Das `navigation`-Array in `docmd.config.json` steuert die Sidebar. Jedes Objekt stellt einen direkten Seiten-Link oder eine verschachtelte Kategoriegruppe dar:
 
-<img width="260" class="with-border" src="/assets/previews/navigation-hierarchy.webp">
+<img width="260" src="/assets/previews/navigation-hierarchy.webp">
 
 ```json "docmd.config.json"
 {
@@ -72,7 +72,7 @@ Lassen Sie die Eigenschaft `path` weg. Der Kategorie-Header fungiert als nicht k
 
 Die Engine löst dynamisch kontextuelle Brotkrumen für jede Seite auf und rendert sie über dem Hauptseiten-Header:
 
-<img width="500" class="with-border" src="/assets/previews/navigation-breadcrumb.webp">
+<img width="500" src="/assets/previews/navigation-breadcrumb.webp">
 
 - **Automatische Pfadverfolgung**: Die Engine verfolgt die aktive Route durch den Navigationsbaum, um Brotkrumensegmente aufzubauen.
 - **Aktiv-Seiten-Indikator**: Das aktuelle Dokument wird als unverlinktes altes Element angezeigt.

@@ -9,7 +9,7 @@ description: "构建侧边栏、为链接分类，并为读者与搜索引擎配
 
 `docmd.config.json` 中的一个链接对象数组控制着侧边栏。每个对象既可以是直接链接，也可以是嵌套的分组。
 
-<img width="260" class="with-border" src="/assets/previews/navigation-hierarchy.webp">
+<img width="260" src="/assets/previews/navigation-hierarchy.webp">
 
 ```json "docmd.config.json"
 {
@@ -70,7 +70,7 @@ description: "构建侧边栏、为链接分类，并为读者与搜索引擎配
 
 引擎会自动为每一页生成上下文面包屑。它们显示在主页面标题的正上方，便于快速定位。
 
-<img width="500" class="with-border" src="/assets/previews/navigation-breadcrumb.webp">
+<img width="500" src="/assets/previews/navigation-breadcrumb.webp">
 
 ### 关键行为
 *   **自动解析**：引擎会沿着您的导航树追踪当前路由，构建层级。
