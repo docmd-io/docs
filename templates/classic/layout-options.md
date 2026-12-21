@@ -20,3 +20,14 @@ description: "Configuration options supported by @docmd/template-classic."
 | `layout.footer.style` | `"minimal" \| "complete"` | `"minimal"` | Footer style |
 | `layout.spa` | `boolean` | `true` | Scoped SPA navigation within matching scope |
 
+## Options Menu & Switcher Placement
+
+| Component | Supported Positions | Config Path |
+| :--- | :--- | :--- |
+| Options menu (Search, Theme, Sponsor) | `"header"`, `"sidebar-top"`, `"sidebar-bottom"` | `layout.optionsMenu.position` |
+| Project switcher | `"sidebar-top"`, `"sidebar-bottom"`, `"options-menu"` | `workspace.switcher.position` |
+| Version dropdown | `"sidebar-top"`, `"sidebar-bottom"`, `"header"` | `versions.position` |
+| Language switcher | `"sidebar-top"`, `"sidebar-bottom"`, `"header"`, `"options-menu"` | `i18n.position` |
+| Announcement banners | `"top"`, `"sidebar-top"`, `"sidebar-bottom"`, `"toc-top"`, `"toc-bottom"` | `layout.banners.<slot>` |
+
+
