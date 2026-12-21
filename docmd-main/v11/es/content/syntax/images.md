@@ -9,7 +9,7 @@ description: "Incruste imágenes adaptables, aplique clases de atributos para ta
 ![Texto alternativo](/assets/images/architecture.png "Título de información emergente opcional")
 ```
 
-![Ejemplo de estilo avanzado](/assets/images/docmd-preview.png){.with-border .with-shadow .size-medium .align-centre}
+![Ejemplo de estilo avanzado](/assets/images/docmd-preview.png){.size-medium .align-center}
 
 ## Clases de tamaño de imagen
 

@@ -9,7 +9,7 @@ description: "Embed responsive images, apply attribute classes for sizing and al
 ![Alt text](/assets/images/architecture.png "Optional tooltip title")
 ```
 
-![Advanced Styling Example](/assets/images/docmd-preview.png){.with-border .with-shadow .size-medium .align-centre}
+![Advanced Styling Example](/assets/images/docmd-preview.png){.size-medium .align-center}
 
 ## Image Sizing Classes
 

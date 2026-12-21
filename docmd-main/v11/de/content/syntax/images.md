@@ -9,7 +9,7 @@ docmd verwendet Standard-Markdown-Syntax für Bilder. Zentralisieren Sie Ihre Me
 ![Alt text](/assets/images/architecture.png "Optional tooltip title")
 ```
 
-![Advanced Styling Example](/assets/images/docmd-preview.png){.with-border .with-shadow .size-medium .align-centre}
+![Advanced Styling Example](/assets/images/docmd-preview.png){.size-medium .align-center}
 
 ## Größenanpassung
 

@@ -9,7 +9,7 @@ docmd 使用标准的 Markdown 语法处理图片。请将媒体资源集中放�
 ![Alt text](/assets/images/architecture.png "Optional tooltip title")
 ```
 
-![Advanced Styling Example](/assets/images/docmd-preview.png){.with-border .with-shadow .size-medium .align-centre}
+![Advanced Styling Example](/assets/images/docmd-preview.png){.size-medium .align-center}
 
 ## 尺寸
 
