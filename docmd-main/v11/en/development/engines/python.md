@@ -53,10 +53,10 @@ To achieve maximum utility, you must understand its architectural trade-offs. Th
 
 | Capability / Task | Python Engine Performance Profile | Architectural Verdict |
 | :--- | :--- | :--- |
-| **Batch File Discovery & Reads** | Accelerated via parallel `ThreadPoolExecutor` workers. | ::: icon check color:success ::: Highly Effective for massive directories. |
-| **Git Commit Log Harvest** | Fast subprocess orchestration bypassing Node event loops. | ::: icon check color:success ::: Excellent for cold-start Git metadata extraction. |
-| **Semantic Vector Operations** | Native chunking, Float32 to Int8 quantisation, and cosine similarity. | ::: icon check color:success ::: Highly Effective for offline vector search. |
-| **Single Tiny File Reads** | **Slower than native in-process JavaScript V8 execution**. | ::: icon x color:danger ::: Inefficient due to inter-process communication overhead. |
+| **Batch File Discovery & Reads** | Accelerated via parallel `ThreadPoolExecutor` workers. | ::: icon check color:success /::: Highly Effective for massive directories. |
+| **Git Commit Log Harvest** | Fast subprocess orchestration bypassing Node event loops. | ::: icon check color:success /::: Excellent for cold-start Git metadata extraction. |
+| **Semantic Vector Operations** | Native chunking, Float32 to Int8 quantisation, and cosine similarity. | ::: icon check color:success /::: Highly Effective for offline vector search. |
+| **Single Tiny File Reads** | **Slower than native in-process JavaScript V8 execution**. | ::: icon x color:danger /::: Inefficient due to inter-process communication overhead. |
 
 ### The Double-Serialisation Tax Explained
 

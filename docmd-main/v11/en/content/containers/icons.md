@@ -8,10 +8,10 @@ The `icon` container renders crisp SVG icons directly inside sentences, headings
 ## Container Syntax
 
 ```markdown
-::: icon <name> [color:VALUE] [size:VALUE] [url:[external:]address] [title:"Label"] [stroke:NUMBER] :::
+::: icon <name> [color:VALUE] [size:VALUE] [url:[external:]address] [title:"Label"] [stroke:NUMBER] /:::
 ```
 
-When placed on its own line, the closing `:::` is optional. When placed inline inside a sentence or table cell, close with `:::` (or `/:::`).
+When placed on its own line, the closing `:::` is optional. When placed inline inside a sentence or table cell, close with `/:::` (or `::: /icon`).
 
 ## Features & Supported Attributes
 
@@ -31,10 +31,10 @@ When placed on its own line, the closing `:::` is optional. When placed inline i
 Icons sit naturally on the text baseline and match the surrounding font size:
 
 ```markdown
-Build status: ::: icon check-circle color:success ::: Passing, ::: icon alert-triangle color:warning ::: 2 warnings, ::: icon x-circle color:danger ::: 0 errors.
+Build status: ::: icon check-circle color:success /::: Passing, ::: icon alert-triangle color:warning /::: 2 warnings, ::: icon x-circle color:danger /::: 0 errors.
 ```
 
-Build status: ::: icon check-circle color:success ::: Passing, ::: icon alert-triangle color:warning ::: 2 warnings, ::: icon x-circle color:danger ::: 0 errors.
+Build status: ::: icon check-circle color:success /::: Passing, ::: icon alert-triangle color:warning /::: 2 warnings, ::: icon x-circle color:danger /::: 0 errors.
 
 ### Status Icons in Tables
 
@@ -43,44 +43,44 @@ Use inline icons in comparison and feature matrices instead of inconsistent plat
 ```markdown
 | Capability | Status |
 | :--- | :---: |
-| Static HTML output | ::: icon check color:success ::: Supported |
-| Partial migration | ::: icon alert-triangle color:warning ::: Manual |
-| Framework lock-in | ::: icon x color:danger ::: None |
+| Static HTML output | ::: icon check color:success /::: Supported |
+| Partial migration | ::: icon alert-triangle color:warning /::: Manual |
+| Framework lock-in | ::: icon x color:danger /::: None |
 ```
 
 | Capability | Status |
 | :--- | :---: |
-| Static HTML output | ::: icon check color:success ::: Supported |
-| Partial migration | ::: icon alert-triangle color:warning ::: Manual |
-| Framework lock-in | ::: icon x color:danger ::: None |
+| Static HTML output | ::: icon check color:success /::: Supported |
+| Partial migration | ::: icon alert-triangle color:warning /::: Manual |
+| Framework lock-in | ::: icon x color:danger /::: None |
 
 ### Custom Sizes & Colours
 
 ```markdown
-::: icon sparkles color:primary size:sm :::
-::: icon sparkles color:#8b5cf6 size:md :::
-::: icon sparkles color:#f59e0b size:lg :::
-::: icon sparkles color:#10b981 size:xl :::
+::: icon sparkles color:primary size:sm /:::
+::: icon sparkles color:#8b5cf6 size:md /:::
+::: icon sparkles color:#f59e0b size:lg /:::
+::: icon sparkles color:#10b981 size:xl /:::
 ```
 
-::: icon sparkles color:primary size:sm ::: ::: icon sparkles color:#8b5cf6 size:md ::: ::: icon sparkles color:#f59e0b size:lg ::: ::: icon sparkles color:#10b981 size:xl :::
+::: icon sparkles color:primary size:sm /::: ::: icon sparkles color:#8b5cf6 size:md /::: ::: icon sparkles color:#f59e0b size:lg /::: ::: icon sparkles color:#10b981 size:xl /:::
 
 ### Linked Icons
 
 Combine `url:` and `title:` to turn an icon into an accessible link:
 
 ```markdown
-Explore the repository ::: icon github url:external:https://github.com/docmd-io/docmd title:"docmd on GitHub" ::: or browse the docs ::: icon book-open url:/getting-started/installation title:"Installation" :::.
+Explore the repository ::: icon github url:external:https://github.com/docmd-io/docmd title:"docmd on GitHub" /::: or browse the docs ::: icon book-open url:/getting-started/installation title:"Installation" /:::.
 ```
 
-Explore the repository ::: icon github url:external:https://github.com/docmd-io/docmd title:"docmd on GitHub" ::: or browse the docs ::: icon book-open url:/getting-started/installation title:"Installation" :::.
+Explore the repository ::: icon github url:external:https://github.com/docmd-io/docmd title:"docmd on GitHub" /::: or browse the docs ::: icon book-open url:/getting-started/installation title:"Installation" /:::.
 
 ### Banners & Iconify Sets
 
-Inline `::: icon ... :::` also works inside `layout.banners` content strings, and supports any [Iconify](../../plugins/iconify.md) set when `@docmd/plugin-iconify` is enabled:
+Inline `::: icon ... /:::` also works inside `layout.banners` content strings, and supports any [Iconify](../../plugins/iconify.md) set when `@docmd/plugin-iconify` is enabled:
 
 ```markdown
-::: icon iconify:solar:bolt-bold-duotone color:warning size:lg :::
+::: icon iconify:solar:bolt-bold-duotone color:warning size:lg /:::
 ```
 
-::: icon iconify:solar:bolt-bold-duotone color:warning size:lg :::
+::: icon iconify:solar:bolt-bold-duotone color:warning size:lg /:::

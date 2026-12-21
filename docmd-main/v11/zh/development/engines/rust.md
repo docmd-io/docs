@@ -52,10 +52,10 @@ Rust 引擎针对特定的编译瓶颈而生。在以下场景中能带来显著
 
 | 能力 / 任务 | Rust 引擎性能特性 | 架构评判 |
 | :--- | :--- | :--- |
-| **批量文件发现与读取** | 由并行的 Tokio worker 加速 | ::: icon check color:success ::: 在巨型目录下极其有效 |
-| **Git commit 日志采集** | 高速的子进程编排，绕过 Node 事件循环 | ::: icon check color:success ::: 非常适合冷启动的 Git 元数据抽取 |
-| **持久化磁盘缓存** | 原生支持"锚定式"磁盘缓存，避免重复读取 | ::: icon check color:success ::: 热构建极其高效 |
-| **CPU 密集型搜索索引** | **比原生 JavaScript JIT 更慢** | ::: icon x color:danger ::: 双重序列化开销导致效率低下 |
+| **批量文件发现与读取** | 由并行的 Tokio worker 加速 | ::: icon check color:success /::: 在巨型目录下极其有效 |
+| **Git commit 日志采集** | 高速的子进程编排，绕过 Node 事件循环 | ::: icon check color:success /::: 非常适合冷启动的 Git 元数据抽取 |
+| **持久化磁盘缓存** | 原生支持"锚定式"磁盘缓存，避免重复读取 | ::: icon check color:success /::: 热构建极其高效 |
+| **CPU 密集型搜索索引** | **比原生 JavaScript JIT 更慢** | ::: icon x color:danger /::: 双重序列化开销导致效率低下 |
 
 ### 双重序列化代价详解
 

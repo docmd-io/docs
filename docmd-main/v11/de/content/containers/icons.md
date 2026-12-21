@@ -8,10 +8,10 @@ Der `icon`-Container rendert scharfe SVG-Icons direkt in Fließtext, Überschrif
 ## Container-Syntax
 
 ```markdown
-::: icon <name> [color:WERT] [size:WERT] [url:[external:]adresse] [title:"Label"] [stroke:ZAHL] :::
+::: icon <name> [color:WERT] [size:WERT] [url:[external:]adresse] [title:"Label"] [stroke:ZAHL] /:::
 ```
 
-Steht der Container in einer eigenen Zeile, ist das schließende `:::` optional. Inline innerhalb eines Satzes oder einer Tabellenzelle wird er mit `:::` (oder `/:::`) geschlossen.
+Steht der Container in einer eigenen Zeile, ist das schließende `:::` optional. Inline innerhalb eines Satzes oder einer Tabellenzelle wird er mit `/:::` (oder `::: /icon`) geschlossen.
 
 ## Funktionen & Unterstützte Attribute
 
@@ -29,39 +29,39 @@ Steht der Container in einer eigenen Zeile, ist das schließende `:::` optional.
 ### Inline-Icons im Fließtext
 
 ```markdown
-Build-Status: ::: icon check-circle color:success ::: Erfolgreich, ::: icon alert-triangle color:warning ::: 2 Warnungen, ::: icon x-circle color:danger ::: 0 Fehler.
+Build-Status: ::: icon check-circle color:success /::: Erfolgreich, ::: icon alert-triangle color:warning /::: 2 Warnungen, ::: icon x-circle color:danger /::: 0 Fehler.
 ```
 
-Build-Status: ::: icon check-circle color:success ::: Erfolgreich, ::: icon alert-triangle color:warning ::: 2 Warnungen, ::: icon x-circle color:danger ::: 0 Fehler.
+Build-Status: ::: icon check-circle color:success /::: Erfolgreich, ::: icon alert-triangle color:warning /::: 2 Warnungen, ::: icon x-circle color:danger /::: 0 Fehler.
 
 ### Status-Icons in Tabellen
 
 ```markdown
 | Funktion | Status |
 | :--- | :---: |
-| Statische HTML-Ausgabe | ::: icon check color:success ::: Unterstützt |
-| Teilweise Migration | ::: icon alert-triangle color:warning ::: Manuell |
-| Framework-Bindung | ::: icon x color:danger ::: Keine |
+| Statische HTML-Ausgabe | ::: icon check color:success /::: Unterstützt |
+| Teilweise Migration | ::: icon alert-triangle color:warning /::: Manuell |
+| Framework-Bindung | ::: icon x color:danger /::: Keine |
 ```
 
 | Funktion | Status |
 | :--- | :---: |
-| Statische HTML-Ausgabe | ::: icon check color:success ::: Unterstützt |
-| Teilweise Migration | ::: icon alert-triangle color:warning ::: Manuell |
-| Framework-Bindung | ::: icon x color:danger ::: Keine |
+| Statische HTML-Ausgabe | ::: icon check color:success /::: Unterstützt |
+| Teilweise Migration | ::: icon alert-triangle color:warning /::: Manuell |
+| Framework-Bindung | ::: icon x color:danger /::: Keine |
 
 ### Größen & Farben
 
 ```markdown
-::: icon sparkles color:primary size:sm ::: ::: icon sparkles color:#8b5cf6 size:md ::: ::: icon sparkles color:#f59e0b size:lg ::: ::: icon sparkles color:#10b981 size:xl :::
+::: icon sparkles color:primary size:sm /::: ::: icon sparkles color:#8b5cf6 size:md /::: ::: icon sparkles color:#f59e0b size:lg /::: ::: icon sparkles color:#10b981 size:xl /:::
 ```
 
-::: icon sparkles color:primary size:sm ::: ::: icon sparkles color:#8b5cf6 size:md ::: ::: icon sparkles color:#f59e0b size:lg ::: ::: icon sparkles color:#10b981 size:xl :::
+::: icon sparkles color:primary size:sm /::: ::: icon sparkles color:#8b5cf6 size:md /::: ::: icon sparkles color:#f59e0b size:lg /::: ::: icon sparkles color:#10b981 size:xl /:::
 
 ### Verlinkte Icons
 
 ```markdown
-Repository ansehen ::: icon github url:external:https://github.com/docmd-io/docmd title:"docmd auf GitHub" ::: oder Installation lesen ::: icon book-open url:/getting-started/installation title:"Installation" :::.
+Repository ansehen ::: icon github url:external:https://github.com/docmd-io/docmd title:"docmd auf GitHub" /::: oder Installation lesen ::: icon book-open url:/getting-started/installation title:"Installation" /:::.
 ```
 
-Repository ansehen ::: icon github url:external:https://github.com/docmd-io/docmd title:"docmd auf GitHub" ::: oder Installation lesen ::: icon book-open url:/getting-started/installation title:"Installation" :::.
+Repository ansehen ::: icon github url:external:https://github.com/docmd-io/docmd title:"docmd auf GitHub" /::: oder Installation lesen ::: icon book-open url:/getting-started/installation title:"Installation" /:::.

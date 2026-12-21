@@ -11,9 +11,9 @@ Elija entre el **Motor JavaScript** (con cero configuración), el **Motor Rust**
 
 | Motor | Identificador | Por defecto | Caso de uso recomendado | Fortaleza principal |
 | :--- | :--- | :---: | :--- | :--- |
-| **Motor JavaScript** | `"js"` | ::: icon check color:success ::: Sí | Sitios estándar, desarrollo local ágil, máxima portabilidad. | Ejecución universal en cualquier entorno compatible con Node.js. |
-| **Motor Rust (Vista previa)** | `"rust"` | ::: icon x color:danger ::: No | Repositorios masivos (más de 1.000 archivos), compilaciones de CI/CD empresariales. | Maximiza la E/S de archivos en paralelo mediante Tokio. |
-| **Motor Python** | `"python"` | ::: icon x color:danger ::: No | Repositorios grandes, procesamiento vectorial de IA/semántica, flujos multiplataforma. | E/S multi-hilo, cuantificación vectorial y tareas de coseno sin binarios nativos. |
+| **Motor JavaScript** | `"js"` | ::: icon check color:success /::: Sí | Sitios estándar, desarrollo local ágil, máxima portabilidad. | Ejecución universal en cualquier entorno compatible con Node.js. |
+| **Motor Rust (Vista previa)** | `"rust"` | ::: icon x color:danger /::: No | Repositorios masivos (más de 1.000 archivos), compilaciones de CI/CD empresariales. | Maximiza la E/S de archivos en paralelo mediante Tokio. |
+| **Motor Python** | `"python"` | ::: icon x color:danger /::: No | Repositorios grandes, procesamiento vectorial de IA/semántica, flujos multiplataforma. | E/S multi-hilo, cuantificación vectorial y tareas de coseno sin binarios nativos. |
 
 ## Opciones de configuración
 

@@ -30,14 +30,14 @@ Puedes ejecutar `npx @docmd/core dev` inmediatamente después de la migración p
 
 | Característica | Soporte automatizado | Detalles |
 | :--- | :---: | :--- |
-| **Archivos Markdown** | ::: icon check color:success ::: Sí | Mueve todo el contenido `.md` y `.mdx` a `docs/` |
-| **Estructura de directorios** | ::: icon check color:success ::: Sí | Preserva la jerarquía de carpetas existente |
-| **Metadatos del sitio** | ::: icon check color:success ::: Sí | Extrae el `title` del sitio y directorios de salida |
-| **Sintaxis de contenedores** | ::: icon check color:success ::: Sí | Compatibilidad nativa con contenedores de avisos de VitePress y Docusaurus |
-| **Navegación / Barra lateral** | ::: icon alert-triangle color:warning ::: Parcial | Traduce automáticamente bloques `nav:` de MkDocs; otros frameworks requieren `navigation.json` |
-| **Localización (i18n)** | ::: icon alert-triangle color:warning ::: Manual | Requiere mapear los códigos de idioma de directorios en `docmd.config.json` |
-| **Control de versiones** | ::: icon alert-triangle color:warning ::: Manual | Requiere ubicar el contenido versionado en subdirectorios `vXX/` |
-| **Componentes de React / Vue** | ::: icon x color:danger ::: Manual | Los componentes de framework deben reemplazarse con contenedores nativos de `docmd` |
+| **Archivos Markdown** | ::: icon check color:success /::: Sí | Mueve todo el contenido `.md` y `.mdx` a `docs/` |
+| **Estructura de directorios** | ::: icon check color:success /::: Sí | Preserva la jerarquía de carpetas existente |
+| **Metadatos del sitio** | ::: icon check color:success /::: Sí | Extrae el `title` del sitio y directorios de salida |
+| **Sintaxis de contenedores** | ::: icon check color:success /::: Sí | Compatibilidad nativa con contenedores de avisos de VitePress y Docusaurus |
+| **Navegación / Barra lateral** | ::: icon alert-triangle color:warning /::: Parcial | Traduce automáticamente bloques `nav:` de MkDocs; otros frameworks requieren `navigation.json` |
+| **Localización (i18n)** | ::: icon alert-triangle color:warning /::: Manual | Requiere mapear los códigos de idioma de directorios en `docmd.config.json` |
+| **Control de versiones** | ::: icon alert-triangle color:warning /::: Manual | Requiere ubicar el contenido versionado en subdirectorios `vXX/` |
+| **Componentes de React / Vue** | ::: icon x color:danger /::: Manual | Los componentes de framework deben reemplazarse con contenedores nativos de `docmd` |
 
 ::: callout success "Compatibilidad con la sintaxis de contenedores" icon:check-circle
 La sintaxis de contenedores de **VitePress** (`:::tip`, `:::warning`, `:::danger`, `:::info`, `:::details`) y de **Docusaurus** (`:::note`, `:::caution`) funciona de inmediato sin modificaciones. Las llamadas de atención existentes se renderizan sin edición manual.

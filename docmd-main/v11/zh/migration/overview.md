@@ -30,14 +30,14 @@ npx @docmd/core migrate --docusaurus --dry-run
 
 | 功能 | 自动化支持 | 细节 |
 | :--- | :---: | :--- |
-| **Markdown 文件** | ::: icon check color:success ::: 是 | 将所有 `.md` 与 `.mdx` 内容移动至 `docs/` |
-| **目录结构** | ::: icon check color:success ::: 是 | 保留现有的文件夹嵌套层级 |
-| **站点元数据** | ::: icon check color:success ::: 是 | 提取站点 `title` 及输出目录设置 |
-| **容器语法** | ::: icon check color:success ::: 是 | 原生支持 VitePress 与 Docusaurus 的提示框 (admonition) 容器 |
-| **导航 / 侧边栏** | ::: icon alert-triangle color:warning ::: 部分 | 自动转换 MkDocs 的 `nav:` 块；其他框架需要配置 `navigation.json` |
-| **本地化 (i18n)** | ::: icon alert-triangle color:warning ::: 手动 | 需要在 `docmd.config.json` 中配置目录多语言映射 |
-| **版本管理** | ::: icon alert-triangle color:warning ::: 手动 | 需要将多版本内容放置在 `vXX/` 子目录中 |
-| **React / Vue 组件** | ::: icon x color:danger ::: 手动 | 框架特定的组件必须替换为 `docmd` 原生容器 |
+| **Markdown 文件** | ::: icon check color:success /::: 是 | 将所有 `.md` 与 `.mdx` 内容移动至 `docs/` |
+| **目录结构** | ::: icon check color:success /::: 是 | 保留现有的文件夹嵌套层级 |
+| **站点元数据** | ::: icon check color:success /::: 是 | 提取站点 `title` 及输出目录设置 |
+| **容器语法** | ::: icon check color:success /::: 是 | 原生支持 VitePress 与 Docusaurus 的提示框 (admonition) 容器 |
+| **导航 / 侧边栏** | ::: icon alert-triangle color:warning /::: 部分 | 自动转换 MkDocs 的 `nav:` 块；其他框架需要配置 `navigation.json` |
+| **本地化 (i18n)** | ::: icon alert-triangle color:warning /::: 手动 | 需要在 `docmd.config.json` 中配置目录多语言映射 |
+| **版本管理** | ::: icon alert-triangle color:warning /::: 手动 | 需要将多版本内容放置在 `vXX/` 子目录中 |
+| **React / Vue 组件** | ::: icon x color:danger /::: 手动 | 框架特定的组件必须替换为 `docmd` 原生容器 |
 
 ::: callout success "容器语法兼容性" icon:check-circle
 来自 **VitePress**（`:::tip`、`:::warning`、`:::danger`、`:::info`、`:::details`）和 **Docusaurus**（`:::note`、`:::caution`）的容器语法开箱即用。已有提示框在无需手动编辑的情况下即可直接渲染。

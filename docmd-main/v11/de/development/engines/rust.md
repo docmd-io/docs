@@ -52,10 +52,10 @@ Um maximalen Nutzen zu erzielen, müssen Sie die architektonischen Trade-offs ve
 
 | Fähigkeit / Task | Rust-Engine-Performance-Profil | Architektonisches Urteil |
 | :--- | :--- | :--- |
-| **Batch-File-Discovery & Reads** | Beschleunigt über parallele Tokio-Worker. | ::: icon check color:success ::: Hocheffektiv für massive Verzeichnisse. |
-| **Git-Commit-Log-Erntung** | Schnelle Subprozess-Orchestrierung, die Node-Event-Loops umgeht. | ::: icon check color:success ::: Exzellent für Cold-Start-Git-Metadaten-Extraktion. |
-| **Persistentes Disk-Caching** | Native Unterstützung für verankerte Disk-Caches zur Eliminierung redundanter Reads. | ::: icon check color:success ::: Hocheffektiv für Warm Builds. |
-| **CPU-gebundene Such-Indexierung** | **Langsamer als natives JavaScript-JIT**. | ::: icon x color:danger ::: Ineffizient durch doppelten Serialisierungs-Overhead. |
+| **Batch-File-Discovery & Reads** | Beschleunigt über parallele Tokio-Worker. | ::: icon check color:success /::: Hocheffektiv für massive Verzeichnisse. |
+| **Git-Commit-Log-Erntung** | Schnelle Subprozess-Orchestrierung, die Node-Event-Loops umgeht. | ::: icon check color:success /::: Exzellent für Cold-Start-Git-Metadaten-Extraktion. |
+| **Persistentes Disk-Caching** | Native Unterstützung für verankerte Disk-Caches zur Eliminierung redundanter Reads. | ::: icon check color:success /::: Hocheffektiv für Warm Builds. |
+| **CPU-gebundene Such-Indexierung** | **Langsamer als natives JavaScript-JIT**. | ::: icon x color:danger /::: Ineffizient durch doppelten Serialisierungs-Overhead. |
 
 ### Die Doppel-Serialisierungs-Steuer erklärt
 

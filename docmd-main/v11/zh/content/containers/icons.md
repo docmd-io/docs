@@ -8,10 +8,10 @@ description: "在正文或独立行中嵌入 Lucide 与 Iconify SVG 图标，自
 ## 容器语法
 
 ```markdown
-::: icon <名称> [color:值] [size:值] [url:[external:]地址] [title:"说明"] [stroke:数值] :::
+::: icon <名称> [color:值] [size:值] [url:[external:]地址] [title:"说明"] [stroke:数值] /:::
 ```
 
-独占一行时闭合 `:::` 可省略；嵌入句子或表格单元格中时，使用 `:::`（或 `/:::`）闭合。
+独占一行时闭合 `:::` 可省略；嵌入句子或表格单元格中时，使用 `/:::`（或 `::: /icon`）闭合。
 
 ## 功能与支持属性
 
@@ -29,39 +29,39 @@ description: "在正文或独立行中嵌入 Lucide 与 Iconify SVG 图标，自
 ### 正文行内图标
 
 ```markdown
-构建状态：::: icon check-circle color:success ::: 通过，::: icon alert-triangle color:warning ::: 2 条警告，::: icon x-circle color:danger ::: 0 个错误。
+构建状态：::: icon check-circle color:success /::: 通过，::: icon alert-triangle color:warning /::: 2 条警告，::: icon x-circle color:danger /::: 0 个错误。
 ```
 
-构建状态：::: icon check-circle color:success ::: 通过，::: icon alert-triangle color:warning ::: 2 条警告，::: icon x-circle color:danger ::: 0 个错误。
+构建状态：::: icon check-circle color:success /::: 通过，::: icon alert-triangle color:warning /::: 2 条警告，::: icon x-circle color:danger /::: 0 个错误。
 
 ### 表格状态图标
 
 ```markdown
 | 能力 | 状态 |
 | :--- | :---: |
-| 静态 HTML 输出 | ::: icon check color:success ::: 支持 |
-| 部分迁移 | ::: icon alert-triangle color:warning ::: 手动 |
-| 框架锁定 | ::: icon x color:danger ::: 无 |
+| 静态 HTML 输出 | ::: icon check color:success /::: 支持 |
+| 部分迁移 | ::: icon alert-triangle color:warning /::: 手动 |
+| 框架锁定 | ::: icon x color:danger /::: 无 |
 ```
 
 | 能力 | 状态 |
 | :--- | :---: |
-| 静态 HTML 输出 | ::: icon check color:success ::: 支持 |
-| 部分迁移 | ::: icon alert-triangle color:warning ::: 手动 |
-| 框架锁定 | ::: icon x color:danger ::: 无 |
+| 静态 HTML 输出 | ::: icon check color:success /::: 支持 |
+| 部分迁移 | ::: icon alert-triangle color:warning /::: 手动 |
+| 框架锁定 | ::: icon x color:danger /::: 无 |
 
 ### 自定义尺寸与颜色
 
 ```markdown
-::: icon sparkles color:primary size:sm ::: ::: icon sparkles color:#8b5cf6 size:md ::: ::: icon sparkles color:#f59e0b size:lg ::: ::: icon sparkles color:#10b981 size:xl :::
+::: icon sparkles color:primary size:sm /::: ::: icon sparkles color:#8b5cf6 size:md /::: ::: icon sparkles color:#f59e0b size:lg /::: ::: icon sparkles color:#10b981 size:xl /:::
 ```
 
-::: icon sparkles color:primary size:sm ::: ::: icon sparkles color:#8b5cf6 size:md ::: ::: icon sparkles color:#f59e0b size:lg ::: ::: icon sparkles color:#10b981 size:xl :::
+::: icon sparkles color:primary size:sm /::: ::: icon sparkles color:#8b5cf6 size:md /::: ::: icon sparkles color:#f59e0b size:lg /::: ::: icon sparkles color:#10b981 size:xl /:::
 
 ### 带链接的图标
 
 ```markdown
-访问仓库 ::: icon github url:external:https://github.com/docmd-io/docmd title:"GitHub 上的 docmd" ::: 或查看安装指南 ::: icon book-open url:/getting-started/installation title:"安装" :::。
+访问仓库 ::: icon github url:external:https://github.com/docmd-io/docmd title:"GitHub 上的 docmd" /::: 或查看安装指南 ::: icon book-open url:/getting-started/installation title:"安装" /:::。
 ```
 
-访问仓库 ::: icon github url:external:https://github.com/docmd-io/docmd title:"GitHub 上的 docmd" ::: 或查看安装指南 ::: icon book-open url:/getting-started/installation title:"安装" :::。
+访问仓库 ::: icon github url:external:https://github.com/docmd-io/docmd title:"GitHub 上的 docmd" /::: 或查看安装指南 ::: icon book-open url:/getting-started/installation title:"安装" /:::。

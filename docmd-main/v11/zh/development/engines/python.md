@@ -53,10 +53,10 @@ Python 引擎针对特定的编译瓶颈而生。在以下场景中能带来显�
 
 | 能力 / 任务 | Python 引擎性能特性 | 架构评判 |
 | :--- | :--- | :--- |
-| **批量文件发现与读取** | 由并行的 `ThreadPoolExecutor` worker 加速 | ::: icon check color:success ::: 在巨型目录下极其有效 |
-| **Git commit 日志采集** | 快速的多线程子进程编排，绕过 Node 事件循环 | ::: icon check color:success ::: 非常适合冷启动 Git 元数据抽取 |
-| **语义向量运算** | 原生分块、Float32 至 Int8 量化与余弦相似度计算 | ::: icon check color:success ::: 离线向量搜索极其高效 |
-| **单个极小文件读取** | **比原生进程内 JavaScript V8 执行更慢** | ::: icon x color:danger ::: 进程间通信开销导致微型任务效率较低 |
+| **批量文件发现与读取** | 由并行的 `ThreadPoolExecutor` worker 加速 | ::: icon check color:success /::: 在巨型目录下极其有效 |
+| **Git commit 日志采集** | 快速的多线程子进程编排，绕过 Node 事件循环 | ::: icon check color:success /::: 非常适合冷启动 Git 元数据抽取 |
+| **语义向量运算** | 原生分块、Float32 至 Int8 量化与余弦相似度计算 | ::: icon check color:success /::: 离线向量搜索极其高效 |
+| **单个极小文件读取** | **比原生进程内 JavaScript V8 执行更慢** | ::: icon x color:danger /::: 进程间通信开销导致微型任务效率较低 |
 
 ### 双重序列化代价详解
 

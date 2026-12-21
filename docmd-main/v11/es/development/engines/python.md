@@ -53,10 +53,10 @@ Para obtener el máximo provecho, es fundamental comprender sus características
 
 | Capacidad / Tarea | Perfil de rendimiento en Python | Veredicto arquitectónico |
 | :--- | :--- | :--- |
-| **Descubrimiento y lectura por lotes** | Acelerado mediante workers paralelos `ThreadPoolExecutor`. | ::: icon check color:success ::: Muy eficaz en directorios extensos. |
-| **Extracción de commits de Git** | Orquestación rápida multihilo eludiendo el bucle de eventos de Node. | ::: icon check color:success ::: Excelente para metadatos de Git en frío. |
-| **Operaciones vectoriales semánticas** | División nativa, cuantización Float32 a Int8 y similitud de coseno. | ::: icon check color:success ::: Muy eficaz para búsqueda vectorial offline. |
-| **Lectura de archivos diminutos aislados** | **Más lento que la ejecución nativa en proceso de JavaScript V8**. | ::: icon x color:danger ::: Ineficiente por la sobrecarga de comunicación interproceso. |
+| **Descubrimiento y lectura por lotes** | Acelerado mediante workers paralelos `ThreadPoolExecutor`. | ::: icon check color:success /::: Muy eficaz en directorios extensos. |
+| **Extracción de commits de Git** | Orquestación rápida multihilo eludiendo el bucle de eventos de Node. | ::: icon check color:success /::: Excelente para metadatos de Git en frío. |
+| **Operaciones vectoriales semánticas** | División nativa, cuantización Float32 a Int8 y similitud de coseno. | ::: icon check color:success /::: Muy eficaz para búsqueda vectorial offline. |
+| **Lectura de archivos diminutos aislados** | **Más lento que la ejecución nativa en proceso de JavaScript V8**. | ::: icon x color:danger /::: Ineficiente por la sobrecarga de comunicación interproceso. |
 
 ### La tasa de doble serialización
 
