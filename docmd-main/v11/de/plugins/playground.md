@@ -114,7 +114,7 @@ flowchart TD
 ::: playground src="./snippets/demo.js" title="Eingebundenes Skript" icon:cpu live /:::
 ```
 
-::: playground src="./snippets/demo.js" title="Eingebundenes Skript" icon:cpu live /:::
+::: playground src="./snippets/demo.js" title="Eingebundenes Skript" icon:cpu /:::
 
 ### Skript-Beispiel 2: Interaktive HTML- & CSS-Komponentenvorschau
 
@@ -162,7 +162,7 @@ Live gerenderte Komponente:
 
 Führen Sie JavaScript-Skripte in einer geschützten Sandbox aus mit vollständiger Erfassung von `console.log`, `info` und Rückgabewerten:
 
-::: playground title="Client-Metriken-Aggregator" icon:cpu live
+::: playground title="Client-Metriken-Aggregator" icon:cpu
 ```js
 const buildYear = window.docmd?.var?.get("docmd.buildYear");
 const version = window.docmd?.var?.get("docmd.version");

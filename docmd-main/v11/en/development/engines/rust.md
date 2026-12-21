@@ -52,10 +52,10 @@ To achieve maximum utility, you must understand its architectural trade-offs. Th
 
 | Capability / Task | Rust Engine Performance Profile | Architectural Verdict |
 | :--- | :--- | :--- |
-| **Batch File Discovery & Reads** | Accelerated via parallel Tokio workers. | ✅ Highly Effective for massive directories. |
-| **Git Commit Log Harvest** | Fast subprocess orchestration bypassing Node event loops. | ✅ Excellent for cold-start Git metadata extraction. |
-| **Persistent Disk Caching** | Native support for anchored disk caches to eliminate redundant reads. | ✅ Highly Effective for warm builds. |
-| **CPU-Bound Search Indexing** | **Slower than native JavaScript JIT**. | ❌ Inefficient due to double serialisation overhead. |
+| **Batch File Discovery & Reads** | Accelerated via parallel Tokio workers. | ::: icon check color:success ::: Highly Effective for massive directories. |
+| **Git Commit Log Harvest** | Fast subprocess orchestration bypassing Node event loops. | ::: icon check color:success ::: Excellent for cold-start Git metadata extraction. |
+| **Persistent Disk Caching** | Native support for anchored disk caches to eliminate redundant reads. | ::: icon check color:success ::: Highly Effective for warm builds. |
+| **CPU-Bound Search Indexing** | **Slower than native JavaScript JIT**. | ::: icon x color:danger ::: Inefficient due to double serialisation overhead. |
 
 ### The Double-Serialisation Tax Explained
 

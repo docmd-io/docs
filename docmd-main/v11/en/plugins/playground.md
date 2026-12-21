@@ -128,7 +128,7 @@ Link directly to real scripts in your repository to eliminate out-of-sync copy-p
 
 When built, `docmd` automatically reads `snippets/demo.js` and embeds it directly into the sandbox:
 
-::: playground src="./snippets/demo.js" title="Active Sourced Script" icon:cpu live /:::
+::: playground src="./snippets/demo.js" title="Active Sourced Script" icon:cpu /:::
 
 ### Script Example 2: Interactive HTML & CSS Component Preview
 
@@ -176,7 +176,7 @@ Live rendered component:
 
 Execute JavaScript scripts in a client sandbox with full interception of `console.log`, `console.info`, and return values:
 
-::: playground title="Client Metrics Aggregator" icon:cpu live
+::: playground title="Client Metrics Aggregator" icon:cpu
 ```js
 const buildYear = window.docmd?.var?.get("docmd.buildYear");
 const version = window.docmd?.var?.get("docmd.version");

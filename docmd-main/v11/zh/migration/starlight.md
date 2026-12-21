@@ -5,8 +5,6 @@ description: "一份完整的指南，帮您把 Astro Starlight 项目迁移到 
 
 Starlight 是一款构建在 Astro 之上的文档主题。`docmd` 提供类似的“默认零 JavaScript”体验，无需配置完整的 Web 框架或复杂的 Astro 集成。
 
-::: steps
-
 ### 1. 运行迁移引擎
 
 在您现有 Starlight 项目的根目录下运行以下命令：
@@ -140,8 +138,6 @@ Io, Europa, Ganymede
 #### Frontmatter 映射
 
 Starlight 通过 Astro 内容集合强制进行严格的 Frontmatter 类型化。如果您为落地页使用了 `hero` 或 `banner` frontmatter 属性，请将其替换为直接写在 Markdown 正文中的 `docmd` 原生 [Hero 区域](../content/containers/hero.md)。
-
-:::
 
 ## 下一步
 

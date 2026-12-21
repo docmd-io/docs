@@ -5,8 +5,6 @@ description: "Una guía completa sobre cómo trasladar tu proyecto de VitePress 
 
 VitePress es un generador de sitios estáticos impulsado por Vue. `docmd` ofrece una velocidad en tiempo de ejecución equivalente mientras elimina completamente la sobrecarga del framework JavaScript en el cliente, suprimiendo retrasos de hidratación de Vue.
 
-::: steps
-
 ### 1. Ejecutar el motor de migración
 
 Ejecuta el siguiente comando en la raíz de tu proyecto existente de VitePress:
@@ -113,8 +111,6 @@ Los contenedores de avisos de VitePress funcionan **de forma predeterminada** si
 
 ::: callout success "Cero cambios requeridos" icon:check-circle
 La sintaxis de contenedores de VitePress es compatible de forma nativa. Los bloques de advertencia existentes y las secciones de detalles desplegables se renderizan correctamente sin editar tus archivos Markdown.
-:::
-
 :::
 
 ## Siguientes pasos

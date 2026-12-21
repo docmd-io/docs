@@ -5,8 +5,6 @@ description: "一份完整的指南，帮您把 MkDocs（或 Material for MkDocs
 
 MkDocs 是一款基于 Python 的静态站点生成器。`docmd` 同样提供 Markdown 优先的体验，并且基于 Node.js/Bun 构建，可实现极速编译且无需复杂的 Python 虚拟环境或额外的 pip 依赖。
 
-::: steps
-
 ### 1. 运行迁移引擎
 
 在您现有 MkDocs 项目的根目录下运行以下命令：
@@ -139,8 +137,6 @@ Tab 1 的内容。
 Tab 2 的内容。
 :::
 ```
-
-:::
 
 ## 下一步
 

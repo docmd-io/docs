@@ -5,8 +5,6 @@ description: "Ein umfassender Leitfaden zur Überführung Ihres Astro-Starlight-
 
 Starlight ist ein auf Astro basierendes Dokumentations-Theme. `docmd` bietet eine ähnliche Standard-Zero-JavaScript-Erfahrung, ohne vollständige Web-Framework-Konfigurationen oder komplexe Astro-Integrationen zu erfordern.
 
-::: steps
-
 ### 1. Ausführen der Migrations-Engine
 
 Führen Sie den folgenden Befehl im Stammverzeichnis Ihres bestehenden Starlight-Projekts aus:
@@ -140,8 +138,6 @@ Some note content.
 #### Frontmatter-Zuordnung
 
 Starlight erzwingt eine strikte Frontmatter-Typisierung über Astro-Content-Collections. Wenn Sie `hero`- oder `banner`-Frontmatter-Eigenschaften für Landingpages verwendet haben, ersetzen Sie diese durch native [Hero-Bereiche](../content/containers/hero.md) von `docmd`, die direkt im Markdown-Fließtext geschrieben werden.
-
-:::
 
 ## Nächste Schritte
 

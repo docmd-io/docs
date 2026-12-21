@@ -73,12 +73,12 @@ Python 生态依赖。在渲染第一页前需要 `pip`、虚拟环境和 `mkdoc
 
 | 功能 | docmd | VitePress | Docusaurus | Starlight |
 | :--- | :---: | :---: | :---: | :---: |
-| 单页回退至默认语言 | ✅ | ❌ (404) | ❌ (404) | ✅ |
-| 本地化“未翻译”提示 | ✅ | ❌ | ❌ | ✅ |
-| 切换器中自动隐藏缺失语言 | ✅ | ❌ | ❌ | ❌ |
-| 即时页面存在性检查（无网络） | ✅ | ❌ | ❌ | ❌ |
-| 版本控制 + i18n 组合 | ✅ | ❌ | ❌ | ❌ |
-| 零配置（无需自定义 React/Vue） | ✅ | 部分 | ❌ | ✅ |
+| 单页回退至默认语言 | ::: icon check color:success ::: | ::: icon x color:danger ::: (404) | ::: icon x color:danger ::: (404) | ::: icon check color:success ::: |
+| 本地化“未翻译”提示 | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon check color:success ::: |
+| 切换器中自动隐藏缺失语言 | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| 即时页面存在性检查（无网络） | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| 版本控制 + i18n 组合 | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| 零配置（无需自定义 React/Vue） | ::: icon check color:success ::: | 部分 | ::: icon x color:danger ::: | ::: icon check color:success ::: |
 
 ::: callout warning "VitePress 和 Docusaurus 中的 404 错误" icon:info
 如果读者切换到特定页面尚未翻译的语言，VitePress 和 Docusaurus 会触发 **404 错误**。防止这种情况需要自定义服务器重定向或自定义框架组件。`docmd` 在构建时处理缺失的翻译：未翻译的页面会平滑回退并带有本地化通知提示框。
@@ -90,13 +90,13 @@ Python 生态依赖。在渲染第一页前需要 `pip`、虚拟环境和 `mkdoc
 
 | 功能 | docmd | Docusaurus | VitePress | MkDocs | Starlight |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| 原生工作区支持 | ✅ | 插件 | ❌ | 插件 | ❌ |
-| 每个项目单行配置 | ✅ | ❌ | ❌ | ❌ | ❌ |
-| 每个项目独立版本控制 | ✅ | ✅ | ❌ | ❌ | ❌ |
-| 每个项目独立 i18n | ✅ | ❌ | ❌ | ❌ | ❌ |
-| 跨项目共享资源 | ✅ | ❌ | ❌ | ❌ | ❌ |
-| 单个 `site/` 输出（无需代理） | ✅ | ❌ | ❌ | ❌ | ❌ |
-| 零配置检测 | ✅ | ❌ | ❌ | ❌ | ❌ |
+| 原生工作区支持 | ::: icon check color:success ::: | 插件 | ::: icon x color:danger ::: | 插件 | ::: icon x color:danger ::: |
+| 每个项目单行配置 | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| 每个项目独立版本控制 | ::: icon check color:success ::: | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| 每个项目独立 i18n | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| 跨项目共享资源 | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| 单个 `site/` 输出（无需代理） | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| 零配置检测 | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
 
 ::: callout info "原生工作区配置" icon:info
 ```json "docmd.config.json"
@@ -120,14 +120,14 @@ Docusaurus 需要具有重复配置文件的高复杂度多实例插件设置。
 
 | AI 与知识库能力 | docmd | Docusaurus | VitePress | MkDocs Material | Mintlify |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **交互式 AI 小部件** | ✅ (内置) | ❌ (第三方) | ❌ (第三方) | ❌ | ✅ (云端) |
-| **BYOK (自带 API 密钥)** | ✅ | ❌ | ❌ | ❌ | ❌ |
-| **本地模型支持 (Ollama / LocalAI)** | ✅ | ❌ | ❌ | ❌ | ❌ |
-| **零配置云中继** | ✅ | ❌ | ❌ | ❌ | ✅ (仅限 SaaS) |
-| **域名来源安全防护** | ✅ | ❌ | ❌ | ❌ | ❌ |
-| **Open Knowledge Format (OKF)** | ✅ | ❌ | ❌ | ❌ | ❌ |
-| **原生 MCP 服务 (`docmd mcp`)** | ✅ | ❌ | ❌ | ❌ | ✅ |
-| **上下文文件 (`llms.txt`)** | ✅ | ❌ | ❌ | ❌ | ✅ |
+| **交互式 AI 小部件** | ::: icon check color:success ::: (内置) | ::: icon x color:danger ::: (第三方) | ::: icon x color:danger ::: (第三方) | ::: icon x color:danger ::: | ::: icon check color:success ::: (云端) |
+| **BYOK (自带 API 密钥)** | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| **本地模型支持 (Ollama / LocalAI)** | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| **零配置云中继** | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon check color:success ::: (仅限 SaaS) |
+| **域名来源安全防护** | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| **Open Knowledge Format (OKF)** | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| **原生 MCP 服务 (`docmd mcp`)** | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon check color:success ::: |
+| **上下文文件 (`llms.txt`)** | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon check color:success ::: |
 
 ::: callout tip title:"为什么 BYOK 对文档团队至关重要" icon:shield
 云端文档 SaaS 供应商会将团队绑定在按查询付费的订阅模式和专有 AI 模型上。`docmd` 通过 **BYOK (自带 API 密钥)** 赋予团队完全的自由度：可连接 OpenAI、Anthropic、Gemini、DeepSeek、Groq 或本地私有化部署的 Ollama 模型，同时保持对 API 预算与数据隐私的绝对掌控。
@@ -137,24 +137,24 @@ Docusaurus 需要具有重复配置文件的高复杂度多实例插件设置。
 
 | 功能 | docmd | Docusaurus | VitePress | MkDocs Material | Starlight | Mintlify |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **零配置启动** | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| **零配置启动** | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
 | **需要配置文件** | 无 | `docusaurus.config.js` | `config.mts` | `mkdocs.yml` | `astro.config.mjs` | `mint.json` |
-| **工作区 Monorepo** | ✅ | 插件 | ❌ | 插件 | ❌ | ❌ |
-| **SPA 导航** | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ |
-| **原生版本控制** | ✅ | ✅ | ❌ | 插件 | ❌ | ✅ |
-| **原生 i18n** | ✅ | ✅ | 手动 | 插件 | ✅ | ✅ |
-| **内置搜索** | ✅ | ❌ (Algolia) | ✅ | ✅ | ✅ | 云端 |
-| **交互式 AI 助手** | ✅ (BYOK) | ❌ | ❌ | ❌ | ❌ | ✅ (云端) |
-| **BYOK (自带 API 密钥)** | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| **llms.txt 支持** | ✅ | ❌ | ❌ | ❌ | ❌ | ✅ |
-| **OKF 包 (知识库)** | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| **原生 MCP 服务** | ✅ | ❌ | ❌ | ❌ | ❌ | ✅ |
-| **Agent Skills** | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| **Docker 镜像** | ✅ | ❌ | ✅ | ❌ | ❌ | N/A |
-| **行内讨论** | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| **PWA 支持** | ✅ | 社区 | ❌ | ❌ | ❌ | ❌ |
-| **自托管** | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
-| **部署配置生成器** | ✅ | ❌ | ❌ | ❌ | ❌ | N/A |
+| **工作区 Monorepo** | ::: icon check color:success ::: | 插件 | ::: icon x color:danger ::: | 插件 | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| **SPA 导航** | ::: icon check color:success ::: | ::: icon check color:success ::: | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon check color:success ::: | ::: icon check color:success ::: |
+| **原生版本控制** | ::: icon check color:success ::: | ::: icon check color:success ::: | ::: icon x color:danger ::: | 插件 | ::: icon x color:danger ::: | ::: icon check color:success ::: |
+| **原生 i18n** | ::: icon check color:success ::: | ::: icon check color:success ::: | 手动 | 插件 | ::: icon check color:success ::: | ::: icon check color:success ::: |
+| **内置搜索** | ::: icon check color:success ::: | ::: icon x color:danger ::: (Algolia) | ::: icon check color:success ::: | ::: icon check color:success ::: | ::: icon check color:success ::: | 云端 |
+| **交互式 AI 助手** | ::: icon check color:success ::: (BYOK) | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon check color:success ::: (云端) |
+| **BYOK (自带 API 密钥)** | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| **llms.txt 支持** | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon check color:success ::: |
+| **OKF 包 (知识库)** | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| **原生 MCP 服务** | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon check color:success ::: |
+| **Agent Skills** | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| **Docker 镜像** | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | N/A |
+| **行内讨论** | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| **PWA 支持** | ::: icon check color:success ::: | 社区 | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| **自托管** | ::: icon check color:success ::: | ::: icon check color:success ::: | ::: icon check color:success ::: | ::: icon check color:success ::: | ::: icon check color:success ::: | ::: icon x color:danger ::: |
+| **部署配置生成器** | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | N/A |
 
 ## 配置开销
 

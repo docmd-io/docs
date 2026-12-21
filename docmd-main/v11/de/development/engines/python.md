@@ -53,10 +53,10 @@ Um maximalen Nutzen zu erzielen, müssen Sie die architektonischen Trade-offs ve
 
 | Fähigkeit / Task | Python-Engine-Performance-Profil | Architektonisches Urteil |
 | :--- | :--- | :--- |
-| **Batch-File-Discovery & Reads** | Beschleunigt über parallele `ThreadPoolExecutor`-Worker. | ✅ Hocheffektiv für massive Verzeichnisse. |
-| **Git-Commit-Log-Erntung** | Schnelle Subprozess-Orchestrierung, die Node-Event-Loops umgeht. | ✅ Exzellent für Cold-Start-Git-Metadaten-Extraktion. |
-| **Semantische Vektoroperationen** | Natives Chunking, Float32-zu-Int8-Quantisierung und Kosinus-Ähnlichkeit. | ✅ Hocheffektiv für Offline-Vektorsuche. |
-| **Einzelne winzige Datei-Reads** | **Langsamer als native In-Process-JavaScript-V8-Ausführung**. | ❌ Ineffizient durch prozessübergreifenden Kommunikations-Overhead. |
+| **Batch-File-Discovery & Reads** | Beschleunigt über parallele `ThreadPoolExecutor`-Worker. | ::: icon check color:success ::: Hocheffektiv für massive Verzeichnisse. |
+| **Git-Commit-Log-Erntung** | Schnelle Subprozess-Orchestrierung, die Node-Event-Loops umgeht. | ::: icon check color:success ::: Exzellent für Cold-Start-Git-Metadaten-Extraktion. |
+| **Semantische Vektoroperationen** | Natives Chunking, Float32-zu-Int8-Quantisierung und Kosinus-Ähnlichkeit. | ::: icon check color:success ::: Hocheffektiv für Offline-Vektorsuche. |
+| **Einzelne winzige Datei-Reads** | **Langsamer als native In-Process-JavaScript-V8-Ausführung**. | ::: icon x color:danger ::: Ineffizient durch prozessübergreifenden Kommunikations-Overhead. |
 
 ### Die Doppel-Serialisierungs-Steuer erklärt
 

@@ -11,9 +11,9 @@ Wählen Sie zwischen der Zero-Config-**JavaScript-Engine**, der beschleunigten *
 
 | Engine | Identifier | Standard | Ziel-Anwendungsfall | Kernstärke |
 | :--- | :--- | :---: | :--- | :--- |
-| **JavaScript-Engine** | `"js"` | ✅ Ja | Standard-Websites, schnelles lokales Prototyping, Portabilität. | Läuft universell auf jedem Gerät mit Node.js-Unterstützung. |
-| **Rust-Engine (Preview)** | `"rust"` | ❌ Nein | Massive Repositories (1.000+ Dateien), Enterprise-CI/CD-Builds. | Maximiert parallelen File-I/O über Tokio. |
-| **Python-Engine** | `"python"` | ❌ Nein | Große Repositories, KI/semantische Vektorberechnung, plattformübergreifende Workflows. | Multithreaded File-I/O, Vektor-Quantisierung und Kosinus-Tasks ohne native Binärdateien. |
+| **JavaScript-Engine** | `"js"` | ::: icon check color:success ::: Ja | Standard-Websites, schnelles lokales Prototyping, Portabilität. | Läuft universell auf jedem Gerät mit Node.js-Unterstützung. |
+| **Rust-Engine (Preview)** | `"rust"` | ::: icon x color:danger ::: Nein | Massive Repositories (1.000+ Dateien), Enterprise-CI/CD-Builds. | Maximiert parallelen File-I/O über Tokio. |
+| **Python-Engine** | `"python"` | ::: icon x color:danger ::: Nein | Große Repositories, KI/semantische Vektorberechnung, plattformübergreifende Workflows. | Multithreaded File-I/O, Vektor-Quantisierung und Kosinus-Tasks ohne native Binärdateien. |
 
 ## Konfigurations-Optionen
 

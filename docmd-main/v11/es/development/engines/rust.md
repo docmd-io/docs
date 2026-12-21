@@ -52,10 +52,10 @@ Para obtener el máximo provecho, es fundamental comprender sus características
 
 | Capacidad / Tarea | Perfil de rendimiento en Rust | Veredicto arquitectónico |
 | :--- | :--- | :--- |
-| **Descubrimiento y lectura por lotes** | Acelerado mediante Tokio en paralelo. | ✅ Muy eficaz en directorios extensos. |
-| **Extracción de commits de Git** | Orquestación rápida sin saturar el bucle de eventos. | ✅ Excelente para metadatos de Git en frío. |
-| **Caché en disco persistente** | Soporte nativo para eliminar lecturas redundantes. | ✅ Muy eficaz en compilaciones repetidas. |
-| **Indexación de búsqueda en CPU** | **Más lento que el compilador JIT de JavaScript**. | ❌ Ineficiente por la doble serialización. |
+| **Descubrimiento y lectura por lotes** | Acelerado mediante Tokio en paralelo. | ::: icon check color:success ::: Muy eficaz en directorios extensos. |
+| **Extracción de commits de Git** | Orquestación rápida sin saturar el bucle de eventos. | ::: icon check color:success ::: Excelente para metadatos de Git en frío. |
+| **Caché en disco persistente** | Soporte nativo para eliminar lecturas redundantes. | ::: icon check color:success ::: Muy eficaz en compilaciones repetidas. |
+| **Indexación de búsqueda en CPU** | **Más lento que el compilador JIT de JavaScript**. | ::: icon x color:danger ::: Ineficiente por la doble serialización. |
 
 ### La tasa de doble serialización
 

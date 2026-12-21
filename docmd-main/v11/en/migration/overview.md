@@ -30,14 +30,14 @@ You can run `npx @docmd/core dev` immediately after migration to view your site.
 
 | Feature | Automated Support | Details |
 | :--- | :---: | :--- |
-| **Markdown Files** | ✅ Yes | Moves all `.md` and `.mdx` content to `docs/` |
-| **Directory Structure** | ✅ Yes | Preserves existing folder hierarchy |
-| **Site Metadata** | ✅ Yes | Extracts site `title` and output directories |
-| **Container Syntax** | ✅ Yes | Native support for VitePress and Docusaurus admonition containers |
-| **Navigation / Sidebar** | ⚠️ Partial | Auto-translates MkDocs `nav:` blocks; other frameworks require `navigation.json` |
-| **Localisation (i18n)** | ⚠️ Manual | Requires mapping directory locales in `docmd.config.json` |
-| **Versioning** | ⚠️ Manual | Requires placing versioned content in `vXX/` subdirectories |
-| **React / Vue Components** | ❌ Manual | Framework components must be replaced with native `docmd` containers |
+| **Markdown Files** | ::: icon check color:success ::: Yes | Moves all `.md` and `.mdx` content to `docs/` |
+| **Directory Structure** | ::: icon check color:success ::: Yes | Preserves existing folder hierarchy |
+| **Site Metadata** | ::: icon check color:success ::: Yes | Extracts site `title` and output directories |
+| **Container Syntax** | ::: icon check color:success ::: Yes | Native support for VitePress and Docusaurus admonition containers |
+| **Navigation / Sidebar** | ::: icon alert-triangle color:warning ::: Partial | Auto-translates MkDocs `nav:` blocks; other frameworks require `navigation.json` |
+| **Localisation (i18n)** | ::: icon alert-triangle color:warning ::: Manual | Requires mapping directory locales in `docmd.config.json` |
+| **Versioning** | ::: icon alert-triangle color:warning ::: Manual | Requires placing versioned content in `vXX/` subdirectories |
+| **React / Vue Components** | ::: icon x color:danger ::: Manual | Framework components must be replaced with native `docmd` containers |
 
 ::: callout success "Container Syntax Compatibility" icon:check-circle
 Container syntax from **VitePress** (`:::tip`, `:::warning`, `:::danger`, `:::info`, `:::details`) and **Docusaurus** (`:::note`, `:::caution`) works out of the box. Existing admonitions render without manual editing.

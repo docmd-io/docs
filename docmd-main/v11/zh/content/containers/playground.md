@@ -63,7 +63,7 @@ return "执行圆满完成";
 ::: /playground
 ````
 
-::: playground title="JavaScript 控制台与返回值演示" icon:code live
+::: playground title="JavaScript 控制台与返回值演示" icon:code
 ```js
 console.log("来自 docmd 的问候！");
 console.info("状态数据:", { status: "active", version: "0.9.9" });
@@ -133,7 +133,7 @@ return `当前年份: ${buildYear}`;
 ::: /playground
 ````
 
-::: playground title="响应式变量探索器" icon:sparkles live
+::: playground title="响应式变量探索器" icon:sparkles
 ```js
 const buildYear = docmd.var.get("docmd.buildYear");
 const siteTitle = docmd.var.get("site.title");
@@ -169,7 +169,7 @@ return result;
 ::: /playground
 ````
 
-::: playground view:"code" title="阶乘算法（优先源码）" icon:code live
+::: playground view:"code" title="阶乘算法（优先源码）" icon:code
 ```js
 // 递归计算阶乘
 function factorial(n) {
@@ -192,7 +192,7 @@ return result;
 ::: playground src="./snippets/counter.js" title="动态引用代码库脚本" icon:cpu live /:::
 ````
 
-::: playground src="./snippets/counter.js" title="动态引用代码库脚本" icon:cpu live /:::
+::: playground src="./snippets/counter.js" title="动态引用代码库脚本" icon:cpu /:::
 
 ::: callout tip "代码持续同步" icon:refresh-cw
 使用 `src="./path/to/file"` 时，`docmd` 会在构建时自动解析该文件。当代码库更新时，文档示例将在下次构建时自动同步。若源文件丢失或路径变更，`docmd` 会显示友好的警告横幅而不会中断构建流程。

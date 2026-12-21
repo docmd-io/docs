@@ -1,12 +1,12 @@
 {
-  "title": "Summer: Rose",
-  "url": "https://docs.docmd.io/templates/summer-rose",
+  "title": "Summer: Lagoon",
+  "url": "https://docs.docmd.io/templates/summer-lagoon",
   "src": ".",
   "template": "summer",
   "logo": {
     "light": "assets/images/docmd-logo-dark.png",
     "dark": "assets/images/docmd-logo-light.png",
-    "alt": "Summer: Rose",
+    "alt": "Summer: Lagoon",
     "href": "https://docs.docmd.io/templates/summer"
   },
   "favicon": "assets/favicon.ico",
@@ -14,7 +14,7 @@
   "pageNavigation": true,
   "theme": {
     "appearance": "light",
-    "palette": "rose",
+    "palette": "lagoon",
     "codeHighlight": true
   },
   "layout": {
@@ -37,7 +37,7 @@
     },
     "banners": {
       "top": {
-        "content": "Live preview of **Summer: Rose**. [Back to Summer Palettes](../summer/palettes-and-fonts/)",
+        "content": "Live preview of **Summer: Lagoon**. [Back to Summer Palettes](../summer/palettes-and-fonts/)",
         "type": "info",
         "dismissible": false
       }

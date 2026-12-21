@@ -114,7 +114,7 @@ flowchart TD
 ::: playground src="./snippets/demo.js" title="Script Vinculado" icon:cpu live /:::
 ```
 
-::: playground src="./snippets/demo.js" title="Script Vinculado" icon:cpu live /:::
+::: playground src="./snippets/demo.js" title="Script Vinculado" icon:cpu /:::
 
 ### Ejemplo de Script 2: Vista Previa de Componentes HTML y CSS
 
@@ -162,7 +162,7 @@ Componente renderizado en vivo:
 
 Ejecute scripts de JavaScript en un sandbox del cliente con captura de `console.log`, `info` y valores devueltos:
 
-::: playground title="Agregador de Métricas del Cliente" icon:cpu live
+::: playground title="Agregador de Métricas del Cliente" icon:cpu
 ```js
 const buildYear = window.docmd?.var?.get("docmd.buildYear");
 const version = window.docmd?.var?.get("docmd.version");

@@ -73,12 +73,12 @@ La mayoría de los generadores de documentación fallan cuando un usuario cambia
 
 | Capacidad | docmd | VitePress | Docusaurus | Starlight |
 | :--- | :---: | :---: | :---: | :---: |
-| Alternativa por página al idioma por defecto | ✅ | ❌ (404) | ❌ (404) | ✅ |
-| Advertencia localizada de "no traducido" | ✅ | ❌ | ❌ | ✅ |
-| Desactivar automáticamente idiomas faltantes en selector | ✅ | ❌ | ❌ | ❌ |
-| Comprobación instantánea de existencia de página (sin red) | ✅ | ❌ | ❌ | ❌ |
-| Control de versiones + i18n combinado | ✅ | ❌ | ❌ | ❌ |
-| Cero configuración (sin React/Vue personalizado) | ✅ | Parcial | ❌ | ✅ |
+| Alternativa por página al idioma por defecto | ::: icon check color:success ::: | ::: icon x color:danger ::: (404) | ::: icon x color:danger ::: (404) | ::: icon check color:success ::: |
+| Advertencia localizada de "no traducido" | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon check color:success ::: |
+| Desactivar automáticamente idiomas faltantes en selector | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| Comprobación instantánea de existencia de página (sin red) | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| Control de versiones + i18n combinado | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| Cero configuración (sin React/Vue personalizado) | ::: icon check color:success ::: | Parcial | ::: icon x color:danger ::: | ::: icon check color:success ::: |
 
 ::: callout warning "Errores 404 en VitePress y Docusaurus" icon:info
 Si un lector cambia a un idioma donde una página específica no ha sido traducida, VitePress y Docusaurus generan un **error 404**. Evitar esto requiere redirecciones de servidor personalizadas o componentes de framework personalizados. `docmd` gestiona las traducciones faltantes en el momento de la compilación: las páginas no traducidas recurren al idioma por defecto sin problemas con un aviso de notificación localizado.
@@ -90,13 +90,13 @@ Los equipos que mantienen múltiples productos bajo un solo dominio (como el nú
 
 | Capacidad | docmd | Docusaurus | VitePress | MkDocs | Starlight |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| Soporte nativo para espacios de trabajo | ✅ | Plugin | ❌ | Plugin | ❌ |
-| Una sola línea de configuración por proyecto | ✅ | ❌ | ❌ | ❌ | ❌ |
-| Control de versiones independiente por proyecto | ✅ | ✅ | ❌ | ❌ | ❌ |
-| i18n independiente por proyecto | ✅ | ❌ | ❌ | ❌ | ❌ |
-| Recursos compartidos entre proyectos | ✅ | ❌ | ❌ | ❌ | ❌ |
-| Salida única `site/` (sin necesidad de proxy) | ✅ | ❌ | ❌ | ❌ | ❌ |
-| Detección sin configuración | ✅ | ❌ | ❌ | ❌ | ❌ |
+| Soporte nativo para espacios de trabajo | ::: icon check color:success ::: | Plugin | ::: icon x color:danger ::: | Plugin | ::: icon x color:danger ::: |
+| Una sola línea de configuración por proyecto | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| Control de versiones independiente por proyecto | ::: icon check color:success ::: | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| i18n independiente por proyecto | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| Recursos compartidos entre proyectos | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| Salida única `site/` (sin necesidad de proxy) | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| Detección sin configuración | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
 
 ::: callout info "Configuración nativa del espacio de trabajo" icon:info
 ```json "docmd.config.json"
@@ -120,14 +120,14 @@ A diferencia de las herramientas de documentación heredadas que dependen de cos
 
 | Capacidad de IA y conocimiento | docmd | Docusaurus | VitePress | MkDocs Material | Mintlify |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Widget de IA interactivo** | ✅ (Integrado) | ❌ (Terceros) | ❌ (Terceros) | ❌ | ✅ (Nube) |
-| **BYOK (Trae tu propia clave)** | ✅ | ❌ | ❌ | ❌ | ❌ |
-| **Soporte de modelo local (Ollama)** | ✅ | ❌ | ❌ | ❌ | ❌ |
-| **Relé en la nube sin configuración** | ✅ | ❌ | ❌ | ❌ | ✅ (Solo SaaS) |
-| **Protección de origen de dominio** | ✅ | ❌ | ❌ | ❌ | ❌ |
-| **Open Knowledge Format (OKF)** | ✅ | ❌ | ❌ | ❌ | ❌ |
-| **Servidor MCP nativo (`docmd mcp`)** | ✅ | ❌ | ❌ | ❌ | ✅ |
-| **Archivos de contexto (`llms.txt`)** | ✅ | ❌ | ❌ | ❌ | ✅ |
+| **Widget de IA interactivo** | ::: icon check color:success ::: (Integrado) | ::: icon x color:danger ::: (Terceros) | ::: icon x color:danger ::: (Terceros) | ::: icon x color:danger ::: | ::: icon check color:success ::: (Nube) |
+| **BYOK (Trae tu propia clave)** | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| **Soporte de modelo local (Ollama)** | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| **Relé en la nube sin configuración** | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon check color:success ::: (Solo SaaS) |
+| **Protección de origen de dominio** | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| **Open Knowledge Format (OKF)** | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| **Servidor MCP nativo (`docmd mcp`)** | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon check color:success ::: |
+| **Archivos de contexto (`llms.txt`)** | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon check color:success ::: |
 
 ::: callout tip title:"Por qué BYOK es importante para los equipos de documentación" icon:shield
 Los proveedores de SaaS de documentación en la nube bloquean a los equipos con tarifas de suscripción por consulta y modelos de IA propietarios. `docmd` otorga a los equipos libertad completa con **BYOK (Trae tu propia clave)**: conecta modelos OpenAI, Anthropic, Gemini, DeepSeek, Groq u Ollama autohospedados manteniendo un control total sobre los presupuestos de API y la privacidad de los datos.
@@ -137,24 +137,24 @@ Los proveedores de SaaS de documentación en la nube bloquean a los equipos con 
 
 | Característica | docmd | Docusaurus | VitePress | MkDocs Material | Starlight | Mintlify |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Inicio sin configuración** | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| **Inicio sin configuración** | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
 | **Configuración requerida** | Ninguna | `docusaurus.config.js` | `config.mts` | `mkdocs.yml` | `astro.config.mjs` | `mint.json` |
-| **Monorrepos de espacio de trabajo** | ✅ | Plugin | ❌ | Plugin | ❌ | ❌ |
-| **Navegación SPA** | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ |
-| **Control de versiones nativo** | ✅ | ✅ | ❌ | Plugin | ❌ | ✅ |
-| **i18n nativo** | ✅ | ✅ | Manual | Plugin | ✅ | ✅ |
-| **Búsqueda integrada** | ✅ | ❌ (Algolia) | ✅ | ✅ | ✅ | Nube |
-| **Asistente de IA interactivo** | ✅ (BYOK) | ❌ | ❌ | ❌ | ❌ | ✅ (Nube) |
-| **BYOK (Trae tu propia clave)** | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| **Soporte llms.txt** | ✅ | ❌ | ❌ | ❌ | ❌ | ✅ |
-| **Paquetes OKF (Conocimiento)** | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| **Servidor MCP nativo** | ✅ | ❌ | ❌ | ❌ | ❌ | ✅ |
-| **Agent Skills** | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| **Imagen Docker** | ✅ | ❌ | ✅ | ❌ | ❌ | N/A |
-| **Discusiones integradas** | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| **Soporte PWA** | ✅ | Comunidad | ❌ | ❌ | ❌ | ❌ |
-| **Autohospedado** | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
-| **Generador de conf. de despliegue** | ✅ | ❌ | ❌ | ❌ | ❌ | N/A |
+| **Monorrepos de espacio de trabajo** | ::: icon check color:success ::: | Plugin | ::: icon x color:danger ::: | Plugin | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| **Navegación SPA** | ::: icon check color:success ::: | ::: icon check color:success ::: | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon check color:success ::: | ::: icon check color:success ::: |
+| **Control de versiones nativo** | ::: icon check color:success ::: | ::: icon check color:success ::: | ::: icon x color:danger ::: | Plugin | ::: icon x color:danger ::: | ::: icon check color:success ::: |
+| **i18n nativo** | ::: icon check color:success ::: | ::: icon check color:success ::: | Manual | Plugin | ::: icon check color:success ::: | ::: icon check color:success ::: |
+| **Búsqueda integrada** | ::: icon check color:success ::: | ::: icon x color:danger ::: (Algolia) | ::: icon check color:success ::: | ::: icon check color:success ::: | ::: icon check color:success ::: | Nube |
+| **Asistente de IA interactivo** | ::: icon check color:success ::: (BYOK) | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon check color:success ::: (Nube) |
+| **BYOK (Trae tu propia clave)** | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| **Soporte llms.txt** | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon check color:success ::: |
+| **Paquetes OKF (Conocimiento)** | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| **Servidor MCP nativo** | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon check color:success ::: |
+| **Agent Skills** | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| **Imagen Docker** | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | N/A |
+| **Discusiones integradas** | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| **Soporte PWA** | ::: icon check color:success ::: | Comunidad | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| **Autohospedado** | ::: icon check color:success ::: | ::: icon check color:success ::: | ::: icon check color:success ::: | ::: icon check color:success ::: | ::: icon check color:success ::: | ::: icon x color:danger ::: |
+| **Generador de conf. de despliegue** | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | N/A |
 
 ## Sobrecarga de configuración
 

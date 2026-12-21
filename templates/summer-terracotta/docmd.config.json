@@ -1,12 +1,12 @@
 {
-  "title": "Summer: Slate",
-  "url": "https://docs.docmd.io/templates/summer-slate",
+  "title": "Summer: Terracotta",
+  "url": "https://docs.docmd.io/templates/summer-terracotta",
   "src": ".",
   "template": "summer",
   "logo": {
     "light": "assets/images/docmd-logo-dark.png",
     "dark": "assets/images/docmd-logo-light.png",
-    "alt": "Summer: Slate",
+    "alt": "Summer: Terracotta",
     "href": "https://docs.docmd.io/templates/summer"
   },
   "favicon": "assets/favicon.ico",
@@ -14,7 +14,7 @@
   "pageNavigation": true,
   "theme": {
     "appearance": "light",
-    "palette": "slate",
+    "palette": "terracotta",
     "codeHighlight": true
   },
   "layout": {
@@ -37,7 +37,7 @@
     },
     "banners": {
       "top": {
-        "content": "Live preview of **Summer: Slate**. [Back to Summer Palettes](../summer/palettes-and-fonts/)",
+        "content": "Live preview of **Summer: Terracotta**. [Back to Summer Palettes](../summer/palettes-and-fonts/)",
         "type": "info",
         "dismissible": false
       }

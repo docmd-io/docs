@@ -5,8 +5,6 @@ description: "Ein umfassender Leitfaden zur Überführung Ihres MkDocs- (oder Ma
 
 MkDocs ist ein Python-basierter statischer Website-Generator. `docmd` bietet ein schnelles, Markdown-fokussiertes Erlebnis auf Basis von Node.js/Bun ohne komplexe virtuelle Python-Umgebungen oder zusätzliche Pip-Abhängigkeiten.
 
-::: steps
-
 ### 1. Ausführen der Migrations-Engine
 
 Führen Sie den folgenden Befehl im Stammverzeichnis Ihres bestehenden MkDocs-Projekts aus:
@@ -139,8 +137,6 @@ Inhalt für Tab 1.
 Inhalt für Tab 2.
 :::
 ```
-
-:::
 
 ## Nächste Schritte
 

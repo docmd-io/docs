@@ -5,8 +5,6 @@ description: "A comprehensive guide on moving your VitePress project to docmd."
 
 VitePress is a Vue-powered static site generator. `docmd` delivers matching runtime speed while shipping zero client-side JavaScript framework overhead, eliminating Vue hydration delays.
 
-::: steps
-
 ### 1. Run the Migration Engine
 
 Run the following command at the root of your existing VitePress project:
@@ -113,8 +111,6 @@ VitePress admonition containers work **out of the box** without modification:
 
 ::: callout success "Zero Changes Required" icon:check-circle
 VitePress container syntax is natively supported. Existing admonition blocks and collapsible details sections render correctly without editing your Markdown files.
-:::
-
 :::
 
 ## Next Steps

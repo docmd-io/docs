@@ -63,7 +63,7 @@ return "Ejecución completada con éxito";
 ::: /playground
 ````
 
-::: playground title="Demostración de Consola y Retorno" icon:code live
+::: playground title="Demostración de Consola y Retorno" icon:code
 ```js
 console.log("¡Hola desde docmd!");
 console.info("Carga útil de estado:", { status: "active", version: "0.9.9" });
@@ -133,7 +133,7 @@ return `Año Actual: ${buildYear}`;
 ::: /playground
 ````
 
-::: playground title="Explorador de Variables Reactivas" icon:sparkles live
+::: playground title="Explorador de Variables Reactivas" icon:sparkles
 ```js
 const buildYear = docmd.var.get("docmd.buildYear");
 const siteTitle = docmd.var.get("site.title");
@@ -169,7 +169,7 @@ return result;
 ::: /playground
 ````
 
-::: playground view:"code" title="Algoritmo Factorial (Código Primero)" icon:code live
+::: playground view:"code" title="Algoritmo Factorial (Código Primero)" icon:code
 ```js
 // Calcular factorial recursivamente
 function factorial(n) {
@@ -192,7 +192,7 @@ Enlace directamente a un script activo en su repositorio usando el atributo `src
 ::: playground src="./snippets/counter.js" title="Script Activo del Repositorio" icon:cpu live /:::
 ````
 
-::: playground src="./snippets/counter.js" title="Script Activo del Repositorio" icon:cpu live /:::
+::: playground src="./snippets/counter.js" title="Script Activo del Repositorio" icon:cpu /:::
 
 ::: callout tip "Sincronización Continua de Código" icon:refresh-cw
 Al utilizar `src="./ruta/al/archivo"`, `docmd` resuelve el archivo en tiempo de compilación de forma relativa a la página de documentación o a la raíz del espacio de trabajo. Cuando el código base se actualiza, la documentación se refresca automáticamente en la siguiente compilación. Si falta un archivo, se muestra una advertencia sin interrumpir el proceso de compilación.

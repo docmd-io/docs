@@ -1,12 +1,12 @@
 {
-  "title": "Summer: Indigo",
-  "url": "https://docs.docmd.io/templates/summer-indigo",
+  "title": "Summer: Marigold",
+  "url": "https://docs.docmd.io/templates/summer-marigold",
   "src": ".",
   "template": "summer",
   "logo": {
     "light": "assets/images/docmd-logo-dark.png",
     "dark": "assets/images/docmd-logo-light.png",
-    "alt": "Summer: Indigo",
+    "alt": "Summer: Marigold",
     "href": "https://docs.docmd.io/templates/summer"
   },
   "favicon": "assets/favicon.ico",
@@ -14,7 +14,7 @@
   "pageNavigation": true,
   "theme": {
     "appearance": "light",
-    "palette": "indigo",
+    "palette": "marigold",
     "codeHighlight": true
   },
   "layout": {
@@ -37,7 +37,7 @@
     },
     "banners": {
       "top": {
-        "content": "Live preview of **Summer: Indigo**. [Back to Summer Palettes](../summer/palettes-and-fonts/)",
+        "content": "Live preview of **Summer: Marigold**. [Back to Summer Palettes](../summer/palettes-and-fonts/)",
         "type": "info",
         "dismissible": false
       }

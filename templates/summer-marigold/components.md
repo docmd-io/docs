@@ -1,11 +1,11 @@
 ---
 title: "Components"
-description: "Live components rendered in Summer: Violet."
+description: "Live components rendered in Summer: Marigold."
 ---
 
 # Component Showcase
 
-Live preview of Markdown containers, code groups, API parameters, tables, and interactive elements rendered with **Summer: Violet**.
+Live preview of Markdown containers, code groups, API parameters, tables, and interactive elements rendered with **Summer: Marigold**.
 
 ## Callouts
 
@@ -41,7 +41,7 @@ pnpm docmd dev
 
 ## API Parameters
 
-::: param palette type="string" default="violet" optional
+::: param palette type="string" default="marigold" optional
 Selects the built-in colour palette for the Summer template.
 :::
 
@@ -50,7 +50,7 @@ Selects the built-in colour palette for the Summer template.
 ::: steps
 1. Install `@docmd/core` or run with `npx`.
 2. Author Markdown files inside `docs/`.
-3. Set `template: "summer"` and `theme.palette: "violet"` in `docmd.config.json`.
+3. Set `template: "summer"` and `theme.palette: "marigold"` in `docmd.config.json`.
 :::
 
 ::: accordion "Expand technical details"
@@ -62,7 +62,7 @@ Accordion and collapsible containers keep long configuration examples compact un
 | Option | Type | Default |
 | :--- | :--- | :--- |
 | `template` | `string` | `"summer"` |
-| `theme.palette` | `string` | `"violet"` |
+| `theme.palette` | `string` | `"marigold"` |
 | `theme.appearance` | `string` | `"system"` |
 
 > Palette previews share identical Markdown so you can compare contrast, links, surfaces, and borders directly across light and dark modes.

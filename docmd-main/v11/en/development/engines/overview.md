@@ -11,9 +11,9 @@ Choose between the zero-configuration **JavaScript Engine**, the accelerated **R
 
 | Engine | Identifier | Default | Target Use Case | Key Strength |
 | :--- | :--- | :---: | :--- | :--- |
-| **JavaScript Engine** | `"js"` | ✅ Yes | Standard websites, rapid local prototyping, portability. | Runs universally on any device supporting Node.js. |
-| **Rust Engine (Preview)** | `"rust"` | ❌ No | Massive repositories (1,000+ files), enterprise CI/CD builds. | Maximises parallel file I/O via Tokio. |
-| **Python Engine** | `"python"` | ❌ No | Large repositories, AI/semantic vector processing, cross-platform workflows. | Multi-threaded file I/O, vector quantisation and cosine tasks without native binaries. |
+| **JavaScript Engine** | `"js"` | ::: icon check color:success ::: Yes | Standard websites, rapid local prototyping, portability. | Runs universally on any device supporting Node.js. |
+| **Rust Engine (Preview)** | `"rust"` | ::: icon x color:danger ::: No | Massive repositories (1,000+ files), enterprise CI/CD builds. | Maximises parallel file I/O via Tokio. |
+| **Python Engine** | `"python"` | ::: icon x color:danger ::: No | Large repositories, AI/semantic vector processing, cross-platform workflows. | Multi-threaded file I/O, vector quantisation and cosine tasks without native binaries. |
 
 ## Configuration Options
 

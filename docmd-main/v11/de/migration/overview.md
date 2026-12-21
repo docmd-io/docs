@@ -30,14 +30,14 @@ Sie können direkt nach der Migration `npx @docmd/core dev` ausführen, um Ihre 
 
 | Funktion | Automatisierte Unterstützung | Details |
 | :--- | :---: | :--- |
-| **Markdown-Dateien** | ✅ Ja | Verschiebt alle `.md`- und `.mdx`-Inhalte nach `docs/` |
-| **Verzeichnisstruktur** | ✅ Ja | Bewahrt die bestehende Ordnerhierarchie |
-| **Website-Metadaten** | ✅ Ja | Extrahiert Website-`title` und Ausgabeverzeichnisse |
-| **Container-Syntax** | ✅ Ja | Native Unterstützung für VitePress- und Docusaurus-Admonition-Container |
-| **Navigation / Seitenleiste** | ⚠️ Teilweise | Übersetzt MkDocs-`nav:`-Blöcke automatisch; andere Frameworks erfordern `navigation.json` |
-| **Lokalisierung (i18n)** | ⚠️ Manuell | Erfordert die Zuordnung von Verzeichnis-Locales in `docmd.config.json` |
-| **Versionierung** | ⚠️ Manuell | Erfordert das Platzieren versionierter Inhalte in `vXX/`-Unterverzeichnissen |
-| **React- / Vue-Komponenten** | ❌ Manuell | Framework-Komponenten müssen durch native `docmd`-Container ersetzt werden |
+| **Markdown-Dateien** | ::: icon check color:success ::: Ja | Verschiebt alle `.md`- und `.mdx`-Inhalte nach `docs/` |
+| **Verzeichnisstruktur** | ::: icon check color:success ::: Ja | Bewahrt die bestehende Ordnerhierarchie |
+| **Website-Metadaten** | ::: icon check color:success ::: Ja | Extrahiert Website-`title` und Ausgabeverzeichnisse |
+| **Container-Syntax** | ::: icon check color:success ::: Ja | Native Unterstützung für VitePress- und Docusaurus-Admonition-Container |
+| **Navigation / Seitenleiste** | ::: icon alert-triangle color:warning ::: Teilweise | Übersetzt MkDocs-`nav:`-Blöcke automatisch; andere Frameworks erfordern `navigation.json` |
+| **Lokalisierung (i18n)** | ::: icon alert-triangle color:warning ::: Manuell | Erfordert die Zuordnung von Verzeichnis-Locales in `docmd.config.json` |
+| **Versionierung** | ::: icon alert-triangle color:warning ::: Manuell | Erfordert das Platzieren versionierter Inhalte in `vXX/`-Unterverzeichnissen |
+| **React- / Vue-Komponenten** | ::: icon x color:danger ::: Manuell | Framework-Komponenten müssen durch native `docmd`-Container ersetzt werden |
 
 ::: callout success "Kompatibilität der Container-Syntax" icon:check-circle
 Die Container-Syntax von **VitePress** (`:::tip`, `:::warning`, `:::danger`, `:::info`, `:::details`) und **Docusaurus** (`:::note`, `:::caution`) funktioniert direkt nach der Installation. Bestehende Admonitions werden ohne manuelle Bearbeitung gerendert.

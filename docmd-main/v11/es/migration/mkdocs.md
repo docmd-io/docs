@@ -5,8 +5,6 @@ description: "Una guía completa sobre cómo trasladar tu proyecto de MkDocs (o 
 
 MkDocs es un generador de sitios estáticos basado en Python. `docmd` ofrece una experiencia orientada primero a Markdown creada sobre Node.js/Bun sin complejos entornos virtuales de Python ni dependencias adicionales de pip.
 
-::: steps
-
 ### 1. Ejecutar el motor de migración
 
 Ejecuta el siguiente comando en la raíz de tu proyecto existente de MkDocs:
@@ -139,8 +137,6 @@ Contenido para la pestaña 1.
 Contenido para la pestaña 2.
 :::
 ```
-
-:::
 
 ## Siguientes pasos
 

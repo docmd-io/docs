@@ -114,7 +114,7 @@ flowchart TD
 ::: playground src="./snippets/demo.js" title="本地脚本文件" icon:cpu live /:::
 ```
 
-::: playground src="./snippets/demo.js" title="本地脚本文件" icon:cpu live /:::
+::: playground src="./snippets/demo.js" title="本地脚本文件" icon:cpu /:::
 
 ### 脚本示例 2：交互式 HTML 与 CSS 组件预览
 
@@ -162,7 +162,7 @@ Playground 支持在浏览器沙箱中直接呈现丰富的前端 HTML 与 CSS �
 
 在客户端沙箱中运行 JavaScript 脚本，完整支持 `console.log`、`console.info` 拦截与函数返回值显示：
 
-::: playground title="客户端指标监控器" icon:cpu live
+::: playground title="客户端指标监控器" icon:cpu
 ```js
 const buildYear = window.docmd?.var?.get("docmd.buildYear");
 const version = window.docmd?.var?.get("docmd.version");

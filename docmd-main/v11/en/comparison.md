@@ -73,12 +73,12 @@ Most documentation generators fail when a user switches to a language where spec
 
 | Capability | docmd | VitePress | Docusaurus | Starlight |
 | :--- | :---: | :---: | :---: | :---: |
-| Per-page fallback to default locale | ✅ | ❌ (404) | ❌ (404) | ✅ |
-| Localised "not translated" warning | ✅ | ❌ | ❌ | ✅ |
-| Auto-disable missing locales in switcher | ✅ | ❌ | ❌ | ❌ |
-| Instant page-existence check (no network) | ✅ | ❌ | ❌ | ❌ |
-| Versioning + i18n combined | ✅ | ❌ | ❌ | ❌ |
-| Zero-config (no custom React/Vue) | ✅ | Partial | ❌ | ✅ |
+| Per-page fallback to default locale | ::: icon check color:success ::: | ::: icon x color:danger ::: (404) | ::: icon x color:danger ::: (404) | ::: icon check color:success ::: |
+| Localised "not translated" warning | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon check color:success ::: |
+| Auto-disable missing locales in switcher | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| Instant page-existence check (no network) | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| Versioning + i18n combined | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| Zero-config (no custom React/Vue) | ::: icon check color:success ::: | Partial | ::: icon x color:danger ::: | ::: icon check color:success ::: |
 
 ::: callout warning "404 Errors in VitePress and Docusaurus" icon:info
 If a reader switches to a locale where a specific page has not been translated, VitePress and Docusaurus trigger a **404 error**. Preventing this requires custom server redirects or custom framework components. `docmd` handles missing translations at build time, untranslated pages fall back smoothly with a localised notification callout.
@@ -90,13 +90,13 @@ Teams maintaining multiple products under a single domain (such as a platform co
 
 | Capability | docmd | Docusaurus | VitePress | MkDocs | Starlight |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| Native workspace support | ✅ | Plugin | ❌ | Plugin | ❌ |
-| Single config line per project | ✅ | ❌ | ❌ | ❌ | ❌ |
-| Independent versioning per project | ✅ | ✅ | ❌ | ❌ | ❌ |
-| Independent i18n per project | ✅ | ❌ | ❌ | ❌ | ❌ |
-| Shared assets across projects | ✅ | ❌ | ❌ | ❌ | ❌ |
-| Single `site/` output (no proxy needed) | ✅ | ❌ | ❌ | ❌ | ❌ |
-| Zero-config detection | ✅ | ❌ | ❌ | ❌ | ❌ |
+| Native workspace support | ::: icon check color:success ::: | Plugin | ::: icon x color:danger ::: | Plugin | ::: icon x color:danger ::: |
+| Single config line per project | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| Independent versioning per project | ::: icon check color:success ::: | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| Independent i18n per project | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| Shared assets across projects | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| Single `site/` output (no proxy needed) | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| Zero-config detection | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
 
 ::: callout info "Native Workspace Configuration" icon:info
 ```json "docmd.config.json"
@@ -120,14 +120,14 @@ Unlike legacy documentation tools that rely on expensive proprietary SaaS extens
 
 | AI & Knowledge Capability | docmd | Docusaurus | VitePress | MkDocs Material | Mintlify |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Interactive AI Widget** | ✅ (Built-in) | ❌ (3rd Party) | ❌ (3rd Party) | ❌ | ✅ (Cloud) |
-| **BYOK (Bring Your Own Key)** | ✅ | ❌ | ❌ | ❌ | ❌ |
-| **Local Model Support (Ollama / LocalAI)** | ✅ | ❌ | ❌ | ❌ | ❌ |
-| **Zero-Config Cloud Relay** | ✅ | ❌ | ❌ | ❌ | ✅ (SaaS only) |
-| **Domain Origin Security Guard** | ✅ | ❌ | ❌ | ❌ | ❌ |
-| **Open Knowledge Format (OKF)** | ✅ | ❌ | ❌ | ❌ | ❌ |
-| **Native MCP Server (`docmd mcp`)** | ✅ | ❌ | ❌ | ❌ | ✅ |
-| **Context files (`llms.txt`)** | ✅ | ❌ | ❌ | ❌ | ✅ |
+| **Interactive AI Widget** | ::: icon check color:success ::: (Built-in) | ::: icon x color:danger ::: (3rd Party) | ::: icon x color:danger ::: (3rd Party) | ::: icon x color:danger ::: | ::: icon check color:success ::: (Cloud) |
+| **BYOK (Bring Your Own Key)** | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| **Local Model Support (Ollama / LocalAI)** | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| **Zero-Config Cloud Relay** | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon check color:success ::: (SaaS only) |
+| **Domain Origin Security Guard** | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| **Open Knowledge Format (OKF)** | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| **Native MCP Server (`docmd mcp`)** | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon check color:success ::: |
+| **Context files (`llms.txt`)** | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon check color:success ::: |
 
 ::: callout tip title:"Why BYOK Matters for Documentation Teams" icon:shield
 Cloud documentation SaaS providers lock teams into per-query subscription fees and proprietary AI models. `docmd` gives teams complete freedom with **BYOK (Bring Your Own Key)**: connect to OpenAI, Anthropic, Gemini, DeepSeek, Groq, or self-hosted Ollama models while retaining total control over API budgets and data privacy.
@@ -137,24 +137,24 @@ Cloud documentation SaaS providers lock teams into per-query subscription fees a
 
 | Feature | docmd | Docusaurus | VitePress | MkDocs Material | Starlight | Mintlify |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Zero-config start** | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| **Zero-config start** | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
 | **Config required** | None | `docusaurus.config.js` | `config.mts` | `mkdocs.yml` | `astro.config.mjs` | `mint.json` |
-| **Workspace monorepos** | ✅ | Plugin | ❌ | Plugin | ❌ | ❌ |
-| **SPA navigation** | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ |
-| **Native versioning** | ✅ | ✅ | ❌ | Plugin | ❌ | ✅ |
-| **Native i18n** | ✅ | ✅ | Manual | Plugin | ✅ | ✅ |
-| **Built-in search** | ✅ | ❌ (Algolia) | ✅ | ✅ | ✅ | Cloud |
-| **Interactive AI Assistant** | ✅ (BYOK) | ❌ | ❌ | ❌ | ❌ | ✅ (Cloud) |
-| **BYOK (Bring Your Own Key)** | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| **llms.txt support** | ✅ | ❌ | ❌ | ❌ | ❌ | ✅ |
-| **OKF Bundles (Knowledge)** | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| **Native MCP Server** | ✅ | ❌ | ❌ | ❌ | ❌ | ✅ |
-| **Agent Skills** | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| **Docker Image** | ✅ | ❌ | ✅ | ❌ | ❌ | N/A |
-| **Inline discussions** | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| **PWA support** | ✅ | Community | ❌ | ❌ | ❌ | ❌ |
-| **Self-hosted** | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
-| **Deploy config generator** | ✅ | ❌ | ❌ | ❌ | ❌ | N/A |
+| **Workspace monorepos** | ::: icon check color:success ::: | Plugin | ::: icon x color:danger ::: | Plugin | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| **SPA navigation** | ::: icon check color:success ::: | ::: icon check color:success ::: | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon check color:success ::: | ::: icon check color:success ::: |
+| **Native versioning** | ::: icon check color:success ::: | ::: icon check color:success ::: | ::: icon x color:danger ::: | Plugin | ::: icon x color:danger ::: | ::: icon check color:success ::: |
+| **Native i18n** | ::: icon check color:success ::: | ::: icon check color:success ::: | Manual | Plugin | ::: icon check color:success ::: | ::: icon check color:success ::: |
+| **Built-in search** | ::: icon check color:success ::: | ::: icon x color:danger ::: (Algolia) | ::: icon check color:success ::: | ::: icon check color:success ::: | ::: icon check color:success ::: | Cloud |
+| **Interactive AI Assistant** | ::: icon check color:success ::: (BYOK) | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon check color:success ::: (Cloud) |
+| **BYOK (Bring Your Own Key)** | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| **llms.txt support** | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon check color:success ::: |
+| **OKF Bundles (Knowledge)** | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| **Native MCP Server** | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon check color:success ::: |
+| **Agent Skills** | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| **Docker Image** | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | N/A |
+| **Inline discussions** | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| **PWA support** | ::: icon check color:success ::: | Community | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: |
+| **Self-hosted** | ::: icon check color:success ::: | ::: icon check color:success ::: | ::: icon check color:success ::: | ::: icon check color:success ::: | ::: icon check color:success ::: | ::: icon x color:danger ::: |
+| **Deploy config generator** | ::: icon check color:success ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | ::: icon x color:danger ::: | N/A |
 
 ## Configuration overhead
 

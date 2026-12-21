@@ -5,8 +5,6 @@ description: "A comprehensive guide on moving your MkDocs (or Material for MkDoc
 
 MkDocs is a Python-based static site generator. `docmd` provides a fast, Markdown-first experience built on Node.js/Bun without complex Python virtual environments or extra pip dependencies.
 
-::: steps
-
 ### 1. Run the Migration Engine
 
 Run the following command at the root of your existing MkDocs project:
@@ -139,8 +137,6 @@ Content for tab 1.
 Content for tab 2.
 :::
 ```
-
-:::
 
 ## Next Steps
 

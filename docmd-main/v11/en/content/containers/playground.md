@@ -63,7 +63,7 @@ return "Execution completed successfully";
 ::: /playground
 ````
 
-::: playground title="JavaScript Console & Return Demo" icon:code live
+::: playground title="JavaScript Console & Return Demo" icon:code
 ```js
 console.log("Hello from docmd!");
 console.info("Status payload:", { status: "active", version: "0.9.9" });
@@ -133,7 +133,7 @@ return `Current Year: ${buildYear}`;
 ::: /playground
 ````
 
-::: playground title="Reactive Variable Explorer" icon:sparkles live
+::: playground title="Reactive Variable Explorer" icon:sparkles
 ```js
 const buildYear = docmd.var.get("docmd.buildYear");
 const siteTitle = docmd.var.get("site.title");
@@ -169,7 +169,7 @@ return result;
 ::: /playground
 ````
 
-::: playground view:"code" title="Factorial Algorithm (Code First)" icon:code live
+::: playground view:"code" title="Factorial Algorithm (Code First)" icon:code
 ```js
 // Compute factorial recursively
 function factorial(n) {
@@ -192,7 +192,7 @@ Link directly to an active script in your repository using the `src` attribute:
 ::: playground src="./snippets/counter.js" title="Active Sourced Script" icon:cpu live /:::
 ````
 
-::: playground src="./snippets/counter.js" title="Active Sourced Script" icon:cpu live /:::
+::: playground src="./snippets/counter.js" title="Active Sourced Script" icon:cpu /:::
 
 ::: callout tip "Continuous Code Synchronisation" icon:refresh-cw
 When using `src="./path/to/file"`, `docmd` resolves the file at build time relative to your documentation page or workspace root. When your codebase updates, your documentation examples update automatically on the next build without manual edits. If a source file is missing or relocated, `docmd` displays a graceful warning banner without failing the build.

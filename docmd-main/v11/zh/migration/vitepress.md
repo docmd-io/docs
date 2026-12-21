@@ -5,8 +5,6 @@ description: "一份完整的指南，帮您把 VitePress 项目迁移到 docmd�
 
 VitePress 是一款基于 Vue 的静态站点生成器。`docmd` 在保持极速运行的同时，不包含任何客户端 JavaScript 框架开销，消除了 Vue 水合（hydration）延迟。
 
-::: steps
-
 ### 1. 运行迁移引擎
 
 在您现有 VitePress 项目的根目录下运行以下命令：
@@ -113,8 +111,6 @@ VitePress 提示框容器 **开箱即用**，无需修改：
 
 ::: callout success "零修改要求" icon:check-circle
 VitePress 容器语法受原生支持。已有的提示框块和可折叠 details 章节无需编辑 Markdown 文件即可正确渲染。
-:::
-
 :::
 
 ## 下一步

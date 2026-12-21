@@ -63,7 +63,7 @@ return "Ausführung erfolgreich abgeschlossen";
 ::: /playground
 ````
 
-::: playground title="JavaScript Konsole & Rückgabe-Demo" icon:code live
+::: playground title="JavaScript Konsole & Rückgabe-Demo" icon:code
 ```js
 console.log("Hallo von docmd!");
 console.info("Status-Payload:", { status: "active", version: "0.9.9" });
@@ -133,7 +133,7 @@ return `Aktuelles Jahr: ${buildYear}`;
 ::: /playground
 ````
 
-::: playground title="Reaktiver Variablen-Explorer" icon:sparkles live
+::: playground title="Reaktiver Variablen-Explorer" icon:sparkles
 ```js
 const buildYear = docmd.var.get("docmd.buildYear");
 const siteTitle = docmd.var.get("site.title");
@@ -169,7 +169,7 @@ return result;
 ::: /playground
 ````
 
-::: playground view:"code" title="Fakultäts-Algorithmus (Code First)" icon:code live
+::: playground view:"code" title="Fakultäts-Algorithmus (Code First)" icon:code
 ```js
 // Fakultät rekursiv berechnen
 function factorial(n) {
@@ -192,7 +192,7 @@ Verlinken Sie direkt auf eine Skriptdatei im Repository mittels `src`-Attribut:
 ::: playground src="./snippets/counter.js" title="Aktives Repository-Skript" icon:cpu live /:::
 ````
 
-::: playground src="./snippets/counter.js" title="Aktives Repository-Skript" icon:cpu live /:::
+::: playground src="./snippets/counter.js" title="Aktives Repository-Skript" icon:cpu /:::
 
 ::: callout tip "Kontinuierliche Codesynchronisation" icon:refresh-cw
 Bei Verwendung von `src="./pfad/zur/datei"` löst `docmd` die Datei zur Build-Zeit relativ zur Dokumentationsseite oder dem Workspace-Root auf. Änderungen in der Codebasis fließen beim nächsten Build automatisch ein. Bei fehlenden Dateien wird eine sanfte Warnung angezeigt, ohne den Build abzubrechen.

@@ -5,8 +5,6 @@ description: "Ein umfassender Leitfaden zur Überführung Ihres VitePress-Projek
 
 VitePress ist ein Vue-gestützter statischer Website-Generator. `docmd` bietet eine vergleichbare Laufzeitgeschwindigkeit bei gleichzeitigem Verzicht auf den Overhead von clientseitigen JavaScript-Frameworks, was Vue-Hydratisierungsverzögerungen eliminiert.
 
-::: steps
-
 ### 1. Ausführen der Migrations-Engine
 
 Führen Sie den folgenden Befehl im Stammverzeichnis Ihres bestehenden VitePress-Projekts aus:
@@ -113,8 +111,6 @@ VitePress-Admonition-Container funktionieren **direkt nach der Installation** oh
 
 ::: callout success "Null Änderungen erforderlich" icon:check-circle
 Die Container-Syntax von VitePress wird nativ unterstützt. Bestehende Admonition-Blöcke und ausklappbare Details-Bereiche werden ohne Bearbeitung Ihrer Markdown-Dateien korrekt gerendert.
-:::
-
 :::
 
 ## Nächste Schritte

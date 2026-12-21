@@ -1,11 +1,11 @@
 ---
 title: "Components"
-description: "Live components rendered in Summer: Emerald."
+description: "Live components rendered in Summer: Terracotta."
 ---
 
 # Component Showcase
 
-Live preview of Markdown containers, code groups, API parameters, tables, and interactive elements rendered with **Summer: Emerald**.
+Live preview of Markdown containers, code groups, API parameters, tables, and interactive elements rendered with **Summer: Terracotta**.
 
 ## Callouts
 
@@ -41,7 +41,7 @@ pnpm docmd dev
 
 ## API Parameters
 
-::: param palette type="string" default="emerald" optional
+::: param palette type="string" default="terracotta" optional
 Selects the built-in colour palette for the Summer template.
 :::
 
@@ -50,7 +50,7 @@ Selects the built-in colour palette for the Summer template.
 ::: steps
 1. Install `@docmd/core` or run with `npx`.
 2. Author Markdown files inside `docs/`.
-3. Set `template: "summer"` and `theme.palette: "emerald"` in `docmd.config.json`.
+3. Set `template: "summer"` and `theme.palette: "terracotta"` in `docmd.config.json`.
 :::
 
 ::: accordion "Expand technical details"
@@ -62,7 +62,7 @@ Accordion and collapsible containers keep long configuration examples compact un
 | Option | Type | Default |
 | :--- | :--- | :--- |
 | `template` | `string` | `"summer"` |
-| `theme.palette` | `string` | `"emerald"` |
+| `theme.palette` | `string` | `"terracotta"` |
 | `theme.appearance` | `string` | `"system"` |
 
 > Palette previews share identical Markdown so you can compare contrast, links, surfaces, and borders directly across light and dark modes.

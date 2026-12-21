@@ -1,11 +1,11 @@
 ---
 title: "Components"
-description: "Live components rendered in Summer: Amber."
+description: "Live components rendered in Summer: Lagoon."
 ---
 
 # Component Showcase
 
-Live preview of Markdown containers, code groups, API parameters, tables, and interactive elements rendered with **Summer: Amber**.
+Live preview of Markdown containers, code groups, API parameters, tables, and interactive elements rendered with **Summer: Lagoon**.
 
 ## Callouts
 
@@ -41,7 +41,7 @@ pnpm docmd dev
 
 ## API Parameters
 
-::: param palette type="string" default="amber" optional
+::: param palette type="string" default="lagoon" optional
 Selects the built-in colour palette for the Summer template.
 :::
 
@@ -50,7 +50,7 @@ Selects the built-in colour palette for the Summer template.
 ::: steps
 1. Install `@docmd/core` or run with `npx`.
 2. Author Markdown files inside `docs/`.
-3. Set `template: "summer"` and `theme.palette: "amber"` in `docmd.config.json`.
+3. Set `template: "summer"` and `theme.palette: "lagoon"` in `docmd.config.json`.
 :::
 
 ::: accordion "Expand technical details"
@@ -62,7 +62,7 @@ Accordion and collapsible containers keep long configuration examples compact un
 | Option | Type | Default |
 | :--- | :--- | :--- |
 | `template` | `string` | `"summer"` |
-| `theme.palette` | `string` | `"amber"` |
+| `theme.palette` | `string` | `"lagoon"` |
 | `theme.appearance` | `string` | `"system"` |
 
 > Palette previews share identical Markdown so you can compare contrast, links, surfaces, and borders directly across light and dark modes.

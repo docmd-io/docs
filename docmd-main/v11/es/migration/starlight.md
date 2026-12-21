@@ -5,8 +5,6 @@ description: "Una guía completa sobre cómo trasladar tu proyecto de Astro Star
 
 Starlight es un tema de documentación creado sobre Astro. `docmd` ofrece una experiencia similar de cero JavaScript por defecto sin requerir configuraciones completas de frameworks web ni complejas integraciones de Astro.
 
-::: steps
-
 ### 1. Ejecutar el motor de migración
 
 Ejecuta el siguiente comando en la raíz de tu proyecto existente de Starlight:
@@ -140,8 +138,6 @@ Algún contenido de nota.
 #### Mapeo de frontmatter
 
 Starlight exige un tipado estricto de frontmatter a través de las colecciones de contenido de Astro. Si utilizabas propiedades de frontmatter como `hero` o `banner` para páginas de inicio, reemplázalas con las [Secciones Hero](../content/containers/hero.md) nativas de `docmd` redactadas directamente en el cuerpo de Markdown.
-
-:::
 
 ## Siguientes pasos
 

@@ -5,8 +5,6 @@ description: "A comprehensive guide on moving your Astro Starlight project to do
 
 Starlight is a documentation theme built on Astro. `docmd` delivers a similar zero-JavaScript-by-default experience without requiring full web framework configurations or complex Astro integrations.
 
-::: steps
-
 ### 1. Run the Migration Engine
 
 Run the following command at the root of your existing Starlight project:
@@ -140,8 +138,6 @@ Some note content.
 #### Frontmatter Mapping
 
 Starlight enforces strict frontmatter typing via Astro content collections. If you used `hero` or `banner` frontmatter properties for landing pages, replace them with `docmd`'s native [Hero Sections](../content/containers/hero.md) written directly in the Markdown body.
-
-:::
 
 ## Next Steps
 
