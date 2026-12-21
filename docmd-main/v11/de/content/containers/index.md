@@ -33,6 +33,7 @@ Er unterstützt **Markdown**, Bilder und verschachtelte Komponenten.
 | **[Collapsibles](collapsible.md)** | `collapsible` | Interaktive Akkordeon-Schalter für FAQs und detaillierte Daten. |
 | **[Buttons](buttons.md)** | `button` | Selbstschließende Handlungsaufforderungs-Links. |
 | **[Tags](tags.md)** | `tag` | Selbstschließende, farbige Badges für Versionstags oder Statusbeschriftungen. |
+| **[Icons](icons.md)** | `icon` | Inline- und eigenständige Lucide- oder Iconify-SVG-Icons in Textgröße mit Farb- und Link-Optionen. |
 | **[Hero Sections](hero.md)** | `hero` | Landing-Page-Header mit Geteilt- und `::: slide`-Unterstützung. |
 | **[URL Embeds](embed.md)** | `embed` | Einbettungen für Videos, soziale Netzwerke und interaktive Medien über `embed-lite`. |
 | **[Changelogs](changelogs.md)** | `changelog` | Zeitleistenbasierte Versionshistorien mit expliziten `::: log`-Elementen. |

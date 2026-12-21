@@ -33,6 +33,7 @@ description: "docmd 结构化 UI 容器和交互组件的完整指南与目录�
 | **[Collapsibles 手风琴](collapsible.md)** | `collapsible` | 用于 FAQ 和深层技术数据的交互式折叠面板。 |
 | **[Buttons 按钮](buttons.md)** | `button` | 自闭合的显著行动号召导航链接。 |
 | **[Tags 标签](tags.md)** | `tag` | 用于版本标签或状态标识的自闭合彩色徽章。 |
+| **[图标](icons.md)** | `icon` | 匹配上下文文字大小的行内与独立 Lucide / Iconify SVG 图标，支持颜色与链接。 |
 | **[Hero 区块](hero.md)** | `hero` | 支持分割布局与 `::: slide` 轮播的高冲击力落地页头部。 |
 | **[URL 嵌入](embed.md)** | `embed` | 通过 `embed-lite` 实现零延迟的视频、社交与交互式媒体嵌入。 |
 | **[Changelogs 更新日志](changelogs.md)** | `changelog` | 基于时间线的版本历史，支持显式 `::: log` 条目。 |

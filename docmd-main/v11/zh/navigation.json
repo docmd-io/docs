@@ -172,6 +172,11 @@
         "path": "/content/containers/tags"
       },
       {
+        "title": "图标",
+        "path": "/content/containers/icons",
+        "tag": "新"
+      },
+      {
         "title": "提示文字",
         "path": "/content/containers/tooltip"
       },

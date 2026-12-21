@@ -33,6 +33,7 @@ Admite **Markdown**, imágenes y anidamiento profundo de componentes.
 | **[Plegables / Collapsibles](collapsible.md)** | `collapsible` | Desplegables de acordeón interactivos para preguntas frecuentes. |
 | **[Botones / Buttons](buttons.md)** | `button` | Enlaces de navegación con llamadas a la acción destacadas de autocierre. |
 | **[Etiquetas / Tags](tags.md)** | `tag` | Insignias de colores de autocierre para etiquetas de versión. |
+| **[Iconos](icons.md)** | `icon` | Iconos SVG de Lucide o Iconify en línea o independientes al tamaño del texto, con color y enlace opcionales. |
 | **[Secciones Destacadas / Hero](hero.md)** | `hero` | Encabezados de páginas de destino con soporte dividido y `::: slide`. |
 | **[Incrustaciones / Embeds](embed.md)** | `embed` | Incrustaciones para video, redes sociales y medios interactivos con `embed-lite`. |
 | **[Registros de Cambios / Changelogs](changelogs.md)** | `changelog` | Historiales de versiones basados en líneas de tiempo con elementos explícitos `::: log`. |

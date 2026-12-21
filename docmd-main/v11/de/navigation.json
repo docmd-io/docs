@@ -172,6 +172,11 @@
         "path": "/content/containers/tags"
       },
       {
+        "title": "Icons",
+        "path": "/content/containers/icons",
+        "tag": "Neu"
+      },
+      {
         "title": "Tooltips",
         "path": "/content/containers/tooltip"
       },

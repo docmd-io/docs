@@ -40,6 +40,7 @@ It supports **Markdown**, imagery, and deep component nesting.
 | **[Blogs & Articles](blogs.md)** | `blogs`, `articles` | Dynamic, filterable, paginated article grids and editorial lists. |
 | **[Buttons](buttons.md)** | `button` | Self-closing, prominent call-to-action navigation links. |
 | **[Tags](tags.md)** | `tag` | Self-closing, coloured badges for version tags or status labels. |
+| **[Icons](icons.md)** | `icon` | Inline and standalone Lucide or Iconify SVG icons matching surrounding text size, with colour and link options. |
 | **[Hero Sections](hero.md)** | `hero` | High-impact landing page headers with split and `::: slide` support. |
 | **[URL Embeds](embed.md)** | `embed` | Zero-latency embeds for video, social, and interactive media via `embed-lite`. |
 | **[Changelogs](changelogs.md)** | `changelog` | Timeline-based version histories with explicit `::: log` items. |
