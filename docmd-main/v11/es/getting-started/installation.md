@@ -1,123 +1,108 @@
 ---
 title: "Instalación"
-description: "Instale @docmd/core globalmente, localmente dentro de un proyecto, o ejecútelo en contenedor mediante la imagen oficial de Docker. Requiere Node.js 20+."
+description: "Ejecuta docmd sin instalación previa con npx @docmd/core, instálalo de forma local o global en Node.js 20+, o ejecútalo mediante Docker y paquetes para navegador."
+type: guide
 ---
 
-Elija el método de instalación que se adapte a su flujo de trabajo. Se requiere Node.js 20 o superior para compilaciones locales.
+Puedes ejecutar `docmd` de inmediato con `npx @docmd/core dev` sin instalar nada de forma permanente, o instalar `@docmd/core` localmente en un repositorio o de forma global en **Node.js 20+**. El motor predeterminado de JavaScript no requiere Python, Ruby ni herramientas de compilación nativa.
 
-## 1. Instalación local (Recomendada)
+## Instalación local
 
-Ejecutar `docmd` localmente mantiene la configuración de su documentación versionada directamente con su código fuente.
+Instalar `@docmd/core` como dependencia de desarrollo fija la versión del compilador dentro de tu repositorio para que cada colaborador y entorno CI obtenga compilaciones idénticas.
 
-::: tabs
-== tab "npm" icon:box
-```bash
-# Instalar como dependencia de desarrollo
+::: code-group
+```bash [npm]
 npm install -D @docmd/core
-
-# Inicializar un nuevo proyecto
 npx docmd init
 ```
-== tab "pnpm" icon:boxes
-```bash
-# Instalar como dependencia de desarrollo
+```bash [pnpm]
 pnpm add -D @docmd/core
-
-# Inicializar un nuevo proyecto
-pnpm dlx docmd init
+pnpm exec docmd init
 ```
-== tab "yarn" icon:scroll
-```bash
-# Instalar como dependencia de desarrollo
+```bash [yarn]
 yarn add -D @docmd/core
-
-# Inicializar un nuevo proyecto
-yarn dlx docmd init
+yarn docmd init
 ```
-== tab "Bun" icon:zap
-```bash
-# Instalar como dependencia de desarrollo
+```bash [Bun]
 bun add -D @docmd/core
-
-# Inicializar un nuevo proyecto
 bunx docmd init
 ```
-== tab "Docker" icon:container
-```bash
-# Descargar la imagen oficial multiarquitectura
-docker pull ghcr.io/docmd-io/docmd:latest
-
-# Compilar documentación desde docs/ local a site/
-docker run -v $(pwd)/docs:/docs -v $(pwd)/site:/site ghcr.io/docmd-io/docmd:latest build
-```
-
-Consulte la [Guía de despliegue con Docker](../deployment/docker.md) para configuraciones de Docker Compose y Kubernetes.
 :::
 
-<img width="500" src="/assets/previews/terminal-npx-init.webp">
-
-::: callout tip "Scripts abreviados" icon:sparkles
-Una vez instalado localmente, puede usar `npx docmd dev` para iniciar el servidor de vista previa en vivo, o agregar scripts de compilación directamente a su `package.json`.
+::: callout tip "Scripts de paquete" icon:sparkles
+Añade `"docs:dev": "docmd dev"` y `"docs:build": "docmd build"` a tu `package.json` para que tu equipo pueda compilar sin anteponer `npx`.
 :::
 
-## 2. Instalación global
+## Instalación global
 
-Instale el paquete globalmente para crear o ver sitios de forma previa en cualquier lugar de su sistema sin crear un proyecto local.
+Instala `@docmd/core` de forma global para ejecutar `docmd` en cualquier directorio sin añadir un `package.json`.
 
-::: tabs
-== tab "npm" icon:box
-```bash
+::: code-group
+```bash [npm]
 npm install -g @docmd/core
 ```
-== tab "pnpm" icon:boxes
-```bash
+```bash [pnpm]
 pnpm add -g @docmd/core
 ```
-== tab "yarn" icon:scroll
-```bash
+```bash [yarn]
 yarn global add @docmd/core
 ```
-== tab "Bun" icon:zap
-```bash
+```bash [Bun]
 bun add -g @docmd/core
 ```
 :::
 
-Una vez instalado, el binario `docmd` está disponible globalmente:
+Una vez instalado, invoca `docmd` directamente:
 
 ```bash
-docmd dev   # Iniciar un servidor de desarrollo local
-docmd build # Compilar salida de sitio estático
+docmd dev
+docmd build
+docmd doctor
 ```
 
-## 3. Integración solo para navegador
+## Imagen Docker
 
-Incruste el motor de renderizado directamente dentro de una aplicación web existente a través de CDN.
+Ejecuta `docmd` sin instalar Node.js en local usando la imagen oficial multiarquitectura (`linux/amd64` y `linux/arm64`):
 
-::: callout info "Integración de biblioteca especializada" icon:help-circle
-Esto omite la CLI y carga el motor de análisis directamente en el navegador. Úselo para portales dinámicos y renderizado interactivo en el cliente en lugar de sitios web estáticos para SEO.
-:::
+```bash
+docker pull ghcr.io/docmd-io/docmd:latest
+docker run --rm -v "$(pwd)/docs:/docs" -v "$(pwd)/site:/site" ghcr.io/docmd-io/docmd:latest build
+```
 
-Agregue la hoja de estilos y el motor JavaScript a su encabezado HTML.
+Consulta la [Guía de despliegue con Docker](../deployment/docker.md) para ver configuraciones de Docker Compose y servidores de producción.
+
+## Paquete para navegador
+
+Carga el analizador isomórfico directamente en una aplicación web a través de CDN al crear editores en vivo, vistas previas de CMS o paneles integrados de documentación:
 
 ```html
-<!-- Hoja de estilos principal -->
 <link rel="stylesheet" href="https://unpkg.com/@docmd/ui/assets/css/docmd-main.css">
-
-<!-- Motor de renderizado isomórfico -->
 <script src="https://unpkg.com/@docmd/live/public/docmd-live.js"></script>
 ```
 
-Consulte la [Guía de API de navegador](../reference/browser-api.md) para obtener detalles completos de integración.
+Para el uso de `docmd.compile()` y eventos del DOM, consulta la [API del navegador y eventos](../api/browser.md).
 
-## 4. Solución de problemas
+## Solución de problemas
 
-### Permiso denegado (Errores `EACCES`)
-No use `sudo` para instalaciones globales en macOS o Linux. Solucione los conflictos de permisos utilizando un administrador de versiones de Node.js como [nvm](external:https://github.com/nvm-sh/nvm) o [fnm](external:https://github.com/Schniz/fnm).
+### Errores de permisos en macOS y Linux
 
-### Políticas de ejecución de PowerShell (Windows)
-Si Windows bloquea la ejecución de comandos, abra PowerShell como administrador y habilite la ejecución de scripts para el usuario actual.
+Evita ejecutar instalaciones globales con `sudo`. Si npm muestra errores de permisos `EACCES`, instala Node.js mediante un gestor de versiones como [nvm](https://github.com/nvm-sh/nvm) o [fnm](https://github.com/Schniz/fnm).
+
+### Política de ejecución de PowerShell en Windows
+
+Si Windows bloquea la ejecución del script `docmd` en PowerShell, abre PowerShell como Administrador y permite scripts locales firmados para tu usuario:
 
 ```powershell
 Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
 ```
+
+## Relacionado
+
+::: grids
+    ::: grid
+        ::: tile "Inicio rápido" url:"./quick-start.md" icon:"rocket" description:"Previsualiza y compila tu primer sitio en menos de un minuto." /:::
+    :::
+    ::: grid
+        ::: tile "Comandos CLI" url:"../reference/cli-commands.md" icon:"terminal" description:"Referencia completa de los 14 comandos CLI y sus opciones." /:::
+    :::
+:::

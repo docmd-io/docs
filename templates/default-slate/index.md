@@ -1,78 +1,33 @@
 ---
 title: "Default: Slate"
-description: "Neutral monochrome slate palette with crisp contrast for minimal documentation."
+description: "Neutral monochrome slate with high contrast for minimal docs."
 ---
 
-# Default: Slate
+Neutral monochrome slate with high contrast for minimal docs.
 
-Neutral monochrome slate palette with crisp contrast for minimal documentation.
+## Switch palette
+
+::: tag "Base" url:"/templates/default/" /::: ::: tag "Indigo" url:"/templates/default-indigo/" /::: ::: tag "Emerald" url:"/templates/default-emerald/" /::: ::: tag "Amber" url:"/templates/default-amber/" /::: ::: tag "Rose" url:"/templates/default-rose/" /::: ::: tag "Violet" url:"/templates/default-violet/" /::: ::: tag "Slate" color:"primary" icon:"check" /:::
+
+## Configuration
 
 ```json "docmd.config.json"
 {
   "template": "default",
   "theme": {
-    "palette": "slate"
+    "palette": "slate",
+    "appearance": "system"
   }
 }
 ```
 
-## Palette Swatches
+## Palette swatches
 
 ::: colors compact
-::: color "Slate Light" #0f172a
-::: color "Slate Dark" #f1f5f9
-::: /colors
+#334155 "Slate Light"
+#cbd5e1 "Slate Dark"
+:::
 
-## Switch Default Palette
+## Next steps
 
-::: grids
-    ::: grid
-        ::: card title:"Default Default" icon:layout-template
-        Standard Default palette.
-
-        [Open Default](../default/){.docmd-button}
-        ::: /card
-    ::: /grid
-    ::: grid
-        ::: card title:"Default: Indigo" icon:sparkles
-        Soft indigo sidebar tint and crisp indigo accents for developer platforms and APIs.
-
-        [Open Indigo](../default-indigo/){.docmd-button}
-        ::: /card
-    ::: /grid
-    ::: grid
-        ::: card title:"Default: Emerald" icon:leaf
-        Soft emerald sidebar tint and fresh green accents for open-source tools and infrastructure.
-
-        [Open Emerald](../default-emerald/){.docmd-button}
-        ::: /card
-    ::: /grid
-    ::: grid
-        ::: card title:"Default: Amber" icon:sun
-        Warm amber sidebar tint and golden accents for editorial guides and creative tools.
-
-        [Open Amber](../default-amber/){.docmd-button}
-        ::: /card
-    ::: /grid
-    ::: grid
-        ::: card title:"Default: Rose" icon:heart
-        Soft rose sidebar tint and expressive crimson accents for consumer apps and design systems.
-
-        [Open Rose](../default-rose/){.docmd-button}
-        ::: /card
-    ::: /grid
-    ::: grid
-        ::: card title:"Default: Violet" icon:wand-2
-        Soft violet sidebar tint and vibrant purple accents for AI products and SDKs.
-
-        [Open Violet](../default-violet/){.docmd-button}
-        ::: /card
-    ::: /grid
-    ::: grid
-        ::: card title:"Default: Slate" icon:layers
-        Neutral monochrome slate palette with crisp contrast for minimal documentation.
-
-        [Open Slate](../default-slate/){.docmd-button}
-        ::: /card
-    ::: /grid
-::: /grids
+::: button "Open Component Showcase" url:"/components" icon:"layout-grid" /::: ::: button "Back to Default Template" url:"/templates/default/" icon:"arrow-left" /:::

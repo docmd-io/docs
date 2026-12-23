@@ -11,8 +11,8 @@ Custom stylesheets and client-side scripts are symmetrically configured under th
 
 ```json "docmd.config.json"
 {
+  "template": "default",
   "theme": {
-    "name": "default",
     "customCss": [
       "/assets/css/branding.css"
     ],
@@ -68,7 +68,7 @@ Custom scripts load at the bottom of the `<body>` element. Because `docmd` opera
 * Full page reloads do not occur when clicking internal links.
 * Scripts that inspect or attach event listeners to DOM elements should subscribe to SPA router lifecycle events.
 
-For complete event signatures and code examples, see [Client-Side Events](../reference/client-side-events.md).
+For complete event signatures and code examples, see the [Browser & Events API](../api/browser.md).
 
 ## Cascade Order
 

@@ -1,34 +1,57 @@
 ---
 title: "Live Editor"
-description: "Architecture and execution reference for the docmd browser-based Live Editor environment."
+description: "Run the redesigned @docmd/live browser Markdown studio locally, build standalone static bundles, or embed live compilation in web apps."
+type: reference
 ---
 
-The docmd Live Editor provides a browser-native authoring environment. Utilising the isomorphic compilation core, it presents instant, side-by-side Markdown previews without requiring local disk compilation steps.
+`@docmd/live` runs the `docmd` Markdown parser and Default UI v2 renderer entirely inside the browser with zero server backend. Use it locally for split-pane authoring, deploy a standalone static studio (like [live.docmd.io](https://live.docmd.io)), or embed `docmd.compile()` inside CMS preview panes.
 
-## Launch Commands
+::: button "Open live.docmd.io" url:"external:https://live.docmd.io" icon:"external-link" /:::
 
-Start the local Live Editor instance:
+## Launching locally
 
 ```bash
+# Auto-installs @docmd/live on demand and opens the split-pane studio
 npx @docmd/core live
-```
 
-The editor opens at `http://127.0.0.1:3000` by default.
-
-## Architecture
-
-Unlike the `dev` server process which monitors file changes on disk, the Live Editor runs the compilation engine directly within the browser runtime:
-
-1. **Instant Feedback**: Content re-renders in real-time during user typing.
-2. **Standalone Playgrounds**: The editor can be exported as a static Web bundle for hosting on GitHub Pages or static host providers.
-3. **Parity**: Previews use the identical rendering pipeline as production `build` outputs.
-
-## Standalone Static Builds
-
-Export a standalone, shareable Live Editor bundle:
-
-```bash
+# Compile a standalone static Live Editor bundle without starting a server
 npx @docmd/core live --build-only
 ```
 
-Emits a `dist/` directory containing the editor HTML application and bundled isomorphic engine.
+`@docmd/live` is detached from `@docmd/core` and installed on demand so static site builds stay slim.
+
+## Studio features
+
+- **Default UI v2 preview**: Live 7-palette switcher (`default`, `indigo`, `emerald`, `amber`, `rose`, `violet`, `slate`) and synchronised light/dark editor syntax highlighting.
+- **Viewport framing**: Toggle between **Fluid**, **Tablet**, and **Mobile** preview widths with one click.
+- **Interactive v0.11 presets**: Built-in starter presets covering containers (`diff`, `colors`, `tabs`, `code-group`, `filetree`, `param`, `tile`), API reference layouts, and `securityLevel: 'strict'` Mermaid diagrams.
+- **Instant reset**: Restore default starter Markdown anytime.
+
+## Embedding in web applications
+
+Load the stylesheet and browser bundle via CDN or self-hosted static files, then render Markdown into an isolated `<iframe srcdoc>` using `docmd.compile()`:
+
+```html
+<link rel="stylesheet" href="https://unpkg.com/@docmd/ui/assets/css/docmd-main.css">
+<script src="https://unpkg.com/@docmd/live/public/docmd-live.js"></script>
+<script>
+  async function renderPreview(markdown) {
+    const html = await docmd.compile(markdown, {
+      title: "Live Preview",
+      theme: { appearance: "light", palette: "indigo" }
+    });
+    document.getElementById("preview-frame").srcdoc = html;
+  }
+</script>
+```
+
+## Related
+
+::: grids
+    ::: grid
+        ::: tile "Browser & Events API" url:"../api/browser.md" icon:"globe" description:"Full docmd.compile(), universal modal, and client event reference." /:::
+    :::
+    ::: grid
+        ::: tile "Build & Workspace API" url:"../api/build.md" icon:"code-2" description:"Call buildLive() programmatically from Node.js pipelines." /:::
+    :::
+:::

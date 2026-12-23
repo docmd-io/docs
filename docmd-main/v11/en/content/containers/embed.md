@@ -1,43 +1,49 @@
 ---
 title: "URL Embeds"
-description: "Safely embed dynamic video, social media, and interactive content using the embed-lite parser in docmd."
+description: "Embed YouTube, Vimeo, Figma, CodePen, Gists, and social media cleanly using the built-in embed-lite parser."
+type: container
 ---
 
-`docmd` ships natively with the high-performance **[embed-lite](external:https://github.com/docmd-io/embed-lite)** parser. It automatically transforms external URLs into secure, zero-latency UI components.
+The `embed` container transforms supported external URLs into responsive, zero-latency embeds powered by [`embed-lite`](/embed-lite/). Unrecognised URLs fall back cleanly to a styled link button without failing the build.
 
-## Container Syntax
+## Live preview
+
+::: embed "https://www.youtube.com/watch?v=0CSyIBHQy9g" /:::
+
+## Syntax
+
+`embed` is a self-closing single-line container using canonical `/:::` syntax:
 
 ```markdown
-::: embed [url:"https://domain.com/resource"] # URL embed container opener
+::: embed "https://www.youtube.com/watch?v=0CSyIBHQy9g" /:::
+::: embed url:"https://www.figma.com/file/..." /:::
 ```
 
-## Features & Supported Attributes
+## Options and attributes
 
-| Parameter / Property | Type | Description |
+| Attribute | Type | Description |
 | :--- | :--- | :--- |
-| **Resource URL** | `"String"` \| `url:"..."` | Absolute URL of the media/resource to embed (1st positional arg or `url:"..."`). |
-| **Supported Networks** | Built-in | Auto-detects YouTube, Vimeo, TikTok, X, Figma, Gists, CodePen, Spotify, etc. |
-| **Fallback Button** | Automatic | Unrecognised URLs render safely as formatted hyperlink buttons without throwing errors. |
+| Positional URL / `url:"..."` | `string` | Absolute URL of the media resource (`link:"..."` also accepted). |
+| Supported providers | Built-in | Auto-detects YouTube, Vimeo, TikTok, X, Figma, GitHub Gists, CodePen, Spotify, and more via `embed-lite`. |
+| Fallback behaviour | Automatic | Unrecognised URLs render safely as formatted link buttons. |
 
+## Examples
 
-## Usage Examples
-
-### Video Embed
-
-Paste any YouTube, Vimeo, or TikTok URL to render a responsive media player:
+### Fallback link button
 
 ```markdown
-::: embed url:"https://www.youtube.com/watch?v=0CSyIBHQy9g"
+::: embed url:"https://docs.docmd.io/content/containers/embed/" /:::
 ```
 
-::: embed "https://www.youtube.com/watch?v=0CSyIBHQy9g"
+::: embed url:"https://docs.docmd.io/content/containers/embed/" /:::
 
-### Fallback Behaviour
+## Related
 
-If the parser encounters an unsupported URL, `docmd` gracefully falls back to a formatted hyperlink button rather than throwing a build error:
-
-```markdown
-::: embed url:"https://docs.docmd.io/content/containers/embed/"
-```
-
-::: embed "https://docs.docmd.io/content/containers/embed/"
+::: grids
+    ::: grid
+        ::: tile "embed-lite Library" url:"/embed-lite/" icon:"package" description:"See the full list of supported providers and custom embedder API." /:::
+    :::
+    ::: grid
+        ::: tile "Security & Iframe Sandboxing" url:"../../configuration/security.md" icon:"shield" description:"Restrict allowed iframe hosts with security.allowedIframeHosts." /:::
+    :::
+:::

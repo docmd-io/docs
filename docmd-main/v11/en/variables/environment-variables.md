@@ -1,15 +1,21 @@
 ---
-title: Environment Variables Reference
-description: How to pass CI/CD and system environment variables into docmd documentation and configuration using env.* and DOCMD_VAR_* patterns.
+title: "Environment Variables"
+description: How to pass CI/CD and system environment variables into docmd documentation and configuration using security.allowEnv, env.*, and DOCMD_VAR_* patterns.
 ---
 
-# Environment Variables Reference
+Inject CI/CD and build-time environment variables safely into your Markdown content and config strings. To prevent accidental secret leakage, `docmd` exposes only variables prefixed with `DOCMD_VAR_` or explicitly allowlisted under `security.allowEnv`.
 
-docmd allows you to inject system environment variables directly into your documentation, enabling seamless integration with CI/CD pipelines such as GitHub Actions, GitLab CI, Vercel, or Netlify.
+## Accessing allowlisted environment variables
 
-## Accessing Environment Variables via `env.*`
+Declare permitted environment variables in `docmd.config.json` under `security.allowEnv`, then read them using the `env.` prefix:
 
-Any system environment variable available during the build process can be accessed using the `env.` prefix:
+```json "docmd.config.json"
+{
+  "security": {
+    "allowEnv": ["ENVIRONMENT", "GITHUB_RUN_ID", "GITHUB_REF_NAME"]
+  }
+}
+```
 
 ```markdown
 Deployed on infrastructure environment: **\{{ env.ENVIRONMENT || 'development' }}**.
@@ -26,7 +32,7 @@ Connect to our staging gateway:
 `\{{ env.STAGING_GATEWAY_URL || "https://sandbox.gateway.io" }}`
 ```
 
-## Zero-Prefix Promotion via `DOCMD_VAR_*`
+## Zero-prefix promotion
 
 To avoid prefixing variables with `env.` in markdown documents, any environment variable prefixed with `DOCMD_VAR_` is automatically promoted to top-level:
 

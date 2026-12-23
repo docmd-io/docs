@@ -1,26 +1,37 @@
 ---
-title: "Bloques de Color"
-description: "Muestra paletas de sistemas de diseño, tokens de marca y fichas de color copiables en cuadrícula o píldoras compactas en docmd."
+title: "Bloques de color"
+description: "Muestra paletas de sistemas de diseño, tokens de marca y muestras de color con copia en un clic en cuadrícula o píldoras compactas."
+type: container
 ---
 
-El contenedor `color` / `colors` renderiza tarjetas interactivas y píldoras compactas de color para sistemas de diseño, guías de marca y tokens de tema. Calcula automáticamente el contraste WCAG para etiquetas legibles, muestra valores RGB para códigos hexadecimales y copia el color al portapapeles con un clic.
+Los contenedores `colors` y `color` renderizan tarjetas de paleta interactivas y píldoras compactas para documentar sistemas de diseño y temas. Cada bloque calcula la luminancia relativa WCAG para asegurar un contraste legible, muestra valores RGB para códigos hexadecimales y copia el valor de color original al hacer clic.
 
-## Sintaxis del Contenedor
+## Vista previa en vivo
 
-### Cuadrícula de Paleta Estándar
+::: colors
+#0369a1 "Ocean Primary" "Enlaces principales y acentos"
+#0d9488 "Teal Accent" "Destacados y estados positivos"
+#6366f1 "Indigo Accent" "Controles interactivos"
+#0f172a "Slate Dark" "Color principal de encabezados"
+#f8fafc "Light Surface" "Superficie suave de lienzo"
+:::
+
+## Sintaxis
+
+### Cuadrícula de paleta estándar
 
 ```markdown
 ::: colors
 #0369a1 "Ocean Primary" "Enlaces principales y anillos de foco"
 #0d9488 "Teal Accent" "Indicadores de éxito"
 #6366f1 "Indigo Accent" "Controles interactivos"
-#f8fafc "Light Surface" "Lienzo claro por defecto"
+#f8fafc "Light Surface" "Lienzo predeterminado de página"
 :::
 ```
 
-### Tira de Píldoras Compactas
+### Tira de píldoras compactas
 
-Agrega `compact` para mostrar píldoras horizontales ideales para referencias rápidas de tokens:
+Añade `compact` para mostrar píldoras de tokens en línea horizontal:
 
 ```markdown
 ::: colors compact
@@ -31,35 +42,25 @@ Agrega `compact` para mostrar píldoras horizontales ideales para referencias r�
 :::
 ```
 
-### Bloque en Una Sola Línea
+### Bloque de color en una sola línea
 
 ```markdown
 ::: color #0369a1 "Ocean Primary" "Acento de marca" /:::
 ```
 
-## Opciones y Sintaxis
+## Opciones y atributos
 
-| Opción / Campo | Obligatorio | Descripción |
+| Campo | Obligatorio | Descripción |
 | :--- | :---: | :--- |
-| `::: colors` / `::: color` | Sí | Abre un bloque de color de una o varias líneas (`swatch` / `swatches` funcionan como alias). |
-| `compact` | No | Renderiza píldoras horizontales en lugar de tarjetas verticales. |
-| Valor de color (1.º token) | Sí | Color CSS validado: `#hex` (3, 4, 6 u 8 dígitos), `rgb()`, `rgba()`, `hsl()`, `hsla()`, `oklch()` u `oklab()`. |
-| `"Etiqueta"` (entre comillas) | No | Nombre legible del token (por defecto el código en mayúsculas). |
-| `"Nota"` (2.ª cadena) | No | Descripción breve de uso visible en modo tarjeta. |
+| `::: colors` / `::: color` | Sí | Abre un bloque de colores multilínea o de una línea (`swatches` y `swatch` son alias admitidos). |
+| `compact` | No | Renderiza píldoras compactas horizontales en lugar de tarjetas completas. |
+| Valor de color (primer token) | Sí | Color CSS válido: `#hex` (3, 4, 6 u 8 dígitos), `rgb()`, `rgba()`, `hsl()`, `hsla()`, `oklch()` u `oklab()`. |
+| `"Etiqueta"` | No | Nombre legible del token (por defecto usa el valor del color en mayúsculas). |
+| `"Nota"` | No | Descripción opcional de uso que aparece debajo de los valores en el diseño de tarjetas. |
 
-## Ejemplos en Vivo
+## Ejemplos
 
-### Tarjetas de Paleta (Haz Clic para Copiar)
-
-::: colors
-#0369a1 "Ocean Primary" "Enlaces y acentos principales"
-#0d9488 "Teal Accent" "Estados positivos y destacados"
-#6366f1 "Indigo Accent" "Controles interactivos"
-#0f172a "Slate Dark" "Tinta de encabezados"
-#f8fafc "Light Surface" "Superficie clara suave"
-:::
-
-### Diseño Compacto en Píldoras
+### Diseño de píldoras compactas
 
 ::: colors compact
 #0ea5e9 "Sky"
@@ -69,14 +70,25 @@ Agrega `compact` para mostrar píldoras horizontales ideales para referencias r�
 #8b5cf6 "Violet"
 :::
 
-### Declaración en Una Sola Línea
+### Declaración en una línea
 
-::: color #0369a1 "Ocean Primary" "Acento por defecto de docmd" /:::
+::: color #0369a1 "Ocean Primary" "Acento predeterminado de docmd" /:::
 
-### Espacios de Color CSS Modernos (`rgb`, `hsl`, `oklch`)
+### Espacios de color CSS modernos
 
 ::: colors
-rgb(14, 165, 233) "RGB Sky" "Sintaxis clásica sRGB"
+rgb(14, 165, 233) "RGB Sky" "Sintaxis clásica de canales sRGB"
 hsl(160, 84%, 39%) "HSL Emerald" "Tono, saturación y luminosidad"
 oklch(0.62 0.21 259) "OKLCH Cobalt" "Gama perceptualmente uniforme"
+:::
+
+## Relacionado
+
+::: grids
+    ::: grid
+        ::: tile "Fuentes y marca" url:"../../theming/fonts-branding.md" icon:"palette" description:"Configura colores de paleta personalizados y ajustes de tipografía." /:::
+    :::
+    ::: grid
+        ::: tile "Descripción general de plantillas" url:"../../theming/templates.md" icon:"layout-template" description:"Explora las paletas integradas en Default, Classic y Summer." /:::
+    :::
 :::

@@ -17,6 +17,9 @@
     "palette": "default",
     "codeHighlight": true
   },
+  "cloud": {
+    "assistant": false
+  },
   "layout": {
     "titleSeparator": "-",
     "spa": true,
@@ -43,9 +46,8 @@
     "search": {
       "semantic": false
     },
-    "ai": false,
     "seo": {
-      "defaultDescription": "Complete reference for the built-in docmd Default template: configuration options, palettes, typography presets, CSS variables, and components."
+      "defaultDescription": "Complete reference for the built-in docmd Default template: live colour palettes, typography presets, layout options, CSS variables, and components."
     }
   },
   "navigation": [

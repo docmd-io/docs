@@ -1,19 +1,18 @@
 ---
-title: "UI 字符串与 SEO"
-description: "按本地化自定义系统 UI 文本，并理解多语言站点的自动 SEO 标签。"
+title: "UI 字符串与 SEO 本地化"
+description: "按语言自定义系统 UI 文案，并了解 docmd 自动生成的 hreflang SEO 元标签机制。"
 ---
 
-## 内置语言支持
+`docmd` 内置了主流语言的常见系统 UI 翻译。配置受支持的语言后，搜索框占位符、翻页按钮、主题切换提示等系统标签均会自动翻译。
 
-docmd 与其官方插件为常见语言提供了内置翻译。当您配置一个受支持的语言时，引擎会自动翻译系统文本，例如搜索占位符、导航标签与主题切换。
-
-对于不受支持的语言或自定义措辞，系统会回退到英语。您可以按本地化版本覆盖任何字符串。
+对于尚未内置的语言或需要个性化措辞的场景，系统会默认回退至英文，同时支持按语言逐条覆写自定义文案。
 
 ## 自定义 UI 字符串
 
-在任何本地化版本上使用 `translations` 属性来覆盖系统文本：
+在任意语言配置项的 `translations` 对象中定义自定义标签：
 
 ```json "docmd.config.json"
+{
   "i18n": {
     "default": "en",
     "locales": [
@@ -36,32 +35,33 @@ docmd 与其官方插件为常见语言提供了内置翻译。当您配置一�
       }
     ]
   }
+}
 ```
 
-合并顺序为：**系统翻译 : 插件翻译 : 您的配置翻译**。您的配置始终优先生效。
+翻译解析遵循严格的优先级顺序：**系统默认值 : 插件自带文案 : 用户配置覆写**。用户配置始终拥有最高优先级。
 
-## 可用键
+## 可用翻译键列表
 
-您可以直接在 docmd 源代码仓库中查看完整支持的语言与翻译键集合，而无需硬编码可用键列表。
+完整的受支持语言列表与全部系统翻译键可在核心源码仓库中直接查阅：
 
-**[在 GitHub 上查看翻译源码](external:https://github.com/docmd-io/docmd/tree/main/packages/ui/translations)**
+**[在 GitHub 上查看翻译源文件](external:https://github.com/docmd-io/docmd/tree/main/packages/ui/translations)**
 
-`fallbackMessage` 键支持 `{active}` 与 `{default}` 占位符。引擎会在构建时将这些占位符替换为本地化标签。
+`fallbackMessage` 文案支持 `{active}` 与 `{default}` 模板占位符，会在构建时自动替换为当前激活语言和默认语言的展示名称。
 
-## SEO 与 Hreflang
+## 自动生成 hreflang SEO 标签
 
-docmd 会自动为每种语言下的每个页面生成 `<link rel="alternate" hreflang="...">` 标签。默认本地化版本还会接收 `x-default` hreflang 值。
+启用 i18n 后，`docmd` 会为每个页面在所有已配置语言之间自动生成 `<link rel="alternate" hreflang="...">` 标签，并为默认语言分配 `x-default` 回退标记：
 
 ```html
-<!-- 自动生成于每个页面 -->
+<!-- 自动注入至 HTML 文档头部 -->
 <link rel="alternate" hreflang="en" href="/">
 <link rel="alternate" hreflang="x-default" href="/">
 <link rel="alternate" hreflang="hi" href="/hi/">
 <link rel="alternate" hreflang="zh" href="/zh/">
 ```
 
-无需任何配置。引擎会在启用 i18n 时将这些标签注入到每个页面。
+无需任何手动配置，引擎会在构建时自动将这些标签注入全部静态页面。
 
-::: callout info "noStyle 页面" icon:info
-UI 字符串系统适用于主题布局页面。对于使用自定义 HTML 的 noStyle 页面，请参阅 [客户端字符串替换](../../content/no-style-pages.md#string-replacement-i18n-for-nostyle)。
+::: callout info "自定义 HTML 页面" icon:info
+UI 字符串翻译系统适用于带主题的常规文档页面。对于使用 `layout: blank` 的定制 HTML 页面，请使用 [字符串替换国际化](../../layouts/blank.md#string-replacement-i18n-for-custom-html)。
 :::

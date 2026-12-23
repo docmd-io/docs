@@ -1,13 +1,12 @@
 ---
 title: "安全与 HTML 策略"
-description: "配置 HTML 安全策略、过滤原生 HTML、管理 iframe 嵌入组件并实施 docmd 的安全最佳实践。"
+description: "在 docmd 中配置 HTML 净化策略、严格链接校验、允许的 iframe 域名以及按需暴露的环境变量白名单。"
+type: reference
 ---
 
-`docmd` 提供了稳健的多层安全模型，防止静态站点遭受跨站脚本攻击（XSS）、恶意第三方嵌入以及意外的原生 HTML 注入。
+`docmd` 实施多层安全防护模型，保护编译后的文档站点免受跨站脚本（XSS）、不安全嵌入内容、密钥泄露及未经验证的第三方 URL 威胁。配合由 `lite-audit` 驱动的 `docmd doctor`，即可在每次部署前自动审计构建产物。
 
-## 安全配置架构
-
-安全规则可以在 `docmd.config.json` 清单文件中进行配置：
+## 最小化配置
 
 ```json "docmd.config.json"
 {
@@ -19,60 +18,46 @@ description: "配置 HTML 安全策略、过滤原生 HTML、管理 iframe 嵌�
       "vimeo.com",
       "codesandbox.io",
       "stackblitz.com"
-    ]
+    ],
+    "allowEnv": ["DOCS_VERSION", "SITE_STAGE"]
   }
 }
 ```
 
-::: callout info title:"向后兼容性" icon:history
-早期 docmd 版本在 `"security"` 内部或根级别使用 `"htmlPolicy"`。为了实现完全的向后兼容，`"security.htmlPolicy"` 和根级别的 `"htmlPolicy"` 都会自动映射到 `"security.html"`。
-:::
+## 选项参考
 
-## HTML 处理策略 (`security.html`)
+| 属性 | 类型 | 默认值 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `security.html` | `"allow" \| "escape" \| "strip"` | `"allow"` | 控制 Markdown 中原生 HTML 块的处理方式（旧版别名 `htmlPolicy`）。 |
+| `security.strictLinkSanitizing` | `boolean` | `true` | 拦截 Markdown 链接与容器中的 `javascript:`、`vbscript:` 以及不安全的 `data:` URL。 |
+| `security.allowedIframeHosts` | `string[]` | 内置嵌入主机列表 | 限制 `::: embed` 容器允许嵌入的 iframe 来源域名。 |
+| `security.allowEnv` | `string[]` | `[]` | 显式允许在 Markdown 中通过 `{{ env.* }}` 读取的环境变量白名单。 |
 
-`security.html` 设置控制 `docmd` 如何处理 Markdown 文件中声明的原生 HTML 元素：
+## HTML 处理策略
 
-| 模式 | 行为 | 最佳应用场景 |
+| 模式 | 处理行为 | 适用场景 |
 | :--- | :--- | :--- |
-| `"allow"` *(默认)* | 将原生 HTML 元素渲染为可执行的 DOM 节点。 | 包含自定义 Web Component 组件或未设样式的原生 HTML (`noStyle: true`) 的权威技术文档。 |
-| `"escape"` | 将所有原生 HTML 标签转换为安全的 HTML 实体（如 `&lt;div&gt;`）。防止意外的脚本注入。 | 公开文档站点以及接受不受信任贡献者 Pull Request 的开源仓库。 |
-| `"strip"` | 从编译输出中完全剥离原生 HTML 标签。 | 要求的严格企业站点，保持纯粹的 Markdown 内容，不允许任何原生标签。 |
+| `"allow"` *（默认）* | 将原生 HTML 元素直接渲染为 DOM 节点。 | 可信仓库，用于编写自定义组件或 `layout: blank` 页面。 |
+| `"escape"` | 将原生 HTML 标签转义为安全实体（`&lt;div&gt;`）。 | 接受外部 Pull Request 的公开仓库。 |
+| `"strip"` | 从编译输出中彻底移除原生 HTML 标签。 | 要求纯 Markdown 输出的严格安全环境。 |
 
-::: callout warning title:"html: 'allow' 时的 XSS 风险警告" icon:alert-triangle
-如果 Markdown 文件包含 `<script>` 标签，将 `html` 设置为 `"allow"` 将会允许任意脚本执行。请仅在 Markdown 内容来源于可信代码仓库时使用 `"allow"`。
+::: callout warning "仅在可信仓库中使用 allow 模式" icon:alert-triangle
+当 `security.html` 设为 `"allow"` 时，Markdown 文件内的 `<script>` 标签会在读者浏览器中执行。只要仓库接收来自非可信贡献者的内容提交，请务必改用 `"escape"` 或 `"strip"`。
 :::
 
-## 多行 HTML 块处理
+## 外部链接隔离与 iframe 沙箱
 
-在 `docmd` 中，原生 HTML 块即使包含空行也不会中断解析：
+- **外部链接**：所有 `external:` 链接与外部容器动作均会自动附加 `target="_blank" rel="noopener noreferrer"`。
+- **沙箱化嵌入**：`::: embed` 通过 `embed-lite` 渲染带沙箱限制的 `<iframe>` 组件，防止子页面访问父级 DOM 或劫持顶层导航。
+- **环境变量白名单**：只有显式列在 `security.allowEnv` 中（或以 `DOCMD_VAR_` 为前缀）的环境变量才能插值到 Markdown 页面中，彻底避免 CI 运行器中的敏感密钥意外泄露。
 
-```html
-<div class="custom-widget">
-    <h3>小部件标题</h3>
+## 相关内容
 
-    <p>上下带有空行的段落文本。</p>
-</div>
-```
-
-当 `htmlPolicy` 设置为 `"allow"` 时，`docmd` 会保持外层块级结构，防止 `markdown-it` 误将内层标签解析为缩进代码块或普通文本段落。
-
-## 外部链接隔离
-
-所有由 `docmd` 容器（`::: tag`、`::: button`、`::: card`）和 Markdown 链接（`[文本](https://...)`）生成的外部超链接都会自动进行安全过滤：
-
-```html
-<a href="https://external-site.com" target="_blank" rel="noopener noreferrer">外部链接</a>
-```
-
-- `target="_blank"` 确保外部链接在独立的浏览器标签页中打开。
-- `rel="noopener noreferrer"` 防止目标页面取得 `window.opener` 的控制权或访问当前会话存储。
-
-## 嵌入组件与 Iframe 沙盒隔离
-
-`::: embed` 容器依赖 `embed-lite` 将视频和小工具 URL 转换为带有沙盒隔离的 `<iframe>` 包装器：
-
-```markdown
-::: embed https://www.youtube.com/watch?v=dQw4w9WgXcQ # 可信视频嵌入
-```
-
-沙盒化的 iframe 默认限制顶级导航、表单提交和直接父级 DOM 操作，同时保留媒体播放能力。
+::: grids
+    ::: grid
+        ::: tile "Doctor 诊断与安全审计" url:"../reference/doctor.md" icon:"shield-check" description:"使用 docmd doctor 与 lite-audit 运行静态安全、CSP 和链接审计。" /:::
+    :::
+    ::: grid
+        ::: tile "环境变量" url:"../variables/environment-variables.md" icon:"key-round" description:"通过 DOCMD_VAR_* 与 security.allowEnv 安全注入构建期 CI 变量。" /:::
+    :::
+:::

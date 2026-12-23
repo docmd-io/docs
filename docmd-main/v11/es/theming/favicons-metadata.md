@@ -1,26 +1,26 @@
 ---
-title: "Personalización de favicons y metadatos"
-description: "Configure favicons, tarjetas OpenGraph y metadatos de Twitter en docmd para redes sociales y motores de búsqueda."
+title: "Favicons y metadatos"
+description: "Configura los favicons del sitio, tarjetas OpenGraph y metadatos de Twitter en docmd para redes sociales y motores de búsqueda."
 ---
 
-Los favicons y metadatos OpenGraph garantizan que su documentación ofrezca una apariencia profesional al guardarse en favoritos o compartirse en redes sociales y canales de comunicación.
+Los favicons personalizados y los metadatos de OpenGraph garantizan que tu documentación luzca profesional cuando se guarda en marcadores, en pestañas del navegador o al compartirse en redes sociales y canales de mensajería.
 
 ## Configuración del favicon
 
-Ubique su archivo de favicon (por ejemplo, `favicon.svg` o `favicon.ico`) en el directorio `assets/` e indíquelo mediante la propiedad `favicon` en `docmd.config.json`:
+Coloca tu archivo de favicon (por ejemplo, `favicon.svg` o `favicon.ico`) en el directorio `assets/` y configura la propiedad `favicon` en `docmd.config.json`:
 
 ```json "docmd.config.json"
 {
-  "title": "Documentación central",
+  "title": "Documentation Core",
   "favicon": "/assets/favicon.svg"
 }
 ```
 
-`docmd` resolverá las rutas y gestionará automáticamente los encabezados de invalidación de caché durante la compilación.
+`docmd` gestiona automáticamente la resolución de rutas y los parámetros de invalidación de caché durante la compilación.
 
-## Metadatos globales para SEO y redes sociales
+## Metadatos globales de SEO y redes sociales
 
-Configure el [Plugin de SEO](../plugins/seo.md) integrado en `docmd.config.json` para generar etiquetas sociales de manera global:
+Configura el [Plugin SEO](../plugins/seo.md) integrado en `docmd.config.json` para generar etiquetas meta y tarjetas de vista previa en redes sociales para todo el sitio:
 
 ```json "docmd.config.json"
 {
@@ -40,20 +40,20 @@ Configure el [Plugin de SEO](../plugins/seo.md) integrado en `docmd.config.json`
 }
 ```
 
-## Anulaciones de metadatos por página
+## Sobrescrituras de metadatos por página
 
-Personalice los valores de SEO para documentos concretos a través de la propiedad `seo` en el [Frontmatter de página](../content/frontmatter.md):
+Sobrescribe los valores globales de SEO en páginas concretas usando la propiedad `seo` en el [frontmatter de la página](../content/frontmatter.md):
 
 ```yaml
 ---
-title: "Anuncio de lanzamiento principal"
+title: "Anuncio de lanzamiento importante"
 description: "Resumen de las nuevas funcionalidades introducidas en docmd."
 seo:
   image: "/assets/v09-banner.png"
-  keywords: ["lanzamiento", "v09", "documentacion", "rendimiento"]
+  keywords: ["lanzamiento", "v09", "documentación", "rendimiento"]
 ---
 ```
 
-::: callout tip "Favicons multirresolución" icon:lightbulb
-La propiedad `favicon` de nivel superior satisface las necesidades estándar del navegador. Si requiere juegos de iconos para distintos dispositivos (como Apple Touch Icons o manifiestos para Android), inserte las etiquetas `<link>` pertinentes mediante plugins personalizados o ranuras de encabezado de plantillas.
+::: callout tip "Favicons multiresolución" icon:lightbulb
+La opción de nivel superior `favicon` cubre las necesidades principales del navegador. Si necesitas conjuntos multiresolución (como iconos Apple Touch o manifiestos web de Android), inyecta etiquetas `<link>` adicionales mediante plugins personalizados o espacios de cabecera de plantilla.
 :::

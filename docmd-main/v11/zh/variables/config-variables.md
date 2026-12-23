@@ -1,72 +1,70 @@
 ---
-title: 配置与自定义变量
-description: 如何在 docmd.config.json 中定义变量、引入外部变量文件并在配置字符串与 Markdown 文档中进行插值。
+title: "配置与自定义变量"
+description: "了解如何在 docmd.config.json 中定义自定义变量、加载外部变量文件，并在配置字符串和文档内容中进行变量插值。"
 ---
 
-# 配置与自定义变量
+你可以直接在 `docmd.config.json` 中定义自定义变量，或从外部 JSON 文件与 JavaScript 模块加载变量，并在整套文档中复用。
 
-您可以在 `docmd.config.json` 中直接定义自定义变量，也可以引用外部 JSON 文件或 JavaScript 模块，并在全站文档中灵活调用。
+## 在配置中定义变量
 
-## 在 `docmd.config.json` 中定义
-
-在 `docmd.config.json` 中添加 `variables` 配置项：
+在 `docmd.config.json` 中添加 `variables` 配置块：
 
 ```json
 {
-  "title": "Acme 云平台文档",
+  "title": "Acme Cloud Docs",
   "variables": {
     "companyName": "Acme Technologies",
     "supportEmail": "support@acme.com",
     "cloud": {
       "apiEndpoint": "https://api.acme.cloud/v2",
-      "region": "cn-north-1",
+      "region": "eu-west-1",
       "maxInstances": 50
     }
   }
 }
 ```
 
-### 在 Markdown 中使用
+### 在 Markdown 中访问
 
-嵌套层级可通过标准点符号访问：
+嵌套对象可以通过标准点号语法访问：
 
 ````markdown
-如需技术支持，请发送邮件至 [\{{ supportEmail }}](mailto:\{{ supportEmail }})。
+如需联系运维团队，请发送邮件至 [\{{ supportEmail }}](mailto:\{{ supportEmail }})。
 
-向生产集群发起请求：
+所有请求请发送至生产端点：
 ```bash
 curl -X GET \{{ cloud.apiEndpoint }}/status \
   -H "X-Region: \{{ cloud.region }}"
 ```
 ````
 
-在执行构建后，将直接编译为：
+构建完成后将直接解析为：
 
 ```bash
 curl -X GET https://api.acme.cloud/v2/status \
-  -H "X-Region: cn-north-1"
+  -H "X-Region: eu-west-1"
 ```
 
-### 在客户端 JavaScript 与交互式 Playground 中读取配置变量
+### 在客户端 JavaScript 与演练场中读取配置变量
 
-所有在 `docmd.config.json` 中定义的用户变量均会自动序列化并注入客户端运行时（`window.__DOCMD_VARIABLES__`）。您可以在前端自定义脚本、浏览器扩展以及交互式 Playground 中通过 `window.docmd.var.get()` 实时检索它们：
+`docmd.config.json` 中声明的所有用户变量都会自动序列化到客户端运行时（`window.__DOCMD_VARIABLES__`），可在浏览器脚本、自定义工具和交互式演练场中通过 `window.docmd.var.get()` 读取：
 
 ```javascript
-// 读取 docmd.config.json 中定义的用户配置变量
+// 读取 docmd.config.json 中定义的变量
 const endpoint = window.docmd?.var?.get("cloud.apiEndpoint");
 const region = window.docmd?.var?.get("cloud.region");
-console.log(`正在连接位于 ${region} 的 API 端点：${endpoint}`);
+console.log(`Connecting to ${endpoint} in ${region}`);
 ```
 
-::: callout tip "1:1 键名完全对称映射" icon:check-circle
-客户端变量键名与 Markdown 语法完全一致。如果在 Markdown 中书写 `{{ cloud.apiEndpoint }}`，在 JavaScript 中直接通过 `window.docmd.var.get("cloud.apiEndpoint")` 获取。切勿为用户自定义变量添加 `docmd.` 前缀。
+::: callout tip "1:1 名称映射" icon:check-circle
+变量键名与 Markdown 中的写法完全一致。如果在 Markdown 中使用 `{{ cloud.apiEndpoint }}`，在 JavaScript 中就应调用 `window.docmd.var.get("cloud.apiEndpoint")`。切勿为用户变量添加 `docmd.` 前缀。
 :::
 
-## 在配置项字段中直接使用变量
+## 在配置字段中使用变量
 
-docmd 在渲染整站母版布局、导航和页脚**之前**，会统一执行变量注册与配置插值阶段。
+`docmd` 在渲染站点布局、页脚元素和横幅**之前**会先执行一次统一的变量注册阶段。
 
-这意味着您可以在配置文件的任意文本字段中直接引用内置变量（如 `\{{ docmd.buildYear }}`）或自定义变量：
+这意味着你可以直接在配置字段中引用内置变量（例如 `\{{ docmd.buildYear }}` 或 `\{{ docmd.version }}`）以及你的自定义变量：
 
 ```json
 {
@@ -75,32 +73,32 @@ docmd 在渲染整站母版布局、导航和页脚**之前**，会统一执行�
     "companyName": "Acme Cloud Systems"
   },
   "footer": {
-    "copyright": "Copyright © \{{ docmd.buildYear }} \{{ companyName }}。保留所有权利。"
+    "copyright": "Copyright © \{{ docmd.buildYear }} \{{ companyName }}. All rights reserved."
   },
   "layout": {
     "banners": {
       "top": {
-        "content": "**docmd v\{{ docmd.version }} 已发布！** — 节点区域：\{{ env.DEPLOY_REGION || 'global' }}。"
+        "content": "**docmd v\{{ docmd.version }} is live!** - Running \{{ title }} in region \{{ env.DEPLOY_REGION || 'global' }}."
       }
     }
   }
 }
 ```
 
-::: callout tip "统一解析执行闭环" icon:refresh-cw
-1. **统一注册**：在 `docmd build` 启动时，`VariableRegistry` 会预先收集所有内置变量、系统环境变量以及用户定义的 `variables`。
-2. **配置递归插值**：docmd 递归遍历 `docmd.config.json` 并替换所有 `{{ variable }}` 模板。
-3. **正文渲染插值**：Markdown 解析器基于相同的变量池统一处理页面正文。
-4. **效果**：无论页脚还是正文，所有动态内容保持完全一致，无需任何手动重复。
+::: callout tip "统一解析周期" icon:refresh-cw
+1. **变量注册**：`docmd build` 启动时，`VariableRegistry` 会注册所有内置变量（`docmd.buildYear`、`docmd.version` 等）、环境变量以及配置中的自定义 `variables`。
+2. **配置插值**：`docmd` 递归遍历 `docmd.config.json`（如 `footer.copyright`、`layout.banners`、`title`），替换其中的 `{{ variable }}` 表达式。
+3. **Markdown 渲染**：Markdown 处理器复用同一份注册表来渲染页面内容。
+4. **一致结果**：站点页脚与 Markdown 正文始终展示完全一致的解析值，无需重复维护。
 :::
 
-## 引用外部变量文件
+## 外部变量文件
 
-针对大型项目或跨团队维护，可将 `"variables"` 指向外部 JSON 或 JavaScript 脚本：
+对于大型项目或团队共享数据，可以将 `"variables"` 指向外部 JSON 文件或 JavaScript 模块：
 
 ::: tabs
-::: tab "外部 JSON 数据文件" icon:file-json
-在配置中指定 JSON 相对路径：
+::: tab "外部 JSON 文件" icon:file-json
+将 `variables` 指向项目中的 JSON 文件：
 
 ```json
 {
@@ -108,7 +106,7 @@ docmd 在渲染整站母版布局、导航和页脚**之前**，会统一执行�
 }
 ```
 
-`./data/variables.json` 文件内容示例：
+`./data/variables.json` 示例内容：
 
 ```json
 {
@@ -124,7 +122,7 @@ docmd 在渲染整站母版布局、导航和页脚**之前**，会统一执行�
 ::: /tab
 
 ::: tab "动态 JavaScript 模块" icon:file-code
-指向 JavaScript 脚本以实现动态计算：
+将 `variables` 指向 JavaScript 文件以动态计算变量值：
 
 ```json
 {
@@ -132,11 +130,11 @@ docmd 在渲染整站母版布局、导航和页脚**之前**，会统一执行�
 }
 ```
 
-`./data/variables.js` 导出对象或函数：
+`./data/variables.js` 导出一个对象或函数：
 
 ```javascript
 module.exports = {
-  dynamicTimestamp: new Date().toLocaleDateString('zh-CN'),
+  dynamicTimestamp: new Date().toLocaleDateString('en-GB'),
   sdkVersion: require('./package.json').version,
   activeServices: ['auth', 'billing', 'analytics']
 };
@@ -144,6 +142,6 @@ module.exports = {
 ::: /tab
 ::: /tabs
 
-::: card "最佳实践：单一真实事实源" icon:check-circle
-通过 JavaScript 模块，可以直接读取 `package.json` 中的当前发布版本，确保开发文档与代码库版本发布严格同步。
+::: card "最佳实践：单一数据源" icon:check-circle
+借助外部 JavaScript 模块，你可以直接从 `package.json` 读取版本号或读取内部构建产物信息，确保文档与软件版本始终保持同步。
 :::

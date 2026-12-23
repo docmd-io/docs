@@ -1,97 +1,66 @@
 ---
-title: "Mermaid Diagramme"
-description: "Rendern Sie Flussdiagramme, Sequenzdiagramme und Architekturkarten mit dem expliziten ::: mermaid Container oder Standard-Markdown-Codeblöcken."
+title: "Mermaid-Diagramme"
+description: "Erstelle Flussdiagramme, Sequenzdiagramme und Architekturkarten mit dem Container ::: mermaid oder mit Standard-GFM-Codeblöcken."
+type: container
 ---
 
-`docmd` bietet integrierte Unterstützung zum Rendern hochauflösender Diagramme über **Mermaid**. Autoren können zwischen individuellen Anpassungen pro Diagramm mit dem `::: mermaid` Container oder universeller Kompatibilität mit Standard-Markdown-Codeblöcken wählen.
+`docmd` rendert Mermaid-Diagramme nativ über das integrierte `@docmd/plugin-mermaid`. Wähle zwischen dem Container `::: mermaid` für eigene Diagrammtitel, Ausrichtung und Zoom-Steuerung oder gewöhnlichen `mermaid`-Codeblöcken für volle GitHub-Markdown-Kompatibilität.
 
+## Live-Vorschau
 
-## Übersicht & Hybride Architektur
-
-`docmd` unterstützt ein hybrides Konzept für das Rendern von Diagrammen:
-
-1. **`::: mermaid` Container-Syntax (Empfohlen für erweiterte UI)**: Ermöglicht Steuerelemente pro Diagramm wie benutzerdefinierte Titel, Icons, Ausrichtung, Zoom-Schalter und Theme-Overrided.
-2. **Standard ` ```mermaid ` Codeblock-Syntax (GFM Fallback)**: Behält 100 % Kompatibilität mit GitHub, IDE-Vorschauen und Standard-Markdown-Parsern bei und wendet globale Standardwerte aus der `docmd.config.json` an.
-
-## 1. Container-Syntax (`::: mermaid`)
-
-Der `::: mermaid` Container bietet eine feingranulare Steuerung der einzelnen Diagrammdarstellungen.
-
-### Referenz-Syntax
-
-```markdown
-::: mermaid title:"Titeltext" icon:icon_name align:center|left|right zoom:true|false theme:theme_name # optionaler Kommentar
-graph TD
-    A[Start] --> B[Prozess]
-::: /mermaid
-```
-
-### Grundlegendes Flussdiagramm mit Titel
-
-```markdown
-::: mermaid title:"Anwendungs-Lebenszyklus" icon:refresh-cw align:center # Lebenszyklus Diagramm
-graph TD
-    A[Init] --> B[Parse Markdown]
-    B --> C[Inject Assets]
-    C --> D[Render HTML]
-::: /mermaid
-```
-
-### Sequenzdiagramm mit Steuerelementen
-
-```markdown
-::: mermaid title:"OAuth2 Token Flow" icon:shield-check align:center zoom:true # Sequenzablauf
-sequenceDiagram
-    autonumber
-    Client->>AuthServer: POST /token
-    AuthServer-->>Client: 200 OK (Access Token)
-::: /mermaid
-```
-
-::: mermaid title:"OAuth2 Token Flow" icon:shield-check align:center zoom:true # Sequenzablauf
+::: mermaid title:"OAuth2-Token-Ablauf" icon:shield-check align:center zoom:true
 sequenceDiagram
     autonumber
     Client->>AuthServer: POST /token
     AuthServer-->>Client: 200 OK (Access Token)
 ::: /mermaid
 
-### Wichtigste Eigenschaften
+## Syntax
 
-| Eigenschaft | Typ | Standard | Beschreibung |
-| :--- | :--- | :--- | :--- |
-| `title` | `string` | `""` | Optionaler Titel, der über dem Diagramm angezeigt wird. |
-| `icon` | `string` | `""` | Optionales Icon neben dem Titel (z. B. `icon:git-branch`). |
-| `align` | `string` | `"center"` | Ausrichtung des Containers: `left`, `center` oder `right`. |
-| `zoom` | `boolean` | `true` | Aktiviert interaktive Pan- und Zoom-Steuerelemente. |
-| `theme` | `string` | `""` | Theme-Override pro Diagramm (`default`, `dark`, `forest`, `neutral`). |
+### Mermaid-Container
 
-## 2. Standard-Codeblock Fallback (GFM Kompatibilität)
+```markdown
+::: mermaid title:"Build-Pipeline" icon:"refresh-cw" align:center zoom:true
+graph TD
+    A[Markdown] --> B[Parser]
+    B --> C[Templates]
+    C --> D[Statische Website]
+::: /mermaid
+```
 
-Für universelle Kompatibilität mit Vorschaufenstern auf GitHub und anderen Git-Plattformen verwenden Sie Standard-Codeblöcke:
+### Standard-Codeblock
+
+Gewöhnliche GFM-Codeblöcke werden identisch mit deinen globalen Standardwerten unter `plugins.mermaid` gerendert und bleiben auf GitHub sowie in IDE-Vorschauen portabel:
 
 ````markdown
 ```mermaid
 graph LR
-    A[Repository] --> B[Pipeline] --> C[Deployment]
+    A[Quelle] --> B[docmd build] --> C[site/]
 ```
 ````
 
-Über Codeblöcke gerenderte Diagramme erben automatisch die globalen Einstellungen unter `plugins.mermaid` in der `docmd.config.json`.
+## Optionen und Attribute
 
-## Globale Plugin-Konfiguration
+| Attribut | Typ | Standard | Beschreibung |
+| :--- | :--- | :--- | :--- |
+| `title` | `string` | `""` | Kopfzeilen-Titel über dem Diagramm. |
+| `icon` | `string` | `""` | Lucide- oder Iconify-Icon neben dem Titel. |
+| `align` | `"left" \| "center" \| "right"` | `"center"` | Horizontale Ausrichtung innerhalb der Inhaltsspalte. |
+| `zoom` | `boolean` | `true` | Aktiviert interaktive Steuerelemente zum Verschieben und Zoomen. |
+| `download` | `boolean` | `false` | Zeigt einen Download-Button zum Speichern des gerenderten SVGs an. |
+| `theme` | `string` | Automatisch | Theme-Überschreibung pro Diagramm (`default`, `dark`, `forest`, `neutral`). |
 
-Globale Standardwerte für Codeblöcke und Styling werden in Ihrer Projektkonfiguration festgelegt:
+## Globale Standardwerte
 
-```json
-{
-  "plugins": {
-    "mermaid": {
-      "theme": "default",
-      "darkTheme": "dark",
-      "zoom": true
-    }
-  }
-}
-```
+Konfiguriere seitenweite helle/dunkle Mermaid-Themes und das Chunking-Verhalten unter `plugins.mermaid` in `docmd.config.json`. Mermaid-Skripte werden nur auf Seiten geladen, die tatsächlich ein Diagramm enthalten.
 
-Ausführliche Informationen zur Installation und zu Assets finden Sie in der [@docmd/plugin-mermaid Referenz](../../plugins/mermaid.md).
+## Weiterführend
+
+::: grids
+    ::: grid
+        ::: tile "Mermaid-Plugin-Referenz" url:"../../plugins/mermaid.md" icon:"git-branch" description:"Globale Plugin-Konfiguration, ESM-Chunking und Offline-Bundle-Optionen." /:::
+    :::
+    ::: grid
+        ::: tile "Interaktiver Playground" url:"./playground.md" icon:"play" description:"Führe interaktive JS-, HTML- und CSS-Beispiele direkt auf der Seite aus." /:::
+    :::
+:::

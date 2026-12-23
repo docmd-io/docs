@@ -1,65 +1,53 @@
 ---
-title: "Layouts"
-description: "Choose the right page shell per document using the layout frontmatter key."
+title: "Page Layouts"
+description: "Switch any Markdown page between doc, article, landing, API reference, and blank layouts via frontmatter across all docmd templates."
+type: concept
 ---
 
-Every Markdown page in `docmd` can declare its shell with a single frontmatter key: `layout`.
+Every `docmd` template (`default`, `classic`, and `summer`) supports five built-in page layouts controlled via YAML frontmatter `layout`. Mix documentation pages, editorial blog articles, wide API references, marketing landings, and custom HTML canvases in the same project.
+
+![Modular page layout composition illustration](/assets/images/docs/layouts-system.webp){.size-large .align-centre}
+
+## Built-in layouts
+
+| Layout | Aliases | Sidebar | Right TOC | Ideal use |
+| :--- | :--- | :---: | :---: | :--- |
+| `doc` *(default)* | - | Shown | Shown | Standard technical guides and references |
+| `reference` | `api`, `api-reference` | Shown | Hidden | Wide OpenAPI consoles, SDK references, dense parameter tables |
+| `article` | `blog`, `post` | Hidden (recent-posts rail) | Hidden (share rail) | Blog articles, changelogs, deep-dive engineering posts |
+| `landing` | `page`, `full` | Hidden | Hidden | Product homepages, blog indexes, showcase grids |
+| `blank` | `raw`, `none`, `no-style`, `noStyle: true` | Hidden | Hidden | Chrome-free custom HTML/CSS pages with optional `components:` opt-in |
+
+## Explicit per-page overrides
+
+Every layout sets sensible chrome defaults, and you can override individual elements in frontmatter:
 
 ```yaml
 ---
-title: "Release Engineering"
+title: "Custom Guide"
 layout: article
----
-```
-
-## Built-in Layouts
-
-| Layout | Aliases | Sidebar | TOC | Primary Use Case |
-| :--- | :--- | :--- | :--- | :--- |
-| `doc` | `default` | Shown | Shown | Standard technical documentation pages. |
-| `reference` | `api` | Shown | Hidden | Wide two-column OpenAPI and SDK reference pages. |
-| `article` | `blog`, `post` | Hidden | Hidden | Editorial articles, engineering blogs, and release essays. |
-| `landing` | `page`, `full` | Hidden | Hidden | Full-width product landing pages and blog indexes with header and footer intact. |
-| `blank` | `raw`, `noStyle: true` | Hidden | Hidden | Chrome-free raw HTML, Tailwind, or custom web apps. |
-
-## Per-Page Frontmatter Controls
-
-Fine-tune chrome per document regardless of layout:
-
-| Key | Default | Description |
-| :--- | :--- | :--- |
-| `sidebar` | Layout default | Force left sidebar on (`true`) or off (`false`). |
-| `toc` | Layout default | Force right Table of Contents on (`true`) or off (`false`). |
-| `pageNavigation` | `false` on `landing`, site default elsewhere | Show or hide Previous / Next footer links (`prevNext` alias). |
-| `copyWidgets` | `false` on `landing`, site default elsewhere | Show or hide Copy / Export / Ask AI page action buttons (`pageActions` alias). |
-| `footerActions` | `false` on `landing`, `true` elsewhere | Show or hide Git last-updated & Edit link bar (`git` alias). |
-| `articleList` | `true` on `article` | Show or hide the borderless left blog-post list rail. |
-| `share` | `true` on `article` | Show or hide the sticky right social-share rail. |
-
-## Explicit Per-Page Overrides
-
-Any layout respects explicit `sidebar` and `toc` frontmatter overrides when you want a hybrid shell:
-
-```yaml
----
-title: "Long-Form Architecture Post"
-layout: article
+sidebar: true
 toc: true
-sidebar: false
+share: false
+pageNavigation: false
 ---
 ```
 
-::: grids 2
-::: tile "API Reference Layout" url:"/layouts/reference" icon:"terminal"
-Wide 2-column API pages with OpenAPI Console and HTTP method nav badges.
-:::
-::: tile "Article & Blog Layout" url:"/layouts/article" icon:"newspaper"
-Focused reading width with author, tags, cover banner, and auto reading time.
-:::
-::: tile "Landing Page Layout" url:"/layouts/landing" icon:"layout-dashboard"
-Full-width canvas keeping site header, search, theme switch, and footer intact.
-:::
-::: tile "Blank (No-Style) Pages" url:"/layouts/blank" icon:"file-code"
-Zero default chrome for custom HTML, landing pages, or embedded apps.
-:::
+Supported chrome overrides: `sidebar`, `toc`, `pageNavigation` (`prevNext`), `copyWidgets` (`pageActions`), `footerActions` (`git`), `articleList`, and `share`.
+
+## Explore layouts
+
+::: grids
+    ::: grid
+        ::: tile "API Reference Layout" url:"./reference.md" icon:"terminal" badge:"GET" description:"Wide two-column canvas with automatic OpenAPI detection and HTTP method nav badges." /:::
+    :::
+    ::: grid
+        ::: tile "Articles & Blog" url:"./article.md" icon:"newspaper" description:"Editorial reading column, global blog config, RSS 2.0 feeds, and article metadata." /:::
+    :::
+    ::: grid
+        ::: tile "Landing Pages" url:"./landing.md" icon:"layout-dashboard" description:"Full-width marketing and showcase pages with site header and footer intact." /:::
+    :::
+    ::: grid
+        ::: tile "Blank (No-Style)" url:"./blank.md" icon:"file-code" description:"Zero-chrome HTML canvas with granular component opt-in and data-i18n string mode." /:::
+    :::
 :::

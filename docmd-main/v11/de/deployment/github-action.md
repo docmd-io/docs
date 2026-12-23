@@ -1,20 +1,20 @@
 ---
 title: "GitHub Action"
-description: "Erstellen und stellen Sie docmd-Dokumentation auf GitHub Pages mit der offiziellen GitHub Action docmd-io/deploy bereit."
+description: "Baue und veröffentliche docmd-Dokumentationen auf GitHub Pages mit der offiziellen GitHub Action docmd-io/deploy."
 ---
 
-Die GitHub Action `docmd-io/deploy` kompiliert Ihre Dokumentations-Website und macht den generierten Build-Artefaktpfad für nachgelagerte Veröffentlichungsschritte verfügbar.
+Die GitHub Action `docmd-io/deploy` kompiliert deine Dokumentationsseite und stellt den Pfad zum erzeugten Build-Artefakt für nachfolgende Deployment-Schritte bereit.
 
 ::: button "Auf dem GitHub Marketplace ansehen" external:https://github.com/marketplace/actions/build-and-deploy-documentation-with-docmd icon:github
 ::: button "Quellcode" external:https://github.com/docmd-io/deploy icon:code
 
-::: callout tip "Starten Sie ein neues Projekt?" icon:rocket
-Verwenden Sie das [Starter-Template](./starter-template) für neue Repositories. Die eigenständige GitHub Action wurde entwickelt, um die docmd-Kompilierung in **bestehende** Repositories zu integrieren.
+::: callout tip "Startest du ein neues Projekt?" icon:rocket
+Nutze das [Starter-Template](./starter-template) für neue Repositories. Die eigenständige GitHub Action ist dafür gedacht, die docmd-Kompilierung in **bestehende** Repositories zu integrieren.
 :::
 
 ## Workflow-Konfiguration
 
-Fügen Sie die Action zu `.github/workflows/docs.yml` hinzu:
+Füge die Action in `.github/workflows/docs.yml` hinzu:
 
 ```yaml ".github/workflows/docs.yml"
 name: Deploy Docs
@@ -37,6 +37,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/cache@v4
+        with:
+          path: |
+            .docmd
+            ~/.docmd-search/models
+          key: docmd-cache-${{ runner.os }}-${{ hashFiles('**/docmd.config.*') }}
+          restore-keys: |
+            docmd-cache-${{ runner.os }}-
+
       - uses: docmd-io/deploy@v1
         id: build
 
@@ -48,9 +57,9 @@ jobs:
         id: deploy
 ```
 
-## Wiederverwendbares Workflow-Muster
+## Wiederverwendbarer Workflow
 
-Für Setups ohne Boilerplate referenzieren Sie den gehosteten wiederverwendbaren Workflow:
+Für eine Einrichtung ohne Boilerplate kannst du direkt auf den bereitgestellten wiederverwendbaren Workflow verweisen:
 
 ```yaml ".github/workflows/docs.yml"
 on:
@@ -62,43 +71,43 @@ jobs:
     uses: docmd-io/deploy/.github/workflows/deploy.yml@v1
 ```
 
-## Action-Eingaben & -Ausgaben
+## Ein- und Ausgaben der Action
 
-### Eingaben
+### Eingaben (Inputs)
 
 | Parameter | Typ | Standard | Technische Beschreibung |
 | :--- | :--- | :--- | :--- |
-| `node` | `string` | `"20"` | Ziel-Node.js-Engine-Version für die Build-Ausführung. |
+| `node` | `string` | `"20"` | Zielversion der Node.js-Runtime für die Build-Ausführung. |
 
-### Ausgaben
+### Ausgaben (Outputs)
 
 | Parameter | Technische Beschreibung |
 | :--- | :--- |
-| `site-dir` | Relativer Pfad zum kompilierten statischen Site-Ausgabeverzeichnis (z. B. `site/`). |
+| `site-dir` | Relativer Pfad zum kompilierten Ausgabeverzeichnis der statischen Website (z. B. `site/`). |
 
-## Build-Ausführungsschritte
+## Schritte bei der Build-Ausführung
 
-Die Action führt den folgenden internen Workflow aus:
+Die Action führt intern folgenden Ablauf aus:
 
-1. **Umgebungseinrichtung**: Konfiguriert die angegebene Node.js-Laufzeitversion.
-2. **Automatische Konfigurationserkennung**: Durchsucht bis zu 2 Verzeichnisebenen tief nach `docmd.config.json`, `docmd.config.js` oder `docmd.config.ts`.
-3. **Automatische Initialisierung**: Wenn keine Konfiguration entdeckt wird, löst sie automatisch `npx @docmd/core init` aus.
-4. **Abhängigkeitsauflösung**: Führt `npm ci` aus, wenn `package.json` vorhanden ist; andernfalls wird `@docmd/core` direkt installiert.
-5. **Statischer Site-Build**: Löst `npx @docmd/core build` aus und erfasst die Ausgabeverzeichnis-Pfade.
+1. **Umgebung einrichten**: Konfiguriert die angegebene Node.js-Version.
+2. **Automatische Konfigurationserkennung**: Durchsucht bis zu zwei Verzeichnisebenen nach `docmd.config.json`, `docmd.config.js` oder `docmd.config.ts`.
+3. **Automatische Initialisierung**: Wird keine Konfiguration gefunden, startet sie automatisch `npx @docmd/core init`.
+4. **Abhängigkeiten auflösen**: Führt `npm ci` aus, falls eine `package.json` vorhanden ist; installiert ansonsten direkt `@docmd/core`.
+5. **Statische Website bauen**: Führt `npx @docmd/core build` aus und erfasst den Pfad des Ausgabeverzeichnisses.
 
-## Repository-Einrichtung für GitHub Pages
+## Einrichtung von GitHub Pages im Repository
 
-Konfigurieren Sie GitHub Pages für die Bereitstellung aus **GitHub Actions**:
+Konfiguriere GitHub Pages für das Deployment über **GitHub Actions**:
 
-1. Öffnen Sie Ihr Repository auf GitHub.
-2. Navigieren Sie zu **Settings : Pages**.
-3. Wählen Sie unter **Build and deployment : Source** die Option **GitHub Actions**.
+1. Öffne dein Repository auf GitHub.
+2. Gehe zu **Settings : Pages**.
+3. Wähle unter **Build and deployment : Source** die Option **GitHub Actions**.
 
-## Unterpfad- & benutzerdefinierte Domain-Konfiguration
+## Unterpfade & eigene Domains
 
-### Unterpfad-Bereitstellung
+### Deployment unter einem Unterpfad
 
-GitHub Pages stellt Projekt-Websites unter Unterpfaden bereit (`https://<username>.github.io/<repository>/`). Geben Sie Ihre vollständige Site-URL in `docmd.config.json` an:
+GitHub Pages liefert Projekt-Websites unter einem Unterpfad aus (`https://<username>.github.io/<repository>/`). Gib deine vollständige Website-URL in `docmd.config.json` an:
 
 ```json "docmd.config.json"
 {
@@ -106,16 +115,16 @@ GitHub Pages stellt Projekt-Websites unter Unterpfaden bereit (`https://<usernam
 }
 ```
 
-docmd extrahiert das Pfadpräfix `/my-repo/` automatisch und wendet es auf interne Asset-Referenzen und Navigationslinks an.
+docmd extrahiert das Pfadpräfix `/my-repo/` automatisch und wendet es auf interne Asset-Verweise und Navigationslinks an.
 
-### Benutzerdefinierte Domains
+### Eigene Domains
 
-So konfigurieren Sie eine benutzerdefinierte Domain:
+So richtest du eine eigene Domain ein:
 
-1. Fügen Sie eine `CNAME`-Datei mit Ihrem Hostnamen (z. B. `docs.example.com`) in `docs/` ein.
-2. Aktualisieren Sie die Eigenschaft `url` in `docmd.config.json` passend zu Ihrer Domain.
-3. Konfigurieren Sie die benutzerdefinierte Domain unter **Settings : Pages : Custom domain**.
+1. Lege eine `CNAME`-Datei mit deinem Hostnamen (z. B. `docs.example.com`) im Verzeichnis `docs/` ab.
+2. Aktualisiere die Eigenschaft `url` in `docmd.config.json` passend zu deiner Domain.
+3. Konfiguriere die benutzerdefinierte Domain unter **Settings : Pages : Custom domain**.
 
-::: callout tip "Action-Releases pinnen" icon:shield-check
-Für Produktionsumgebungen pinnen Sie Ihre Workflow-Schritte auf explizite Versions-Tags (z. B. `uses: docmd-io/deploy@v1.0.0`), um sich vor unerwarteten Breaking Changes zu schützen.
+::: callout tip "Versionen von Actions fixieren" icon:shield-check
+Fixiere Workflow-Schritte in Produktionsumgebungen auf explizite Versions-Tags (z. B. `uses: docmd-io/deploy@v1.0.0`), um unerwartete Breaking Changes zu vermeiden.
 :::

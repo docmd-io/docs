@@ -1,36 +1,51 @@
 ---
-title: "Cloudflare Pages Deployment"
-description: "Deploy docmd static documentation sites to Cloudflare Pages edge hosting."
+title: "Cloudflare Pages & Workers Deployment"
+description: "Deploy static docmd documentation sites to Cloudflare Pages or Workers Static Assets with generated wrangler.jsonc, _headers, and _redirects."
+type: guide
 ---
 
-[Cloudflare Pages](https://pages.cloudflare.com/) hosts static docmd documentation sites across Cloudflare's global edge network with built-in Git CI/CD integration.
+Deploy `docmd` to Cloudflare's global edge network using `docmd deploy --cloudflare` (generating `wrangler.jsonc`, `_headers`, and `_redirects` from your `config.redirects`) or via the Cloudflare Pages Git integration.
 
-## Dashboard Setup Steps
+## Automated setup with CLI
 
-1. Navigate to **Workers & Pages : Create : Pages** in the Cloudflare Dashboard.
-2. Link your Git provider account and select the target repository.
-3. Configure build variables:
+Generate ready-to-deploy Cloudflare configuration files in one command:
 
-| Setting Parameter | Configuration Value |
-| :--- | :--- |
-| **Framework Preset** | `None` |
-| **Build Command** | `npx @docmd/core build` |
-| **Build Output Directory** | `site` |
-
-4. Save and deploy.
-
-## Custom Domain Configuration
-
-Add custom domains in **Pages : Project : Custom domains**. TLS certificates are provisioned automatically.
-
-Set the `url` property in `docmd.config.json` to match your domain:
-
-```json "docmd.config.json"
-{
-  "url": "https://docs.example.com"
-}
+```bash
+npx @docmd/core deploy --cloudflare
 ```
 
-::: callout info "Build Execution in CI/CD" icon:info
-Running `npx @docmd/core build` in Cloudflare build environments fetches `@docmd/core` on demand. If `@docmd/core` is listed in your `package.json` `devDependencies`, Cloudflare uses the installed version automatically.
+This creates:
+
+- **`wrangler.jsonc`**: Static assets binding pointing to `./site/` with clean directory routing.
+- **`public/_headers`**: Cache-control and baseline security headers copied to your site root.
+- **`public/_redirects`**: Edge redirect rules exported automatically from `redirects` in `docmd.config.json`.
+
+Deploy directly from your terminal with Wrangler:
+
+```bash
+npx @docmd/core build && npx wrangler deploy
+```
+
+## Cloudflare Pages Git setup
+
+1. Open **Workers & Pages -> Create -> Pages** in the Cloudflare Dashboard and connect your repository.
+2. Configure the build settings:
+
+| Setting | Value |
+| :--- | :--- |
+| **Framework preset** | `None` |
+| **Build command** | `npx @docmd/core build` |
+| **Build output directory** | `site` |
+
+3. Set `"url"` in `docmd.config.json` to match your custom domain (`https://docs.example.com`).
+
+## Related
+
+::: grids
+    ::: grid
+        ::: tile "Deployer CLI" url:"./deployer.md" icon:"upload-cloud" description:"Generate configs for GitHub Pages, Cloudflare, Vercel, Netlify, Docker, NGINX, and Caddy." /:::
+    :::
+    ::: grid
+        ::: tile "Redirects" url:"../configuration/redirects.md" icon:"arrow-right-left" description:"Configure static redirects exported into Cloudflare _redirects." /:::
+    :::
 :::

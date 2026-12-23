@@ -1,103 +1,86 @@
 ---
 title: "Search Plugin"
-description: "Enable high-speed, offline-first full-text keyword search and local semantic embeddings in docmd."
+description: "Offline MiniSearch keyword search by default plus opt-in Int8 local vector semantic search powered by docmd-search."
+type: plugin
 ---
 
-The `@docmd/plugin-search` plugin provides a client-side search experience for your documentation site. It uses [MiniSearch](external:https://github.com/lucaong/minisearch) to build a compressed index during compilation, enabling readers to search technical documentation instantly without requiring server-side databases or third-party crawling services.
+::: tag "Built-in" color:"success" /::: `@docmd/plugin-search` compiles a compressed offline keyword index (`search-index.json`) using [MiniSearch](https://github.com/lucaong/minisearch) with zero backend infrastructure, and supports opt-in offline Int8 vector semantic search powered by [`docmd-search`](/search/).
 
-## Configuration Options
+![Offline keyword and vector semantic search illustration](/assets/images/blog/semantic-search.webp){.size-large .align-centre}
 
-Search is enabled by default across standard `docmd` templates. Configure indexer parameters and header placement in `docmd.config.json`:
+## Quick setup
 
-| Option | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `enabled` | `boolean` | `true` | Enable or disable full-text search index generation. |
-| `placeholder` | `string` | `'Search...'` | Input placeholder text in search dialogues. |
-| `maxResults` | `number` | `10` | Maximum number of search results returned in the modal window. |
-
-### Header Integration Example
-
-```json "docmd.config.json"
-{
-  "layout": {
-    "optionsMenu": {
-      "position": "header",
-      "components": {
-        "search": true
-      }
-    }
-  }
-}
-```
-
-## How Keyword Search Works
-
-### 1. Build-Time Indexing
-During site compilation (`npx @docmd/core build`), `@docmd/plugin-search` traverses every page on your site. It extracts headings, titles, and body prose to generate a compressed `search-index.json` bundle:
-
-* **Deep Linking**: Registers heading anchors (`#`, `##`) as direct search jump targets.
-* **Relevance Weighting**: Page titles receive highest weighting, followed by section headings, then prose paragraphs.
-
-### 2. Client-Side Retrieval
-When a user opens the search modal (press `Ctrl+K` or `/`), the browser fetches `search-index.json`. Queries execute locally with prefix matching and fuzzy string distance matching to accommodate minor typos.
-
-## Customising Search Scope
-
-To exclude specific pages from the search index, add `noindex: true` to [Page Frontmatter](../content/frontmatter.md):
-
-```yaml
----
-title: "Internal Draft Specification"
-noindex: true
----
-```
-
-::: callout tip title:"Privacy & Compliance" icon:shield-check
-Because search queries execute entirely within client memory, zero search input or keystroke telemetry leaves the user's browser.
-:::
-
-## Offline Local Semantic Search
-
-`@docmd/plugin-search` includes support for local semantic search powered by `docmd-search`. Semantic search uses client-side embedding models to process queries conceptually rather than matching literal keywords.
-
-### Enabling Semantic Search
-
-1. Install `docmd-search` in your documentation workspace:
-
-```bash
-npm install docmd-search
-```
-
-2. Enable semantic indexing in `docmd.config.json`:
+Keyword search runs automatically on every site. To also enable local semantic vector search, set `semantic: true` in `docmd.config.json`:
 
 ```json "docmd.config.json"
 {
   "plugins": {
     "search": {
-      "semantic": true
+      "semantic": true,
+      "model": "Snowflake/snowflake-arctic-embed-xs"
     }
   }
 }
 ```
 
-### Semantic Search Options
+When `semantic: true` is enabled, `docmd` auto-installs `docmd-search` and its ONNX peer dependencies if they are missing, and falls back cleanly to keyword search if an environment cannot load vector embeddings.
 
-| Option | Type | Default | Technical Purpose |
+## Options reference
+
+| Option | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `semantic` | `boolean` | `false` | Enable vector embedding search. |
-| `showConfidence` | `boolean` | `false` | Display similarity percentage badges on search results. |
-| `showFilters` | `boolean` | `true` | Display version filter controls in search dialogues. |
-| `model` | `string` | `'Xenova/all-MiniLM-L6-v2'` | HuggingFace embedding model ID. |
-| `chunkSize` | `number` | `512` | Token chunking limit per document section. |
+| `enabled` | `boolean` | `true` | Enables or disables search index generation. |
+| `semantic` | `boolean` | `false` | Enables offline Int8 vector semantic indexing via `docmd-search`. |
+| `model` | `string` | `"Snowflake/snowflake-arctic-embed-xs"` | Curated Hugging Face model ID or custom BYOM repo/local path. |
+| `include` / `exclude` | `string[]` | All pages | Glob filters restricting which pages are indexed. |
+| `chunkSize` | `number` | `512` | Maximum token chunk length for semantic indexing. |
+| `chunkOverlap` | `number` | `64` | Token overlap between adjacent semantic chunks. |
 
-### Supported Embedding Models
+## Keyword search behaviour
 
-| Model ID | Download Size | Best For |
-| :--- | :--- | :--- |
-| `Xenova/all-MiniLM-L6-v2` *(Default)* | ~23 MB | English technical documentation |
-| `Xenova/paraphrase-multilingual-MiniLM-L12-v2` | ~118 MB | Multilingual sites (German, Chinese, French) |
-| `Xenova/multilingual-e5-small` | ~118 MB | Broad international language coverage |
+- **Lazy client loading**: The minified MiniSearch runtime (`~17.9 KB` raw) and `search-index.json` load only when a reader opens the search dialogue (<kbd>Cmd/Ctrl</kbd>+<kbd>K</kbd>).
+- **Deep heading anchors**: Titles rank highest, followed by `H2`/`H3` headings and body prose, with fuzzy typo tolerance and direct section jumping.
+- **Zero telemetry**: All search queries execute locally inside the browser.
 
-::: callout info "Automatic Fallback" icon:info
-If `docmd-search` is enabled but vector embedding dependencies cannot be loaded, the search plugin falls back gracefully to standard MiniSearch keyword indexing.
+## Curated semantic models and BYOM
+
+`docmd-search@0.2.1` ships two curated `q8`-quantised models optimised for static hosting and CI runners, while keeping full backwards compatibility with legacy `Xenova/*` models:
+
+| Model ID | Size (`q8`) | Dimensions | Best for |
+| :--- | :---: | :---: | :--- |
+| `Snowflake/snowflake-arctic-embed-xs` *(default)* | ~22 MB | 384d | Fast English technical documentation |
+| `onnx-community/granite-embedding-97m-multilingual-r2-ONNX` | ~93 MB | 384d | Multilingual sites (200+ languages & code, 32k context) |
+
+### Bring your own model (BYOM)
+
+Pass any Hugging Face ONNX repository ID (`org/model-name`) or local directory path (`./models/my-embedder`) to `plugins.search.model`. Output dimensions are detected automatically at build time.
+
+## Local-first caching in CI
+
+Embedding models download once to `~/.docmd-search/models` and load with zero network requests on subsequent builds. Incremental semantic indexes cache inside `.docmd/`. Cache both paths in GitHub Actions to keep CI builds fast:
+
+```yaml
+- uses: actions/cache@v4
+  with:
+    path: |
+      .docmd
+      ~/.docmd-search/models
+    key: docmd-cache-${{ runner.os }}-${{ hashFiles('**/docmd.config.*') }}
+    restore-keys: |
+      docmd-cache-${{ runner.os }}-
+```
+
+## Excluding pages
+
+Add `noindex: true` to any page's YAML frontmatter to omit it from both keyword and semantic search indexes.
+
+## Related
+
+::: grids
+    ::: grid
+        ::: tile "docmd-search Library" url:"/search/" icon:"search" description:"Full API, quantisation benchmarks, and custom model guide." /:::
+    :::
+    ::: grid
+        ::: tile "GitHub Action Deployment" url:"../deployment/github-action.md" icon:"upload-cloud" description:"Configure CI caching for incremental builds and semantic models." /:::
+    :::
 :::

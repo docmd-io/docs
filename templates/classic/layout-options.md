@@ -1,33 +1,39 @@
 ---
 title: "Layout Options"
-description: "Configuration options supported by @docmd/template-classic."
+description: "Configure header, sidebar, menubar, and frontmatter layouts in the Classic template."
 ---
 
-# Classic Layout Options
+The Classic template provides a structured, high-density sidebar shell familiar to traditional documentation portals:
 
-`@docmd/template-classic` inherits all standard `@docmd/ui` partials and supports every core `layout` configuration key.
+- **Fixed left sidebar**: Full-height sidebar with dedicated full-width Project Switcher row, auto-compact Version + Language row, and collapsible category trees.
+- **Standalone header & menubar**: Supports independent `position: "top"` or `position: "header"` menubars alongside breadcrumb page headers.
+- **Full v0.11 layout parity**: Supports `doc`, `reference` (2-column OpenAPI console), `article` (blog + RSS), `landing`, and `blank` layouts out of the box.
 
-| Option | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `layout.header.enabled` | `boolean` | `true` | Sticky `44px` top header with page title and options menu |
-| `layout.sidebar.enabled` | `boolean` | `true` | Fixed `260px` left navigation sidebar |
-| `layout.sidebar.collapsible` | `boolean` | `true` | Enables desktop sidebar collapse toggle |
-| `layout.menubar.enabled` | `boolean` | `false` | Optional top or header menubar |
-| `layout.breadcrumbs` | `boolean` | `true` | Breadcrumb trail above main heading |
-| `layout.copyWidgets.enabled` | `boolean` | `true` | Copy Markdown and Copy Context actions |
-| `layout.focusMode` | `boolean` | `false` | Distraction-free reading mode (`Alt+F`) |
-| `layout.print` | `boolean` | `false` | Print button and clean print stylesheet |
-| `layout.footer.style` | `"minimal" \| "complete"` | `"minimal"` | Footer style |
-| `layout.spa` | `boolean` | `true` | Scoped SPA navigation within matching scope |
+## Configuration example
 
-## Options Menu & Switcher Placement
+```json "docmd.config.json"
+{
+  "template": "classic",
+  "layout": {
+    "spa": true,
+    "breadcrumbs": true,
+    "header": { "enabled": true },
+    "sidebar": { "collapsible": true, "defaultCollapsed": false },
+    "optionsMenu": {
+      "position": "header",
+      "components": { "search": true, "themeSwitch": true }
+    },
+    "footer": { "style": "minimal", "outputLinks": true }
+  }
+}
+```
 
-| Component | Supported Positions | Config Path |
-| :--- | :--- | :--- |
-| Options menu (Search, Theme, Sponsor) | `"header"`, `"sidebar-top"`, `"sidebar-bottom"` | `layout.optionsMenu.position` |
-| Project switcher | `"sidebar-top"`, `"sidebar-bottom"`, `"options-menu"` | `workspace.switcher.position` |
-| Version dropdown | `"sidebar-top"`, `"sidebar-bottom"`, `"header"` | `versions.position` |
-| Language switcher | `"sidebar-top"`, `"sidebar-bottom"`, `"header"`, `"options-menu"` | `i18n.position` |
-| Announcement banners | `"top"`, `"sidebar-top"`, `"sidebar-bottom"`, `"toc-top"`, `"toc-bottom"` | `layout.banners.<slot>` |
+## Supported frontmatter layouts
 
+Switch any page independently using YAML frontmatter `layout`:
 
+- `doc` *(default)*: standard three-column documentation layout.
+- `reference`: wide two-column layout for OpenAPI specs and SDK references.
+- `article`: editorial reading column with recent-posts rail and share bar.
+- `landing`: full-width canvas with site header and footer intact.
+- `blank`: zero-chrome HTML canvas with optional `components:` opt-in.

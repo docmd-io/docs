@@ -1,39 +1,39 @@
 ---
 title: "Asset-Verwaltung"
-description: "Erfahren Sie, wie docmd CSS-, JavaScript- und Bild-Assets aus Quellverzeichnissen in Ausgabebuilds spiegelt."
+description: "Verwalte statisches CSS, JavaScript, Schriften und Bilder in docmd über assets/, public/ und gemeinsame Asset-Ordner in Multi-Projekt-Workspaces."
 ---
 
-`docmd` verwendet eine "Spiegeln & Zuordnen"-Architektur für statische Assets. Dies stellt sicher, dass lokale Entwicklungsdateipfade nahtlos mit kompilierten Produktions-Build-Ausgaben übereinstimmen.
+`docmd` nutzt für statische Assets eine „Mirror & Map“-Architektur. Dadurch stimmen lokale Dateipfade in der Entwicklung exakt mit der kompilierten Produktionsausgabe überein.
 
 ## Verzeichnisstruktur
 
-Standardmäßig verarbeitet `docmd` ein `assets/`-Verzeichnis im Stammverzeichnis Ihres Projekts:
+Standardmäßig verarbeitet `docmd` ein `assets/`-Verzeichnis im Stammverzeichnis deines Projekts:
 
 ```bash
 my-docs/
-  ├── assets/          # Quell-Assets (Bilder, Fonts, CSS, JS)
+  ├── assets/          # Quell-Assets (Bilder, Schriften, CSS, JS)
   │   ├── css/
   │   ├── js/
   │   └── images/
   ├── docs/            # Markdown-Inhaltsdateien
   ├── docmd.config.json
-  └── site/            # Kompilierte Produktionsausgabe (Automatisch gespiegelt)
+  └── site/            # Kompilierte Produktionsausgabe (automatisch gespiegelt)
 ```
 
-## Automatische Asset-Spiegelung
+## Automatisches Spiegeln von Assets
 
 Beim Ausführen von `npx @docmd/core build` oder `npx @docmd/core dev`:
 
 1. **Spiegelungslogik**: Der gesamte Inhalt von `assets/` wird rekursiv nach `site/assets/` kopiert.
-2. **Build-Stabilität**: Das Kopieren von Assets verwendet eine gehärtete, asynchrone Kopier-Engine mit exponentiellen Wiederholungsversuchen, um Dateisystem-Sperrfehler auf macOS und SSD-Volumes zu verhindern.
-3. **Pfadreferenzen**: Referenzieren Sie Assets in Markdown und Konfigurationsdateien mit **stammrelativen** Pfaden:
+2. **Build-Stabilität**: Das Kopieren nutzt eine gehärtete, asynchrone Copy-Engine mit exponentiellen Wiederholungsversuchen, um Dateisystem-Sperrfehler auf macOS und SSD-Volumes zu vermeiden.
+3. **Pfadreferenzen**: Verweise in Markdown und Konfigurationsdateien über **root-relative** Pfade auf Assets:
     ```markdown
-    ![Architektur-Diagramm](/assets/images/architecture.png)
+    ![Architekturdiagramm](/assets/images/architecture.png)
     ```
 
 ## Integration von eigenem CSS & JS
 
-Verknüpfen Sie benutzerdefinierte Stylesheet- oder Skript-Assets über die Theme-Konfiguration in `docmd.config.json` auf allen Seiten:
+Binde eigene Stylesheets oder Skripte über die Theme-Konfiguration in `docmd.config.json` auf allen Seiten ein:
 
 ```json "docmd.config.json"
 {
@@ -44,18 +44,18 @@ Verknüpfen Sie benutzerdefinierte Stylesheet- oder Skript-Assets über die Them
 }
 ```
 
-::: callout tip "Asset-Organisation für KI-Indexierer" icon:lightbulb
-* **Strukturierte Unterverzeichnisse**: Halten Sie `/css`, `/js` und `/images` isoliert. Eine saubere Verzeichnistrennung ermöglicht es KI-Agenten, relevante Styling-Assets sofort zu lokalisieren.
-* **Beschreibende Dateinamen**: Die Benennung von Bildern wie `authentication-flow-diagram.png` bietet Such-Indexierern und `llms.txt`-Crawlern im Vergleich zu generischen Namen wie `image1.png` reichhaltigen Kontext.
+::: callout tip "Asset-Organisation für KI-Indexer" icon:lightbulb
+* **Strukturierte Unterordner**: Halte `/css`, `/js` und `/images` sauber getrennt. Eine klare Ordnerstruktur hilft KI-Agents, relevante Styling-Assets sofort zu finden.
+* **Aussagekräftige Dateinamen**: Ein Bildname wie `authentication-flow-diagram.png` liefert Such-Indexern und `llms.txt`-Crawlern deutlich mehr Kontext als ein generischer Name wie `image1.png`.
 :::
 
-## Öffentliche & statische Root-Assets (`public/`)
+## Public- und statische Root-Assets
 
-Für statische Dateien, die direkt im Stammverzeichnis der Website und nicht unter `/assets/` liegen müssen (wie `robots.txt`, `CNAME`, `funding.json`, Favicons oder Manifeste auf Domain-Ebene), bietet `docmd` eine native **Public Root Assets**-Pipeline.
+Für statische Dateien, die direkt im Stammverzeichnis deiner Website statt unter `/assets/` liegen müssen (wie `robots.txt`, `CNAME`, `funding.json`, Favicons oder Domain-Manifeste), bietet `docmd` eine erstklassige Pipeline für **Public Root Assets**.
 
-### Zero-Config Auto-Erkennung
+### Automatische Erkennung ohne Konfiguration
 
-Erstellen Sie einfach ein `public/`-Verzeichnis im Stammverzeichnis Ihres Projekts (oder in Ihrem `docs/`-Inhaltsordner):
+Lege einfach einen Ordner `public/` im Stammverzeichnis deines Projekts (oder in deinem `docs/`-Inhaltsordner) an:
 
 ```bash
 my-docs/
@@ -67,17 +67,17 @@ my-docs/
   │   │   └── funding.json     # -> https://example.com/.well-known/funding.json
   │   └── work/
   │       └── fund.json        # -> https://example.com/work/fund.json
-  ├── assets/                  # Web-Assets (Gespiegelt nach /assets/)
+  ├── assets/                  # Web-Assets (gespiegelt nach /assets/)
   ├── docs/                    # Markdown-Dokumentation
   ├── docmd.config.json
-  └── site/                    # Kompiliertes Build-Verzeichnis
+  └── site/                    # Kompilierte Ausgabe
 ```
 
-Alle Dateien und verschachtelten Verzeichnisstrukturen in `public/` werden automatisch direkt in das Ausgabe-Stammverzeichnis (`site/`) kopiert, sodass Ihre Ordnerstruktur vollständig erhalten bleibt.
+Alle Dateien und verschachtelten Verzeichnisse in `public/` werden automatisch direkt in das Ausgabe-Stammverzeichnis (`site/`) kopiert, wobei deine Ordnerstruktur vollständig erhalten bleibt.
 
-### Benutzerdefinierte Konfiguration (`static`)
+### Eigene statische Pfade
 
-Sie können festlegen, welche Dateien oder Ordner in das Root-Verzeichnis kopiert werden, indem Sie die Eigenschaft `static` in `docmd.config.json` verwenden:
+Über die Eigenschaft `static` in `docmd.config.json` kannst du gezielt festlegen, welche Dateien oder Ordner ins Stammverzeichnis kopiert werden:
 
 ```json "docmd.config.json"
 {
@@ -85,11 +85,11 @@ Sie können festlegen, welche Dateien oder Ordner in das Root-Verzeichnis kopier
 }
 ```
 
-* **Beibehaltung der Verzeichnishierarchie**: Die Angabe eines Ordners wie `"work"` behält diesen intakt unter `site/work/...` bei (z. B. wird `work/fund.json` zu `https://example.com/work/fund.json`).
-* **Einzel- oder Mehrfachauswahl**: Übergeben Sie einen String oder ein Array von Strings für Verzeichnisse oder einzelne Dateien.
-* **Ausfallsicherer Build**: Wenn ein konfigurierter Pfad nicht existiert, gibt `docmd` eine Warnung aus (`[static] Configured path "..." does not exist, skipping.`) und schließt den Build erfolgreich ab, ohne abzubrechen.
-* **Deaktivierung**: Um das Kopieren statischer Root-Dateien vollständig zu deaktivieren, setzen Sie `"static": false`.
+* **Ordnerhierarchie bleibt erhalten**: Wenn du ein Verzeichnis wie `"work"` angibst, landet es exakt unter `site/work/...` (z. B. ist `work/fund.json` unter `https://example.com/work/fund.json` erreichbar).
+* **Einzelne oder mehrere Einträge**: Übergib einen einzelnen String oder ein Array aus Strings für Ordner oder einzelne Dateien.
+* **Ausfallsicherer Build**: Existiert ein konfigurierter Ordner oder eine Datei nicht auf der Festplatte, gibt `docmd` eine Warnung aus (`[static] Configured path "..." does not exist, skipping.`) und schließt den Build sauber ab, ohne abzubrechen.
+* **Deaktivieren**: Setze `"static": false`, um das Kopieren statischer Root-Assets vollständig abzuschalten.
 
 ### Live-Updates im Entwicklungsserver
 
-Während der lokalen Entwicklung mit `docmd dev` überwacht der Entwicklungsserver automatisch `public/` und alle konfigurierten statischen Verzeichnisse. Hinzugefügte, geänderte oder gelöschte Dateien lösen sofort einen Rebuild und ein Neuladen im Browser aus.
+Während der lokalen Entwicklung mit `docmd dev` überwacht der Entwicklungsserver automatisch `public/` sowie alle konfigurierten `static`-Verzeichnisse. Hinzugefügte, geänderte oder gelöschte Dateien lösen sofort einen Rebuild aus und aktualisieren den Browser.

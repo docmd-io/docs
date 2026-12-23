@@ -1,71 +1,76 @@
 ---
 title: "Apariencia clara y oscura"
-description: "Configure los modos de visualización claro y oscuro, variables CSS personalizadas y controles de cambio de tema en docmd."
+description: "Configura la apariencia clara, oscura o del sistema por defecto, los controles de cambio y los selectores CSS data-theme sin parpadeos en todas las plantillas de docmd."
+type: guide
 ---
 
-`docmd` incorpora esquemas de color claro y oscuro adaptables de forma nativa. El motor responde automáticamente a las preferencias del sistema operativo del visitante y proporciona un botón para alternar el modo manualmente.
+Cada plantilla de `docmd` incluye tokens de color emparejados para modo claro y oscuro junto con un script de inicialización en línea que evita parpadeos al cargar. Controla el modo predeterminado mediante `theme.appearance` en `docmd.config.json`.
 
-## Modo de visualización predeterminado
-
-Establezca el modo inicial en `docmd.config.json`:
+## Apariencia predeterminada
 
 ```json "docmd.config.json"
 {
+  "template": "default",
   "theme": {
-    "name": "sky",
-    "appearance": "system"
+    "appearance": "system",
+    "palette": "default"
   }
 }
 ```
 
-| Configuración de apariencia | Comportamiento |
+| Valor | Comportamiento |
 | :--- | :--- |
-| **`system`** *(Por defecto)* | Sigue automáticamente la preferencia clara u oscura del sistema operativo (Recomendado). |
-| **`light`** | Fuerza el modo claro al cargar la página por primera vez. |
-| **`dark`** | Fuerza el modo oscuro al cargar la página por primera vez. |
+| `"system"` *(por defecto)* | Sigue automáticamente la preferencia `prefers-color-scheme` del sistema operativo del lector. |
+| `"light"` | Arranca en modo claro independientemente de la preferencia del sistema operativo. |
+| `"dark"` | Arranca en modo oscuro independientemente de la preferencia del sistema operativo. |
 
-## Configuración del conmutador de tema
+## Control de cambio de tema
 
-El botón para alternar el tema reside dentro del **Menú de opciones**. Puede controlar su visibilidad y ubicación en `docmd.config.json`:
+El selector claro/oscuro de la cabecera viene activado por defecto. Para ocultarlo y fijar tu sitio a una sola apariencia, establece `layout.optionsMenu.components.themeSwitch` en `false`:
 
 ```json "docmd.config.json"
 {
+  "theme": {
+    "appearance": "dark"
+  },
   "layout": {
     "optionsMenu": {
-      "position": "header",
       "components": {
-        "themeSwitch": true
+        "themeSwitch": false
       }
     }
   }
 }
 ```
 
-## Mecanismo de atributos y variables CSS
+Quienes leen también pueden pulsar <kbd>T</kbd> en cualquier punto de la página para alternar entre modo claro y oscuro.
 
-El motor aplica el atributo `data-theme` a la etiqueta `<body>` en el renderizado:
+## Atributo HTML y sobrescrituras CSS
 
-* Tema estándar por defecto: `<body data-theme="light">` o `<body data-theme="dark">`
-* Tema con paleta personalizada (ej., `sky`): `<body data-theme="sky-light">` o `<body data-theme="sky-dark">`
+Antes del primer pintado, `docmd` establece `data-theme="light"` o `data-theme="dark"` en el elemento raíz `<html>` (`:root`). Apunta al modo oscuro con claridad en tu hoja de estilos personalizada:
 
-### Anulación de variables CSS
-
-Los temas emplean variables CSS para toda la colorimetría de la interfaz. Puede anular estas variables en su hoja de estilo para ajustar aspectos específicos de cada modo:
-
-```css
+```css "assets/css/custom.css"
 :root {
-  --docmd-primary: #4f46e5; /* Color de acento para modo claro */
+  --accent-color: #0369a1;
 }
 
-html[data-theme="dark"] {
-  --docmd-primary: #818cf8; /* Color de acento para modo oscuro */
+:root[data-theme="dark"] {
+  --accent-color: #38bdf8;
+  --bg-color: #090b10;
 }
 ```
 
-## Persistencia del estado
+## Persistencia
 
-Cuando el usuario conmuta el modo en la interfaz, su preferencia queda guardada en `localStorage`. `docmd` lee este valor al inicio de cada carga de página, evitando parpadeos visuales (FOUC) durante la navegación.
+Cuando un lector cambia manualmente entre modo claro y oscuro, su elección se guarda en `localStorage` y se restaura de forma síncrona antes de pintar el CSS en cada carga posterior, evitando destellos blancos.
 
-::: callout tip "Legibilidad para herramientas de IA" icon:lightbulb
-Los analizadores de IA se benefician de contrastes nítidos. `docmd` preserva relaciones de alto contraste entre texto y fondo en ambos modos, garantizando que los bloques de código y llamadas se extraigan con total claridad en los flujos de contexto de `llms.txt`.
+## Relacionado
+
+::: grids
+    ::: grid
+        ::: tile "Fuentes y marca" url:"./fonts-branding.md" icon:"palette" description:"Configura paletas integradas, tokens de color personalizados y preajustes tipográficos." /:::
+    :::
+    ::: grid
+        ::: tile "CSS y JS personalizados" url:"./custom-css-js.md" icon:"file-code" description:"Carga hojas de estilo personalizadas y scripts del cliente compatibles con SPA." /:::
+    :::
 :::

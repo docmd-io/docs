@@ -1,70 +1,76 @@
 ---
-title: "亮色与暗色模式"
-description: "如何配置默认查看模式并管理主题切换器，以获得最佳用户体验。"
+title: "浅色与深色模式"
+description: "在所有 docmd 模板中配置默认浅色、深色或跟随系统外观、主题切换按钮以及无闪烁的 data-theme CSS 钩子。"
+type: guide
 ---
 
-`docmd` 自带亮色与暗色配色方案。它自动跟随用户的系统偏好，并允许用户通过 UI 切换按钮进行覆盖。
+每个 `docmd` 模板都内置了成套的浅色与深色配色变量以及无闪烁内联初始化脚本。通过 `docmd.config.json` 中的 `theme.appearance` 即可控制默认外观模式。
 
-## 默认查看模式
-
-您在 `docmd.config.json` 中指定文档的初始状态。
+## 默认外观模式
 
 ```json "docmd.config.json"
 {
+  "template": "default",
   "theme": {
-    "name": "sky",
-    "appearance": "system"
+    "appearance": "system",
+    "palette": "default"
   }
 }
 ```
 
-*   **`system`**（默认）：匹配用户的操作系统偏好（推荐）。
-*   **`light`**：初始加载时强制使用亮色模式。
-*   **`dark`**：初始加载时强制使用暗色模式。
+| 取值 | 行为说明 |
+| :--- | :--- |
+| `"system"` *（默认）* | 自动跟随读者操作系统的 `prefers-color-scheme` 外观偏好。 |
+| `"light"` | 无论系统偏好如何，默认使用浅色模式。 |
+| `"dark"` | 无论系统偏好如何，默认使用深色模式。 |
 
-## 配置切换按钮
+## 主题切换开关
 
-主题切换器是**选项菜单**的一部分。您可以在 `layout` 对象中控制其可见性和位置。
+页头的浅色/深色切换按钮默认开启。如需隐藏该按钮并将站点锁定为单一外观，可将 `layout.optionsMenu.components.themeSwitch` 设为 `false`：
 
 ```json "docmd.config.json"
 {
+  "theme": {
+    "appearance": "dark"
+  },
   "layout": {
     "optionsMenu": {
-      "position": "header",
       "components": {
-        "themeSwitch": true
+        "themeSwitch": false
       }
     }
   }
 }
 ```
 
-## 工作原理
+读者也可以在页面任意位置按下快捷键 <kbd>T</kbd> 快速切换浅色和深色模式。
 
-引擎会在 `<body>` 标签上应用 `data-theme` 属性：
+## HTML 属性与 CSS 覆盖
 
-*   `<body data-theme="light">`
-*   `<body data-theme="dark">`
+在浏览器首次绘制前，`docmd` 会在根 `<html>` 元素（`:root`）上设置 `data-theme="light"` 或 `data-theme="dark"`。你可以在自定义样式表中精准编写深色模式规则：
 
-如果您使用 `sky` 这类主题化设计，则该属性变为 `sky-light` 或 `sky-dark`。
-
-### CSS 变量
-
-主题对所有颜色都使用 CSS 变量。在您的自定义 CSS 中覆盖它们即可重新设置任一模式的样式。
-
-```css
+```css "assets/css/custom.css"
 :root {
-  --docmd-primary: #4f46e5; /* 亮色模式下的主强调色 */
+  --accent-color: #0369a1;
 }
 
-html[data-theme="dark"] {
-  --docmd-primary: #818cf8; /* 暗色模式下的主强调色 */
+:root[data-theme="dark"] {
+  --accent-color: #38bdf8;
+  --bg-color: #090b10;
 }
 ```
 
-## 用户偏好持久化
-当用户手动切换模式时，他们的偏好会存储在 `localStorage` 中。`docmd` 在每次页面加载时都会即时读取此值，以防止"主题闪烁"（FOUC）。
+## 偏好持久化
 
-::: callout tip
-生成内容时，LLM 偏好高对比度的结构。`docmd` 确保代码片段和标注在两种模式下都保持可访问性，确保 `llms-full.txt` 负载无论构建时处于哪种模式，都能被正确理解为语义块。
+当读者手动切换浅色或深色模式后，选择结果会保存在 `localStorage` 中，并在后续每次页面加载 CSS 绘制之前同步恢复，彻底消除白屏闪烁现象。
+
+## 相关内容
+
+::: grids
+    ::: grid
+        ::: tile "字体与品牌" url:"./fonts-branding.md" icon:"palette" description:"配置内置配色方案、自定义色彩变量与字体排版预设。" /:::
+    :::
+    ::: grid
+        ::: tile "自定义 CSS 与 JS" url:"./custom-css-js.md" icon:"file-code" description:"加载自定义样式表与适配 SPA 生命周期的客户端脚本。" /:::
+    :::
 :::

@@ -53,7 +53,7 @@ Maximum number of records returned per page (`1` to `100`).
 :::
 
 ::: param name="options" type="object" optional
-Optional request behavior overrides.
+Optional request behaviour overrides.
 
 ::: param name="timeoutMs" type="number" optional default="5000"
 Maximum duration to wait before aborting the request.
@@ -68,7 +68,7 @@ Number of automatic retries on `5xx` responses.
 Retained for backwards compatibility with v0.9 clients. Migrate to `options.mode`.
 :::
 
-### Response Fields (`::: response-field` & `::: field`)
+### Response fields and aliases
 
 ::: response-field name="status" type="string"
 Returns `"ok"` once the job has been accepted.

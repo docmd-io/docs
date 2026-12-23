@@ -1,128 +1,63 @@
 ---
 title: "图标"
-description: "在 docmd 中将内置 Lucide 图标和超过 200,000+ Iconify 矢量图标集成到导航、按钮、标签和容器中。"
+description: "docmd 图标系统总览：内置 Lucide SVG 图标、行内 ::: icon 容器、侧边栏导航图标以及 Iconify 集成。"
+type: concept
 ---
 
-`docmd` 提供了灵活且零运行时开销的图标系统。内置原生支持 [Lucide](external:https://lucide.dev/) 图标库，开箱即用，无需额外配置。对于更丰富的设计需求，官方推出的 [`@docmd/plugin-iconify`](../plugins/iconify.md) 插件使您能够按需访问来自 100+ 流行开源图标集（Material Design、Carbon、Tabler、FontAwesome、Solar、Simple Icons 等）的 200,000+ 矢量图标。
+`docmd` 原生内置了完整的 **Lucide** 图标库，以零依赖内联 SVG 形式直接输出，同时还可通过 `@docmd/plugin-iconify` 扩展使用 200,000+ 开源图标。所有图标均自动继承当前文本颜色，无需下载外部图标字体。
 
-所有图标均在编译时直接作为干净的 SVG 内联嵌入，不会引入任何客户端 JavaScript 运行时体积或网络字体加载延迟。
+## 图标可用位置
 
-## 在 `docmd.config.json` 中配置
+| 使用场景 | 示例 | 参考文档 |
+| :--- | :--- | :--- |
+| **侧边栏导航** | `{ "title": "Search", "path": "/plugins/search", "icon": "search" }` | [导航菜单](../configuration/navigation.md) |
+| **顶部菜单栏** | `{ "icon": "github", "url": "...", "ariaLabel": "GitHub" }` | [顶部菜单栏](../configuration/menubar.md) |
+| **行内与块级 Markdown** | `::: icon check color:success /:::` | [图标容器](../content/containers/icons.md) |
+| **容器与横幅** | `::: callout tip "Note" icon:"sparkles"`、`banners.top.icon` | [容器组件](../content/containers/index.md) |
+| **Iconify 图标集** | `iconify:mdi:rocket-launch`、`iconify:solar:sparkles-bold-duotone` | [Iconify 插件](../plugins/iconify.md) |
 
-### 侧边栏导航图标
+## 内置 Lucide 图标
 
-在 `docmd.config.json` 中为导航节点指定内置 Lucide 图标。使用 Lucide 集合中任何图标的 kebab-case 标识符：
+在任何支持 `icon` 选项的位置，直接传入 [lucide.dev/icons](https://lucide.dev/icons) 中的短横线命名（kebab-case）图标名即可：
 
-```json "docmd.config.json"
-{
-  "navigation": [
-    { "title": "Home", "path": "/", "icon": "home" },
-    { "title": "Setup", "path": "/setup", "icon": "settings" },
-    { "title": "Deploy", "path": "/deployment", "icon": "rocket" }
-  ]
-}
+```json "navigation.json"
+[
+  { "title": "Getting Started", "path": "/getting-started/quick-start", "icon": "rocket" },
+  { "title": "API Reference", "path": "/api/", "icon": "code-2" }
+]
 ```
 
-### 启用 Iconify（100+ 图标集）
+## Markdown 与横幅中的行内图标
 
-如需解锁来自 Material Design、Carbon、Tabler、Solar 等的 200,000+ 图标，请在 `docmd.config.json` 中启用 `@docmd/plugin-iconify` 插件：
+使用自闭合的 `::: icon` 容器，将 Lucide 或 Iconify 图标直接嵌入正文句子、表格单元格、标题或站点横幅中：
+
+```markdown
+构建已通过校验 ::: icon check-circle color:success /::: 且无任何警告。
+```
+
+更多关于尺寸（`xs` 至 `xl`）、颜色、链接和描边粗细的用法，请参阅[图标容器](../content/containers/icons.md)。
+
+## 扩展 Iconify 图标集
+
+如需使用 Material Design、Tabler、Phosphor、Solar、Heroicons 或各类品牌图标（`simple-icons`），请在 `docmd.config.json` 中启用 `@docmd/plugin-iconify`：
 
 ```json "docmd.config.json"
 {
   "plugins": {
-    "iconify": {
-      "enabled": true
-    }
+    "iconify": {}
   }
 }
 ```
 
-通过 CLI 安装该插件包：
+随后只需为图标名称添加 `iconify:<collection>:<name>` 前缀即可使用（图标会自动缓存在 `.docmd/cache/icons/` 中）。
 
-```bash
-npx @docmd/core add iconify
-```
+## 相关内容
 
-::: callout tip title:"自动安装" icon:sparkles
-当在 `docmd.config.json` 中声明了 `"iconify": {}` 且本地尚未安装时，`docmd` 会在下次执行构建时自动下载并安装 `@docmd/plugin-iconify`。
+::: grids
+    ::: grid
+        ::: tile "图标容器" url:"../content/containers/icons.md" icon:"sparkles" description:"行内与块级 ::: icon 的完整语法与实时示例。" /:::
+    :::
+    ::: grid
+        ::: tile "Iconify 插件" url:"../plugins/iconify.md" icon:"shapes" description:"安装、缓存与定制 200,000+ Iconify 矢量图标。" /:::
+    :::
 :::
-
-## 容器中的图标
-
-在按钮、提示框、卡片、标签页或标签等容器中使用 `icon:` 属性。
-
-### 内置 Lucide 语法
-
-直接传递任何 kebab-case 格式的 Lucide 图标名称：
-
-```markdown
-::: button "下载发布版本" /download icon:download
-::: tag "已验证" icon:check-circle color:green
-::: callout info title:"提示" icon:lightbulb
-Lucide 图标开箱即用，无需配置任何额外插件。
-:::
-```
-
-### 扩展 Iconify 语法
-
-启用 `@docmd/plugin-iconify` 后，可以通过 `iconify:<集合>:<名称>` 或 `iconify-<集合>-<名称>` 引用任何集合中的图标：
-
-```markdown
-::: button "GitHub 仓库" external:https://github.com/docmd-io/docmd icon:iconify:carbon:logo-github
-::: callout icon:iconify:mdi:home title:"文档门户"
-欢迎访问我们统一的开发者文档门户。
-:::
-::: card title:"云架构部署" icon:iconify:simple-icons:googlecloud
-在 Google Cloud Run 和 Cloud Storage 上运行容器化文档。
-:::
-::: tag "安全已验证" icon:iconify-solar:shield-check-bold color:green
-```
-
-如需查看完整的语法格式、支持的集合与容器示例，请参阅 **[Iconify 插件参考文档](../plugins/iconify.md)**。
-
-## 自定义 CSS 样式
-
-* 内置 Lucide 图标渲染时带有 `.lucide-icon` 和 `.icon-<名称>` 类名。
-* Iconify 图标渲染时带有 `.iconify-icon` 和 `.icon-<集合>-<名称>` 类名。
-
-您可以在 `customCss` 中调整图标的尺寸、对齐方式或描边粗细：
-
-```css
-/* 自定义内置 Lucide 图标 */
-.lucide-icon {
-  stroke-width: 1.5px;
-  width: 1.2rem;
-  height: 1.2rem;
-  vertical-align: middle;
-}
-
-/* 自定义 Iconify 图标 */
-.iconify-icon {
-  width: 1.2rem;
-  height: 1.2rem;
-  vertical-align: middle;
-  transition: transform 0.15s ease;
-}
-
-/* 针对特定图标设置样式 */
-.icon-rocket {
-  color: #ff5733;
-}
-
-.icon-carbon-logo-github {
-  color: var(--text-color, #24292f);
-}
-
-.icon-simple-icons-googlecloud {
-  color: #4285f4;
-}
-```
-
-## 图标参考与导航目录
-
-* **[Lucide 图标目录](external:https://lucide.dev/icons)**：浏览数千个内置矢量图标。
-* **[Iconify 图标集检索](external:https://icon-sets.iconify.design/)**: 检索来自 100+ 开源集合的 200,000+ 矢量图标。
-* **[Iconify 插件文档](../plugins/iconify.md)**：查看 `@docmd/plugin-iconify` 的完整配置、缓存与容器语法参考。
-
-::: button "浏览内置 Lucide 图标" external:https://lucide.dev/icons icon:globe
-::: button "检索 200,000+ Iconify 图标库" external:https://icon-sets.iconify.design/ icon:external-link

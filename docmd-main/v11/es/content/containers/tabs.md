@@ -1,39 +1,44 @@
 ---
-title: "Pestañas (Tabs)"
-description: "Organiza fragmentos de código alternativos, instrucciones por plataforma y contenido multilingüe en pestañas intercambiables en docmd."
+title: "Pestañas"
+description: "Organiza fragmentos de código alternativos, instrucciones por plataforma y contenido multilenguaje en pestañas intercambiables en docmd."
 ---
 
-Las pestañas presentan conjuntos de datos alternativos (como gestores de paquetes o comandos del sistema operativo) en contenedores interactivos y limpios.
+Las pestañas permiten presentar conjuntos de instrucciones alternativos o mutuamente excluyentes (como gestores de paquetes o comandos por sistema operativo). Condensan las instrucciones técnicas en contenedores limpios e interactivos.
 
-## Sintaxis de Contenedor (Container Syntax)
+## Sintaxis del contenedor
 
 ```markdown
-::: tabs # Apertura del contenedor del grupo de pestañas
-::: tab [title:"Etiqueta de Pestaña"] [icon:nombre_icono] # Apertura de pestaña individual
+::: tabs # Apertura del contenedor de grupo de pestañas
+::: tab [title:"Etiqueta de pestaña"] [icon:icon_name] # Apertura de pestaña individual
 Contenido de la pestaña 1 (bloques de código, texto, listas)...
-::: /tab # Cierre explícito de pestaña individual
+::: /tab # Cierre explícito de la pestaña
 
-::: tab [title:"Etiqueta 2"] [icon:nombre_icono] # Segunda pestaña
+::: tab [title:"Etiqueta de pestaña 2"] [icon:icon_name] # Apertura de segunda pestaña
 Contenido de la pestaña 2...
 ::: /tab
 ::: /tabs # Cierre explícito del grupo de pestañas
 ```
 
-## Características y Atributos Soportados
+## Funciones y atributos compatibles
 
 | Parámetro / Propiedad | Tipo | Descripción |
 | :--- | :--- | :--- |
-| **Etiqueta de Pestaña** | `"String"` \| `title:"..."` | Texto mostrado en el botón selector de la pestaña (1er parám posicional o `title:"..."`). |
-| **Iconografía** | `icon:NOMBRE` | Opcional. Añade un icono [Lucide](external:https://lucide.dev/icons) antes de la etiqueta. |
-| **Subcontenedores** | `::: tab` ... `::: /tab` | Envoltorios de pestañas explícitos. La sintaxis heredada `== tab` es totalmente compatible. |
-| **Etiquetas de Cierre** | `::: /tabs`, `::: /tab`, `:::` | Soporta etiquetas de cierre explícitas o marcadores genéricos `:::`. |
+| **Etiqueta de pestaña** | `"String"` \| `title:"..."` | Texto mostrado en el botón selector de la pestaña (primer argumento posicional o `title:"..."`). |
+| **Iconografía** | `icon:NAME` | Opcional. Añade un icono de [Lucide](external:https://lucide.dev/icons) antes de la etiqueta de la pestaña. |
+| **Subcontenedores** | `::: tab` ... `::: /tab` | Envoltorios explícitos por pestaña. También se admite por completo la sintaxis clásica `== tab`. |
+| **Sincronización** | `sync` \| `group:"key"` | Opcional. Sincroniza la pestaña activa entre grupos equivalentes de la página y entre páginas mediante `localStorage`. |
+| **Etiquetas de cierre** | `::: /tabs`, `::: /tab`, `:::` | Admite etiquetas de cierre explícitas con nombre o cierres genéricos `:::`. |
 
 
-## Ejemplos de Uso
+## Ejemplos de uso
+
+### Selector de gestor de paquetes
+
+Muestra comandos de instalación para distintos gestores de paquetes usando subcontenedores explícitos y comentarios en línea:
 
 ````markdown
 ::: tabs # Opciones de gestor de paquetes
-::: tab "pnpm" icon:box # Recomendado
+::: tab "pnpm" icon:box # Gestor de paquetes recomendado
 ```bash
 pnpm add @docmd/core
 ```
@@ -54,7 +59,7 @@ yarn add @docmd/core
 ````
 
 ::: tabs # Opciones de gestor de paquetes
-::: tab "pnpm" icon:box # Recomendado
+::: tab "pnpm" icon:box # Gestor de paquetes recomendado
 ```bash
 pnpm add @docmd/core
 ```
@@ -73,9 +78,9 @@ yarn add @docmd/core
 ::: /tab
 ::: /tabs
 
-### Fragmentos de Código Multilingüe (Multi-Language Code Snippets)
+### Fragmentos de código en varios lenguajes
 
-Agrupe implementaciones específicas de lenguaje utilizando iconos de pestaña y etiquetas de cierre explícitas:
+Agrupa implementaciones por lenguaje usando iconos en las pestañas y etiquetas de cierre con nombre:
 
 ````markdown
 ::: tabs
@@ -111,17 +116,32 @@ build('./docmd.config.json');
 ::: /tab
 ::: /tabs
 
-::: callout note "Sintaxis Heredada == tab" icon:archive
-La documentación existente con sintaxis `== tab` continúa procesándose sin problemas:
+## Pestañas sincronizadas entre páginas
+
+Añade `sync` o `group:"<nombre>"` para mantener sincronizada la selección de pestañas en todos los bloques coincidentes de la página y guardarla en `localStorage` durante las navegaciones SPA sin saltos de desplazamiento:
+
+````markdown
+::: tabs group:"os"
+::: tab "macOS"
+Ejecuta `brew install node`
+::: /tab
+::: tab "Linux"
+Ejecuta `sudo apt install nodejs`
+::: /tab
+::: /tabs
+````
+
+::: callout tip "¿Pestañas solo con código? Prueba ::: code-group" icon:code-2
+Cuando tus pestañas solo contienen bloques de código, [`::: code-group`](./code-group.md) elimina la necesidad de envolver cada bloque en `::: tab` y activa por defecto la sincronización independiente del lenguaje.
+:::
+
+## Sintaxis clásica de pestañas
+
+La documentación existente que usa delimitadores `== tab` dentro de `::: tabs` sigue analizándose sin cambios:
 
 ```markdown
 ::: tabs
 == tab "JavaScript"
-console.log("Sintaxis heredada");
+console.log("Sintaxis clásica");
 ::: /tabs
 ```
-:::
-
-## Pestañas Sincronizadas
-
-Añade `sync` o `group:"<nombre>"` para sincronizar las pestañas en toda la página y entre páginas mediante `localStorage` (por ejemplo, `::: tabs group:"os"`). Para pestañas solo de código usa [`::: code-group`](./code-group.md).

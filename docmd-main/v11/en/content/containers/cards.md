@@ -38,31 +38,23 @@ The core engine uses a non-blocking I/O pipeline, compiling thousands of pages i
 The core engine uses a non-blocking I/O pipeline, compiling thousands of pages in milliseconds.
 :::
 
-### Rich Content Composition
+### Card with Action Button
 
-Cards accept any Markdown content, including code snippets and button containers:
+Cards combine prose, inline code, lists, and action buttons into a self-contained call-to-action panel:
 
-````markdown
-::: card title:"Instant Localisation"
-Prepare your documentation for a global audience using built-in i18n support.
+```markdown
+::: card title:"Localisation" icon:languages
+Compile translated documentation trees from one `docmd.config.json` with automatic language switching and locale-aware search.
 
-```bash
-npx @docmd/core build
+::: button "Localisation Guide" ../../configuration/localisation/index.md /:::
+::: /card
 ```
 
-::: button title:"Localisation Strategy Guide" url:"../localisation/translated-content.md"
-:::
-````
+::: card title:"Localisation" icon:languages
+Compile translated documentation trees from one `docmd.config.json` with automatic language switching and locale-aware search.
 
-::: card "Instant Localisation"
-Prepare your documentation for a global audience using built-in i18n support.
-
-```bash
-npx @docmd/core build
-```
-
-::: button "Localisation Strategy Guide" ../localisation/translated-content.md
-:::
+::: button "Localisation Guide" ../../configuration/localisation/index.md /:::
+::: /card
 
 ### Multi-Column Layout
 
@@ -87,15 +79,11 @@ Wrap multiple cards inside a `grids` container for a responsive multi-column lay
     ::: grid
         ::: card "Primary Node"
         Configuration options for master instances.
-        :::
-    :::
+        ::: /card
+    ::: /grid
     ::: grid
         ::: card "Secondary Node"
         Configuration options for replica instances.
-        :::
-    :::
-:::
-
-::: callout tip "Semantic Clustering for AI" icon:lightbulb
-In the `llms.txt` context stream, content wrapped in a `card` is parsed as a **Cohesive Topic Cluster**. Using cards to segment concepts prevents context leakage across unrelated sections.
-:::
+        ::: /card
+    ::: /grid
+::: /grids

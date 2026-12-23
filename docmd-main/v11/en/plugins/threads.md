@@ -37,7 +37,7 @@ Enable thread configuration in `docmd.config.json`. With no options, every defau
 
 See the [options reference](#options-reference) for everything you can set.
 
-## Where it runs
+### Where it runs
 
 Threads needs a live server: the page talks to the server over a WebSocket to read and write comments.
 
@@ -139,7 +139,7 @@ Core architecture features ==highlighted text=={t-a1b2c3d4} with an attached thr
 
 Older pages without `by`, `review` or `::: anchor` still parse as before.
 
-### Reactions in the Markdown
+#### Reactions in the Markdown
 
 A `::: reactions` block holds one line per emoji. Each reactor is stored as a display name and the identity key in braces:
 
@@ -188,13 +188,13 @@ The next review starts with an empty title and summary.
 
 Under `docmd dev` anyone can discard any review.
 
-## Editing, reacting and deleting
+### Editing, reacting, and deleting
 
 * **Edit** is offered on your own comments. In a review, an edit is a draft like any other: the comment shows it as a pending change until you publish, and a published edit is marked "edited". Under `docmd serve`, an admin may also edit anyone's comment.
 * **Delete** is offered on your own comments, on your drafts and to admins. See [Permissions](#under-docmd-serve-permissions).
 * **Reactions** appear on every comment. Click an emoji to add your reaction and click it again to take it back. Hover over a reaction to see who reacted. Reactions are drafts too, so they go out with your next review.
 
-## Reactions
+### Reactions
 
 Choose which emoji people can react with in `plugins.threads.reactions`:
 
@@ -229,7 +229,7 @@ To allow only three emoji:
 }
 ```
 
-## Profile links
+### Profile links
 
 Set `plugins.threads.profileUrl` to turn people's names into links to their profiles. The names are the comment author, the people who reacted and the review author.
 
@@ -271,7 +271,9 @@ The choice is saved in `.threads/authors.json` as `link`, and applies wherever t
 }
 ```
 
-## Theming
+## Theming and custom components
+
+### CSS variables and styling
 
 The UI is built from web components that render in shadow DOM, so your site's CSS does not leak into it. It is themed with `--threads-*` CSS custom properties. The plugin maps them from docmd's template and theme variables, in light and dark mode, so threads follow your template and theme with no setup.
 
@@ -311,7 +313,7 @@ Each component's parts are listed in the [package README](https://github.com/doc
 The `--tc-*` variables are removed, and Shoelace is no longer used or loaded. If your site sets `--tc-*` variables or styles Shoelace parts for the threads UI, switch to the `--threads-*` tokens.
 :::
 
-## Using the components elsewhere
+### Using components elsewhere
 
 The building blocks of the UI (`threads-button`, `threads-dialog`, `threads-editor`, `threads-reactions` and `threads-comment`) are standard custom elements. You can use them outside docmd, in any framework:
 
@@ -343,7 +345,7 @@ export const Reactions = createComponent({
 
 The package does not ship wrappers. The other frameworks are covered in the [package README](https://github.com/docmd-io/docmd/blob/main/packages/plugins/threads/README.md#using-the-components-without-docmd). The floor for browsers is Chrome and Edge 114, Safari 17 and Firefox 125.
 
-## The review drawer
+### The review drawer
 
 On a live page, the threads drawer has two tabs.
 
@@ -467,7 +469,7 @@ To use the commenter's real address, set `git.authorEmailHeader` to a header you
 
 Only set `authorEmailHeader` when your proxy removes any copy of that header the client sent.
 
-## Limits
+### Limits
 
 Two limits guard against a runaway script or agent posting comments. They are not a moderation feature.
 
@@ -512,7 +514,7 @@ All options go under `plugins.threads`. An invalid value is reported as a `threa
 | `DOCMD_THREADS_GIT_TOKEN` | Token used to fetch and push. Required when `git` is set, under `docmd serve`. |
 | `DOCMD_THREADS_GIT_COMMIT_PENDING` | `1` or `true`: at startup, commit and push the work found in the checkout instead of refusing to start. Any other non-empty value is an error. |
 
-## Full example
+### Full configuration example
 
 ```json "docmd.config.json"
 {
@@ -549,7 +551,7 @@ All options go under `plugins.threads`. An invalid value is reported as a `threa
 DOCMD_THREADS_GIT_TOKEN=<token> npx @docmd/core serve
 ```
 
-## Error codes
+### Error codes
 
 Errors returned to the page start with `threads/<code>: `.
 
@@ -567,7 +569,7 @@ Errors returned to the page start with `threads/<code>: `.
 | `threads/reaction-not-allowed` | The emoji is not in `reactions.emoji` and `reactions.restricted` is `true`. |
 | `threads/rate-limited` | The author added more than `limits.commentsPerMinute` threads and replies in the last minute. |
 
-## Files the plugin writes
+### Files written by the plugin
 
 All under the docs source, in `.threads/`:
 

@@ -1,13 +1,24 @@
 ---
-title: "Color Blocks"
-description: "Display design system palettes, brand tokens, and click-to-copy color chips in grid or compact pill layouts in docmd."
+title: "Colour Blocks"
+description: "Display design system palettes, brand tokens, and click-to-copy colour swatches in grid or compact pill layouts."
+type: container
 ---
 
-The `color` / `colors` container renders interactive color cards and compact pills for design systems, brand guidelines, and theme token tables. Each color block automatically computes WCAG relative luminance for readable hover labels, calculates RGB readouts for hex values, and copies the raw color string to the clipboard on click.
+The `colors` and `color` containers render interactive palette cards and compact pills for design systems and theme documentation. Each block computes WCAG relative luminance for readable contrast, displays RGB readouts for hex values, and copies the raw colour value on click.
 
-## Container Syntax
+## Live preview
 
-### Standard Palette Grid
+::: colors
+#0369a1 "Ocean Primary" "Primary links and accents"
+#0d9488 "Teal Accent" "Highlights and positive states"
+#6366f1 "Indigo Accent" "Interactive controls"
+#0f172a "Slate Dark" "Primary heading ink"
+#f8fafc "Light Surface" "Soft canvas surface"
+:::
+
+## Syntax
+
+### Standard palette grid
 
 ```markdown
 ::: colors
@@ -18,9 +29,9 @@ The `color` / `colors` container renders interactive color cards and compact pil
 :::
 ```
 
-### Compact Pill Strip
+### Compact pill strip
 
-Add `compact` to render sleek horizontal color pills ideal for inline token references:
+Add `compact` for horizontal inline token pills:
 
 ```markdown
 ::: colors compact
@@ -31,35 +42,25 @@ Add `compact` to render sleek horizontal color pills ideal for inline token refe
 :::
 ```
 
-### Single-Line Color Block
+### Single-line colour block
 
 ```markdown
 ::: color #0369a1 "Ocean Primary" "Brand accent" /:::
 ```
 
-## Options & Entry Syntax
+## Options and attributes
 
-| Option / Field | Required | Description |
+| Field | Required | Description |
 | :--- | :---: | :--- |
-| `::: colors` / `::: color` | Yes | Opens a multi-line or single-line color container (`swatch` / `swatches` work as aliases). |
-| `compact` | No | Renders horizontal compact color pills instead of tall palette cards. |
-| Color value (1st token) | Yes | Validated CSS color: `#hex` (3, 4, 6, or 8 digits), `rgb()`, `rgba()`, `hsl()`, `hsla()`, `oklch()`, or `oklab()`. |
-| `"Label"` (quoted) | No | Human-readable token name (defaults to the uppercase color code). |
-| `"Note"` (2nd quoted) | No | Optional usage description displayed beneath the color values in card mode. |
+| `::: colors` / `::: color` | Yes | Opens a multi-line or single-line colour block (`swatches` and `swatch` are supported aliases). |
+| `compact` | No | Renders horizontal compact pills instead of full cards. |
+| Colour value (1st token) | Yes | Validated CSS colour: `#hex` (3, 4, 6, or 8 digits), `rgb()`, `rgba()`, `hsl()`, `hsla()`, `oklch()`, or `oklab()`. |
+| `"Label"` | No | Human-readable token name (defaults to the uppercase colour value). |
+| `"Note"` | No | Optional usage description shown beneath values in card layout. |
 
-## Live Examples
+## Examples
 
-### Palette Cards (Click Any Card to Copy)
-
-::: colors
-#0369a1 "Ocean Primary" "Primary links and accents"
-#0d9488 "Teal Accent" "Highlights and positive states"
-#6366f1 "Indigo Accent" "Interactive controls"
-#0f172a "Slate Dark" "Primary heading ink"
-#f8fafc "Light Surface" "Soft canvas surface"
-:::
-
-### Compact Pill Layout
+### Compact pill layout
 
 ::: colors compact
 #0ea5e9 "Sky"
@@ -69,14 +70,25 @@ Add `compact` to render sleek horizontal color pills ideal for inline token refe
 #8b5cf6 "Violet"
 :::
 
-### Single-Line Declaration
+### Single-line declaration
 
 ::: color #0369a1 "Ocean Primary" "Default docmd accent" /:::
 
-### Modern CSS Color Spaces (`rgb`, `hsl`, `oklch`)
+### Modern CSS colour spaces
 
 ::: colors
 rgb(14, 165, 233) "RGB Sky" "Classic sRGB channel syntax"
 hsl(160, 84%, 39%) "HSL Emerald" "Hue, saturation, lightness"
 oklch(0.62 0.21 259) "OKLCH Cobalt" "Perceptually uniform gamut"
+:::
+
+## Related
+
+::: grids
+    ::: grid
+        ::: tile "Fonts & Branding" url:"../../theming/fonts-branding.md" icon:"palette" description:"Configure custom palette colours and typography presets." /:::
+    :::
+    ::: grid
+        ::: tile "Templates Overview" url:"../../theming/templates.md" icon:"layout-template" description:"Preview built-in palettes across Default, Classic, and Summer." /:::
+    :::
 :::

@@ -1,48 +1,64 @@
 ---
-title: "Árbol de Archivos"
-description: "Muestra estructuras visuales de carpetas y archivos a partir de listas Markdown sangradas en docmd."
+title: "Árbol de archivos"
+description: "Muestra árboles visuales de directorios y archivos de proyecto a partir de listas Markdown con sangría en docmd."
 ---
 
-El contenedor `filetree` transforma listas Markdown sangradas en árboles visuales de proyecto con iconos de carpeta, código y archivo, líneas guía, elementos destacados y comentarios alineados a la derecha.
+El contenedor `filetree` transforma listas Markdown con sangría estándar en estructuras visuales de proyecto con iconos de carpeta, código y documento, líneas guía de sangría, elementos destacados y comentarios alineados a la derecha.
 
-## Reglas de Formato
+## Sintaxis del contenedor
+
+```markdown
+::: filetree "Estructura del proyecto"
+- docs/ # Raíz de la documentación
+  - **index.md** # Página de inicio (destacada)
+  - guides/
+    - quickstart.md
+    - configuration.md
+  - ... # Archivos adicionales
+- assets/
+  - logo.svg
+- docmd.config.json # Manifiesto del sitio
+:::
+```
+
+## Opciones y reglas de formato
 
 | Patrón / Opción | Resultado |
 | :--- | :--- |
-| `::: filetree "Título"` | Barra superior opcional (omite el título para un árbol minimalista). |
-| `/` final o elementos hijos | Se muestra como carpeta con icono de directorio. |
-| Extensiones de código (`.ts`, `.js`, `.json`, `.rs`, `.py`, `.css`) | Usan automáticamente un icono de archivo de código. |
-| `**nombre**` o `*nombre*` | Resalta la fila con el color de acento de la plantilla. |
-| `# comentario` | Añade una nota atenuada alineada a la derecha. |
-| `...` | Fila de elipsis para archivos omitidos. |
+| `::: filetree "Título"` | Barra de encabezado opcional con título (omite el título para un árbol minimalista sin borde). |
+| Barra final `/` o elementos hijos anidados | Se renderiza como carpeta con un icono de carpeta con color. |
+| Extensiones de código (`.ts`, `.js`, `.json`, `.rs`, `.py`, `.yml`, `.css`, etc.) | Se renderiza con un icono específico de archivo de código. |
+| `**nombre**` o `*nombre*` | Destaca la fila con el color de acento de la plantilla activa (funciona tanto en archivos como en carpetas). |
+| `# comentario` | Muestra una anotación discreta alineada a la derecha de la fila. |
+| `...` | Muestra una fila sutil con puntos suspensivos para indicar archivos hermanos omitidos. |
 
-## Ejemplos en Vivo
+## Ejemplos en vivo
 
-### Árbol con Título y Comentarios
+### Árbol de proyecto con título, destacados y anotaciones
 
-::: filetree "Estructura del Workspace"
+::: filetree "Estructura del espacio de trabajo"
 - docs/ # Fuentes Markdown
-  - **index.md** # Página inicial
+  - **index.md** # Punto de entrada
   - **content/** # Carpeta destacada
     - frontmatter.md
     - containers/
       - code-group.md
       - diff.md
       - colors.md
-  - ... # Más páginas
+  - ... # Páginas adicionales
 - assets/
   - logo.svg
 - scripts/
-  - build.ts # Script TypeScript
-- docmd.config.json # Configuración
+  - build.ts # Utilidad TypeScript
+- docmd.config.json # Manifiesto de configuración
 :::
 
-### Árbol Minimalista sin Título
+### Árbol minimalista sin título
 
 ::: filetree
 - src/
   - index.ts
-  - **router.ts** # Punto de entrada
+  - **router.ts** # Punto de entrada principal
 - package.json
 - README.md
 :::

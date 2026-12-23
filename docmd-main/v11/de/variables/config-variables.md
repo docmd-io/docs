@@ -1,25 +1,23 @@
 ---
-title: Konfigurations- & Benutzerdefinierte Variablen
-description: Variablen in docmd.config.json definieren, externe Dateien laden und Platzhalter in Konfigurationen und Markdown einsetzen.
+title: Konfigurations- & eigene Variablen
+description: Wie du eigene Variablen in docmd.config.json definierst, externe Variablendateien lädst und Variablen in Konfigurationsstrings sowie Dokumentationsinhalten interpolierst.
 ---
 
-# Konfigurations- & Benutzerdefinierte Variablen
+Du kannst eigene Variablen direkt in `docmd.config.json` definieren, aus externen JSON-Dateien oder JavaScript-Modulen laden und überall in deiner Dokumentation verwenden.
 
-Sie können benutzerdefinierte Variablen direkt in `docmd.config.json` definieren, aus externen JSON-Dateien oder JavaScript-Modulen laden und in Ihrer gesamten Dokumentation verwenden.
+## Variablen in der Konfiguration definieren
 
-## Variablen in `docmd.config.json` definieren
-
-Fügen Sie Ihrer `docmd.config.json` einen `variables`-Block hinzu:
+Ergänze einen `variables`-Block in deiner `docmd.config.json`:
 
 ```json
 {
-  "title": "Acme Cloud Dokumentation",
+  "title": "Acme Cloud Docs",
   "variables": {
     "companyName": "Acme Technologies",
     "supportEmail": "support@acme.com",
     "cloud": {
       "apiEndpoint": "https://api.acme.cloud/v2",
-      "region": "eu-central-1",
+      "region": "eu-west-1",
       "maxInstances": 50
     }
   }
@@ -28,45 +26,45 @@ Fügen Sie Ihrer `docmd.config.json` einen `variables`-Block hinzu:
 
 ### Zugriff in Markdown
 
-Verschachtelte Eigenschaften werden mit gewohnter Punktnotation angesprochen:
+Auf verschachtelte Objekte greifst du über die gewohnte Punktnotation zu:
 
 ````markdown
-Unser Support-Team erreichen Sie unter [\{{ supportEmail }}](mailto:\{{ supportEmail }}).
+Für Anfragen an unser Operations-Team schreibe an [\{{ supportEmail }}](mailto:\{{ supportEmail }}).
 
-Alle Anfragen richten Sie an unseren Endpunkt:
+Alle Anfragen sollten an unseren Produktions-Endpunkt gesendet werden:
 ```bash
 curl -X GET \{{ cloud.apiEndpoint }}/status \
   -H "X-Region: \{{ cloud.region }}"
 ```
 ````
 
-Während des Builds wird dies aufgelöst zu:
+Beim Build wird das direkt aufgelöst zu:
 
 ```bash
 curl -X GET https://api.acme.cloud/v2/status \
-  -H "X-Region: eu-central-1"
+  -H "X-Region: eu-west-1"
 ```
 
 ### Zugriff auf Konfigurationsvariablen in Client-JavaScript & Playgrounds
 
-Alle in `docmd.config.json` deklarierten Variablen werden automatisch in die Client-Laufzeit (`window.__DOCMD_VARIABLES__`) übertragen und stehen in Browser-Skripten, benutzerdefinierten Erweiterungen und interaktiven Playgrounds über `window.docmd.var.get()` zur Verfügung:
+Alle in `docmd.config.json` deklarierten Benutzervariablen werden automatisch in die Client-Runtime (`window.__DOCMD_VARIABLES__`) serialisiert und lassen sich in Browser-Skripten, eigenen Tools und interaktiven Playgrounds über `window.docmd.var.get()` abrufen:
 
 ```javascript
-// In docmd.config.json definierte Variablen abfragen
+// Variablen aus docmd.config.json abfragen
 const endpoint = window.docmd?.var?.get("cloud.apiEndpoint");
 const region = window.docmd?.var?.get("cloud.region");
-console.log(`Verbindung zu ${endpoint} in ${region}`);
+console.log(`Connecting to ${endpoint} in ${region}`);
 ```
 
-::: callout tip "1:1 Namenszuordnung" icon:check-circle
-Variablenschlüssel stimmen exakt mit den Markdown-Namen überein. Wenn Sie `{{ cloud.apiEndpoint }}` in Markdown schreiben, verwenden Sie `window.docmd.var.get("cloud.apiEndpoint")` in JavaScript. Stellen Sie Benutzervariablen kein `docmd.` voran.
+::: callout tip "1:1-Namenszuordnung" icon:check-circle
+Variablenschlüssel entsprechen exakt ihren Namen in Markdown. Wenn du in Markdown `{{ cloud.apiEndpoint }}` schreibst, nutze in JavaScript `window.docmd.var.get("cloud.apiEndpoint")`. Stelle eigenen Variablen niemals `docmd.` voran.
 :::
 
 ## Variablen in Konfigurationsfeldern nutzen
 
-docmd führt einen einheitlichen Variablen-Pass durch, **bevor** Layouts, Menüs und Fußzeilen gerendert werden.
+`docmd` führt **vor** dem Rendern von Seiten-Layouts, Footer-Elementen und Bannern einen einheitlichen Variablen-Registrierungslauf aus.
 
-Sie können integrierte Variablen wie `\{{ docmd.buildYear }}` oder `\{{ docmd.version }}` sowie eigene Werte direkt in Konfigurationsfeldern einsetzen:
+Daher kannst du sowohl integrierte Variablen (wie `\{{ docmd.buildYear }}` oder `\{{ docmd.version }}`) als auch deine eigenen Variablen direkt in Konfigurationsfeldern verwenden:
 
 ```json
 {
@@ -80,27 +78,27 @@ Sie können integrierte Variablen wie `\{{ docmd.buildYear }}` oder `\{{ docmd.v
   "layout": {
     "banners": {
       "top": {
-        "content": "**docmd v\{{ docmd.version }} ist live!** — Region: \{{ env.DEPLOY_REGION || 'global' }}."
+        "content": "**docmd v\{{ docmd.version }} ist live!** - \{{ title }} läuft in Region \{{ env.DEPLOY_REGION || 'global' }}."
       }
     }
   }
 }
 ```
 
-::: callout tip "Der einheitliche Auflösungs-Zyklus" icon:refresh-cw
-1. **Registrierung**: Beim Start von `docmd build` registriert die `VariableRegistry` alle integrierten Variablen, Umgebungsvariablen und Konfigurationswerte.
-2. **Konfigurations-Interpolation**: docmd durchläuft rekursiv `docmd.config.json` und ersetzt alle `{{ variable }}`-Ausdrücke.
-3. **Markdown-Rendering**: Markdown-Prozessoren nutzen exakt denselben Registry-Bestand für die Seitengenerierung.
-4. **Ergebnis**: Sowohl Fußzeile als auch Markdown-Inhalte sind stets synchron ohne manuelle Dopplung.
+::: callout tip "Der einheitliche Auflösungszyklus" icon:refresh-cw
+1. **Registrierung**: Beim Start von `docmd build` registriert die `VariableRegistry` alle integrierten Variablen (`docmd.buildYear`, `docmd.version` usw.), Umgebungsvariablen sowie deine benutzerdefinierten `variables` aus der Konfiguration.
+2. **Konfigurations-Interpolation**: `docmd` durchläuft `docmd.config.json` rekursiv (z. B. `footer.copyright`, `layout.banners`, `title`) und ersetzt alle `{{ variable }}`-Tokens.
+3. **Markdown-Rendering**: Die Markdown-Prozessoren verwenden exakt dieselben registrierten Variablen beim Rendern der Seiteninhalte.
+4. **Ergebnis**: Website-Footer, Banner und Markdown-Seiten zeigen stets dieselben aufgelösten Werte ganz ohne manuelle Doppelpflege.
 :::
 
-## Externe Variablen-Dateien
+## Externe Variablendateien
 
-Für größere Projekte oder geteilte Teamspezifikationen können Sie `"variables"` auf externe JSON- oder JavaScript-Dateien verweisen:
+Für größere Projekte oder gemeinsam genutzte Team-Daten kannst du `"variables"` auf eine externe JSON- oder JavaScript-Datei verweisen lassen:
 
 ::: tabs
 ::: tab "Externe JSON-Datei" icon:file-json
-Verweisen Sie auf eine JSON-Datei in Ihrem Repository:
+Verweise `variables` auf eine JSON-Datei in deinem Projekt:
 
 ```json
 {
@@ -108,7 +106,7 @@ Verweisen Sie auf eine JSON-Datei in Ihrem Repository:
 }
 ```
 
-Inhalt von `./data/variables.json`:
+Dabei enthält `./data/variables.json`:
 
 ```json
 {
@@ -124,7 +122,7 @@ Inhalt von `./data/variables.json`:
 ::: /tab
 
 ::: tab "Dynamisches JavaScript-Modul" icon:file-code
-Verweisen Sie auf eine JavaScript-Datei für dynamische Berechnungen:
+Verweise `variables` auf eine JavaScript-Datei, um Werte dynamisch zu berechnen:
 
 ```json
 {
@@ -132,7 +130,7 @@ Verweisen Sie auf eine JavaScript-Datei für dynamische Berechnungen:
 }
 ```
 
-Inhalt von `./data/variables.js`:
+Dabei exportiert `./data/variables.js` ein Objekt oder eine Funktion:
 
 ```javascript
 module.exports = {
@@ -144,6 +142,6 @@ module.exports = {
 ::: /tab
 ::: /tabs
 
-::: card "Best Practice: Zentrale Datenquelle" icon:check-circle
-Über ein JavaScript-Modul können Sie Versionsnummern direkt aus der `package.json` importieren, sodass die Dokumentation stets mit Code-Releases übereinstimmt.
+::: card "Best Practice: Eine einzige Quelle der Wahrheit" icon:check-circle
+Mit einem externen JavaScript-Modul kannst du Versionsnummern direkt aus deiner `package.json` importieren oder interne Build-Artefakte auslesen, sodass deine Dokumentation immer synchron zu deinen Software-Releases bleibt.
 :::

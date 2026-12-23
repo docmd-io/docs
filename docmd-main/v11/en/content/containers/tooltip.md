@@ -1,6 +1,6 @@
 ---
-title: Tooltip Container
-description: Learn how to use inline and block tooltip containers in docmd to render hover popovers and clickable term explanations.
+title: "Tooltips"
+description: "Render inline hover tooltips and clickable term explanations in Markdown using the ::: tip and ::: tooltip containers in docmd."
 ---
 
 The `::: tip` container (also accessible as `::: tooltip`) renders interactive hover tooltips and term explanations inline within text sentences or around block elements.

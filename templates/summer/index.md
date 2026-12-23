@@ -1,13 +1,11 @@
 ---
 title: "Summer Template"
-description: "Complete documentation for @docmd/template-summer, a bright top-bar documentation layout with warm halo accents."
+description: "Bright, airy top-bar documentation layout with centred search, pinned full-height sidebar, and four curated warm atmospheres."
 ---
 
-# Summer Template
+Bright, airy top-bar documentation layout with centred search, pinned full-height sidebar, and four curated warm atmospheres.
 
-`@docmd/template-summer` provides a bright, spacious three-column layout with a full-width top bar, centered search pill, sub-navigation menubar below the logo bar, and warm citrus accents (`#fe551b`).
-
-## Installation & Setup
+## Quick setup
 
 ```bash
 npx @docmd/core add template-summer
@@ -17,48 +15,55 @@ npx @docmd/core add template-summer
 {
   "template": "summer",
   "theme": {
-    "appearance": "system",
     "palette": "default",
-    "font": "default"
+    "font": "default",
+    "appearance": "system"
   }
 }
 ```
 
-## Template Descriptor & Capabilities
+## Live palettes
 
-| Property | Value |
-| :--- | :--- |
-| npm package | `@docmd/template-summer` |
-| Config key | `"template": "summer"` |
-| Overridden slots | `layout`, `404`, `menubar`, `footer`, `toc`, `options-menu` |
-| Declared palettes | `default`, `ocean`, `emerald`, `indigo`, `rose`, `violet`, `amber`, `slate` |
-| Declared fonts | `default`, `editorial`, `mono`, `geometric` |
-| Palette stylesheet | Single `summer-palettes.css` loaded automatically via `PluginDescriptor.paletteCss` |
-| Extra CSS on default | `0` extra requests when `palette` and `font` are `"default"` |
-
-## Explore Summer Template
+Select any palette below to preview a live site rendered with the **Summer** template (switch light and dark mode in the header at any time):
 
 ::: grids
     ::: grid
-        ::: card title:"Palettes & Fonts" icon:palette
-        Swap Summer accent palettes, custom accent colors, and typography presets.
-
-        ::: button "Palettes & Fonts" /palettes-and-fonts
-        ::: /card
-    ::: /grid
+        ::: tile "Sunset (Base)" url:"/templates/summer/" icon:"palette" badge:"Default" cta:"Current" description:"Signature warm solar-orange accent on bright sunlit surfaces." /:::
+    :::
     ::: grid
-        ::: card title:"Layout Options" icon:layout-template
-        Understand Summer top bar, sub-navigation, search placement, and footer layout.
-
-        ::: button "Layout Options" /layout-options
-        ::: /card
-    ::: /grid
+        ::: tile "Terracotta" url:"/templates/summer-terracotta/" icon:"palette" cta:"Preview Terracotta" description:"Earthy Mediterranean terracotta clay and warm sand surfaces." /:::
+    :::
     ::: grid
-        ::: card title:"CSS Variables" icon:sliders
-        Complete reference of --summer-* design tokens.
+        ::: tile "Lagoon" url:"/templates/summer-lagoon/" icon:"palette" cta:"Preview Lagoon" description:"Coastal turquoise lagoon accents on crisp airy white." /:::
+    :::
+    ::: grid
+        ::: tile "Marigold" url:"/templates/summer-marigold/" icon:"palette" cta:"Preview Marigold" description:"Golden marigold warmth with deep espresso ink contrast." /:::
+    :::
+:::
 
-        ::: button "CSS Variables" /css-variables
-        ::: /card
-    ::: /grid
-::: /grids
+## Template summary
 
+| Property | Value |
+| :--- | :--- |
+| **Package** | `@docmd/template-summer` |
+| **Config key** | `"template": "summer"` |
+| **Built-in palettes** | `default`, `terracotta`, `lagoon`, `marigold` |
+| **Typography presets** | `default`, `editorial`, `geometric`, `mono` |
+| **Supported layouts** | `doc`, `reference`, `article`, `landing`, `blank` |
+
+## Explore Summer
+
+::: grids
+    ::: grid
+        ::: tile "Palettes & Fonts" url:"/palettes-and-fonts" icon:"palette" description:"Compare colour swatches, custom palette tokens, and typography presets." /:::
+    :::
+    ::: grid
+        ::: tile "Layout Options" url:"/layout-options" icon:"layout-template" description:"Configure header, sidebar, menubar, and page layouts." /:::
+    :::
+    ::: grid
+        ::: tile "CSS Variables" url:"/css-variables" icon:"sliders" description:"Override surface, accent, typography, and image CSS custom properties." /:::
+    :::
+    ::: grid
+        ::: tile "Components" url:"/components" icon:"layout-grid" description:"Inspect callouts, code groups, diffs, filetrees, and tables live." /:::
+    :::
+:::

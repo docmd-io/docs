@@ -1,13 +1,9 @@
 ---
 title: "MCP Server"
-description: "Model Context Protocol (MCP) server reference for integration with AI development tools."
+description: "Expose your Markdown documentation to Cursor, Claude Desktop, Claude Code, Windsurf, and Copilot over the Model Context Protocol using npx @docmd/core mcp."
 ---
 
-docmd incorporates a native Model Context Protocol (MCP) server, enabling AI development agents to interact with your documentation workspace programmatically over local transport channels.
-
-## Technical Overview
-
-The [Model Context Protocol](external:https://modelcontextprotocol.io/) is an open specification for interfacing AI models with local workspace tools. docmd implements the `stdio` transport layer, clients launch `docmd mcp` as a subprocess and exchange JSON-RPC 2.0 messages over standard input/output streams. A deployed site can also serve the same tools over HTTP, see [MCP over HTTP](#mcp-over-http).
+Run `npx @docmd/core mcp` inside any `docmd` project to expose your Markdown documentation directly to Cursor, Claude Desktop, Claude Code, Windsurf, and other MCP-compatible coding agents over `stdio` JSON-RPC 2.0. Agents can search docs, list files, read raw Markdown, validate broken links, and pull unified `llms-full.txt` context locally with zero extra server setup. Deployed sites can also expose the same tools over HTTP via [`docmd serve`](../deployment/docmd-serve#mcp-over-http).
 
 ## Launch & Configuration
 
@@ -48,7 +44,7 @@ The MCP server exposes the following primary tool handlers:
 
 | Tool | Technical Purpose |
 | :--- | :--- |
-| **`search_docs`** | Execute full-text search queries across Markdown source files. Returns file locations and matching line numbers. Respects `config.exclude` — excluded files are never surfaced in results. |
+| **`search_docs`** | Execute full-text search queries across Markdown source files. Returns file locations and matching line numbers. Respects `config.exclude` - excluded files are never surfaced in results. |
 | **`list_docs`** | List relative Markdown file paths within the workspace (optionally scoped by subdirectories). Respects `config.exclude`. |
 | **`read_doc`** | Read raw Markdown source contents for specified file paths. Access is strictly sandboxed to project roots. |
 | **`get_config`** | Inspect resolved configuration parameters (`docmd.config.json`). Sensitive keys (API tokens, secret IDs) are redacted automatically. |
@@ -86,7 +82,7 @@ docmd supports the standard MCP specification:
 
 * **Local Process Sandbox**: `docmd mcp` operates strictly as a child process without opening external network ports. Over HTTP, the endpoint is opt-in, read-only, and has no authentication of its own: protect it with your reverse proxy if your docs are private.
 * **Path Boundary Verification**: File I/O operations are restricted within the project root directory, and `read_doc` only returns Markdown inside the source directory.
-* **`config.exclude` Enforcement**: `search_docs`, `list_docs`, and `validate_docs` honour the `config.exclude` glob patterns defined in your configuration — files and directories excluded from the site build are equally excluded from MCP tool results. This ensures AI agents only see documentation that is intentionally published.
+* **`config.exclude` Enforcement**: `search_docs`, `list_docs`, and `validate_docs` honour the `config.exclude` glob patterns defined in your configuration - files and directories excluded from the site build are equally excluded from MCP tool results. This ensures AI agents only see documentation that is intentionally published.
 
 ::: callout tip "MCP vs llms.txt Usage" icon:zap
 Use **MCP** when AI agents need interactive tool access to search files or validate links during code editing. Use **`llms-full.txt`** when delivering complete site context payloads in single prompt operations.

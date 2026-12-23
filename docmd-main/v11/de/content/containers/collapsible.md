@@ -1,89 +1,110 @@
 ---
-title: "Einklappbare Abschnitte"
-description: "Betten Sie interaktive Akkordeon-Umschalter für FAQs, tiefgehende Inhalte und Spoiler ein."
+title: "Klappbare Abschnitte"
+description: "Bette interaktive Akkordeon-Elemente für FAQs, technische Details und optionale Inhalte in docmd ein."
 ---
 
-Der `collapsible`-Container erstellt ein interaktives, umschaltbares Akkordeon. Er ist ideal für FAQs und detaillierte technische Konfigurationen und hält sekundäre Informationen zugänglich, ohne die Hauptansicht zu überladen.
+Der Container `collapsible` erzeugt ein interaktives, auf- und zuklappbares HTML-`<details>`-Akkordeon. Er eignet sich ideal für FAQs und umfangreiche Konfigurationsoptionen, da weiterführende Details jederzeit erreichbar bleiben, ohne die Hauptansicht deiner Dokumentation zu überladen.
 
 ## Container-Syntax
 
 ```markdown
-::: collapsible [open] [title:"Zusammenfassungs-Text"] [icon:icon_name] # Einklappbar-Öffner
-Interaktiver Inhalt (Markdown-Text, Code-Blöcke, Listen, Hinweisfelder)...
-::: /collapsible # Expliziter Schließ-Tag
+::: collapsible [open] [title:"Zusammenfassungstext"] [icon:icon_name] # Öffnet den klappbaren Abschnitt
+Interaktiver Inhalt (Markdown-Text, Codeblöcke, Listen, Callouts)...
+::: /collapsible # Expliziter schließender Tag
 ```
 
-## Funktionen & Unterstützte Attribute
+## Funktionen & unterstützte Attribute
 
 | Parameter / Eigenschaft | Typ | Beschreibung |
 | :--- | :--- | :--- |
-| **Expansion-Flag** | `open` | Optional. Stellt das Akkordeon beim ersten Laden der Seite im aufgeklappten Zustand dar. |
-| **Zusammenfassungs-Titel** | `"String"` \| `title:"..."` | Text auf der Umschaltleiste (1. Parameter oder `title:"..."`). |
-| **Iconografie** | `icon:NAME` | Optional. Fügt ein [Lucide](external:https://lucide.dev/icons)-Icon vor dem Titeltext hinzu. |
-| **Aliase** | `::: details` | `::: details` und schreibweise ohne Leerzeichen wie `:::collapsible` werden als Aliase unterstützt. |
-| **Schließ-Tags** | `::: /collapsible`, `::: /details`, `:::` | Unterstützt benannte Schließ-Tags oder generische `:::`-Schließer. |
+| **Aufklapp-Flag** | `open` | Optional. Zeigt das Akkordeon beim ersten Laden der Seite bereits aufgeklappt an. |
+| **Zusammenfassungstitel** | `"String"` \| `title:"..."` | Überschrift auf der klappbaren Leiste (1. Positionsargument oder `title:"..."`). |
+| **Icons** | `icon:NAME` | Optional. Fügt ein [Lucide](external:https://lucide.dev/icons)-Icon vor dem Titel ein. |
+| **Aliase** | `::: accordion`, `::: details` | `::: accordion`, `::: details` sowie die Variante ohne Leerzeichen `:::collapsible` werden nativ unterstützt. |
+| **Gruppierung** | `::: accordion-group [exclusive]` | Verbindet gestapelte Akkordeons zu einer gemeinsamen Karte mit Trennlinien; mit `exclusive` schließen sich Geschwisterelemente automatisch, sobald eines geöffnet wird. |
+| **Schließende Tags** | `::: /collapsible`, `::: /accordion`, `::: /details`, `:::` | Unterstützt explizit benannte schließende Tags oder generische `:::`-Abschlüsse. |
 
 
-## Beispiele
+## Anwendungsbeispiele
 
-### Standardzustand
+### Standardmäßig zugeklappt
 
-Ein einklappbarer Abschnitt ist standardmäßig geschlossen. Ideal für FAQs und reduzierte visuelle Dichte.
+Ein klappbarer Abschnitt ist standardmäßig geschlossen und sorgt so für eine ruhige Ausgangsansicht:
 
 ```markdown
-::: collapsible title:"How do I upgrade docmd?"
-Run `npm update -g @docmd/core` to fetch the latest stable engine.
+::: collapsible title:"Wie aktualisiere ich @docmd/core?"
+Führe `npm update -g @docmd/core` aus, um die neueste stabile Version der Engine zu installieren.
 ::: /collapsible
 ```
 
-::: collapsible "How do I upgrade docmd?"
-Run `npm update -g @docmd/core` to fetch the latest stable engine.
+::: collapsible "Wie aktualisiere ich @docmd/core?"
+Führe `npm update -g @docmd/core` aus, um die neueste stabile Version der Engine zu installieren.
 :::
 
-### Initial geöffnet
+### Standardmäßig aufgeklapptes Akkordeon
 
-Verwenden Sie das `open`-Flag für Abschnitte, die standardmäßig sichtbar sein sollen, aber vom Nutzer minimiert werden können.
+Verwende das Schlüsselwort `open` für Abschnitte, die zunächst geöffnet sein sollen, sich aber bei Bedarf zuklappen lassen:
 
 ```markdown
-::: collapsible open title:"Environment Prerequisites"
-1. Node.js v18+ (LTS recommended)
-2. PNPM package manager
+::: collapsible open title:"Systemvoraussetzungen"
+1. Node.js 20+ (LTS empfohlen)
+2. Paketmanager pnpm, npm oder yarn
 ::: /collapsible
 ```
 
-::: collapsible open "Environment Prerequisites"
-1. Node.js v18+ (LTS recommended)
-2. PNPM package manager
+::: collapsible open "Systemvoraussetzungen"
+1. Node.js 20+ (LTS empfohlen)
+2. Paketmanager pnpm, npm oder yarn
 :::
 
-### Reichhaltige Inhalte
+### Umfangreiche Markdown-Inhalte
 
-Einklappbare Abschnitte können beliebiges Markdown enthalten, einschließlich syntaxhervorgehobener Code-Blöcke.
+Klappbare Container nehmen beliebige Markdown-Inhalte auf, darunter Code-Snippets und verschachtelte Callouts:
 
 ````markdown
-::: collapsible title:"Sample JSON Response"
+::: collapsible title:"Beispiel-Payload einer API-Antwort"
 ```json
 {
   "status": "success",
-  "data": { "version": "0.8.2" }
+  "data": { "version": "0.11.0" }
 }
 ```
 :::
 ````
 
-::: collapsible "Sample JSON Response"
+::: collapsible "Beispiel-Payload einer API-Antwort"
 ```json
 {
   "status": "success",
-  "data": { "version": "0.8.2" }
+  "data": { "version": "0.11.0" }
 }
 ```
 :::
 
-::: callout tip
-Inhalte innerhalb eines `collapsible` werden vollständig von der Suche indiziert und in den `llms.txt`-Stream aufgenommen. KI-Agenten können Fragen basierend auf versteckten technischen Details beantworten, während die menschliche Oberfläche sauber bleibt.
+### Akkordeon-Gruppen (gestapelt & exklusiver Modus)
+
+Umschließe mehrere `::: accordion`-Blöcke (oder `::: collapsible`) mit `::: accordion-group` (Alias `::: collapsible-group`), um sie in einer einheitlichen Karte mit sauberen Trennlinien zusammenzufassen. Mit dem Flag `exclusive` schließt das Öffnen eines Eintrags automatisch alle anderen:
+
+```markdown
+::: accordion-group exclusive
+::: accordion open "Wie funktioniert der exklusive Modus?"
+Sobald ein anderer Eintrag in dieser Gruppe geöffnet wird, schließt sich dieser Bereich automatisch.
+:::
+::: accordion "Kann ich ::: accordion und ::: collapsible mischen?"
+Ja. Beide Namen erzeugen exakt dieselbe barrierefreie HTML-`<details>`-Struktur.
+:::
+:::
+```
+
+::: accordion-group exclusive
+::: accordion open "Wie funktioniert der exklusive Modus?"
+Sobald ein anderer Eintrag in dieser Gruppe geöffnet wird, schließt sich dieser Bereich automatisch.
+:::
+::: accordion "Kann ich ::: accordion und ::: collapsible mischen?"
+Ja. Beide Namen erzeugen exakt dieselbe barrierefreie HTML-`<details>`-Struktur.
+:::
 :::
 
-## Accordion-Alias & Gruppen
-
-`::: accordion` ist ein direkter Alias für `::: collapsible`. Mit `::: accordion-group` (oder `::: collapsible-group`) fassen Sie mehrere Elemente in einer gemeinsamen Karte zusammen; der Zusatz `exclusive` schließt geöffnete Geschwister-Elemente automatisch.
+::: callout tip "Suche & KI-Indexierung" icon:sparkles
+Inhalte in klappbaren Containern werden vollständig von der clientseitigen Suche indexiert und in den `llms.txt`-Kontextstream aufgenommen. KI-Agenten können auf weiterführende technische Details zugreifen, während die Oberfläche für menschliche Lesende übersichtlich bleibt.
+:::

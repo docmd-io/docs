@@ -26,7 +26,7 @@ Tab 2 content...
 | **Tab Label** | `"String"` \| `title:"..."` | Text displayed on the tab selector button (1st positional arg or `title:"..."`). |
 | **Iconography** | `icon:NAME` | Optional. Adds a [Lucide](external:https://lucide.dev/icons) icon before the tab label. |
 | **Sub-Containers** | `::: tab` ... `::: /tab` | Explicit tab item wrappers. Legacy `== tab` syntax is also fully supported. |
-| **Synchronization** | `sync` \| `group:"key"` | Optional. Syncs active tab selection across matching tab groups on the page and across pages via `localStorage`. |
+| **Synchronisation** | `sync` \| `group:"key"` | Optional. Syncs active tab selection across matching tab groups on the page and across pages via `localStorage`. |
 | **Closing Tags** | `::: /tabs`, `::: /tab`, `:::` | Supports explicit named closing tags or generic `:::` closers. |
 
 
@@ -118,7 +118,7 @@ build('./docmd.config.json');
 
 ## Synced Tabs Across Pages
 
-Add `sync` or `group:"<name>"` to keep tab selections synchronized across every matching tab block on the page and persisted in `localStorage` across SPA navigations without viewport scroll jumps:
+Add `sync` or `group:"<name>"` to keep tab selections synchronised across every matching tab block on the page and persisted in `localStorage` across SPA navigations without viewport scroll jumps:
 
 ````markdown
 ::: tabs group:"os"
@@ -135,8 +135,9 @@ Run `sudo apt install nodejs`
 When your tabs only contain fenced code blocks, [`::: code-group`](./code-group.md) removes the need to wrap each fence in `::: tab` blocks and enables language-agnostic tab syncing by default.
 :::
 
-::: callout tip "Legacy == tab Syntax" icon:archive
-Existing documentation utilising `== tab` syntax continues to parse smoothly:
+## Legacy Tab Syntax
+
+Existing documentation using `== tab` delimiters inside `::: tabs` continues to parse without changes:
 
 ```markdown
 ::: tabs
@@ -144,4 +145,3 @@ Existing documentation utilising `== tab` syntax continues to parse smoothly:
 console.log("Legacy syntax");
 ::: /tabs
 ```
-:::

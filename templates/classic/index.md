@@ -1,13 +1,11 @@
 ---
 title: "Classic Template"
-description: "Complete documentation for @docmd/template-classic, the preserved pre-0.10.4 docmd layout with Sky, Ruby, and Retro palettes."
+description: "Structured fixed-sidebar documentation layout preserving the classic docmd aesthetic with Sky, Ruby, and Retro colour palettes."
 ---
 
-# Classic Template
+Structured fixed-sidebar documentation layout preserving the classic docmd aesthetic with Sky, Ruby, and Retro colour palettes.
 
-`@docmd/template-classic` preserves the classic pre-0.10.4 docmd documentation layout as a standalone template package and bundles the **Sky**, **Ruby**, and **Retro** palettes inside a single lightweight `classic-palettes.css` file.
-
-## Installation & Setup
+## Quick setup
 
 ```bash
 npx @docmd/core add template-classic
@@ -17,52 +15,55 @@ npx @docmd/core add template-classic
 {
   "template": "classic",
   "theme": {
-    "appearance": "system",
     "palette": "default",
-    "font": "default"
+    "font": "default",
+    "appearance": "system"
   }
 }
 ```
 
-::: callout info "Migrating from @docmd/themes"
-`@docmd/themes` was retired in v0.10.4. Any existing site configured with `theme.name: "sky"`, `"ruby"`, or `"retro"` automatically routes to `@docmd/template-classic` with the matching palette.
-:::
+## Live palettes
 
-## Template Descriptor & Capabilities
-
-| Property | Value |
-| :--- | :--- |
-| npm package | `@docmd/template-classic` |
-| Config key | `"template": "classic"` |
-| Overridden slots | `layout` (inherits all shared `@docmd/ui` partials) |
-| Declared palettes | `default`, `sky`, `ruby`, `retro` |
-| Declared fonts | `default`, `editorial`, `mono`, `geometric` |
-| Palette stylesheet | Single `classic-palettes.css` loaded automatically via `PluginDescriptor.paletteCss` |
-| Extra CSS on default | `0` extra requests when `palette` and `font` are `"default"` |
-
-## Explore Classic Template
+Select any palette below to preview a live site rendered with the **Classic** template (switch light and dark mode in the header at any time):
 
 ::: grids
     ::: grid
-        ::: card title:"Sky, Ruby & Retro Palettes" icon:palette
-        Compare palettes, configure fonts, and open live previews of Sky, Ruby, and Retro.
-
-        ::: button "Palettes & Previews" /palettes
-        ::: /card
-    ::: /grid
+        ::: tile "Base" url:"/templates/classic/" icon:"palette" badge:"Default" cta:"Current" description:"Clean neutral classic documentation styling." /:::
+    :::
     ::: grid
-        ::: card title:"Layout Options" icon:layout-template
-        Supported sidebar, header, menubar, banner, and footer configuration options.
-
-        ::: button "Layout Options" /layout-options
-        ::: /card
-    ::: /grid
+        ::: tile "Sky" url:"/templates/classic-sky/" icon:"palette" cta:"Preview Sky" description:"Crisp sky-blue highlights with cool slate surfaces." /:::
+    :::
     ::: grid
-        ::: card title:"CSS Variables" icon:sliders
-        Complete reference of Classic surface, ink, and spacing tokens.
+        ::: tile "Ruby" url:"/templates/classic-ruby/" icon:"palette" cta:"Preview Ruby" description:"Rich ruby-red accents with warm neutral contrast." /:::
+    :::
+    ::: grid
+        ::: tile "Retro" url:"/templates/classic-retro/" icon:"palette" cta:"Preview Retro" description:"High-contrast vintage terminal-inspired accents and borders." /:::
+    :::
+:::
 
-        ::: button "CSS Variables" /css-variables
-        ::: /card
-    ::: /grid
-::: /grids
+## Template summary
 
+| Property | Value |
+| :--- | :--- |
+| **Package** | `@docmd/template-classic` |
+| **Config key** | `"template": "classic"` |
+| **Built-in palettes** | `default`, `sky`, `ruby`, `retro` |
+| **Typography presets** | `default`, `editorial`, `geometric`, `mono` |
+| **Supported layouts** | `doc`, `reference`, `article`, `landing`, `blank` |
+
+## Explore Classic
+
+::: grids
+    ::: grid
+        ::: tile "Palettes & Fonts" url:"/palettes-and-fonts" icon:"palette" description:"Compare colour swatches, custom palette tokens, and typography presets." /:::
+    :::
+    ::: grid
+        ::: tile "Layout Options" url:"/layout-options" icon:"layout-template" description:"Configure header, sidebar, menubar, and page layouts." /:::
+    :::
+    ::: grid
+        ::: tile "CSS Variables" url:"/css-variables" icon:"sliders" description:"Override surface, accent, typography, and image CSS custom properties." /:::
+    :::
+    ::: grid
+        ::: tile "Components" url:"/components" icon:"layout-grid" description:"Inspect callouts, code groups, diffs, filetrees, and tables live." /:::
+    :::
+:::

@@ -2,8 +2,8 @@
   "title": "Acme Docs",
   "template": "default",
   "theme": {
-    "palette": "ocean",
-    "appearance": "light",
-    "modeToggle": true
+    "palette": "indigo",
+    "appearance": "system",
+    "font": "default"
   }
 }

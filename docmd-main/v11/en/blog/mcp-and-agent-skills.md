@@ -1,57 +1,62 @@
 ---
-title: "MCP & Agent Skills"
-description: "Configure Model Context Protocol (MCP) servers and AI agent skills for docmd workspaces."
+title: "Wiring your docs into Cursor and Claude with MCP and Agent Skills"
+description: "Combine docmd mcp and docmd skills so coding agents search live documentation, verify links, and author accurate v0.11 Markdown without hallucinations."
 layout: article
-date: "2026-12-06"
-tags: ["AI", "MCP"]
+date: "2026-12-18"
+author:
+  name: "docmd Team"
+  role: "Engineering"
+tags: ["AI", "MCP", "Skills"]
+cover: "/assets/images/blog/mcp-and-agent-skills.webp"
 backLabel: "Back to Blog"
 ---
 
-Integrating AI development agents into your workflow requires structured interfaces that allow models to query, read, and validate documentation context efficiently. docmd satisfies this need via a native **Model Context Protocol (MCP)** server and auto-generated **Agent Skills** instructions.
+AI coding agents struggle with documentation repositories for two distinct reasons: they guess outdated config syntax from training memory, and they grep blindly across dozens of Markdown files without understanding routes or navigation. Pairing **`docmd skills`** with **`docmd mcp`** fixes both problems locally with zero external services.
 
-## Model Context Protocol (MCP) Setup
+## Step 1: Install version-matched Agent Skills
 
-The Model Context Protocol connects LLM environments directly to your local workspace tools over `stdio`.
+Run `docmd skills install` inside your repository to write curated `SKILL.md` instruction packs directly into your agent's skills directory (`.cursor/skills`, `.claude/skills`, `.agents/skills`, `.github/skills`, `.gemini/skills`, or `.windsurf/skills`):
 
-### 1. Claude Desktop Integration
+```bash
+# Install the core site-authoring pack
+npx @docmd/core skills install
 
-Add the following to your `claude_desktop_config.json`:
+# Or install site authoring, technical writing, and plugin/template dev packs together
+npx @docmd/core skills install --all
+```
 
-```json "claude_desktop_config.json"
+Whenever you upgrade `@docmd/core`, run `npx @docmd/core skills update` so your agent instructions always match the exact config schema, container syntax (`/:::`), and CLI flags you have installed.
+
+## Step 2: Connect the local stdio MCP server
+
+While Agent Skills teach your assistant *how* `docmd` works, the built-in Model Context Protocol server (`docmd mcp`) gives your IDE live, read-and-validate tools over your actual documentation workspace.
+
+Add `docmd` to Cursor, Claude Desktop, or Windsurf MCP settings:
+
+```json "mcp.json"
 {
   "mcpServers": {
     "docmd": {
       "command": "npx",
       "args": ["@docmd/core", "mcp"],
-      "cwd": "/path/to/your/docs/project"
+      "cwd": "/path/to/your-docs-repo"
     }
   }
 }
 ```
 
-### 2. IDE Integration (Cursor / Windsurf)
+Your assistant can now query your workspace's search index, inspect navigation trees, read specific pages with frontmatter intact, and validate broken links before committing edits.
 
-In your editor's MCP settings panel, add a new server using the `stdio` transport:
+## What changes in day-to-day authoring
 
-* **Command**: `npx @docmd/core mcp`
-* **Transport**: `stdio`
+With both connected:
 
-## Available MCP Tools
+- Asking *"Add a new API endpoint page using reference layout and a POST badge"* produces valid `docmd.config.json`, `navigation.json`, and canonical `/:::` container syntax on the first pass.
+- Asking *"Check if any internal links broke after renaming this section"* runs structured validation directly over your workspace graph instead of fragile regex sweeps.
+- Everything runs locally over stdio with zero network exposure.
 
-Once connected, agents can use the following tool handlers:
+## Further reading
 
-1. `search_docs(query)`: Performs full-text searches across workspace files. Respects `config.exclude` — excluded files are never returned.
-2. `list_docs(subdir?)`: Lists relative Markdown file paths, optionally scoped to a locale or version. Respects `config.exclude`.
-3. `read_doc(route)`: Reads raw Markdown contents for a sandboxed file route.
-4. `get_config()`: Inspects resolved `docmd.config.json` options with secret values redacted.
-5. `validate_docs()`: Lints internal link targets and reports broken anchors. Respects `config.exclude`.
-6. `get_llms_context()`: Fetches the consolidated `llms-full.txt` context payload.
-
-## Using Agent Skills (`SKILL.md`)
-
-Running `docmd init` generates a `SKILL.md` file in your repository root. This document serves as an instruction manual for AI agents operating on your codebase.
-
-::: callout tip "Recommended Agent Workflow" icon:bot
-1. **Initialise Context**: Direct agents to inspect `SKILL.md` at the start of a session to learn custom Callouts, OpenAPI markup, and file structures.
-2. **Validate Edits**: Instruct agents to run `validate_docs` or `npx @docmd/core validate` after editing Markdown files to prevent broken link regressions.
-:::
+- [Agent Skills Reference](../reference/skills.md)
+- [MCP Server Reference](../reference/mcp-server.md)
+- [Doctor & Security Audit](../reference/doctor.md)

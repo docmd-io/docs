@@ -1,103 +1,86 @@
 ---
 title: "Plugin de búsqueda"
-description: "Habilite búsqueda de texto completo rápida y sin conexión junto con incrustaciones semánticas locales en docmd."
+description: "Búsqueda sin conexión por palabras clave con MiniSearch por defecto, más búsqueda semántica vectorial Int8 opcional impulsada por docmd-search."
+type: plugin
 ---
 
-El plugin `@docmd/plugin-search` proporciona un buscador del lado del cliente para su sitio de documentación. Utiliza [MiniSearch](external:https://github.com/lucaong/minisearch) para generar un índice comprimido durante la compilación, permitiendo a los lectores realizar búsquedas instantáneas sin necesidad de bases de datos en servidor ni servicios externos de indexación.
+::: tag "Integrado" color:"success" /::: `@docmd/plugin-search` compila un índice comprimido de palabras clave sin conexión (`search-index.json`) usando [MiniSearch](https://github.com/lucaong/minisearch) sin infraestructura de backend, y ofrece búsqueda semántica vectorial Int8 opcional sin conexión impulsada por [`docmd-search`](/search/).
 
-## Opciones de configuración
+![Ilustración de búsqueda sin conexión por palabras clave y vectores semánticos](/assets/images/blog/semantic-search.webp){.size-large .align-centre}
 
-La búsqueda está activa por defecto en todas las plantillas estándar de `docmd`. Configure los parámetros de indexación y la ubicación en el encabezado dentro de `docmd.config.json`:
+## Configuración rápida
 
-| Opción | Tipo | Por defecto | Descripción |
-| :--- | :--- | :--- | :--- |
-| `enabled` | `boolean` | `true` | Habilita o deshabilita la generación del índice de búsqueda. |
-| `placeholder` | `string` | `'Buscar...'` | Texto de marcador de posición en el cuadro de búsqueda. |
-| `maxResults` | `number` | `10` | Cantidad máxima de resultados mostrados en la ventana modal. |
-
-### Ejemplo de integración en encabezado
-
-```json "docmd.config.json"
-{
-  "layout": {
-    "optionsMenu": {
-      "position": "header",
-      "components": {
-        "search": true
-      }
-    }
-  }
-}
-```
-
-## Cómo funciona la búsqueda por palabras clave
-
-### 1. Indexación en tiempo de compilación
-Durante la compilación (`npx @docmd/core build`), `@docmd/plugin-search` recorre todas las páginas del sitio, extrayendo encabezados, títulos y párrafos para producir el archivo `search-index.json`:
-
-* **Enlaces profundos**: Registra anclas de encabezados (`#`, `##`) como destinos directos de salto.
-* **Ponderación de relevancia**: Los títulos de página tienen la máxima prioridad, seguidos por encabezados de sección y párrafos de texto.
-
-### 2. Recuperación en el cliente
-Al abrir el cuadro de búsqueda (`Ctrl+K` o `/`), el navegador descarga `search-index.json`. Las consultas se ejecutan localmente con coincidencias de prefijo y distancia difusa (fuzzy matching) para tolerar errores tipográficos menores.
-
-## Personalización del alcance de búsqueda
-
-Para excluir documentos específicos del índice de búsqueda, agregue `noindex: true` en el [Frontmatter de página](../content/frontmatter.md):
-
-```yaml
----
-title: "Borrador de especificación interna"
-noindex: true
----
-```
-
-::: callout tip title:"Privacidad y cumplimiento" icon:shield-check
-Dado que las consultas de búsqueda se procesan íntegramente en la memoria del navegador del cliente, ninguna entrada de búsqueda ni pulsación de teclado sale del dispositivo del usuario.
-:::
-
-## Búsqueda semántica local sin conexión
-
-`@docmd/plugin-search` incluye compatibilidad con búsqueda semántica local mediante `docmd-search`. La búsqueda semántica utiliza modelos de incrustaciones vectoriales ejecutados en el cliente para comprender las consultas a nivel conceptual, más allá de la simple coincidencia literal de palabras.
-
-### Habilitación de la búsqueda semántica
-
-1. Instale `docmd-search` en su proyecto:
-
-```bash
-npm install docmd-search
-```
-
-2. Active la indexación semántica en `docmd.config.json`:
+La búsqueda por palabras clave se ejecuta automáticamente en todos los sitios. Para activar también la búsqueda semántica vectorial local, establece `semantic: true` en `docmd.config.json`:
 
 ```json "docmd.config.json"
 {
   "plugins": {
     "search": {
-      "semantic": true
+      "semantic": true,
+      "model": "Snowflake/snowflake-arctic-embed-xs"
     }
   }
 }
 ```
 
-### Opciones de búsqueda semántica
+Cuando `semantic: true` está activado, `docmd` instala automáticamente `docmd-search` y sus dependencias peer de ONNX si faltan, y recurre de forma transparente a la búsqueda por palabras clave si un entorno no puede cargar embeddings vectoriales.
 
-| Opción | Tipo | Por defecto | Propósito técnico |
+## Referencia de opciones
+
+| Opción | Tipo | Valor por defecto | Descripción |
 | :--- | :--- | :--- | :--- |
-| `semantic` | `boolean` | `false` | Activa la búsqueda basada en vectores e incrustaciones. |
-| `showConfidence` | `boolean` | `false` | Muestra el porcentaje de similitud en los resultados de búsqueda. |
-| `showFilters` | `boolean` | `true` | Muestra controles de filtro de versión en el modal de búsqueda. |
-| `model` | `string` | `'Xenova/all-MiniLM-L6-v2'` | Identificador del modelo de HuggingFace. |
-| `chunkSize` | `number` | `512` | Límite de fragmentación por sección de documento. |
+| `enabled` | `boolean` | `true` | Activa o desactiva la generación del índice de búsqueda. |
+| `semantic` | `boolean` | `false` | Activa la indexación semántica vectorial Int8 sin conexión mediante `docmd-search`. |
+| `model` | `string` | `"Snowflake/snowflake-arctic-embed-xs"` | ID de modelo seleccionado en Hugging Face o repositorio/ruta local personalizada (BYOM). |
+| `include` / `exclude` | `string[]` | Todas las páginas | Filtros glob que restringen qué páginas se indexan. |
+| `chunkSize` | `number` | `512` | Longitud máxima de fragmento en tokens para la indexación semántica. |
+| `chunkOverlap` | `number` | `64` | Solapamiento de tokens entre fragmentos semánticos adyacentes. |
 
-### Modelos de incrustaciones compatibles
+## Comportamiento de la búsqueda por palabras clave
 
-| Identificador de modelo | Tamaño de descarga | Uso recomendado |
-| :--- | :--- | :--- |
-| `Xenova/all-MiniLM-L6-v2` *(Por defecto)* | ~23 MB | Documentación técnica en inglés |
-| `Xenova/paraphrase-multilingual-MiniLM-L12-v2` | ~118 MB | Sitios multilingües (alemán, español, chino, francés) |
-| `Xenova/multilingual-e5-small` | ~118 MB | Amplia cobertura internacional |
+- **Carga diferida en el cliente**: el entorno minificado de MiniSearch (`~17.9 KB` sin comprimir) y `search-index.json` se cargan solo cuando quien lee abre el cuadro de búsqueda (<kbd>Cmd/Ctrl</kbd>+<kbd>K</kbd>).
+- **Anclas profundas de encabezados**: los títulos tienen mayor prioridad, seguidos de los encabezados `H2`/`H3` y el texto del cuerpo, con tolerancia a errores tipográficos y salto directo a cada sección.
+- **Cero telemetría**: todas las consultas de búsqueda se ejecutan localmente en el navegador.
 
-::: callout info "Retirada elegante automática" icon:info
-Si la opción semántica está habilitada pero las dependencias de modelos vectoriales no pueden cargarse, el buscador recurre automáticamente a la indexación estándar por palabras clave de MiniSearch.
+## Modelos semánticos recomendados y BYOM
+
+`docmd-search@0.2.1` incluye dos modelos cuantizados `q8` optimizados para alojamiento estático y entornos CI, manteniendo compatibilidad total con los modelos heredados `Xenova/*`:
+
+| ID de modelo | Tamaño (`q8`) | Dimensiones | Ideal para |
+| :--- | :---: | :---: | :--- |
+| `Snowflake/snowflake-arctic-embed-xs` *(por defecto)* | ~22 MB | 384d | Documentación técnica rápida en inglés |
+| `onnx-community/granite-embedding-97m-multilingual-r2-ONNX` | ~93 MB | 384d | Sitios multiidioma (más de 200 idiomas y código, contexto de 32k) |
+
+### Usa tu propio modelo (BYOM)
+
+Pasa cualquier ID de repositorio ONNX de Hugging Face (`org/model-name`) o una ruta de directorio local (`./models/my-embedder`) en `plugins.search.model`. Las dimensiones de salida se detectan automáticamente durante la compilación.
+
+## Caché local prioritaria en CI
+
+Los modelos de embeddings se descargan una vez en `~/.docmd-search/models` y se cargan sin peticiones de red en las compilaciones siguientes. Los índices semánticos incrementales se almacenan en caché dentro de `.docmd/`. Guarda ambas rutas en caché en GitHub Actions para mantener rápidas las compilaciones de CI:
+
+```yaml
+- uses: actions/cache@v4
+  with:
+    path: |
+      .docmd
+      ~/.docmd-search/models
+    key: docmd-cache-${{ runner.os }}-${{ hashFiles('**/docmd.config.*') }}
+    restore-keys: |
+      docmd-cache-${{ runner.os }}-
+```
+
+## Excluir páginas
+
+Añade `noindex: true` al frontmatter YAML de cualquier página para omitirla tanto del índice por palabras clave como del índice semántico.
+
+## Relacionado
+
+::: grids
+    ::: grid
+        ::: tile "Biblioteca docmd-search" url:"/search/" icon:"search" description:"API completa, comparativas de cuantización y guía para modelos personalizados." /:::
+    :::
+    ::: grid
+        ::: tile "Despliegue con GitHub Action" url:"../deployment/github-action.md" icon:"upload-cloud" description:"Configura la caché de CI para compilaciones incrementales y modelos semánticos." /:::
+    :::
 :::

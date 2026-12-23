@@ -1,73 +1,106 @@
 ---
 title: "Frontmatter 参考"
-description: "页面级元数据与配置的完整指南。"
+description: "使用 YAML Frontmatter 配置单页元数据、页面布局、博客字段、索引可见性以及 SEO 覆盖项。"
+type: reference
 ---
 
-Frontmatter 会针对单个页面覆盖全局设置。在 Markdown 文件顶部以 YAML 格式书写。
+在任意 Markdown 或 MDX 文件顶部使用三条短横线（`---`）包裹 YAML Frontmatter，即可声明页面级的覆盖配置。所有字段均为可选；省略 Frontmatter 时，`docmd` 会自动回退到全局 `docmd.config.json` 配置以及页面中的第一个 `H1` 标题。
 
 ## 核心元数据
 
-| 键 | 类型 | 说明 |
-| :--- | :--- | :--- |
-| `title` | `String` | **必需。** 设置 HTML `<title>` 与主区块标题。 |
-| `description` | `String` | 设置用于 SEO、搜索引擎、`llms.txt` 和 OKF 清单的 meta description。 |
-| `keywords` | `Array \| String` | 用于 `<meta name="keywords">` 的关键词列表，亦自动提取为 OKF 知识包标签。 |
-| `tags` | `Array \| String` | 用于 Open Knowledge Format (`/okf/`) 知识包清单与知识图谱的概念标签。 |
+| 字段 | 类型 | 默认值 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `title` | `string` | 第一个 `H1` | 设置 HTML `<title>`、面包屑导航、搜索索引条目以及页面主标题。 |
+| `description` | `string` | `seo.defaultDescription` | 用于搜索引擎、社交分享卡片、`llms.txt` 以及 OKF 清单的页面摘要描述。 |
+| `keywords` | `string[] \| string` | `[]` | 注入到 `<meta name="keywords">` 并提取为 OKF 概念标签。 |
+| `tags` | `string[] \| string` | `[]` | 用于 OKF 知识图谱以及交互式 `::: blogs` 筛选器的标签列表。 |
+| `type` | `string` | `"concept"` | 显式指定 OKF 概念分类（例如 `guide`、`reference`、`plugin`、`api`）。 |
 
-::: callout warning "标题很重要" icon:triangle-alert
-强烈建议设置 `title` 字段。若未设置，引擎会回退到首个 `# H1` 标题或文件名。这可能会产生不够理想的搜索结果。
+::: callout tip "兼顾搜索与 AI 的元数据" icon:sparkles
+建议为每个页面显式设置 `title` 和 `description`。客户端搜索引擎以及 `llms.txt` / OKF 清单都会依赖这两个字段进行精准排序和摘要生成。
 :::
 
-## 可见性与索引
+## 布局与视口控制
 
-| 键 | 类型 | 说明 |
-| :--- | :--- | :--- |
-| `noindex` | `Boolean` | 将该页面排除在内部搜索索引、站点地图及 AI 知识包之外。 |
-| `okf` | `Boolean` | 设为 `false` 可单独将该页面排除在 OKF 知识包（`/okf/`）之外。 |
-| `llms` | `Boolean` | 设为 `false` 可将该页面排除在 AI 上下文文件（`llms.txt`）之外。 |
-| `type` | `String` | 显式指定 OKF 概念类型（例如 `guide`、`api`、`concept`、`runbook`）。 |
-| `hideTitle` | `Boolean` | 在粘性页头中隐藏标题。适用于自定义 H1。 |
-| `bodyClass` | `String` | 向 `<body>` 标签添加自定义 CSS 类。 |
+| 字段 | 类型 | 默认值 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `layout` | `string` | `"doc"` | 页面外壳布局：`"doc"`、`"article"`（别名 `"blog"`、`"post"`）、`"landing"`（别名 `"page"`、`"full"`）、`"reference"`（别名 `"api"`、`"api-reference"`）或 `"blank"`（别名 `"raw"`、`"none"`、`"no-style"`）。 |
+| `template` | `string` | 全局 `template` | 为当前页面覆盖所用的模板（`default`、`classic`、`summer` 或自定义模板包）。 |
+| `sidebar` | `boolean` | 布局默认 | 显式显示或隐藏左侧导航侧边栏。 |
+| `toc` | `boolean \| "hidden"` | 布局默认 | 显示或隐藏右侧目录大纲（TOC）栏。 |
+| `pageNavigation` | `boolean` | 全局 `pageNavigation` | 显示或隐藏底部上一页/下一页翻页链接（别名 `prevNext`）。 |
+| `copyWidgets` | `boolean` | 全局 `copyWidgets` | 显示或隐藏页面的“复制 Markdown / 询问 AI”操作栏（别名 `pageActions`）。 |
+| `footerActions` | `boolean` | `true` | 显示或隐藏 Git 历史记录和“编辑此页”操作（别名 `git`）。 |
+| `hideTitle` | `boolean` | `false` | 禁止自动将 Frontmatter 中的 `title` 渲染为页面 `H1` 标题。 |
+| `titleSeparator` | `string` | 全局 `titleSeparator` | 自定义页面标题与站点标题之间的分隔符（例如 `"-"`、`"|"`）。 |
+| `titleAppend` | `boolean` | `true` | 设为 `false` 可在 `<title>` 和社交卡片中省略全局站点标题后缀。 |
+| `headingIds` | `"nested" \| "github"` | `"nested"` | 覆盖当前页面的 `markdown.headingIds` 锚点 ID 生成策略。 |
+| `bodyClass` | `string` | `""` | 向 `<body>` 元素追加自定义 CSS 类名。 |
+| `noStyle` | `boolean` | `false` | `layout: blank` 的旧版别名，可搭配 `components:` 按需重新启用特定外壳组件。 |
 
-## 布局控制
+## 文章与博客字段
 
-| 键 | 类型 | 说明 |
-| :--- | :--- | :--- |
-| `layout` | `String` | 设为 `full` 以使用最大宽度并隐藏目录侧边栏。 |
-| `toc` | `Boolean` | 设为 `false` 完全禁用目录。 |
-| `noStyle` | `Boolean` | 禁用整个 UI（侧边栏、页头、页脚），用于自定义页面。 |
-| `titleSeparator` | `String` | 该页面的自定义标题分隔符（例如 `"-"`，`"|"`）。空格会自动添加。 |
-| `titleAppend` | `Boolean` | 设为 `false` 以防止将站点标题附加到 HTML `<title>` 与社交卡片。默认为 `true`。 |
-| `headingIds` | `String` | 页面级标题锚点 ID 样式：`"github"`（与 GitHub 规范兼容的扁平 slug ID）或 `"nested"`（分层上下文 ID）。覆盖全局 `markdown.headingIds` 配置。 |
+适用于 `layout: article`（以及位于 `/blog/` 或 `/articles/` 目录下的任意 Markdown 文件）：
 
-### `noStyle` 组件控制
+| 字段 | 类型 | 默认值 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `date` | `string` | `undefined` | ISO 格式发布日期（`"2026-12-23"`），用于时间排序和 RSS `<pubDate>`。 |
+| `author` | `string \| object` | `undefined` | 作者姓名，或 `{ name, role, avatar }` 对象。 |
+| `authorRole` | `string` | `undefined` | 当 `author` 为纯字符串时的作者头衔简写。 |
+| `authorAvatar` | `string` | `undefined` | 当 `author` 为纯字符串时的头像 URL 简写。 |
+| `cover` | `string` | `undefined` | 文章顶部封面图 URL（别名 `image`），同时展示在 `::: blogs` 卡片上。 |
+| `excerpt` | `string` | 首段正文 | 显示在 `::: blogs` 列表卡片和 RSS 订阅源中的自定义摘要。 |
+| `readingTime` | `number` | 自动计算 | 手动指定的预计阅读时长（分钟）。 |
+| `featured` | `boolean` | `false` | 标记为精选文章，供 `::: blogs featured:true /:::` 筛选展示。 |
+| `draft` | `boolean` | `false` | 标记为草稿，将其从 `::: blogs` 列表与 RSS 订阅源中排除。 |
+| `listed` | `boolean` | `true` | 设为 `false` 可保持 URL 可直接访问，但从列表中隐藏该文章。 |
+| `backUrl` / `backLabel` | `string` | `"/blog"` / `"Back to Blog"` | 自定义文章头部与侧边栏的返回链接地址和文案。 |
+| `articleList` | `boolean` | `blog.articleList` | 显示或隐藏左侧近期文章列表栏。 |
+| `share` | `boolean` | `blog.share` | 显示或隐藏侧边悬浮社交分享栏。 |
 
-当 `noStyle: true` 生效时，您必须选择启用希望保留的组件。
+## 索引、SEO 与插件覆盖
+
+| 字段 | 类型 | 默认值 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `noindex` | `boolean` | `false` | 将页面从搜索索引、`sitemap.xml`、`llms.txt` 以及 OKF 知识包中排除。 |
+| `llms` | `boolean` | `true` | 设为 `false` 仅将该页面从 `llms.txt` 和 `llms-full.txt` 中排除。 |
+| `okf` | `boolean` | `true` | 设为 `false` 仅将该页面从 `/okf/` 知识包中排除。 |
+| `aiBots` | `boolean` | `seo.aiBots` | 设为 `false` 将为 AI 爬虫输出 `noindex` 指令。 |
+| `image` | `string` | `seo.openGraph.defaultImage` | OpenGraph 与 Twitter 社交分享预览图 URL。 |
+| `canonicalUrl` | `string \| false` | 自动生成 | 自定义规范链接 URL，或设为 `false` 禁用 canonical 标签。 |
+| `ldJson` | `object \| array` | `undefined` | 注入到 `<head>` 中的自定义 Schema.org JSON-LD 数据。 |
+| `seo` | `object` | `{}` | 针对 `@docmd/plugin-seo` 的单页覆盖配置。 |
+
+## 空白页按需启用组件
+
+使用 `layout: blank`（或 `noStyle: true`）时，可以通过 `components` 有选择地重新启用部分页面外壳组件：
 
 ```yaml
 ---
-noStyle: true
+title: "Custom Landing"
+layout: blank
 components:
-  meta: true      # 注入 SEO 元数据
-  favicon: true   # 注入站点 favicon
-  css: true       # 注入 docmd-main.css
-  theme: true     # 注入主题特定样式
-  highlight: true # 注入语法高亮
-  scripts: true   # 注入 SPA 路由逻辑
-  sidebar: true   # 注入导航侧边栏
-  footer: true    # 注入站点页脚
+  meta: true
+  favicon: true
+  css: true
+  theme: true
+  menubar: true
+  scripts: true
 ---
 ```
 
-## 插件覆盖
+完整的组件开关矩阵以及 `data-i18n` 文案替换模式，请参阅 [空白（无样式）页面](../layouts/blank.md)。
 
-### SEO（`seo`）
-*   `image`：该页面的自定义社交分享图片 URL。
-*   `aiBots`：设为 `false` 以阻止 AI 爬虫访问此页面。
-*   `canonicalUrl`：为 SEO 设置自定义规范链接，或设为 `false` 禁用规范链接。
-*   `ldJson`：注入页面 `<head>` 的自定义 Schema.org JSON-LD 结构化数据对象或数组。
-*   `seo`：嵌套的页面级 SEO 配置（`titleSeparator`、`titleAppend`、`breadcrumbs`、`ldJson` 等）。
+## 相关文档
 
-### API 参考模式（`layout: reference`）
-
-在 Frontmatter 中设置 `layout: reference`（或 `layout: api`），即可隐藏右侧窄目录栏并在 Default、Classic 与 Summer 模板中开启宽屏双栏 API 参考布局。包含 `::: openapi` 的页面会自动启用该模式。
+::: grids
+    ::: grid
+        ::: tile "布局概览" url:"../layouts/index.md" icon:"layout-template" description:"了解文档、文章、落地页、API 参考与空白页面布局。" /:::
+    :::
+    ::: grid
+        ::: tile "文章与博客" url:"../layouts/article.md" icon:"newspaper" description:"配置全局博客默认项、RSS 2.0 订阅源与文章元数据。" /:::
+    :::
+    ::: grid
+        ::: tile "SEO 插件" url:"../plugins/seo.md" icon:"search-check" description:"配置站点级 OpenGraph 卡片、JSON-LD 与 AI 爬虫规则。" /:::
+    :::
+:::

@@ -1,22 +1,22 @@
 ---
-title: "Netlify-Bereitstellung"
-description: "Stellen Sie docmd-Dokumentation auf Netlify unter Verwendung generierter netlify.toml-Konfigurationen bereit."
+title: "Deployment auf Netlify"
+description: "Veröffentliche statische docmd-Dokumentationen auf Netlify mit npx @docmd/core deploy --netlify, automatisch erzeugter netlify.toml, Headern und Export von config.redirects."
 ---
 
-Generieren Sie Netlify-Build-Manifeste entsprechend Ihrer Projektkonfiguration:
+Erzeuge Netlify-Build-Manifeste passend zu deiner Projektkonfiguration:
 
 ```bash
 npx @docmd/core deploy --netlify
 ```
 
-## Generierte Konfiguration
+## Erzeugte Konfiguration
 
-Die ausgegebene Datei `netlify.toml` konfiguriert Build-Umgebungen, Ausgabeverzeichnisse und Header-Steuerelemente:
+Die erstellte Datei `netlify.toml` konfiguriert Build-Umgebung, Ausgabeverzeichnis und Header-Richtlinien:
 
 * **Build-Befehl**: Führt `npm install @docmd/core && npx @docmd/core build` aus.
 * **Veröffentlichungsverzeichnis**: Synchronisiert mit `config.out` (`site`).
-* **Header-Richtlinien**: Erzwingt unveränderliches Caching für statische Assets und No-Cache-Regeln für HTML-Einträge.
-* **Weiterleitungsregeln**: Konfiguriert `/*` : `/index.html`-Rewrites, wenn `layout.spa: true` ist.
+* **Header-Richtlinien**: Aktiviert unveränderliches Caching für statische Assets und No-Cache-Regeln für HTML-Einstiegsseiten.
+* **Weiterleitungsregeln**: Konfiguriert Rewrites von `/*` auf `/index.html`, wenn `layout.spa: true` gesetzt ist.
 
 ```toml "netlify.toml"
 [build]
@@ -29,15 +29,15 @@ Die ausgegebene Datei `netlify.toml` konfiguriert Build-Umgebungen, Ausgabeverze
     Cache-Control = "public, max-age=31536000, immutable"
 ```
 
-## Bereitstellungsausführung
+## Deployment ausführen
 
-Verbinden Sie Ihr Git-Repository in Netlify für automatisierte Builds beim Push oder stellen Sie über die Netlify CLI bereit:
+Verbinde dein Git-Repository in Netlify für automatische Builds bei jedem Push oder veröffentliche über die Netlify CLI:
 
 ```bash
 npm install -g netlify-cli
 netlify deploy --prod
 ```
 
-::: callout tip "Neu-Generierung" icon:refresh-cw
-Führen Sie `npx @docmd/core deploy --netlify --force` erneut aus, wenn Sie `out`- oder `url`-Werte in `docmd.config.json` ändern.
+::: callout tip "Neu erzeugen" icon:refresh-cw
+Führe `npx @docmd/core deploy --netlify --force` erneut aus, sobald du `out` oder `url` in `docmd.config.json` änderst.
 :::

@@ -1,11 +1,9 @@
 ---
 title: "LLM Context Plugin"
-description: "Optimise documentation for AI agents and LLM ingestion via automated llms.txt and llms-full.txt generation."
+description: "Automatically generate llms.txt, llms-full.txt, and llms.json on every docmd build so ChatGPT, Claude, Cursor, and Perplexity can ingest clean documentation Markdown."
 ---
 
-The `@docmd/plugin-llms` plugin implements the `llms.txt` standard to generate machine-readable context files during build compilation. AI tools, IDE extensions (such as Cursor and Copilot), and autonomous agents ingest these generated files to build high-precision context models of your site.
-
-The plugin is **enabled by default**. Set the [`url`](../configuration/overview.md) property in `docmd.config.json` to ensure absolute URLs are emitted.
+`docmd` automatically generates `/llms.txt`, `/llms-full.txt`, and `/llms.json` at the root of your compiled `site/` directory on every build via `@docmd/plugin-llms` (**enabled by default**, zero setup required). Set top-level [`url`](../configuration/index.md) in `docmd.config.json` so canonical absolute URLs are emitted for AI search engines, Cursor, Claude, and ChatGPT.
 
 ## Generated Output Assets
 

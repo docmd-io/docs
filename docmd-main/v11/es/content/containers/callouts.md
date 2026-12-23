@@ -1,58 +1,58 @@
 ---
 title: "Avisos (Callouts)"
-description: "Destaque advertencias críticas, consejos profesionales y contexto de fondo mediante bloques visuales semánticos en docmd."
+description: "Destaca advertencias críticas, consejos prácticos e información de contexto con bloques visuales semánticos en docmd."
 ---
 
-Los avisos (callouts) aíslan la información que requiere la atención inmediata del lector. `docmd` proporciona cinco tipos de avisos semánticos, cada uno con un estilo, acentos de fondo e iconografía distintivos.
+Los avisos (callouts) aíslan información que requiere la atención inmediata del lector. `docmd` ofrece cinco tipos semánticos de aviso, cada uno con estilo, color de fondo e iconografía propios.
 
-## Sintaxis de Contenedor (Container Syntax)
+## Sintaxis del contenedor
 
 ```markdown
-# Contenedor de Aviso Estándar
-::: callout tipo ["Título de encabezado"] [icon:nombre_icono] # Apertura de contenedor
-Contenido que admite análisis completo de Markdown, bloques de código y botones...
+# Contenedor estándar de aviso
+::: callout type ["Título de cabecera"] [icon:icon_name] # Apertura del contenedor
+Contenido del cuerpo compatible con Markdown completo, bloques de código y botones...
 ::: # Etiqueta de cierre explícita
 
-# Alias de Migración (VitePress / Docusaurus)
-::: tipo ["Título de encabezado"] [icon:nombre_icono]
-Contenido...
-::: /tipo
+# Alias de migración (VitePress / Docusaurus)
+::: type ["Título de cabecera"] [icon:icon_name]
+Contenido del cuerpo...
+::: /type
 ```
 
-## Características y Atributos Soportados
+## Funciones y atributos admitidos
 
-| Parámetro / Propiedad | Tipo | Descripción |
+| Parámetro / propiedad | Tipo | Descripción |
 | :--- | :--- | :--- |
-| **Variante de Tipo** | `info` \| `tip` \| `warning` \| `danger` \| `success` | Intención semántica para acentos de fondo, bordes e iconografía. |
-| **Título de Encabezado** | `"String"` \| `title:"..."` | Título opcional (2do parámetro posicional o `title:"..."`). Anula el título semántico. |
-| **Iconografía** | `icon:NOMBRE` | Opcional. Anula el icono predeterminado con un icono de [Lucide](external:https://lucide.dev/icons). |
-| **Alias de Migración** | `::: tip`, `::: warning`, `::: danger`, `::: info`, `::: note`, `::: caution` | Compatibilidad nativa sin configuración adicional para VitePress y Docusaurus. |
-| **Etiquetas de Cierre** | `:::`, `::: /tip`, `:::` | Soporta etiquetas de cierre con nombre o marcadores `:::` genéricos. |
+| **Variante de tipo** | `info` \| `tip` \| `warning` \| `danger` \| `success` | Intención semántica que define los colores de fondo, el borde y el icono predeterminado. |
+| **Título de cabecera** | `"String"` \| `title:"..."` | Etiqueta opcional de cabecera (segundo parámetro posicional o `title:"..."`). Sobrescribe el título semántico predeterminado. |
+| **Iconografía** | `icon:NAME` | Opcional. Reemplaza el icono predeterminado de la variante por cualquier icono [Lucide](external:https://lucide.dev/icons). |
+| **Alias de migración** | `::: tip`, `::: warning`, `::: danger`, `::: info`, `::: note`, `::: caution` | Compatibles directamente de serie para facilitar migraciones desde VitePress y Docusaurus. |
+| **Etiquetas de cierre** | `:::`, `::: /tip`, `:::` | Admite etiquetas de cierre explícitas con nombre o el cierre genérico `:::`. |
 
-::: callout info "Alias compatibles con la migración" icon:info
-Al migrar desde VitePress o Docusaurus, los alias de contenedores nativos funcionan sin modificaciones:
+::: callout info "Alias compatibles con migraciones" icon:info
+Al migrar desde VitePress o Docusaurus, los alias nativos funcionan sin cambios:
 - `:::tip`, `:::warning`, `:::danger`, `:::info` (VitePress)
 - `:::note`, `:::caution` (Docusaurus)
 
-Estos alias se renderizan de forma idéntica a los avisos nativos de `docmd`. La sintaxis sin espacios como `:::callout` también es compatible.
+Estos alias se renderizan de forma idéntica a los avisos nativos de `docmd`. También se admite la sintaxis sin espacio como `:::callout`.
 :::
 
 
-### Tipos de avisos compatibles
+### Tipos de aviso admitidos
 
 | Tipo | Intención visual |
 | :--- | :--- |
-| `info` | Contexto de fondo o información útil no crítica. |
-| `tip` | Accesos directos de rendimiento o mejores prácticas. |
-| `warning` | Problemas potenciales o características en desuso a supervisar. |
-| `danger` | Riesgo de pérdida de datos, cambios importantes o fallos críticos. |
-| `success` | Confirmación de una configuración exitosa o paso de compilación. |
+| `info` | Contexto adicional o información útil no crítica. |
+| `tip` | Atajos de rendimiento o buenas prácticas. |
+| `warning` | Posibles problemas o funciones obsoletas a vigilar. |
+| `danger` | Riesgo de pérdida de datos, cambios incompatibles o fallos críticos. |
+| `success` | Confirmación de una configuración o paso de compilación correcto. |
 
 ## Ejemplos de uso
 
 ### Aviso básico
 
-Un aviso mínimo sin un título explícito utiliza la clave de tipo como su etiqueta de encabezado:
+Un aviso mínimo sin título explícito utiliza la clave del tipo como etiqueta de cabecera:
 
 ```markdown
 ::: callout info
@@ -66,44 +66,28 @@ Los esquemas de configuración heredados siguen siendo compatibles, pero ya no s
 
 ### Título e icono personalizados
 
-Anule la etiqueta e icono predeterminados con un título personalizado y cualquier nombre de icono de Lucide:
+Sobrescribe la etiqueta y el icono predeterminados con un título propio y cualquier nombre de icono Lucide:
 
 ```markdown
-::: callout warning title:"Aviso de cambios importantes" icon:alert-triangle
-El sistema RPC de WebSocket interno está oficialmente en desuso.
+::: callout warning title:"Aviso de cambio incompatible" icon:alert-triangle
+El sistema interno de RPC por WebSocket ha quedado oficialmente obsoleto.
 :::
 ```
 
-::: callout warning "Aviso de cambios importantes" icon:alert-triangle
-El sistema RPC de WebSocket interno está oficialmente en desuso.
+::: callout warning "Aviso de cambio incompatible" icon:alert-triangle
+El sistema interno de RPC por WebSocket ha quedado oficialmente obsoleto.
 :::
 
-### Composición de contenido enriquecido
+### Código en línea y enlaces
 
-Los avisos admiten el análisis sintáctico completo de Markdown. Incruste bloques de código y botones directamente dentro de los contenedores de avisos:
+Mantén los avisos fáciles de escanear usando código en línea y referencias cruzadas directas en lugar de bloques largos de código:
 
-````markdown
-::: callout tip title:"Pruebas locales optimizadas" icon:command
-Utilice el marcador de preservación para mantener los archivos de compilación durante las sesiones de desarrollo local:
-
-```bash
-npx @docmd/core dev --preserve
+```markdown
+::: callout tip title:"Conservar compilaciones anteriores" icon:terminal
+Pasa `--preserve` a `npx @docmd/core dev --preserve` para mantener intactos los archivos de salida existentes durante el desarrollo local. Consulta la [Referencia de la CLI](../../reference/cli-commands.md) para ver todas las banderas disponibles.
+::: /callout
 ```
 
-::: button title:"Referencia de marcadores de CLI" url:"./#cli-commands"
-:::
-````
-
-::: callout tip "Pruebas locales optimizadas" icon:command
-Utilice el marcador de preservación para mantener los archivos de compilación durante las sesiones de desarrollo local:
-
-```bash
-npx @docmd/core dev --preserve
-```
-
-::: button "Referencia de marcadores de CLI" ./#cli-commands
-:::
-
-::: callout tip "Contexto priorizado para IA" icon:sparkles
-Los contenedores de avisos sirven como **Anclas de alta prioridad** en el flujo de contexto `llms.txt` compilado. Utilice `::: callout danger` para cambios importantes; esto indica a los modelos de IA que la instrucción adjunta anula las suposiciones predeterminadas.
-:::
+::: callout tip title:"Conservar compilaciones anteriores" icon:terminal
+Pasa `--preserve` a `npx @docmd/core dev --preserve` para mantener intactos los archivos de salida existentes durante el desarrollo local. Consulta la [Referencia de la CLI](../../reference/cli-commands.md) para ver todas las banderas disponibles.
+::: /callout

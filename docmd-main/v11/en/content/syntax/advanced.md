@@ -1,106 +1,116 @@
 ---
 title: "Advanced Markdown Syntax"
-description: "Master extended GFM features: task lists, element attributes, footnotes, definition lists, and abbreviations in docmd."
+description: "Use task lists, emoji shortcodes, custom element attributes, footnotes, definition lists, and global abbreviations in docmd."
+type: reference
 ---
 
-Beyond standard Markdown primitives, `docmd` supports GitHub Flavored Markdown (GFM) extensions and custom element attribute parsers. These primitives provide fine-grained control over document semantics and element styling.
+Beyond CommonMark and tables, `docmd` enables GitHub Flavored Markdown extensions and safe element attribute blocks so you can enrich technical writing without dropping into raw HTML.
 
-## Task Lists
+## Task lists
 
-Render interactive or read-only task lists for release planning and feature tracking:
-
-```markdown
-- [x] Engine performance optimisation complete
-- [ ] Plugin API finalisation
-- [ ] Documentation audit & localisation sync
-```
-
-- [x] Engine performance optimisation complete
-- [ ] Plugin API finalisation
-- [ ] Documentation audit & localisation sync
-
-## Inline Emojis
-
-Incorporate standard emoji shortcodes inline within Markdown prose:
+Track checklists and migration steps with `[ ]` and `[x]`:
 
 ```markdown
-We :heart: high-performance documentation engines! :rocket: :sparkles:
+- [x] Run `docmd build`
+- [x] Verify output with `docmd doctor`
+- [ ] Publish static `site/` directory
 ```
 
-We :heart: high-performance documentation engines! :rocket: :sparkles:
+- [x] Run `docmd build`
+- [x] Verify output with `docmd doctor`
+- [ ] Publish static `site/` directory
 
-## Custom Element Attributes (`{ }`)
+## Inline emoji shortcodes
 
-Attach unique IDs, custom CSS classes, and inline styles to headings, images, and links using attribute block notation `{ }`.
-
-### Element Identifiers (`#id`)
-
-Assign custom HTML element IDs to enable direct deep-linking to technical subsections:
+Standard emoji shortcodes render inline within prose:
 
 ```markdown
-## Performance Benchmarks {#benchmarks-2026}
+Shipping fast docs :rocket: with zero runtime bloat :sparkles:
 ```
 
-### CSS Utility Classes (`.class`)
+Shipping fast docs :rocket: with zero runtime bloat :sparkles:
 
-Apply utility classes directly without writing custom inline HTML:
+For crisp UI iconography that inherits text colour and size, prefer the [Icons container](../containers/icons.md).
+
+## Custom element attributes
+
+Attach identifiers, utility classes, or accessible attributes to headings, images, and links using `{ }` notation. For security, `docmd` allows `id`, `class`, `target`, `rel`, `title`, `alt`, `width`, `height`, `loading`, `decoding`, `data-*`, and `aria-*` attributes.
+
+### Element identifiers
+
+Assign an explicit anchor ID to any heading:
 
 ```markdown
-## Centred Section Title {.text-centre .text-accent}
+## Performance benchmarks {#benchmarks-2026}
 ```
 
-### Button-Styled Links
+### CSS utility classes
 
-Transform standard Markdown links into call-to-action buttons:
+Apply styling classes directly in Markdown:
 
 ```markdown
-[Download Latest Release](#download){.docmd-button}
+![Centred diagram](/assets/diagram.webp){.size-medium .align-centre}
 ```
 
-## Document Footnotes
+### Button-styled links
 
-Inject technical citations or reference details as footnotes. The compiler collects and renders footnotes at the bottom of the document automatically:
+Style any standard Markdown link as a button with `.docmd-button`:
 
 ```markdown
-Architectural decisions are documented in the RFC.[^1]
-
-[^1]: RFC-42: Isomorphic Rendering Engine Architecture.
+[Download latest release](#download){.docmd-button}
 ```
 
-Architectural decisions are documented in the RFC.[^1]
+## Footnotes
 
-[^1]: RFC-42: Isomorphic Rendering Engine Architecture.
-
-## Definition Lists
-
-Structure API parameter reference lists and terminology glossaries:
+Add citations or side notes anywhere in prose; `docmd` collects and numbers them at the bottom of the page automatically:
 
 ```markdown
-PropName
-: The unique identifier string for the configuration property.
+The build pipeline writes incremental fingerprints to `.docmd/`.[^1]
 
-DefaultValue
-: The fallback value applied when no property override is specified.
+[^1]: Delete `.docmd/` or pass `--no-cache` to force a full cold rebuild.
 ```
 
-PropName
-: The unique identifier string for the configuration property.
+The build pipeline writes incremental fingerprints to `.docmd/`.[^1]
 
-DefaultValue
-: The fallback value applied when no property override is specified.
+[^1]: Delete `.docmd/` or pass `--no-cache` to force a full cold rebuild.
 
-## Global Abbreviations
+## Definition lists
 
-Define term abbreviations globally across a document. Hovering over the defined term displays an interactive tooltip explanation:
+Format glossaries and short property explanations with a colon-indented definition line:
+
+```markdown
+Frontmatter
+: YAML metadata declared between `---` lines at the top of a Markdown file.
+
+Workspace
+: A multi-project root configuration that compiles several sites into one output folder.
+```
+
+Frontmatter
+: YAML metadata declared between `---` lines at the top of a Markdown file.
+
+Workspace
+: A multi-project root configuration that compiles several sites into one output folder.
+
+## Global abbreviations
+
+Define an abbreviation once anywhere in a page; every occurrence renders an accessible `<abbr>` tooltip:
 
 ```markdown
 *[SPA]: Single Page Application
-The docmd router delivers a high-performance SPA reading experience.
+The docmd router provides an SPA reading experience over static HTML.
 ```
 
 *[SPA]: Single Page Application
-The docmd router delivers a high-performance SPA reading experience.
+The docmd router provides an SPA reading experience over static HTML.
 
-::: callout tip "Semantic Precision for AI Agents" icon:sparkles
-Explicit semantic definitions, footnotes, and abbreviations supply high-fidelity technical context to AI agents reading the `llms.txt` context stream.
+## Related
+
+::: grids
+    ::: grid
+        ::: tile "Containers Directory" url:"../containers/index.md" icon:"blocks" description:"Explore all built-in structured Markdown containers." /:::
+    :::
+    ::: grid
+        ::: tile "MDX Components" url:"../mdx.md" icon:"component" description:"Write JSX components and sandboxed expressions inside .md and .mdx files." /:::
+    :::
 :::

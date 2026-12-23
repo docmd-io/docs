@@ -1,51 +1,33 @@
 ---
 title: "Classic: Ruby"
-description: "Warm serif headings, deep crimson accents, and a ruby underline rule on H1."
+description: "Rich ruby-red accents with warm neutral contrast."
 ---
 
-# Classic: Ruby
+Rich ruby-red accents with warm neutral contrast.
 
-Warm serif headings, deep crimson accents, and a ruby underline rule on H1.
+## Switch palette
+
+::: tag "Base" url:"/templates/classic/" /::: ::: tag "Sky" url:"/templates/classic-sky/" /::: ::: tag "Ruby" color:"primary" icon:"check" /::: ::: tag "Retro" url:"/templates/classic-retro/" /:::
+
+## Configuration
 
 ```json "docmd.config.json"
 {
   "template": "classic",
   "theme": {
-    "palette": "ruby"
+    "palette": "ruby",
+    "appearance": "system"
   }
 }
 ```
 
-## Switch Classic Palette
+## Palette swatches
 
-::: grids
-    ::: grid
-        ::: card title:"Classic Default" icon:layout-template
-        Standard neutral Classic layout.
+::: colors compact
+#be123c "Ruby Light"
+#fb7185 "Ruby Dark"
+:::
 
-        ::: button "Open Classic" ../classic/
-        ::: /card
-    ::: /grid
-    ::: grid
-        ::: card title:"Classic: Sky" icon:cloud
-        Cool blue accents and slate sidebar.
+## Next steps
 
-        ::: button "Open Sky" ../classic-sky/
-        ::: /card
-    ::: /grid
-    ::: grid
-        ::: card title:"Classic: Ruby" icon:gem
-        Serif headings and crimson accents.
-
-        ::: button "Open Ruby" ../classic-ruby/
-        ::: /card
-    ::: /grid
-    ::: grid
-        ::: card title:"Classic: Retro" icon:terminal
-        Amber light / phosphor green dark.
-
-        ::: button "Open Retro" ../classic-retro/
-        ::: /card
-    ::: /grid
-::: /grids
-
+::: button "Open Component Showcase" url:"/components" icon:"layout-grid" /::: ::: button "Back to Classic Template" url:"/templates/classic/" icon:"arrow-left" /:::

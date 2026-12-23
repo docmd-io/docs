@@ -1,91 +1,64 @@
 ---
 title: "Changelogs"
-description: "Generate structured, timeline-based version histories and release notes in docmd."
+description: "Render structured, timeline-based version histories and release logs with automatic anchor permalinks."
+type: container
 ---
 
-The `changelog` container provides a specialised layout for documenting project evolution. It parses version or date headers into vertical timeline entries, ensuring release notes remain clear and scannable.
+The `changelog` container formats version histories as a vertical timeline with version badges, automatic `#changelog-<slug>` permalinks, and full Markdown support inside each release entry.
 
-## Container Syntax
+## Live preview
+
+::: changelog
+::: log "v2.0.0 (2026-03-15)"
+**Major release**
+
+The build pipeline now ships incremental caching and typed plugin hooks.
+
+- Added SPA router for instant page transitions.
+- Introduced typed `definePlugin()` and `defineTemplate()` SDKs.
+
+::: callout tip "Build speed"
+Cold compilation time dropped by 40% across multi-project workspaces.
+:::
+::: /log
+
+::: log "v1.5.1 (2025-12-10)"
+**Security patch**
+
+- Hardened relative URL sanitisation in Markdown attributes.
+- Updated parser dependencies.
+::: /log
+
+::: log "v1.0.0 (2024-05-01)"
+Initial public release.
+::: /log
+::: /changelog
+
+## Syntax
 
 ```markdown
-::: changelog # Outer release history container opener
-::: log [title:"v1.0.0 (YYYY-MM-DD)"] # Version entry item opener
-Release details (markdown headings, bullet points, callouts)...
-::: /log # Explicit log item closer
-
-::: log [title:"v0.9.0 (YYYY-MM-DD)"] # Secondary release entry opener
-Release notes...
+::: changelog
+::: log "v2.0.0 (2026-03-15)"
+Release details, bullet lists, code blocks, or callouts.
 ::: /log
-::: /changelog # Explicit changelog closer
+
+::: log "v1.5.1 (2025-12-10)"
+Patch summary.
+::: /log
+::: /changelog
 ```
 
-## Features & Supported Attributes
+## Options and attributes
 
-| Parameter / Element | Type | Description |
+| Element | Syntax | Description |
 | :--- | :--- | :--- |
-| **Version Label** | `"String"` \| `title:"..."` | Version tag or date rendered as a timeline badge on the left margin. |
-| **Sub-Containers** | `::: log` ... `::: /log` | Explicit version entry wrappers. Legacy `== Version` header markers are also supported. |
-| **Closing Tags** | `::: /changelog`, `::: /log`, `:::` | Supports explicit named closing tags or generic `:::` closers. |
+| Outer container | `::: changelog` ... `::: /changelog` | Wraps the complete release timeline. |
+| Release entry | `::: log "Version (Date)"` ... `::: /log` | Renders a timeline badge with an automatic `#changelog-<slug>` permalink. |
+| Legacy entry marker | `== v1.0.0 (2024-05-01)` | Supported for backwards compatibility with older docs. |
 
+## Examples
 
-## Usage Examples
-
-### Release History Timeline
-
-Changelogs support full Markdown formatting within each entry, including lists, callouts, and code snippets:
-
-```markdown
-::: changelog # Production release history
-::: log "v2.0.0 (2026-03-15)" # Major release
-### Major System Overhaul
-The core engine has been rearchitected for isomorphic execution.
-
-*   Implemented **SPA Router** for zero-reload page navigation.
-*   Introduced the **Isomorphic Plugin** architecture.
-
-::: callout success
-This release delivers a 40% improvement in initial build compilation speed.
-:::
-::: /log
-
-::: log "v1.5.1 (2025-12-10)" # Patch update
-### Security Patch
-*   Resolved vulnerability in internal parser.
-*   Updated dependencies.
-::: /log
-
-::: log "v1.0.0 (2024-05-01)"
-Initial public release.
-::: /log
-::: /changelog
-```
-
-::: changelog # Production release history
-::: log "v2.0.0 (2026-03-15)" # Major release
-### Major System Overhaul
-The core engine has been rearchitected for isomorphic execution.
-
-*   Implemented **SPA Router** for zero-reload page navigation.
-*   Introduced the **Isomorphic Plugin** architecture.
-
-::: callout success
-This release delivers a 40% improvement in initial build compilation speed.
-:::
-::: /log
-
-::: log "v1.5.1 (2025-12-10)" # Patch update
-### Security Patch
-*   Resolved vulnerability in internal parser.
-*   Updated dependencies.
-::: /log
-
-::: log "v1.0.0 (2024-05-01)"
-Initial public release.
-::: /log
-::: /changelog
-
-::: callout tip "Legacy == Entry Marker Syntax" icon:archive
-Existing documentation utilising `==` entry markers continues to parse smoothly:
+### Legacy separator syntax
 
 ```markdown
 ::: changelog
@@ -93,8 +66,14 @@ Existing documentation utilising `==` entry markers continues to parse smoothly:
 Initial public release.
 ::: /changelog
 ```
-:::
 
-::: callout tip "Historical Context for AI Agents" icon:sparkles
-Changelog containers supply a temporal roadmap for AI agents. The `::: changelog` structure allows LLMs to parse when specific APIs or security fixes were introduced in the `llms.txt` context stream.
+## Related
+
+::: grids
+    ::: grid
+        ::: tile "Release Notes (v0.11.0)" url:"../../release-notes/0-11-0.md" icon:"package-check" description:"Read the latest docmd release notes." /:::
+    :::
+    ::: grid
+        ::: tile "Steps Container" url:"./steps.md" icon:"list-ordered" description:"Build numbered sequential guides with anchor permalinks." /:::
+    :::
 :::

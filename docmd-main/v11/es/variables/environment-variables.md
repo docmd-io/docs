@@ -1,75 +1,81 @@
 ---
-title: Referencia de Variables de Entorno
-description: Cómo inyectar variables de entorno de CI/CD y del sistema en la documentación y configuración de docmd mediante env.* y DOCMD_VAR_*.
+title: "Variables de entorno"
+description: Cómo pasar variables de entorno de CI/CD y del sistema a la documentación y configuración de docmd usando security.allowEnv, env.* y el patrón DOCMD_VAR_*.
 ---
 
-# Referencia de Variables de Entorno
+Inyecta variables de entorno de CI/CD y de tiempo de compilación de forma segura en tu contenido Markdown y cadenas de configuración. Para evitar filtraciones accidentales de secretos, `docmd` expone únicamente las variables con prefijo `DOCMD_VAR_` o las incluidas explícitamente en `security.allowEnv`.
 
-docmd permite inyectar variables de entorno del sistema directamente en su documentación, facilitando la integración fluida con pipelines de CI/CD como GitHub Actions, GitLab CI, Vercel o Netlify.
+## Acceder a variables de entorno autorizadas
 
-## Acceso mediante `env.*`
+Declara las variables de entorno permitidas en `docmd.config.json` bajo `security.allowEnv` y luego léelas con el prefijo `env.`:
 
-Cualquier variable de entorno disponible durante la compilación puede consultarse utilizando el prefijo `env.`:
+```json "docmd.config.json"
+{
+  "security": {
+    "allowEnv": ["ENVIRONMENT", "GITHUB_RUN_ID", "GITHUB_REF_NAME"]
+  }
+}
+```
 
 ```markdown
-Desplegado en entorno: **\{{ env.ENVIRONMENT || 'development' }}**.
-ID de Compilación: `\{{ env.GITHUB_RUN_ID || 'local' }}`
+Desplegado en el entorno de infraestructura: **\{{ env.ENVIRONMENT || 'development' }}**.
+ID de compilación: `\{{ env.GITHUB_RUN_ID || 'local' }}`
 Rama: `\{{ env.GITHUB_REF_NAME || 'main' }}`
 ```
 
-### Valores por Defecto (Fallbacks)
+### Valores de respaldo
 
-Dado que las variables de entorno pueden no estar presentes localmente, especifique siempre un fallback mediante `||`:
+Es posible que las variables de entorno no siempre estén definidas al desarrollar en local. Especifica siempre un valor de respaldo sensato con `||`:
 
 ```markdown
-Punto de conexión de pruebas:
+Conéctate a nuestra pasarela de pruebas:
 `\{{ env.STAGING_GATEWAY_URL || "https://sandbox.gateway.io" }}`
 ```
 
-## Promoción Zero-Prefix vía `DOCMD_VAR_*`
+## Promoción sin prefijo
 
-Para evitar escribir el prefijo `env.` en documentos Markdown, las variables con prefijo `DOCMD_VAR_` se promueven automáticamente al nivel superior:
+Para evitar anteponer `env.` en los documentos Markdown, cualquier variable de entorno con el prefijo `DOCMD_VAR_` se promueve automáticamente al nivel superior:
 
 ```bash
-# En su pipeline o archivo .env:
+# En tu pipeline de CI/CD o archivo .env:
 export DOCMD_VAR_API_HOST="https://api.production.internal"
 export DOCMD_VAR_RELEASE_CHANNEL="beta"
 ```
 
-En sus documentos Markdown:
+En tus documentos Markdown:
 
 ```markdown
-El servidor es `\{{ API_HOST }}`.
-Canal de publicación: **\{{ RELEASE_CHANNEL }}**.
+El endpoint de nuestro servidor es `\{{ API_HOST }}`.
+Canal de lanzamiento actual: **\{{ RELEASE_CHANNEL }}**.
 ```
 
-::: callout info "Acceso Dual" icon:layers
+::: callout info "Sintaxis de acceso dual" icon:layers
 Ambas variables también pueden seguir referenciándose mediante su nombre completo (`\{{ DOCMD_VAR_API_HOST }}`).
 :::
 
-::: callout warning "Credenciales y Secretos Confidenciales" icon:shield-alert
-¡Nunca exponga claves secretas o contraseñas en variables de compilación! Todo lo resuelto durante `docmd build` queda visible en el código HTML generado. Para credenciales privadas de usuario, utilice la personalización en cliente (`window.docmd.var.set`).
+::: callout warning "Credenciales confidenciales y secretos privados" icon:shield-alert
+Nunca expongas claves secretas de API ni credenciales de bases de datos mediante variables de compilación. Todo lo que se resuelve durante `docmd build` se compila en HTML estático y es visible para cualquier persona que inspeccione el código fuente de la página web. Para credenciales privadas por usuario, utiliza la personalización en el entorno de ejecución del cliente (`window.docmd.var.set`).
 :::
 
-## Integración con Pipelines CI/CD
+## Integración en pipelines de CI/CD
 
-Siga estos pasos para suministrar metadatos dinámicos a su documentación:
+Sigue estos pasos para pasar metadatos dinámicos de compilación a tu pipeline de documentación:
 
 ::: steps
-::: step "Declarar Variables en la Pipeline" icon:settings
-Configure su pipeline para exportar las variables necesarias (por ejemplo, con prefijo `DOCMD_VAR_`).
+::: step "Declara las variables de entorno del pipeline" icon:settings
+Configura tu pipeline de despliegue para exportar variables de entorno. Puedes anteponer `DOCMD_VAR_` a tus variables personalizadas para acceder a ellas en el nivel superior.
 :::
 
-::: step "Ejecutar el Compilador" icon:terminal
-Ejecute `docmd build`. El compilador lee automáticamente `process.env`.
+::: step "Ejecuta el compilador" icon:terminal
+Ejecuta `docmd build`. El compilador lee automáticamente `process.env` y registra todas las variables disponibles.
 :::
 
-::: step "Publicar la Documentación" icon:cloud
-El directorio de salida contiene HTML estático con todos los valores integrados.
+::: step "Despliega los artefactos compilados" icon:cloud
+El directorio de salida contiene HTML estático con todas las variables de entorno ya resueltas.
 :::
 ::: /steps
 
-### Ejemplos de Pipeline
+### Ejemplos de pipelines
 
 ::: tabs
 ::: tab "GitHub Actions" icon:github
@@ -89,7 +95,7 @@ jobs:
         with:
           node-version: 22
 
-      - name: Compilar Documentación
+      - name: Build Documentation
         run: npx @docmd/core build
         env:
           DOCMD_VAR_DEPLOYED_AT: ${{ github.event.head_commit.timestamp }}

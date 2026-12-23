@@ -1,0 +1,22 @@
+---
+title: "版本说明"
+description: "docmd 各版本的更新日志、升级说明与性能基准数据。"
+type: reference
+---
+
+查阅 `docmd` 的重大功能发布、破坏性变更、迁移升级步骤以及构建速度基准测试。
+
+## 当前版本
+
+::: grids
+    ::: grid
+        ::: tile "v0.11.0" url:"./0-11-0.md" icon:"package-check" badge:"Latest" description:"默认界面 v2、5 种页面布局、内置博客与 RSS、增量 .docmd/ 构建、Cloud Relay、doctor 安全审计与 3 种执行引擎。" /:::
+    :::
+    ::: grid
+        ::: tile "升级现有项目" url:"../migration/index.md" icon:"arrow-right-left" description:"运行 npx @docmd/core migrate --upgrade 将旧版 docmd 配置平滑升级至 v0.11.0。" /:::
+    :::
+:::
+
+## 历史版本归档
+
+早期版本（`v0.4` 至 `v0.10`）的发布说明可通过侧边栏的版本切换器查阅，也可在 [GitHub Releases](https://github.com/docmd-io/docmd/releases) 上查看。

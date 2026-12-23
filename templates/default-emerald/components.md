@@ -1,16 +1,14 @@
 ---
 title: "Components"
-description: "Live components rendered in Default: Emerald."
+description: "Live Markdown containers, code groups, diffs, filetrees, API parameters, and tables rendered in Default: Emerald."
 ---
 
-# Component Showcase
-
-Live preview of Markdown containers, code groups, API parameters, tables, and interactive elements rendered with **Default: Emerald**.
+Live showcase of `docmd` v0.11 components rendered with **Default: Emerald** (`template: "default"`, `theme.palette: "emerald"`). Toggle light and dark mode in the header to compare surface and border contrast.
 
 ## Callouts
 
 ::: callout info "Information"
-Informational callout with inline `code` and a [home link](/).
+Informational callout with inline `code` and a [template overview link](./).
 :::
 
 ::: callout tip "Tip"
@@ -18,51 +16,74 @@ Helpful recommendation highlighted with palette-aware styling.
 :::
 
 ::: callout warning "Warning"
-Important note to check before deploying configuration changes.
+Important notice to verify before deploying configuration changes.
 :::
 
 ::: callout danger "Danger"
-High-priority alert for destructive or irreversible operations.
+High-priority alert for destructive or irreversible actions.
 :::
 
-## Synced Code Group
+## Synced code group
 
 ::: code-group
-```bash "npm"
+```bash [npm]
 npm install -D @docmd/core
 npx docmd dev
 ```
-
-```bash "pnpm"
+```bash [pnpm]
 pnpm add -D @docmd/core
-pnpm docmd dev
+pnpm exec docmd dev
+```
+```bash [Bun]
+bun add -D @docmd/core
+bunx docmd dev
 ```
 :::
 
-## API Parameters
+## Diff and filetree
 
-::: param palette type="string" default="emerald" optional
-Selects the built-in colour palette for the Default template.
+::: diff title="docmd.config.json"
+```json [Before]
+{ "template": "default", "theme": { "palette": "default" } }
+```
+```json [After]
+{ "template": "default", "theme": { "palette": "emerald", "appearance": "system" } }
+```
 :::
 
-## Steps & Accordion
+::: filetree "Project layout"
+- docs/
+  - **index.md** # Entry page
+  - components.md
+- **docmd.config.json** # Template configuration
+:::
+
+## API parameters and inline icons
+
+::: param palette string optional default:"emerald"
+Selects the active colour palette for the Default: Emerald template.
+:::
+
+Status indicators render inline ::: icon check-circle color:success /::: alongside prose or inside ::: tag "v0.11.0" color:"primary" /::: badges.
+
+## Steps and accordion
 
 ::: steps
-1. Install `@docmd/core` or run with `npx`.
-2. Author Markdown files inside `docs/`.
-3. Set `template: "default"` and `theme.palette: "emerald"` in `docmd.config.json`.
+1. Install `@docmd/core` (and `@docmd/template-default` if external).
+2. Configure `template: "default"` and `theme.palette: "emerald"` in `docmd.config.json`.
+3. Run `npx @docmd/core dev` to preview live changes.
 :::
 
-::: accordion "Expand technical details"
-Accordion and collapsible containers keep long configuration examples compact until needed.
+::: accordion "Expand technical notes"
+Collapsible and accordion containers keep secondary details compact without breaking reading flow.
 :::
 
-## Table & Blockquote
+## Table and blockquote
 
-| Option | Type | Default |
+| Option | Type | Value |
 | :--- | :--- | :--- |
 | `template` | `string` | `"default"` |
 | `theme.palette` | `string` | `"emerald"` |
 | `theme.appearance` | `string` | `"system"` |
 
-> Palette previews share identical Markdown so you can compare contrast, links, surfaces, and borders directly across light and dark modes.
+> All template and palette demos share this exact component showcase so you can compare typography, contrast, and spacing directly.

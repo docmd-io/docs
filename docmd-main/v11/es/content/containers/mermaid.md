@@ -1,97 +1,66 @@
 ---
 title: "Diagramas Mermaid"
-description: "Renderice diagramas de flujo, diagramas de secuencia y mapas de arquitectura utilizando el contenedor explícito ::: mermaid o bloques de código Markdown estándar."
+description: "Crea diagramas de flujo, de secuencia y mapas de arquitectura usando el contenedor ::: mermaid o bloques de código GFM estándar."
+type: container
 ---
 
-`docmd` incluye soporte integrado para renderizar diagramas de alta fidelidad con **Mermaid**. Los autores pueden elegir entre personalización por diagrama mediante el contenedor `::: mermaid` o compatibilidad universal utilizando bloques de código estándar.
+`docmd` renderiza diagramas Mermaid de forma nativa mediante el complemento integrado `@docmd/plugin-mermaid`. Elige entre el contenedor `::: mermaid` para añadir título, alineación y controles de zoom por diagrama, o los bloques de código estándar `mermaid` para mantener una compatibilidad universal con GitHub Markdown.
 
+## Vista previa en vivo
 
-## Visión General y Arquitectura Híbrida
-
-`docmd` admite un diseño híbrido para la representación de diagramas:
-
-1. **Sintaxis de Contenedor `::: mermaid` (Recomendada para UI avanzada)**: Permite controles específicos por diagrama como títulos personalizados, iconos, alineación, botones de zoom y reemplazos de temas.
-2. **Sintaxis de Bloque de Código Estándar ` ```mermaid ` (Fallback GFM)**: Mantiene el 100% de compatibilidad con GitHub, previsualizadores de IDE y analizadores Markdown estándar aplicando la configuración global definida en `docmd.config.json`.
-
-## 1. Sintaxis de Contenedor (`::: mermaid`)
-
-El contenedor `::: mermaid` proporciona un control detallado sobre la presentación de cada diagrama.
-
-### Sintaxis de Referencia
-
-```markdown
-::: mermaid title:"Texto del título" icon:nombre_icono align:center|left|right zoom:true|false theme:nombre_tema # comentario opcional
-graph TD
-    A[Inicio] --> B[Proceso]
-::: /mermaid
-```
-
-### Diagrama de Flujo Básico con Título
-
-```markdown
-::: mermaid title:"Ciclo de Vida de la Aplicación" icon:refresh-cw align:center # Diagrama de ciclo de vida
-graph TD
-    A[Init] --> B[Parse Markdown]
-    B --> C[Inject Assets]
-    C --> D[Render HTML]
-::: /mermaid
-```
-
-### Diagrama de Secuencia con Controles
-
-```markdown
-::: mermaid title:"Flujo de Tokens OAuth2" icon:shield-check align:center zoom:true # Flujo de secuencia
-sequenceDiagram
-    autonumber
-    Client->>AuthServer: POST /token
-    AuthServer-->>Client: 200 OK (Access Token)
-::: /mermaid
-```
-
-::: mermaid title:"Flujo de Tokens OAuth2" icon:shield-check align:center zoom:true # Flujo de secuencia
+::: mermaid title:"Flujo de tokens OAuth2" icon:shield-check align:center zoom:true
 sequenceDiagram
     autonumber
     Client->>AuthServer: POST /token
     AuthServer-->>Client: 200 OK (Access Token)
 ::: /mermaid
 
-### Propiedades Principales
+## Sintaxis
 
-| Propiedad | Tipo | Predeterminado | Descripción |
-| :--- | :--- | :--- | :--- |
-| `title` | `string` | `""` | Título de cabecera opcional mostrado sobre el diagrama. |
-| `icon` | `string` | `""` | Icono opcional junto al título (ej. `icon:git-branch`). |
-| `align` | `string` | `"center"` | Alineación del contenedor: `left`, `center` o `right`. |
-| `zoom` | `boolean` | `true` | Habilita controles interactivos de desplazamiento y zoom. |
-| `theme` | `string` | `""` | Reemplazo de tema por diagrama (`default`, `dark`, `forest`, `neutral`). |
+### Contenedor Mermaid
 
-## 2. Fallback de Bloque de Código Estándar (Compatibilidad GFM)
+```markdown
+::: mermaid title:"Canal de compilación" icon:"refresh-cw" align:center zoom:true
+graph TD
+    A[Markdown] --> B[Analizador]
+    B --> C[Plantillas]
+    C --> D[Sitio estático]
+::: /mermaid
+```
 
-Para compatibilidad universal con previsualizadores Markdown de GitHub y plataformas Git estándar, utilice bloques de código estándar:
+### Bloque de código estándar
+
+Los bloques de código GFM estándar se renderizan de forma idéntica aplicando tus valores globales de `plugins.mermaid` y siguen siendo portables en GitHub y visores de IDE:
 
 ````markdown
 ```mermaid
 graph LR
-    A[Repositorio] --> B[Pipeline] --> C[Despliegue]
+    A[Origen] --> B[docmd build] --> C[site/]
 ```
 ````
 
-Los diagramas renderizados mediante bloques de código heredan automáticamente la configuración global definida en `plugins.mermaid` dentro de `docmd.config.json`.
+## Opciones y atributos
 
-## Configuración Global del Plugin
+| Atributo | Tipo | Valor por defecto | Descripción |
+| :--- | :--- | :--- | :--- |
+| `title` | `string` | `""` | Título de encabezado mostrado sobre el diagrama. |
+| `icon` | `string` | `""` | Icono de Lucide o Iconify que aparece junto al título. |
+| `align` | `"left" \| "center" \| "right"` | `"center"` | Alineación horizontal dentro de la columna de contenido. |
+| `zoom` | `boolean` | `true` | Activa controles interactivos de desplazamiento y zoom. |
+| `download` | `boolean` | `false` | Muestra un botón de descarga para guardar el SVG renderizado. |
+| `theme` | `string` | Automático | Anulación del tema por diagrama (`default`, `dark`, `forest`, `neutral`). |
 
-Los valores predeterminados globales se establecen en la configuración de su proyecto:
+## Valores globales por defecto
 
-```json
-{
-  "plugins": {
-    "mermaid": {
-      "theme": "default",
-      "darkTheme": "dark",
-      "zoom": true
-    }
-  }
-}
-```
+Configura los temas claro/oscuro de Mermaid para todo el sitio y el comportamiento de división en fragmentos bajo `plugins.mermaid` en `docmd.config.json`. Los scripts de Mermaid se cargan de forma condicional solo en las páginas que contienen un diagrama.
 
-Para obtener información detallada sobre la instalación y los archivos, consulte la [Referencia de @docmd/plugin-mermaid](../../plugins/mermaid.md).
+## Relacionado
+
+::: grids
+    ::: grid
+        ::: tile "Referencia del complemento Mermaid" url:"../../plugins/mermaid.md" icon:"git-branch" description:"Configuración global del complemento, fragmentos ESM y opciones de paquete sin conexión." /:::
+    :::
+    ::: grid
+        ::: tile "Entorno interactivo" url:"./playground.md" icon:"play" description:"Ejecuta ejemplos interactivos de JS, HTML y CSS directamente en la página." /:::
+    :::
+:::

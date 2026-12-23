@@ -1,15 +1,13 @@
 ---
 title: "导航配置"
-description: "构建侧边栏、为链接分类，并为读者与搜索引擎配置图标。"
+description: "在 docmd 中组织侧边栏导航、划分文档分类，并为读者与搜索引擎配置语义化图标与徽章。"
 ---
 
-编译器对站点导航提供显式的控制能力。清晰的导航层级会形成合理的阅读顺序。它能优化 SPA 体验，并为搜索索引与 AI 模型提供清晰的上下文映射。
+`docmd` 让你对站点的导航层级拥有完全明确的控制权。结构清晰的侧边栏不仅能构建合理的阅读动线，还能同时优化单页应用（SPA）浏览体验与搜索引擎收录效果。
 
-## 1. 导航 Schema
+## 导航 Schema
 
-`docmd.config.json` 中的一个链接对象数组控制着侧边栏。每个对象既可以是直接链接，也可以是嵌套的分组。
-
-<img width="260" src="/assets/previews/navigation-hierarchy.webp">
+`docmd.config.json` 中的 `navigation` 数组用于控制侧边栏结构。数组中的每个对象可以是一个直接的页面链接，也可以是一个嵌套分类分组：
 
 ```json "docmd.config.json"
 {
@@ -20,26 +18,27 @@ description: "构建侧边栏、为链接分类，并为读者与搜索引擎配
 }
 ```
 
-## 2. 支持的属性
+## 支持的链接属性
 
-每个条目都支持以下设置：
+导航数组中的每一项均支持以下属性：
 
-| 属性 | 类型 | 必需 | 说明 |
+| 属性 | 类型 | 必填 | 说明 |
 | :--- | :--- | :--- | :--- |
-| `title` | `String` | 是 | 显示在侧边栏菜单中的文字。 |
-| `path` | `String` | 否 | 目标 URL。相对本地路径必须以正斜杠 `/` 开头。 |
-| `icon` | `String` | 否 | 任何 [Lucide 图标](external:https://lucide.dev/icons) 的名称，使用 kebab-case 格式（例如 `git-branch`）。 |
-| `children` | `Array` | 否 | 一组嵌套的导航条目，用于建立子菜单。 |
-| `collapsible`| `Boolean`| 否 | 为 `true` 时，用户可展开或收起该分组。 |
-| `external` | `Boolean`| 否 | 为 `true` 时，在新浏览器标签页中打开链接。 |
-| `badge` | `String \| Object` | No | Pill badge or HTTP method tag rendered on the right edge (alias: `tag`). |
+| `title` | `String` | 是 | 显示在侧边栏中的菜单标题。 |
+| `path` | `String` | 否 | 目标 URL 路由。站内相对路径必须以斜杠（`/`）开头。 |
+| `icon` | `String` | 否 | 任意 [Lucide 图标](external:https://lucide.dev/icons) 的短横线命名（例如 `git-branch`）。 |
+| `children` | `Array` | 否 | 定义子菜单的嵌套导航项数组。 |
+| `collapsible`| `Boolean`| 否 | 设为 `true` 时，允许用户展开或折叠该分类分组。 |
+| `external` | `Boolean`| 否 | 设为 `true` 时，在新浏览器标签页中打开目标链接。 |
+| `badge` | `String \| Object` | 否 | 渲染在右侧边缘的胶囊徽章或 HTTP 方法标签（别名：`tag`）。 |
 
-## 3. 组织分区分组
+## 组织导航分组
 
-使用两种主要的分组方式构建侧边栏：
+侧边栏支持两种主要的分组模式：
 
-### 点击分组（直接页面 + 子文件夹）
-为分组标题同时指定 `path` 与 `children`。点击标题会加载落地页并展开子链接。
+### 可交互分类标题（概览页 + 子项）
+
+同时为分类节点提供 `path` 与 `children`。点击该标题时会跳转至对应概览页并切换子项展开状态：
 
 ```json "docmd.config.json"
 {
@@ -52,8 +51,9 @@ description: "构建侧边栏、为链接分类，并为读者与搜索引擎配
 }
 ```
 
-### 静态标签（仅作为分组标题）
-省略 `path` 参数。标题作为不可点击的分组标题对相关链接进行归类。在没有单一落地页时，可以使用它来划分主要的技术分类。
+### 静态分类标签（仅作分组标题）
+
+省略 `path` 属性。此时该分类标题仅作为不可点击的分组名称，用于归类相关链接：
 
 ```json "docmd.config.json"
 {
@@ -66,19 +66,15 @@ description: "构建侧边栏、为链接分类，并为读者与搜索引擎配
 }
 ```
 
-## 4. 自动面包屑
+## 上下文面包屑导航
 
-引擎会自动为每一页生成上下文面包屑。它们显示在主页面标题的正上方，便于快速定位。
+引擎会为每个页面动态解析上下文面包屑，并渲染在主标题上方：
 
-<img width="500" src="/assets/previews/navigation-breadcrumb.webp">
+- **自动路径追溯**：引擎沿导航树回溯当前激活路由，自动生成面包屑层级。
+- **当前页标识**：当前文档作为末尾不可点击项展示。
+- **响应式适配**：面包屑会在移动端小屏下自动适配排版。
 
-### 关键行为
-*   **自动解析**：引擎会沿着您的导航树追踪当前路由，构建层级。
-*   **活动指示器**：当前页面是最后一个、未带链接的面包屑项。
-*   **移动端优化**：在小视口上，面包屑会动态简化或隐藏，以节省屏幕空间。
-
-### 禁用面包屑
-面包屑默认启用。更新站点布局选项即可全局禁用：
+如需全局关闭面包屑，可修改 `layout.breadcrumbs`：
 
 ```json "docmd.config.json"
 {
@@ -88,37 +84,38 @@ description: "构建侧边栏、为链接分类，并为读者与搜索引擎配
 }
 ```
 
-## 5. 导航解析级联
+## 级联导航解析机制
 
-编译器使用"就近文件胜出"的级联解析系统。这支持多版本或多语言场景，而无需让全局配置变得臃肿。
+`docmd` 采用“就近优先”的级联解析策略，使多版本或多语言子目录无需重复复制全局配置即可定义专属侧边栏：
 
 ```text
 my-project/
-├── docmd.config.json           [Level 3: 全局配置] - 默认回退
+├── docmd.config.json         [第 3 级：全局配置] - 默认回退
 ├── docs-v1.0/ 
-│   ├── navigation.json       [Level 2: 版本导航] - 覆盖全局
+│   ├── navigation.json       [第 2 级：版本导航] - 覆写全局配置
 │   └── zh/
-│       └── navigation.json   [Level 1: 语言导航] - 绝对优先
+│       └── navigation.json   [第 1 级：语言导航] - 最高优先级
 ```
 
-1.  **Level 1: 语言特定**（locale 文件夹内的 `navigation.json`）：覆盖该语言与该版本的所有设置。
-2.  **Level 2: 版本特定**（版本文件夹内的 `navigation.json`）：覆盖该版本在所有语言下的全局配置。
-3.  **Level 3: 全局配置**（`config.navigation`）：中心配置文件中的基础回退定义。
+1. **第 1 级（语言专属）**：语言子目录内的 `navigation.json` 会覆写该语言和版本下的导航。
+2. **第 2 级（版本专属）**：版本目录内的 `navigation.json` 会覆写该版本的全局导航。
+3. **第 3 级（全局基础）**：`docmd.config.json` 中的 `navigation` 数组作为兜底配置。
 
-### 智能失效链接防护
-在 Level 2 或 Level 3 导航回退过程中，引擎会自动检查目标文件是否存在。缺失的文件会从侧边栏中动态过滤掉。这能彻底消除旧版本或缺失翻译带来的失效链接。
+### 断链容错保护
 
-## 6. 图标集成
+在执行第 2 级或第 3 级回退解析时，引擎会自动校验目标文件是否存在于磁盘上。不存在的路径会自动从渲染后的侧边栏中过滤掉。
 
-编译器内置完整的 **Lucide 图标** 系统。使用官方 Lucide 名称（kebab-case 格式，例如 `settings`、`folder-open`、`book-marked-line`）即可应用图标。
+## 图标系统集成
 
-::: callout tip "优化侧边栏标签" icon:sparkles
-保持侧边栏标题清晰且具有描述性。简洁的导航结构让 AI 智能体能够轻松从编译后的 `llms.txt` 订阅中解析您的站点地图。
+`docmd` 原生内置了完整的 **Lucide** 图标集。传入任意官方 Lucide 图标的 kebab-case 名称（如 `settings`、`folder-open`、`book-marked`）即可直接使用。
+
+::: callout tip "为 AI 引擎优化侧边栏标题" icon:sparkles
+保持侧边栏标题清晰简洁。结构规整的导航树有助于 AI 智能体通过编译生成的 `llms.txt` 端点高效理解你的文档架构。
 :::
 
-## Navigation Badges & HTTP Method Tags
+## 导航徽章与 HTTP 方法标签
 
-Attach a `badge` (or `tag`) to any item in `navigation.json` to highlight new pages, beta features, or API HTTP methods across Default, Classic, and Summer templates:
+在 `navigation.json` 中为任意条目添加 `badge`（或 `tag`），即可在 Default、Classic 与 Summer 模板中高亮标出新页面、Beta 功能或 API HTTP 方法：
 
 ```json "navigation.json"
 [
@@ -130,5 +127,5 @@ Attach a `badge` (or `tag`) to any item in `navigation.json` to highlight new pa
 ]
 ```
 
-- **Automatic HTTP Method Styling**: `GET` (green), `POST` (blue), `PUT`/`PATCH` (amber), `DELETE` (red), and `WS`/`SSE` (purple) render as monospace method tags automatically.
-- **Preset & Custom Colors**: Pass `{ "text": "Beta", "color": "purple" }` using `accent`, `green`, `blue`, `amber`, `red`, `purple`, `gray`, or any `#hex` color.
+- **自动 HTTP 方法配色**：`GET`（绿色）、`POST`（蓝色）、`PUT`/`PATCH`（琥珀色）、`DELETE`（红色）与 `WS`/`SSE`（紫色）会自动渲染为等宽字体的方法标签。
+- **预设与自定义色彩**：支持传入 `{ "text": "Beta", "color": "purple" }`，可选预设包括 `accent`、`green`、`blue`、`amber`、`red`、`purple`、`gray`，也支持任意 `#hex` 色值。

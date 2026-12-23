@@ -1,73 +1,114 @@
 ---
 title: "Images & Visual Media"
-description: "Embed responsive images, apply attribute classes for sizing and alignment, and configure interactive lightboxes in docmd."
+description: "Embed images with built-in sizing, alignment, frame elevation classes, HTML5 figures, responsive galleries, and lightbox zoom."
+type: reference
 ---
 
-`docmd` uses standard Markdown image syntax. Centralise media assets within the `assets/` directory in your project root for consistent path references.
+Use standard Markdown image syntax to embed visual media. Store images in `assets/images/` (or `public/`) so paths stay consistent across versions and workspaces.
 
 ```markdown
-![Alt text](/assets/images/architecture.png "Optional tooltip title")
+![Architecture diagram](/assets/images/architecture.png "Optional tooltip title")
 ```
 
-![Advanced Styling Example](/assets/images/docmd-preview.png){.size-medium .align-center}
+![Multi-project workspace illustration](/assets/images/blog/multi-repo-workspaces.webp){.size-medium .align-centre}
 
-## Image Sizing Classes
+In the Default template, Markdown images render border-free with a subtle light elevation shadow (`--image-shadow`) and rounded corners (`--image-border-radius: 12px`).
 
-Apply explicit sizing using attribute class notation `{ }`:
+## Sizing classes
+
+Attach attribute classes inside `{ }` directly after the image to control maximum width:
+
+| Class | Max width | Typical use |
+| :--- | :--- | :--- |
+| `.size-small` | `300px` | Logos, badges, narrow mobile screenshots |
+| `.size-medium` | `500px` | Terminal outputs and focused UI panels |
+| `.size-large` | `800px` | Wide architecture diagrams |
 
 ```markdown
-![Small icon preview](/assets/icon.png){ .size-small }
-![Standard UI view](/assets/preview.png){ .size-medium }
-![Full-width layout banner](/assets/banner.png){ .size-large }
+![Small icon preview](/assets/icon.png){.size-small}
+![Terminal capture](/assets/terminal.webp){.size-medium}
+![Architecture overview](/assets/diagram.webp){.size-large}
 ```
 
-## Alignment & Styling Attributes
+## Alignment and frame utilities
 
-Combine alignment and visual decoration classes in a single attribute block:
+Combine alignment and framing classes inside the same attribute block:
+
+| Class | Effect |
+| :--- | :--- |
+| `.align-centre` / `.align-center` | Centres the image horizontally as a block element |
+| `.align-left` / `.float-left` | Floats the image left so prose wraps beside it |
+| `.align-right` / `.float-right` | Floats the image right so prose wraps beside it |
+| `.no-shadow` | Removes the default `--image-shadow` elevation (useful for transparent logos or flat illustrations) |
+| `.with-border` | Adds a crisp 1px border using `--image-border-color` |
+| `.with-shadow` | Applies the elevated shadow explicitly across Classic and Summer templates |
 
 ```markdown
-![Centred architectural diagram](/assets/img.png){ .align-centre }
-![Right-aligned preview with shadow](/assets/img.png){ .align-right .with-shadow .with-border }
+![Centred transparent diagram](/assets/diagram.svg){.align-centre .no-shadow}
+![Framed screenshot](/assets/dashboard.webp){.size-large .with-border}
 ```
 
-## HTML5 Figure Captions
+## CSS custom properties
 
-Use standard HTML5 `<figure>` and `<figcaption>` elements for accessible image captions:
+Override image tokens across Default, Classic, and Summer templates in your custom stylesheet:
+
+| Variable | Purpose |
+| :--- | :--- |
+| `--image-shadow` | Default elevation shadow for body images |
+| `--image-border-radius` | Corner radius (default `12px` in Default template) |
+| `--image-border-color` | Border colour used by `.with-border` |
+| `--image-caption-text` | Text colour for `<figcaption>` captions |
+| `--lightbox-bg` / `--lightbox-text` | Backdrop and caption colours inside the zoom modal |
+
+## HTML5 figure captions
+
+Use `<figure>` and `<figcaption>` when an image needs a visible caption below it:
 
 ```html
 <figure>
-  <img src="/assets/diagram.png" alt="Cloud Infrastructure Architecture">
-  <figcaption>Figure 1.1: Multi-Region Cloud Deployment Architecture.</figcaption>
+  <img src="/assets/diagram.png" alt="Multi-region deployment topology">
+  <figcaption>Figure 1: Multi-region static CDN topology.</figcaption>
 </figure>
 ```
 
-## Responsive Image Galleries
+## Responsive image galleries
 
-Wrap multiple `<figure>` components in a `div.image-gallery` container to render responsive media grids:
+Wrap multiple `<figure>` elements inside `<div class="image-gallery">` to render a responsive grid. Images inside `.image-gallery` gain lightbox zoom automatically:
 
 ```html
 <div class="image-gallery">
   <figure>
-    <img src="/assets/screen1.jpg" alt="Dashboard Analytics Screen">
-    <figcaption>Real-Time Performance Dashboard</figcaption>
+    <img src="/assets/analytics.webp" alt="Analytics dashboard">
+    <figcaption>Unified project analytics</figcaption>
   </figure>
   <figure>
-    <img src="/assets/screen2.jpg" alt="Configuration Panel Screen">
-    <figcaption>Global Settings Interface</figcaption>
+    <img src="/assets/settings.webp" alt="Workspace settings">
+    <figcaption>BYOK provider configuration</figcaption>
   </figure>
 </div>
 ```
 
-## Lightbox Zoom Overlays
+## Lightbox zoom overlays
 
-When client scripts are active, `docmd` automatically attaches full-screen lightbox zoom behaviour to images tagged with `.lightbox` or nested within `.image-gallery` containers. The lightbox is powered by the [Universal Modal System](../../reference/browser-api#universal-modal-api-windowdocmdmodal), offering top-layer focus management, backdrop blur, and light-dismiss:
+Add `.lightbox` to any Markdown image to enable click-to-zoom modal viewing. The lightbox script loads conditionally only on pages that use `.lightbox` or `.image-gallery`.
 
 ```markdown
-![System schematic preview](/assets/sample.png){ .lightbox }
+![System architecture schematic](/assets/schematic.webp){.lightbox}
 ```
 
-Users can click any lightbox image to view it centered in a high-resolution modal. It closes effortlessly by pressing `Escape`, clicking the backdrop, or clicking the close button.
+Clicking a lightbox image opens it centred in a high-resolution modal backed by the [Browser & Events API](../../api/browser.md). Press `Escape`, click the backdrop, or click the close button to dismiss it.
 
-::: callout tip "Accessibility & Search Optimisation" icon:sparkles
-Always supply descriptive **alt text** for every image. High-quality alt text provides semantic context for screen readers and AI agents parsing the `llms.txt` context stream.
+::: callout tip "Alt text for accessibility and AI" icon:sparkles
+Write descriptive `alt` text on every image. Screen readers announce it, and `llms.txt` preserves it so AI agents understand what screenshots and diagrams depict.
+:::
+
+## Related
+
+::: grids
+    ::: grid
+        ::: tile "Assets Management" url:"../../theming/assets-management.md" icon:"folder" description:"Organise images across assets/, public/, and shared workspace roots." /:::
+    :::
+    ::: grid
+        ::: tile "Fonts & Branding" url:"../../theming/fonts-branding.md" icon:"palette" description:"Override image, colour, and typography CSS variables." /:::
+    :::
 :::

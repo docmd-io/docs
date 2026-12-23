@@ -1,42 +1,62 @@
 ---
-title: "Parámetros y Campos"
-description: "Documenta parámetros de API, opciones de configuración, banderas CLI y campos de respuesta con contenedores param."
+title: "Parámetros y campos"
+description: "Documenta parámetros de API, opciones de configuración, indicadores CLI y respuestas con contenedores estructurados param en docmd."
 ---
 
-El contenedor `param` (junto con los alias `field` y `response-field`) renderiza definiciones estructuradas de propiedades con insignias de tipo, estado, ubicación y anidación arbitraria para objetos hijos.
+El contenedor `param` (junto con sus alias `field` y `response-field`) renderiza definiciones estructuradas de propiedades para endpoints de API, opciones de SDK, indicadores CLI y esquemas de configuración. Admite descripciones en Markdown enriquecido, etiquetas de estado y anidamiento arbitrario para propiedades hijas de objetos.
 
-::: callout info "Param vs. Plugin OpenAPI" icon:info
-Usa `::: param` para documentar manualmente opciones de SDK, banderas CLI o campos de configuración en Markdown. Si ya tienes un archivo OpenAPI 3.x o Swagger, usa el [Plugin OpenAPI](/es/plugins/openapi) (`::: openapi ./spec.yaml /:::`) para generar automáticamente endpoints completos y una Consola API interactiva.
+::: callout info "Param frente al complemento OpenAPI" icon:info
+Usa `::: param` cuando documentes indicadores CLI individuales, opciones de SDK o esquemas de endpoints escritos manualmente en Markdown. Si ya mantienes un archivo de especificación OpenAPI 3.x o Swagger, usa el [complemento OpenAPI](/plugins/openapi) (`::: openapi ./spec.yaml /:::`) para generar automáticamente la documentación completa de endpoints y una consola interactiva de API.
 :::
 
-## Atributos Compatibles
+## Sintaxis del contenedor
 
-| Atributo / Alias | Por defecto | Descripción |
+### Atributos con nombre
+
+```markdown
+::: param name="apiKey" type="string" required in="header" default="env.API_KEY"
+Token de autenticación del proyecto enviado mediante `Authorization: Bearer`.
+:::
+```
+
+### Forma abreviada posicional
+
+```markdown
+::: param timeoutMs number optional default="5000"
+Tiempo de espera máximo de la solicitud en milisegundos.
+:::
+```
+
+## Opciones y atributos
+
+| Atributo / Alias | Valor por defecto | Descripción |
 | :--- | :--- | :--- |
-| `name` | 1.º posicional | Identificador en monoespaciado en negrita. |
-| `type` | 2.º posicional | Insignia de tipo (`string`, `number`, `boolean`, `object`, `string[]`). |
-| `in` | Ninguno | Ubicación opcional (`path`, `query`, `header`, `body`, `cookie`). |
-| `required` / `optional` / `deprecated` | Desactivado | Insignias semánticas de estado. |
-| `default` | Ninguno | Valor predeterminado en una píldora tenue. |
-| `::: field` / `::: response-field` | Alias | Sintaxis idéntica para campos de configuración y respuestas JSON. |
+| `name` | 1.er argumento posicional | Identificador de la propiedad mostrado en negrita monoespaciada. |
+| `type` | 2.o argumento posicional | Etiqueta de tipo como `string`, `number`, `boolean`, `object` o `string[]`. |
+| `in` | Ninguno | Etiqueta opcional de ubicación en la solicitud (`path`, `query`, `header`, `body`, `cookie`). |
+| `required` | Desactivado | Muestra una insignia roja de estado **required**. |
+| `optional` | Desactivado | Muestra una insignia discreta de estado **optional**. |
+| `deprecated` | Desactivado | Muestra una insignia de advertencia ámbar **deprecated**. |
+| `default` | Ninguno | Valor por defecto mostrado en una etiqueta discreta (por ejemplo, `default="5000"`). |
+| `::: field` / `::: response-field` | Alias | Sintaxis idéntica para documentar campos de configuración y cargas útiles de respuesta JSON. |
 
-## Ejemplos en Vivo
+## Ejemplos en vivo
 
-### Parámetros de Solicitud (Encabezados, Consulta, Anidados, Obsoletos)
+### Parámetros de solicitud (encabezados, consulta, objetos anidados y obsoletos)
 
 ::: param name="Authorization" type="string" required in="header"
-Token Bearer en el formato `Bearer <token>`.
+Token de API Bearer con el formato `Bearer <token>`.
 :::
 
 ::: param limit number optional in="query" default="25"
-Número máximo de registros por página (`1` a `100`).
+Número máximo de registros devueltos por página (de `1` a `100`).
 :::
 
 ::: param name="options" type="object" optional
-Sobrescrituras opcionales del comportamiento de la solicitud.
+Ajustes opcionales de comportamiento para la solicitud.
 
 ::: param name="timeoutMs" type="number" optional default="5000"
-Tiempo máximo de espera antes de cancelar la solicitud.
+Duración máxima de espera antes de cancelar la solicitud.
 :::
 
 ::: param name="retries" type="integer" optional default="2"
@@ -45,15 +65,15 @@ Número de reintentos automáticos ante respuestas `5xx`.
 :::
 
 ::: param name="legacyMode" type="boolean" deprecated default="false"
-Conservado por compatibilidad con clientes v0.9. Migra a `options.mode`.
+Se mantiene por compatibilidad retroactiva con clientes v0.9. Migra a `options.mode`.
 :::
 
-### Campos de Respuesta (`::: response-field` y `::: field`)
+### Campos de respuesta y alias
 
 ::: response-field name="status" type="string"
-Devuelve `"ok"` cuando el trabajo ha sido aceptado.
+Devuelve `"ok"` una vez aceptado el trabajo.
 :::
 
 ::: field name="jobId" type="string"
-UUID único para consultar el progreso mediante `GET /jobs/{jobId}`.
+UUID único que puedes pasar a `GET /jobs/{jobId}` para consultar el progreso de la compilación.
 :::

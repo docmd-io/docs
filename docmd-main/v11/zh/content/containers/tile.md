@@ -1,59 +1,77 @@
 ---
-title: "预览卡片 (Tile)"
-description: "构建带图标、16:9 封面图、徽章和等高网格自适应的导航预览卡片。"
+title: "预览磁贴"
+description: "在 docmd 中构建带图标、封面图、徽章和等高网格布局的富媒体链接预览卡片。"
 ---
 
-`tile` 容器（别名 `preview-tile`）可生成整卡可点击的导航预览卡片，支持 Lucide 图标徽章或 16:9 顶部封面图、可选状态徽章、Markdown 描述与底部对齐的操作链接。独立使用时自动铺满主栏宽度，放入 `::: grids` 内则自动等高对齐。
+`tile` 容器（别名 `preview-tile`）可创建整卡可点击的导航预览卡片，支持搭配 Lucide 图标徽章或 16:9 封面横幅、可选的状态徽章、Markdown 描述文本以及底部对齐的行动号召栏。单独使用时磁贴会自动占满整行宽度，放入 `::: grids` 内则会自动拉伸为等高对齐。
 
-## 支持的属性
+## 容器语法
+
+### 图标磁贴
+
+```markdown
+::: tile "快速开始" url:"/getting-started/quick-start" icon:"rocket" badge:"指南" cta:"阅读指南"
+不到 30 秒即可安装 docmd 并编译你的第一个文档站点。
+:::
+```
+
+### 封面横幅磁贴
+
+```markdown
+::: tile "Default 模板" url:"/templates/default/" image:"/assets/images/docmd-preview-en.webp" badge:"v0.11"
+无边框编辑风布局，内置实时调色板切换与侧边停靠式 AI 助手。
+:::
+```
+
+## 选项与属性
 
 | 属性 | 默认值 | 说明 |
 | :--- | :--- | :--- |
-| `title` | 第 1 位置参数 | 卡片标题。 |
-| `url` / `href` / `link` | 第 2 位置参数 | 跳转链接（省略则为静态卡片；外部链接自动新标签打开并显示 `↗`）。 |
-| `icon` | 无 | 显示在强调色徽章中的 Lucide 图标名。 |
-| `image` / `img` / `cover` | 无 | 显示在 16:9 顶部媒体区的封面图片路径。 |
-| `badge` / `tag` | 无 | 卡片右上角的可选状态徽章。 |
-| `cta` | `Explore` / `Open` | 底部操作文案。 |
+| `title` | 第 1 个位置参数 | 以粗体显示的磁贴标题。 |
+| `url` / `href` / `link` | 第 2 个位置参数 | 目标跳转 URL。省略后渲染为静态无链接预览卡。外部 `https://` 链接会在新标签页打开并显示外链箭头（`↗`）。 |
+| `icon` | 无 | 渲染在强调色底纹徽章中的 Lucide 图标名称。 |
+| `image` / `img` / `cover` | 无 | 渲染在顶部 16:9 媒体横幅中的封面图 URL（支持 `http(s):` 或根相对路径 `/...`）。 |
+| `badge` / `tag` | 无 | 可选的胶囊徽章，显示在磁贴头部右上角。 |
+| `cta` | `Explore` / `Open` | 显示在卡片底部箭头旁的自定义行动链接文本。 |
 
 ## 实时示例
 
-### 等高图标网格
+### 等高图标磁贴网格
 
 ::: grids
 ::: grid
-::: tile "同步代码组" url:"/zh/content/containers/code-group" icon:"code-2" badge:"新增"
-跨语言、跨页面记忆读者选择的代码块标签页。
+::: tile "同步代码组" url:"/content/containers/code-group" icon:"code-2" badge:"新功能"
+跨语言的标签页代码块，自动在页面切换间记住读者的偏好选择。
 :::
 :::
 ::: grid
-::: tile "OpenAPI 接口参考" url:"/zh/plugins/openapi" icon:"terminal" badge:"交互式" cta:"查看 OpenAPI"
-双栏 API 文档，支持同步示例代码与 Live / Mock 在线调试。
+::: tile "OpenAPI 接口参考" url:"/plugins/openapi" icon:"terminal" badge:"交互式" cta:"查看 OpenAPI"
+宽屏双栏接口文档，集成同步代码示例以及支持真实/模拟请求的交互式 API 调试台。
 :::
 :::
 :::
 
-### 封面图卡片与外部链接卡片
+### 封面横幅磁贴与外链磁贴
 
 ::: grids
 ::: grid
 ::: tile "可视化文档预览" url:"/templates/default/" image:"/assets/images/docmd-preview-en.webp" badge:"模板" cta:"预览默认模板"
-无边框编辑风排版、实时调色板切换与零配置侧边栏导航。
+舒适的编辑排版间距、实时调色板切换以及零配置导航。
 :::
 :::
 ::: grid
-::: tile "docmd GitHub 仓库" url:"https://github.com/docmd-io/docmd" icon:"github" badge:"开源" cta:"访问仓库"
-浏览 Monorepo 源码、版本更新日志与社区插件生态。
+::: tile "GitHub 上的 docmd" url:"https://github.com/docmd-io/docmd" icon:"github" badge:"开源" cta:"查看仓库"
+在 GitHub 上浏览 Monorepo 源代码、版本发布说明以及社区插件。
 :::
 :::
 :::
 
-### 独立全宽卡片与静态信息卡片
+### 独立全宽磁贴与静态磁贴
 
-::: tile "文件树与差异对比视图" url:"/zh/content/containers/diff" icon:"git-compare" cta:"体验 Diff"
-独立放置的 `tile` 会自然撑满主阅读栏，无需外层网格包裹。
+::: tile "文件树与差异对比视图" url:"/content/containers/diff" icon:"git-compare" cta:"查看差异对比"
+单独使用的磁贴会自动撑满主阅读栏宽度，无需外层再包裹网格容器。
 :::
 
-::: tile "静态预览卡片（无链接）" icon:"layers" badge:"提示"
-省略 `url` 即可生成干净的高亮特性说明卡，不触发页面跳转。
+::: tile "静态预览磁贴（无链接）" icon:"layers" badge:"信息"
+如果只需要一张高亮展示的特性卡片而不需要跳转行为，省略 `url` 属性即可。
 :::

@@ -1,6 +1,6 @@
 ---
 title: "Netlify Deployment"
-description: "Deploy docmd documentation to Netlify using generated netlify.toml configurations."
+description: "Deploy static docmd documentation to Netlify with npx @docmd/core deploy --netlify, automatic netlify.toml generation, headers, and config.redirects export."
 ---
 
 Generate Netlify build manifests matching your project configuration:

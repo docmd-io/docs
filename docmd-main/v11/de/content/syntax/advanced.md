@@ -1,106 +1,116 @@
 ---
 title: "Erweiterte Markdown-Syntax"
-description: "Erweiterte Formatierungsfunktionen: Aufgabenlisten, benutzerdefinierte Elementattribute, Fußnoten und semantische Definitionen."
+description: "Nutze Aufgabenlisten, Emoji-Shortcodes, eigene Element-Attribute, Fußnoten, Definitionslisten und globale Abkürzungen in docmd."
+type: reference
 ---
 
-Über Standard-Markdown hinaus unterstützt docmd hochwertige Erweiterungen, die aus GitHub Flavored Markdown (GFM) und benutzerdefinierten Attribut-Plugins abgeleitet sind. Diese Werkzeuge bieten eine feinkörnige Kontrolle über Dokumentstruktur und -styling.
+Über CommonMark und Tabellen hinaus aktiviert `docmd` Erweiterungen von GitHub Flavored Markdown sowie sichere Attributblöcke für Elemente, damit du technische Texte gezielt aufwerten kannst, ohne auf rohes HTML ausweichen zu müssen.
 
 ## Aufgabenlisten
 
-Erstellen Sie interaktive oder schreibgeschützte Checklisten für Roadmap-Tracking und Release-Planung.
+Halte Checklisten und Migrationsschritte mit `[ ]` und `[x]` fest:
 
 ```markdown
-- [x] Engine optimisation complete
-- [ ] Plugin API finalisation
-- [ ] Documentation audit
+- [x] `docmd build` ausführen
+- [x] Ausgabe mit `docmd doctor` prüfen
+- [ ] Statisches Verzeichnis `site/` veröffentlichen
 ```
 
-- [x] Engine optimisation complete
-- [ ] Plugin API finalisation
-- [ ] Documentation audit
+- [x] `docmd build` ausführen
+- [x] Ausgabe mit `docmd doctor` prüfen
+- [ ] Statisches Verzeichnis `site/` veröffentlichen
 
-## Emojis
+## Inline-Emoji-Shortcodes
 
-Verwenden Sie Standard-Shortcodes, um visuelle Persönlichkeit hinzuzufügen. Emoji-Codes rendern inline mit umgebendem Text.
+Standard-Emoji-Shortcodes werden direkt im Fließtext gerendert:
 
 ```markdown
-We :heart: high-performance documentation! :rocket: :sparkles:
+Schnelle Dokumentation ausliefern :rocket: ohne unnötigen Laufzeit-Ballast :sparkles:
 ```
 
-We :heart: high-performance documentation! :rocket: :sparkles:
+Schnelle Dokumentation ausliefern :rocket: ohne unnötigen Laufzeit-Ballast :sparkles:
+
+Für scharfe UI-Icons, die Textfarbe und -größe übernehmen, empfiehlt sich der [Icons-Container](../containers/icons.md).
 
 ## Benutzerdefinierte Element-Attribute
 
-Weisen Sie Überschriften, Bildern und Links mit der `{}`-Syntax eindeutige IDs und CSS-Klassen zu.
+Ergänze Überschriften, Bilder und Links mit der `{ }`-Notation um IDs, Hilfsklassen oder Barrierefreiheits-Attribute. Aus Sicherheitsgründen erlaubt `docmd` die Attribute `id`, `class`, `target`, `rel`, `title`, `alt`, `width`, `height`, `loading`, `decoding`, `data-*` und `aria-*`.
 
-### Benutzerdefinierte IDs
+### Element-IDs
 
-Nützlich für Deep-Links direkt zu technischen Unterabschnitten.
+Weise einer beliebigen Überschrift eine explizite Anker-ID zu:
 
 ```markdown
-## Performance Benchmarks {#benchmarks-2026}
+## Performance-Benchmarks {#benchmarks-2026}
 ```
 
-### CSS-Klassen
+### CSS-Hilfsklassen
 
-Wenden Sie Styling-Utilities auf bestimmte Elemente an, ohne Ihr CSS anzufassen.
+Wende Styling-Klassen direkt in Markdown an:
 
 ```markdown
-## Centre-Aligned Section {.text-centre .text-blue}
+![Zentriertes Diagramm](/assets/diagram.webp){.size-medium .align-centre}
 ```
 
-### Button-artige Links
+### Links im Button-Stil
 
-Wandeln Sie jeden Standard-Markdown-Link in eine gestylte Call-to-Action-Schaltfläche um.
+Gestalte jeden gewöhnlichen Markdown-Link mit `.docmd-button` als Schaltfläche:
 
 ```markdown
-[Download Latest Release](#download){.docmd-button}
+[Neuestes Release herunterladen](#download){.docmd-button}
 ```
 
 ## Fußnoten
 
-Fügen Sie Zitate oder technische Tiefgang als Fußnoten hinzu. Die Engine sammelt sie automatisch und rendert sie am unteren Seitenrand.
+Füge Quellenangaben oder Randnotizen an beliebiger Stelle im Text hinzu; `docmd` sammelt und nummeriert sie automatisch am Seitenende:
 
 ```markdown
-Architectural decisions are documented in the RFC.[^1]
+Die Build-Pipeline speichert inkrementelle Fingerprints in `.docmd/`.[^1]
 
-[^1]: RFC-42: Isomorphic Rendering Pipeline.
+[^1]: Lösche `.docmd/` oder übergib `--no-cache`, um einen vollständigen Neuaufbau zu erzwingen.
 ```
 
-Architectural decisions are documented in the RFC.[^1]
+Die Build-Pipeline speichert inkrementelle Fingerprints in `.docmd/`.[^1]
 
-[^1]: RFC-42: Isomorphic Rendering Pipeline.
+[^1]: Lösche `.docmd/` oder übergib `--no-cache`, um einen vollständigen Neuaufbau zu erzwingen.
 
 ## Definitionslisten
 
-Perfekt für API-Parameterbeschreibungen und Glossare.
+Formatiere Glossare und kurze Begriffserklärungen mit einer durch Doppelpunkt eingeleiteten Definitionszeile:
 
 ```markdown
-PropName
-: The unique identifier for the configuration key.
+Frontmatter
+: YAML-Metadaten zwischen `---`-Zeilen am Anfang einer Markdown-Datei.
 
-DefaultValue
-: The value used when no override is specified.
+Workspace
+: Eine Multi-Projekt-Stammkonfiguration, die mehrere Websites in einen gemeinsamen Ausgabeordner kompiliert.
 ```
 
-PropName
-: The unique identifier for the configuration key.
+Frontmatter
+: YAML-Metadaten zwischen `---`-Zeilen am Anfang einer Markdown-Datei.
 
-DefaultValue
-: The value used when no override is specified.
+Workspace
+: Eine Multi-Projekt-Stammkonfiguration, die mehrere Websites in einen gemeinsamen Ausgabeordner kompiliert.
 
-## Abkürzungen
+## Globale Abkürzungen
 
-Definieren Sie Abkürzungen global auf einer Seite. Das Hovern über den Begriff zeigt die vollständige Definition.
+Definiere eine Abkürzung einmal an beliebiger Stelle auf der Seite; jedes Vorkommen erhält automatisch ein barrierefreies `<abbr>`-Tooltip:
 
 ```markdown
 *[SPA]: Single Page Application
-The docmd router enables a seamless SPA experience.
+Der docmd-Router bietet ein SPA-Leseerlebnis auf Basis von statischem HTML.
 ```
 
 *[SPA]: Single Page Application
-The docmd router enables a seamless SPA experience.
+Der docmd-Router bietet ein SPA-Leseerlebnis auf Basis von statischem HTML.
 
-::: callout tip "Kontextuelle Präzision für KI"
-Definitionen und Abkürzungen liefern hochwertige technische Signale für KI-Agenten. Explizite semantische Definitionen verhindern lexikalische Mehrdeutigkeit im `llms.txt`-Kontextstrom.
+## Weiterführend
+
+::: grids
+    ::: grid
+        ::: tile "Container-Übersicht" url:"../containers/index.md" icon:"blocks" description:"Entdecke alle integrierten strukturierten Markdown-Container." /:::
+    :::
+    ::: grid
+        ::: tile "MDX-Komponenten" url:"../mdx.md" icon:"component" description:"Schreibe JSX-Komponenten und isolierte Ausdrücke in .md- und .mdx-Dateien." /:::
+    :::
 :::

@@ -1,13 +1,13 @@
 ---
 title: "Weiterleitungen & 404-Seiten"
-description: "Konfigurieren Sie statische HTML-Weiterleitungen und benutzerdefinierte Marken-404-Fehlerseiten in docmd."
+description: "Konfiguriere statische HTML-Weiterleitungen, Redirect-Regeln und individuell gestaltete 404-Fehlerseiten in docmd.config.json ganz ohne Backend-Server."
 ---
 
-Statischen Hosting-Umgebungen fehlen dynamische serverseitige Routing-Engines (wie Nginx-Rewrite-Regeln). `docmd` generiert native HTML-Ausfallsicherungen, um URL-Weiterleitungen und benutzerdefinierte Fehlerzustände automatisch zu verarbeiten.
+Statische Hosting-Umgebungen verfügen über keine dynamischen serverseitigen Routing-Engines (wie Nginx-Rewrite-Regeln). `docmd` erzeugt stattdessen native HTML-Mechanismen, um URL-Weiterleitungen und eigene Fehlerseiten automatisch abzubilden.
 
-## Server-lose HTML-Weiterleitungen
+## Serverlose HTML-Weiterleitungen
 
-Leiten Sie Traffic von Legacy-URLs zu neuen Dokumentzielen weiter, indem Sie Pfadzuordnungen im `redirects`-Objekt deklarieren:
+Leite Zugriffe von alten URLs auf neue Zielseiten weiter, indem du Pfadzuordnungen im `redirects`-Objekt angibst:
 
 ```json "docmd.config.json"
 {
@@ -20,29 +20,29 @@ Leiten Sie Traffic von Legacy-URLs zu neuen Dokumentzielen weiter, indem Sie Pfa
 
 ### Technischer Weiterleitungsmechanismus
 
-Bei der Deklaration einer Weiterleitungszuordnung generiert der Compiler eine `index.html`-Datei an der Ziel-Legacy-Route, die ein `<meta http-equiv="refresh">`-HTML-Tag enthält:
+Für jede konfigurierte Weiterleitung erzeugt der Compiler eine `index.html`-Datei an der alten Route mit einem `<meta http-equiv="refresh">`-HTML-Tag:
 
-1. **Sofortige Benutzer-Weiterleitung**: Leser werden beim Landen sofort zur neuen Zielroute weitergeleitet.
-2. **SEO-Wert-Erhaltung**: Suchmaschinen erkennen die Meta-Refresh-Richtung an, wodurch Link-Wert und Indizierungsautorität erhalten bleiben.
-3. **Analytics-Tracking**: Clientseitige Analytics-Skripte protokollieren eingehende Seitenaufrufe vor der Weiterleitung.
+1. **Sofortige Weiterleitung**: Besuchende werden unmittelbar beim Aufruf auf die neue Zielroute weitergeleitet.
+2. **Erhalt der SEO-Relevanz**: Suchmaschinen erkennen die Meta-Refresh-Weiterleitung und bewahren Link-Equity sowie Indexierungsautorität.
+3. **Analytics-Tracking**: Clientseitige Analytics-Skripte können eingehende Seitenaufrufe noch vor der Weiterleitung erfassen.
 
-## Benutzerdefinierte Marken-404-Fehlerseiten
+## Individuell gestaltete 404-Fehlerseiten
 
-Wenn Besucher eine nicht vorhandene URL-Route anfordern, stellen statische Hosting-Plattformen das Stamm-`404.html`-Dokument bereit. `docmd` kompiliert standardmäßig eine benutzerdefinierte `404.html`-Seite, die das Branding Ihrer Website, die Sidebar-Navigation und die SPA-Laufzeit erbt.
+Wenn Besuchende eine nicht existierende URL aufrufen, liefern statische Hosting-Plattformen die Datei `404.html` im Root aus. `docmd` erstellt standardmäßig eine eigene `404.html`-Seite, die das Branding, die Seitenleisten-Navigation und die SPA-Runtime deiner Website übernimmt.
 
-### Anpassen von 404-Fehlerinhalten
+### Inhalte der 404-Fehlerseite anpassen
 
-Passen Sie 404-Seitentitel und Fehler-Fließtext in `docmd.config.json` an:
+Passe Titel und Fehlertext deiner 404-Seite in `docmd.config.json` an:
 
 ```json "docmd.config.json"
 {
   "notFound": {
-    "title": "404: Seite nicht gefunden",
-    "content": "Wir konnten die angeforderte Seite nicht finden. Verwenden Sie die Sidebar-Navigation, um zur aktiven Dokumentation zurückzukehren."
+    "title": "404: Page Not Found",
+    "content": "We couldn't locate the requested page. Use the sidebar navigation to return to active documentation."
   }
 }
 ```
 
-::: callout tip "Lokales Testen von Fehlerseiten" icon:lightbulb
-Der lokale Entwicklungsserver von `docmd` stellt Ihre benutzerdefinierte 404-Seite automatisch für fehlende Dateirouten bereit.
+::: callout tip "Fehlerseiten lokal testen" icon:lightbulb
+Der lokale `docmd`-Entwicklungsserver liefert bei fehlenden Dateirouten automatisch deine angepasste 404-Seite aus.
 :::

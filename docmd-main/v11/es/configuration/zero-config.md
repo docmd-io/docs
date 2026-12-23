@@ -1,86 +1,82 @@
 ---
-title: "Arquitectura de cero configuración"
-description: "Descubra el motor heurístico de cero configuración de docmd que descubre automáticamente archivos de documentación, enruta rutas y estructura sitios sin configuración."
+title: "Valores por defecto sin configuración"
+description: "Ejecuta docmd sin archivo de configuración: descubrimiento automático de carpetas Markdown, barra lateral generada, títulos H1, búsqueda sin conexión y ajustes predeterminados del tema."
+type: concept
 ---
 
-`docmd` cuenta con un motor heurístico inteligente diseñado para analizar, descubrir y estructurar la documentación automáticamente. Los desarrolladores pueden compilar, servir y traducir sitios técnicos sin escribir una sola línea de configuración inicial.
+`docmd` funciona al instante sobre cualquier directorio con archivos Markdown sin necesidad de un `docmd.config.json`. Ejecutar `npx @docmd/core dev` o `npx @docmd/core build` descubre automáticamente tu carpeta de archivos `.md`, genera una barra lateral anidada, crea búsqueda sin conexión con MiniSearch, emite `llms.txt` y paquetes OKF, y guarda caché incremental en `.docmd/`.
 
-## Cómo funciona el descubrimiento heurístico
+## Orden de descubrimiento automático
 
-Cuando se ejecuta en un directorio sin un manifiesto `docmd.config.json`, el motor inicializa el **Modo de cero configuración**. Escanea el espacio de trabajo en busca de contenido de documentación y aplica heurísticas automatizadas:
+Cuando no existe archivo de configuración, `docmd` aplica automáticamente estas heurísticas:
 
 ::: steps
-
-1. **Descubrimiento del directorio fuente**: Escanea los directorios candidatos en orden de prioridad: `docs/`, `src/docs/`, `documentation/`, `content/` y `.` (alternativa de directorio raíz).
-2. **Extracción de versión y ubicación**: Analiza automáticamente carpetas de versión que coinciden con `v[0-9]+` (por ejemplo, `v1.0`, `v09`) y códigos de ubicación de dos letras (por ejemplo, `en`, `de`, `zh`).
-3. **Enrutamiento automatizado de la barra lateral**: Genera un árbol de navegación limpio analizando las jerarquías de archivos y convirtiendo nombres de base con guiones (`getting-started.md` : `Getting Started`).
-4. **Descubrimiento de recursos raíz estáticos**: Detecta automáticamente `public/` (o `static/`) en la raíz del proyecto o carpeta fuente, reflejando todos los archivos y subdirectorios anidados directamente en la raíz de salida del sitio (`site/`).
-
+1. **Directorio de origen**: comprueba `docs/`, `src/docs/`, `documentation/`, `content/` y, si no existen, usa el directorio actual (`.`).
+2. **Versiones e idiomas**: detecta carpetas de versión (`v1`, `v09`) y carpetas de idioma de dos letras (`en`, `de`, `es`, `zh`).
+3. **Navegación lateral**: construye un árbol anidado a partir de la estructura de carpetas, convirtiendo los nombres de archivo en títulos legibles (`getting-started.md` pasa a ser `Getting Started`).
+4. **Archivos estáticos de raíz**: detecta `public/` (o `static/`) y copia archivos raíz como `CNAME` o `robots.txt` directamente a `site/`.
 :::
 
-Si no se ubica ningún contenido de documentación en el espacio de trabajo de destino, `docmd` inicializa automáticamente una nueva plantilla de inicio.
+## Convenciones recomendadas de carpetas
 
-## Convenciones de directorio de cero configuración
+- **Nombres de archivo con guiones**: usa nombres en minúsculas separados por guiones (`quick-start.md`) para obtener URLs limpias y etiquetas legibles en la barra lateral.
+- **Índices de sección**: coloca un `index.md` dentro de cada subcarpeta para que funcione como página principal de esa sección.
+- **Recursos estáticos de raíz**: coloca `CNAME`, `robots.txt` o archivos de verificación dentro de `public/`.
+- **Salida limpia de compilación**: los archivos compilados se escriben en `./site/` y la caché incremental en `./.docmd/` (ambos ignorados por defecto).
 
-Para maximizar la efectividad del modo de cero configuración, adopte estas convenciones de directorio:
+## Referencia de valores predeterminados
 
-- **Nombramiento explícito de archivos**: Utilice nombres de archivo claros, con guiones o camelCase. El cargador automático los convierte en etiquetas de la barra lateral legibles para humanos.
-- **Agrupación de directorios**: Agrupe documentos Markdown relacionados dentro de subcarpetas para crear automáticamente categorías desplegables en la barra lateral.
-- **Página de inicio alternativa**: Coloque un `index.md` o `README.md` en la raíz de cada carpeta de contenido para que sirva como su página de inicio predeterminada.
-- **Ruta de salida limpia**: Cuando utilice la raíz `.` como su carpeta fuente, los recursos estáticos compilados se envían a `./site/`, que es ignorado automáticamente por los controles de código fuente y compiladores.
-- **Recursos raíz estáticos**: Coloque archivos raíz de dominio como `CNAME`, `robots.txt`, `funding.json` o manifiestos de verificación en `public/` para copiarlos automáticamente a la raíz del sitio web.
+### Valores predeterminados de nivel raíz
 
-## Comportamientos predeterminados integrados
+| Propiedad | Valor por defecto | Descripción |
+| :--- | :--- | :--- |
+| `template` | `"default"` | Plantilla integrada Default UI v2 (`@docmd/ui`). |
+| `engine` | `"js"` | Motor de ejecución en Node.js puro (`@docmd/engine-js`). |
+| `minify` | `true` | Minifica la salida generada de CSS, JS y HTML. |
+| `autoTitleFromH1` | `true` | Extrae el primer `# H1` cuando se omite `title` en el frontmatter. |
+| `autoNav` | `true` | Genera automáticamente la barra lateral cuando se omite `navigation`. |
+| `copyCode` | `true` | Añade botones de copiado a los bloques de código delimitados. |
+| `pageNavigation` | `true` | Muestra enlaces de página anterior y siguiente al pie de las páginas de documentación. |
+| `static` | Automático (`public/`) | Copia `public/` a la raíz del sitio; usa `false` para desactivarlo. |
 
-Un sitio `docmd` funciona de forma predeterminada con valores razonables. Configure propiedades individuales en `docmd.config.json` solo cuando anule los valores predeterminados.
+### Valores predeterminados de diseño, tema y pie de página
 
-::: callout info "Desactivación de comportamientos predeterminados" icon:sliders
-Para desactivar un comportamiento predeterminado, establezca su clave en `false` o en un valor vacío. Por ejemplo, al establecer `pageNavigation: false` se eliminan los enlaces inferiores de página anterior/siguiente.
+| Propiedad | Valor por defecto | Descripción |
+| :--- | :--- | :--- |
+| `theme.palette` | `"default"` | Paleta de color base de la plantilla. |
+| `theme.font` | `"default"` | Perfil tipográfico predeterminado (`default`, `editorial`, `geometric`, `mono`). |
+| `theme.appearance` | `"system"` | Sigue la preferencia de modo claro u oscuro del sistema operativo (`system`, `light`, `dark`). |
+| `theme.codeHighlight` | `true` | Resaltado de sintaxis en tiempo de compilación mediante `lite-hl`. |
+| `layout.spa` | `true` | Navegación SPA en el cliente sin recargas completas de página. |
+| `layout.transitions` | `true` | Fundido de contenido de `115ms` acelerado por GPU en las transiciones de página. |
+| `layout.breadcrumbs` | `true` | Migas de pan contextuales encima de los títulos de página. |
+| `layout.optionsMenu.position` | `"header"` | Coloca los controles de búsqueda y tema en la cabecera superior. |
+| `layout.footer.style` | `"minimal"` | Pie de página de una línea con copyright, enlaces de salida (`llms.txt`, `OKF`, `Sitemap`, `RSS`) y marca. |
+
+### Funciones opcionales
+
+Estas funciones no emiten ningún recurso al cliente hasta que se configuran:
+
+| Propiedad | Valor por defecto | Guía |
+| :--- | :--- | :--- |
+| `cloud` | `{ projectId: "", assistant: false }` | [Cloud Relay](./cloud.md) |
+| `cookie` | `null` | [Consentimiento de cookies](./cookie-consent.md) |
+| `layout.banners` | `null` | [Banner del sitio](./site-banner.md) |
+| `layout.menubar` | `null` | [Barra de menú](./menubar.md) |
+| `layout.focusMode` / `layout.print` | `false` | [Zonas de diseño e interfaz](./layout-ui.md) |
+| `plugins.search.semantic` | `false` | [Plugin de búsqueda](../plugins/search.md) |
+
+## Creación de una configuración inicial con `init`
+
+Ejecuta `npx @docmd/core init` para generar un `docmd.config.json` listo para editar, ya configurado con `$schema`, `template`, `theme` y un bloque raíz `cloud`.
+
+## Relacionado
+
+::: grids
+    ::: grid
+        ::: tile "Configuración general" url:"./index.md" icon:"settings" description:"Referencia completa de docmd.config.json y defineConfig en TypeScript." /:::
+    :::
+    ::: grid
+        ::: tile "Cloud Relay" url:"./cloud.md" icon:"cloud" description:"Conecta tu sitio estático a Cloud Relay para tener IA sin backend." /:::
+    :::
 :::
-
-### Valores predeterminados de nivel superior
-
-| Propiedad | Predeterminado | Descripción |
-| :--- | :--- | :--- |
-| `pageNavigation` | `true` | Renderiza enlaces de artículos anteriores/siguientes en la parte inferior de las páginas. |
-| `copyCode` | `true` | Añade botones de copia a los bloques de código. |
-| `autoTitleFromH1` | `true` | Resuelve los títulos de página faltantes usando el primer encabezado `# H1` del archivo. |
-| `static` | `undefined` | Recursos raíz estáticos para copiar directamente a la raíz del sitio. Detecta automáticamente la carpeta `public/` de forma predeterminada. Establézcalo en `false` para desactivarlo. |
-
-### Valores predeterminados de diseño e interfaz
-
-| Propiedad | Predeterminado | Descripción |
-| :--- | :--- | :--- |
-| `layout.spa` | `true` | Navegación de rutas en el cliente de aplicación de una sola página (SPA). |
-| `layout.breadcrumbs` | `true` | Barra de migas de pan contextuales sobre los encabezados de página. |
-| `layout.header.enabled` | `true` | Barra de encabezado de navegación superior persistente. |
-| `layout.sidebar.collapsible` | `true` | Grupos de categorías desplegables en la barra lateral en vistas de escritorio. |
-| `layout.sidebar.defaultCollapsed` | `false` | Las categorías de la barra lateral comienzan en un estado expandido. |
-| `layout.optionsMenu.position` | `"header"` | Posiciona los controles de búsqueda y tema en el encabezado. |
-| `layout.optionsMenu.components.search` | `true` | Habilita el activador del modal de búsqueda de texto completo integrado. |
-| `layout.optionsMenu.components.themeSwitch` | `true` | Habilita el interruptor de modo de apariencia claro/oscuro. |
-| `layout.optionsMenu.components.sponsor` | `null` | URL de enlace de patrocinio opcional. |
-
-### Valores predeterminados del pie de página
-
-| Propiedad | Predeterminado | Descripción |
-| :--- | :--- | :--- |
-| `layout.footer.style` | `"minimal"` | Barra de pie de página compacta de una sola línea. |
-| `layout.footer.copyright` | `` `© ${new Date().getFullYear()}` `` | Cadena dinámica de derechos de autor del año actual. |
-| `layout.footer.branding` | `true` | Muestra el enlace de atribución "Creado con docmd". |
-
-### Valores predeterminados de tema y estilo
-
-| Propiedad | Predeterminado | Descripción |
-| :--- | :--- | :--- |
-| `theme.name` | `"default"` | Tema base (`default`, `sky`, `ruby`, `retro`). Los nombres personalizados se promocionan automáticamente a [nombres de plantilla](../theming/templates.md). |
-| `theme.appearance` | `"system"` | Modo de color predeterminado que sigue las preferencias del sistema (`system`, `light`, `dark`). |
-| `theme.codeHighlight` | `true` | Resaltado de sintaxis en bloques de código. |
-
-### Características extendidas opcionales
-
-| Propiedad | Predeterminado | Descripción |
-| :--- | :--- | :--- |
-| `cookie` | `null` | Diálogo de consentimiento de cookies opcional. Consulte [Consentimiento de cookies](./cookie-consent.md). |
-| `layout.banner` | `null` | Banner de anuncio del sitio opcional. Consulte [Banner del sitio](./site-banner.md). |
-| `theme.template` | `null` | Selección de plantilla de sitio personalizada opcional. Consulte [Plantillas](../theming/templates.md). |

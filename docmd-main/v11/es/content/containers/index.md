@@ -1,88 +1,87 @@
 ---
-title: "Contenedores Interactivos Personalizados"
-description: "Directorio completo de contenedores estructurales de UI y componentes interactivos en docmd."
+title: "Contenedores"
+description: "Directorio completo de contenedores Markdown integrados y de complementos en docmd, con reglas de sintaxis, cierre automático canónico /::: y anidamiento."
+type: reference
 ---
 
-Standard Markdown es excelente para el formato básico de texto, pero la documentación técnica requiere componentes estructurales. `docmd` extiende Markdown con una suite de **contenedores isomórficos**.
+`docmd` amplía el Markdown estándar con contenedores estructurados para avisos, cuadrículas, grupos de código sincronizados, diferencias, árboles de archivos, parámetros de API, paletas de colores, entornos interactivos e iconos en línea. Cada contenedor se compila en HTML semántico sin código repetitivo.
 
-::: callout tip "¿Migrando desde otros motores de documentación?" icon:sparkles
-`docmd` admite alias de sintaxis de **VitePress** y **Docusaurus** directamente. Contenedores como `:::tip`, `:::warning`, `:::note`, `:::details` y `:::caution` funcionan sin modificaciones.
+![Ilustración de bloques modulares de contenedores Markdown](/assets/images/docs/containers-blocks.webp){.size-large .align-centre}
+
+::: callout tip "Compatibilidad con alias de VitePress y Docusaurus" icon:sparkles
+Los alias de avisos habituales (`::: info`, `::: note`, `::: tip`, `::: warning`, `::: caution`, `::: danger`, `::: details`) y la sintaxis sin espacios (`:::tabs`) funcionan de serie sin tener que reescribir tu Markdown existente.
 :::
 
-## Referencia de Sintaxis Unificada
+## Sintaxis unificada de bloque y en línea
 
-Todos los contenedores utilizan una sintaxis de bloques uniforme con etiquetas explícitas de apertura y cierre, comentarios en línea y atributos de clave-valor universales:
-
-```markdown
-::: containerType title:"Título de Encabezado" icon:rocket # Encabezado con comentario
-::: subContainer title:"Título de Elemento" icon:code-2 # Elemento subcontenedor explícito
-Esta es el área principal de contenido.
-Admite **Markdown**, imágenes y anidamiento profundo de componentes.
-::: /subContainer # Cierre explícito de subcontenedor
-::: /containerType # Cierre explícito del contenedor principal
-```
-
-| Componente | Palabra Clave | Caso de Uso Principal |
-| :--- | :--- | :--- |
-| **[Avisos / Callouts](callouts.md)** | `callout` | Alertas semánticas para consejos, advertencias y avisos críticos. |
-| **[Tarjetas / Cards](cards.md)** | `card` | Contenedores estructurales enmarcados para rejillas de funciones. |
-| **[Rejillas / Grids](grids.md)** | `grids` | Grupos flexbox multicolumna de ajuste automático. |
-| **[Pestañas / Tabs](tabs.md)** | `tabs` | Paneles intercambiables interactivos con elementos explícitos `::: tab`. |
-| **[Playground / Entorno Interactivo](playground.md)** | `playground` | Ejecutor de código en vivo, vista previa de componentes y scripts vinculados. |
-| **[Pasos / Steps](steps.md)** | `steps` | Líneas de tiempo numeradas visuales con elementos explícitos `::: step`. |
-| **[Plegables / Collapsibles](collapsible.md)** | `collapsible` | Desplegables de acordeón interactivos para preguntas frecuentes. |
-| **[Botones / Buttons](buttons.md)** | `button` | Enlaces de navegación con llamadas a la acción destacadas de autocierre. |
-| **[Etiquetas / Tags](tags.md)** | `tag` | Insignias de colores de autocierre para etiquetas de versión. |
-| **[Iconos](icons.md)** | `icon` | Iconos SVG de Lucide o Iconify en línea o independientes al tamaño del texto, con color y enlace opcionales. |
-| **[Secciones Destacadas / Hero](hero.md)** | `hero` | Encabezados de páginas de destino con soporte dividido y `::: slide`. |
-| **[Incrustaciones / Embeds](embed.md)** | `embed` | Incrustaciones para video, redes sociales y medios interactivos con `embed-lite`. |
-| **[Registros de Cambios / Changelogs](changelogs.md)** | `changelog` | Historiales de versiones basados en líneas de tiempo con elementos explícitos `::: log`. |
-| **[Diagramas Mermaid](mermaid.md)** | `mermaid` | Diagramas de flujo, secuencia y mapas de arquitectura con controles por diagrama. |
-| **[Contenedores Anidados](nested-containers.md)** | - | Patrones de composición recursiva para diseños complejos. |
-
-## Análisis Universal de Atributos y Clave-Valor (Universal Attribute & Key-Value Parsing)
-
-Todos los encabezados de contenedores admiten parámetros posicionales, atributos clave-valor con nombre y comentarios en línea (`# comentario`):
+Los contenedores de bloque se abren con `::: <nombre>` y se cierran con `:::` o con el cierre explícito `::: /<nombre>`. Los contenedores de una sola línea con cierre automático (`button`, `tag`, `icon`, `embed`, `blogs`, y las formas de una línea de `color`, `tile`, `diff`, `playground`, `openapi`) terminan con el cierre canónico `/:::`:
 
 ```markdown
-::: button title:"Documentación" url:"/docs/getting-started" icon:book color:#3b82f6 # Atributos con nombre
-::: card title:"Visión General de Arquitectura" icon:cpu # Título e icono
-::: callout warning title:"Política de Seguridad" # Título y comentario
+::: card "Resumen de arquitectura" icon:"cpu" # Contenedor de bloque
+Admite **Markdown**, bloques de código y contenedores anidados.
+::: /card
+
+::: button "Inicio rápido" url:"/getting-started/quick-start" icon:"rocket" /:::
+::: icon check color:success /:::
 ```
 
-- **Fallback Posicional**: Las cadenas entre comillas (`"Mi Título"`) se asignan automáticamente a `title` o `url` según el tipo de contenedor.
-- **Sobrescrituras con Nombre**: `title:"..."`, `url:"..."`, `icon:...`, `color:#...` permiten especificar atributos en cualquier orden.
-- **Comentarios en Línea**: `# comentario` al final de la línea del encabezado se elimina antes del análisis.
+## Contenedores disponibles
 
-## Beneficios Estratégicos de los Contenedores
+| Contenedor | Palabra clave | Cierre automático | Propósito |
+| :--- | :--- | :---: | :--- |
+| **[Avisos](callouts.md)** | `callout` | No | Alertas semánticas (`info`, `tip`, `warning`, `danger`) |
+| **[Tarjetas](cards.md)** | `card` | No | Paneles enmarcados para destacados y cuadrículas |
+| **[Cuadrículas](grids.md)** | `grids`, `grid` | No | Diseños multicolumna de ajuste automático |
+| **[Mosaicos de vista previa](tile.md)** | `tile` | Opcional | Tarjetas clicables con iconos o banners de portada |
+| **[Blogs y artículos](blogs.md)** | `blogs`, `articles` | Sí | Cuadrículas y listas de artículos filtrables y paginadas |
+| **[Pestañas](tabs.md)** | `tabs`, `tab` | No | Paneles de contenido intercambiables con sincronización entre páginas |
+| **[Grupos de código](code-group.md)** | `code-group` | No | Pestañas de código sincronizadas para varios lenguajes y gestores de paquetes |
+| **[Visor de diferencias](diff.md)** | `diff` | Modo archivo | Diferencias unificadas y divididas desde código en línea o archivos del proyecto |
+| **[Árbol de archivos](filetree.md)** | `filetree` | No | Árboles visuales de directorios con destacados y comentarios |
+| **[Parámetros y campos](param.md)** | `param`, `field` | No | Definiciones de parámetros de API, CLI y configuración con etiquetas de tipo |
+| **[Bloques de color](colors.md)** | `colors`, `color` | Una línea | Tarjetas de paleta con contraste automático WCAG y píldoras con copia en un clic |
+| **[Pasos](steps.md)** | `steps`, `step` | No | Líneas de tiempo numeradas para flujos de trabajo con enlaces permanentes |
+| **[Desplegables y acordeones](collapsible.md)** | `collapsible`, `accordion-group` | No | Paneles desplegables y pilas de acordeones exclusivos |
+| **[Entorno interactivo](playground.md)** | `playground` | Modo archivo | Entorno aislado interactivo para ejecutar JS, HTML y CSS |
+| **[Diagramas Mermaid](mermaid.md)** | `mermaid` | No | Diagramas de flujo y de secuencia con controles de zoom |
+| **[Secciones hero](hero.md)** | `hero`, `slide` | No | Encabezados divididos y carruseles deslizables para páginas de inicio |
+| **[Registros de cambios](changelogs.md)** | `changelog`, `log` | No | Historiales de versiones en formato de línea de tiempo |
+| **[Botones](buttons.md)** | `button` | Sí | Enlaces de navegación internos o externos destacados |
+| **[Etiquetas](tags.md)** | `tag` | Sí | Insignias de versión, estado o enlaces con color |
+| **[Iconos](icons.md)** | `icon` | Sí | Iconos SVG de Lucide o Iconify en línea o independientes |
+| **[Información emergente](tooltip.md)** | `tip`, `tooltip` | En línea | Definiciones de términos al pasar el cursor y envoltorios de bloque |
+| **[Incrustaciones de URL](embed.md)** | `embed` | Sí | Incrustaciones de video y multimedia sin latencia mediante `embed-lite` |
+| **[OpenAPI](../../plugins/openapi.md)** | `openapi` | Modo archivo | Referencia interactiva de OpenAPI 3.x y consola de pruebas |
+| **[Hilos](../../plugins/threads.md)** | `threads` | No | Conversaciones de revisión en línea en servidor en vivo (`docmd serve`) |
 
-Los contenedores proporcionan algo más que un acabado visual; entregan **Señales Semánticas** de alta fidelidad al compilador `docmd` y a los agentes de IA:
+## Reglas de análisis de atributos
 
-1. **Mapeo de Contexto de IA**: Marcar un bloque como `callout warning` instruye explícitamente a los LLM para priorizar esa advertencia durante el razonamiento.
-2. **Integridad Estructural**: La combinación de `cards` y `grids` permite crear páginas de destino complejas directamente en Markdown sin código HTML innecesario.
-3. **Mantenibilidad del Código Fuente**: Elimina la fragmentación de HTML sin procesar, manteniendo sus archivos `.md` limpios, legibles y analizables por máquinas.
+Los encabezados de los contenedores aceptan cadenas posicionales entre comillas, atributos nombrados `clave:valor` o `clave="valor"` y comentarios finales con `#`:
 
-## Composición Recursiva y Cierres Explícitos (Recursive Composition & Explicit Closers)
+- **Atajo posicional**: las cadenas entre comillas se asignan automáticamente al campo principal (como `title` o `url`).
+- **Valores nombrados**: `title:"..."`, `url:"..."`, `icon:"..."`, `color:#...` pueden aparecer en cualquier orden.
+- **Comentarios en línea**: el texto después de `#` en la línea de apertura o cierre se elimina antes del renderizado.
 
+## Anidamiento y cierres explícitos
+
+Al anidar contenedores unos dentro de otros, usa cierres explícitos con nombre (`::: /callout`, `::: /card`) para mantener claro el límite de cada bloque:
 
 ```markdown
-::: card title:"Visión General de Arquitectura" # Tarjeta principal
-    ::: callout info title:"E/S Asíncrona" # Aviso interno
-    Este módulo utiliza una canalización de E/S no bloqueante asíncrona.
-    ::: /callout # Cierra el aviso interno
-    ::: button title:"Explorar Motor Central" url:"/#architecture"
-::: /card # Cierra la tarjeta principal
+::: card "Canal de compilación asíncrono" icon:"cpu"
+    ::: callout info "Caché incremental"
+    Las páginas sin cambios omiten la recompilación mediante `.docmd/`.
+    ::: /callout
+    ::: button "Explorar motores" url:"../../engines/index.md" icon:"arrow-right" /:::
+::: /card
 ```
 
-[Dominar la Guía de Anidamiento](nested-containers.md)
+## Relacionado
 
-## Nuevos Contenedores en v0.11.0
-
-| Componente | Palabra clave | Uso principal |
-| :--- | :--- | :--- |
-| **[Grupos de Código](code-group.md)** | `code-group` | Pestañas sincronizadas independientes del lenguaje para cualquier ecosistema. |
-| **[Visor Diff](diff.md)** | `diff` | Diferencias línea a línea en modo Unificado o Dividido desde bloques o archivos. |
-| **[Árbol de Archivos](filetree.md)** | `filetree` | Árboles visuales de directorios a partir de listas con sangría. |
-| **[Parámetros y Campos](param.md)** | `param`, `field`, `response-field` | Propiedades estructuradas de API, CLI y configuración con anidamiento. |
-| **[Bloques de Color](colors.md)** | `color`, `colors` | Tarjetas de color y píldoras compactas con contraste WCAG automático, RGB y copia con un clic. |
-| **[Tarjetas de Vista Previa](tile.md)** | `tile` | Tarjetas clicables con iconos o portada 16:9 equilibradas en cuadrículas. |
+::: grids
+    ::: grid
+        ::: tile "Contenedores anidados" url:"./nested-containers.md" icon:"layers" description:"Patrones de composición y pautas de anidamiento." /:::
+    :::
+    ::: grid
+        ::: tile "Componentes MDX" url:"../mdx.md" icon:"component" description:"Usa sintaxis JSX para las mismas primitivas de contenedores." /:::
+    :::
+:::

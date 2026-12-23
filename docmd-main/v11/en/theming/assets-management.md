@@ -1,6 +1,6 @@
 ---
 title: "Assets Management"
-description: "Learn how docmd mirrors CSS, JavaScript, and image assets from source directories to output builds."
+description: "Manage static CSS, JavaScript, fonts, and images in docmd across assets/, public/, and shared multi-project workspace asset directories."
 ---
 
 `docmd` uses a "Mirror & Map" architecture for static assets. This ensures local development file paths match compiled production build outputs smoothly.
@@ -49,7 +49,7 @@ Link custom stylesheet or script assets across all pages via theme configuration
 * **Descriptive Filenames**: Naming images `authentication-flow-diagram.png` provides rich context to search indexers and `llms.txt` crawlers compared to generic names like `image1.png`.
 :::
 
-## Public & Static Root Assets (`public/`)
+## Public and static root assets
 
 For static files that must reside directly at your website root rather than under `/assets/` (such as `robots.txt`, `CNAME`, `funding.json`, favicons, or domain-level manifests), `docmd` includes a first-class **Public Root Assets** pipeline.
 
@@ -75,9 +75,9 @@ my-docs/
 
 All files and nested directory trees inside `public/` are automatically copied directly to the output root (`site/`), keeping your folder structure completely intact.
 
-### Custom Configuration (`static`)
+### Custom static paths
 
-You can customize which files or directories are copied to the root using the `static` property in `docmd.config.json`:
+You can customise which files or directories are copied to the root using the `static` property in `docmd.config.json`:
 
 ```json "docmd.config.json"
 {

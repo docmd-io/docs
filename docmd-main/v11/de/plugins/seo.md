@@ -1,27 +1,27 @@
 ---
 title: "SEO-Plugin"
-description: "Optimieren Sie Ihre Dokumentationsseite für Suchmaschinen-Indizierung, Social-Card-Vorschauen und KI-Crawler-Governance."
+description: "Optimiere deine Dokumentationsseite für Suchmaschinen-Indexierung, Social-Card-Vorschauen und KI-Crawler-Regeln."
 ---
 
-Das `@docmd/plugin-seo`-Plugin generiert semantische HTML-Metadaten und Social-Media-Vorschau-Tags für jede Seite Ihrer Website. Es stellt sicher, dass Ihre Dokumentation von Suchmaschinen entdeckt werden kann, für soziale Plattformen korrekt strukturiert ist und den Richtlinien von KI-Crawlern entspricht.
+Das Plugin `@docmd/plugin-seo` erzeugt semantische HTML-Metadaten und Vorschau-Tags für soziale Netzwerke auf jeder Seite deiner Website. So bleibt deine Dokumentation für Suchmaschinen leicht auffindbar, auf Social-Plattformen sauber aufbereitet und entspricht deinen Vorgaben für KI-Crawler.
 
 ## Konfigurationsoptionen
 
-Konfigurieren Sie website-weite SEO-Standardwerte in `docmd.config.json`. Frontmatter-Einstellungen auf Seitenebene überschreiben globale Standardwerte.
+Konfiguriere globale SEO-Standardwerte in `docmd.config.json`. Einstellungen im Frontmatter einzelner Seiten überschreiben diese Vorgaben.
 
 | Option | Typ | Standard | Technische Beschreibung |
 | :--- | :--- | :--- | :--- |
-| `defaultDescription` | `string` | `null` | Fallback-Beschreibung für Seiten, denen explizite Frontmatter-Beschreibungen fehlen. |
-| `titleSeparator` | `string` | `"-"` | Trennzeichen zwischen Seitentitel und Site-Titel in `<title>` und Social Cards. Leerzeichen werden automatisch hinzugefügt (`" - "`). Kann auch in `layout.titleSeparator` konfiguriert werden. |
-| `titleAppend` | `boolean` | `true` | Hängt den Site-Titel an den Seitentitel an. Auf `false` setzen, um nur den Seitentitel auszugeben. Kann auch in `layout.titleAppend` definiert werden. |
-| `breadcrumbs` | `boolean` | `true` | Injiziert automatisch strukturierte Schema.org `BreadcrumbList`-JSON-LD-Daten auf allen Unterseiten. |
-| `organization` | `object` | `null` | Schema.org `Organization`-Daten (name, url, logo, sameAs), injiziert auf der Startseite. |
-| `webSite` | `object \| boolean` | `true` | Schema.org `WebSite`-Strukturierte Daten mit Sitelinks `SearchAction` auf der Startseite. |
-| `aiBots` | `boolean` | `true` | Erlauben (`true`) oder blockieren (`false`) von KI-Trainings-Web-Crawlern (GPTBot, ChatGPT-User, Google-Extended, CCBot). |
-| `openGraph` | `object` | `null` | Open Graph-Social-Media-Metadaten (Facebook, LinkedIn). |
-| `twitter` | `object` | `null` | Twitter (X) Card-Einstellungen einschließlich Handle und Card-Typ. |
+| `defaultDescription` | `string` | `null` | Fallback-Beschreibung für Seiten ohne eigene Beschreibung im Frontmatter. |
+| `titleSeparator` | `string` | `"-"` | Trennzeichen zwischen Seitentitel und Website-Titel in `<title>` und Social-Cards. Einzelne Leerzeichen werden automatisch ergänzt (`" - "`). Lässt sich auch über `layout.titleSeparator` festlegen. |
+| `titleAppend` | `boolean` | `true` | Hängt den Website-Titel an den Seitentitel an. Setze den Wert auf `false`, um nur den Seitentitel auszugeben. Lässt sich auch über `layout.titleAppend` setzen. |
+| `breadcrumbs` | `boolean` | `true` | Fügt auf allen Unterseiten automatisch strukturierte Schema.org-`BreadcrumbList`-Daten (JSON-LD) ein. |
+| `organization` | `object` | `null` | Strukturierte Schema.org-`Organization`-Daten (`name`, `url`, `logo`, `sameAs`), die auf der Startseite eingebunden werden. |
+| `webSite` | `object \| boolean` | `true` | Strukturierte Schema.org-`WebSite`-Daten inklusive Sitelinks-`SearchAction` für die Startseite. |
+| `aiBots` | `boolean` | `true` | Erlaubt (`true`) oder blockiert (`false`) Web-Crawler für KI-Training (GPTBot, ChatGPT-User, Google-Extended, CCBot). |
+| `openGraph` | `object` | `null` | Open-Graph-Metadaten für soziale Netzwerke (Facebook, LinkedIn). |
+| `twitter` | `object` | `null` | Einstellungen für Twitter-(X-)Cards inklusive Handle und Kartentyp. |
 
-### Globales SEO-Konfigurationsbeispiel
+### Beispiel für eine globale SEO-Konfiguration
 
 ```json "docmd.config.json"
 {
@@ -52,48 +52,48 @@ Konfigurieren Sie website-weite SEO-Standardwerte in `docmd.config.json`. Frontm
 }
 ```
 
-## Hauptfunktionen
+## Kernfunktionen
 
-* **Automatisierte `robots.txt`**: Generiert eine Standard-`robots.txt` im Ausgabestammverzeichnis, einschließlich Sitemap-Speicherorten und KI-Bot-Regeln.
-* **Intelligente Auszug-Generierung**: Extrahiert automatisch die ersten 150 Zeichen des Fließtextes, wenn keine Seitenbeschreibung definiert ist.
-* **KI-Bot-Governance**: Setzen Sie `aiBots: false`, um KI-Trainings-Scraper zu blockieren, während Suchmaschinen-Crawler weiterhin zugelassen werden.
-* **Ausgabe kanonischer URLs**: Injiziert `<link rel="canonical">`-Elemente, um Probleme mit doppelter Indizierung zu verhindern. Setzen Sie `canonicalUrl: false` im Frontmatter, um das Tag zu unterdrücken.
-* **Social-Preview-Cards**: Generiert Open Graph- und Twitter Card-Tags mit einheitlichen Titeln und Trennzeichen.
-* **Strukturierte Daten (JSON-LD)**: Injiziert `BreadcrumbList`, `Organization` und `WebSite` (Sitelinks SearchAction) Schemata sowie Unterstützung für benutzerdefiniertes Frontmatter-`ldJson`.
+* **Automatische `robots.txt`**: Erzeugt eine standardkonforme `robots.txt` im Stammverzeichnis der Ausgabe inklusive Sitemap-Pfaden und KI-Bot-Regeln.
+* **Intelligente Textauszüge**: Extrahiert automatisch die ersten 150 Zeichen des Fließtexts, wenn keine Seitenbeschreibung definiert ist.
+* **Steuerung von KI-Bots**: Mit `aiBots: false` blockierst du Scraper für KI-Training, während klassische Suchmaschinen-Crawler weiterhin zugelassen bleiben.
+* **Kanonische URLs**: Fügt `<link rel="canonical">`-Elemente ein, um doppelte Indexierung zu vermeiden. Mit `canonicalUrl: false` im Frontmatter lässt sich das gezielt unterdrücken.
+* **Social-Vorschaukarten**: Erzeugt Open-Graph- und Twitter-Card-Tags mit einheitlichen Seitentiteln und Trennzeichen.
+* **Strukturierte Daten (JSON-LD)**: Bindet die Schemas `BreadcrumbList`, `Organization` und `WebSite` (Sitelinks SearchAction) ein und unterstützt eigene `ldJson`-Payloads im Frontmatter.
 
-## `robots.txt`-Auflösungsreihenfolge
+## Suchreihenfolge für `robots.txt`
 
-Das SEO-Plugin wertet `robots.txt` in Prioritätsreihenfolge von oben nach unten aus:
+Das SEO-Plugin wertet `robots.txt` von oben nach unten in dieser Priorität aus:
 
-1. **Site-Stammverzeichnis** (`site/robots.txt`) - Zuerst geprüft; falls vorhanden, werden bestehende Inhalte beibehalten.
-2. **Quell-Assets-Ordner** (`assets/robots.txt`) - Falls in Ihrem Quell-Assets-Verzeichnis vorhanden, wird es automatisch in das Site-Ausgabestammverzeichnis (`site/robots.txt`) kopiert.
-3. **Automatisch generierter Standardwert** - Falls keine benutzerdefinierte Datei gefunden wird, generiert `docmd` dynamisch eine `robots.txt` basierend auf Ihrer Plugin-Konfiguration.
+1. **Stammverzeichnis der Ausgabe** (`site/robots.txt`) - Wird zuerst geprüft; ist die Datei vorhanden, bleibt ihr Inhalt erhalten.
+2. **Quell-Assets-Ordner** (`assets/robots.txt`) - Existiert die Datei in deinem Assets-Verzeichnis, wird sie automatisch in das Stammverzeichnis der Ausgabe (`site/robots.txt`) kopiert.
+3. **Automatisch erzeugter Standard** - Wird keine eigene Datei gefunden, erzeugt `docmd` die `robots.txt` dynamisch anhand deiner Plugin-Konfiguration.
 
-Empfohlene Dateiorganisation:
+Empfohlene Dateistruktur:
 
 ```text
 my-docs/
 ├── assets/
-│   └── robots.txt  # Schreiben Sie hier benutzerdefinierte Regeln
+│   └── robots.txt  # Eigene Regeln hier pflegen
 ├── index.md
 └── docmd.config.json
 ```
 
-## SEO-Überschreibungen auf Seitenebene
+## Seitenbezogene SEO-Überschreibungen
 
-Überschreiben Sie website-weite SEO-Standardwerte für bestimmte Dokumente über [Seiten-Frontmatter](../content/frontmatter.md):
+Überschreibe globale SEO-Standards für einzelne Dokumente über das [Seiten-Frontmatter](../content/frontmatter.md):
 
 ```yaml
 ---
 title: "Erweiterte Engine-Architektur"
-noindex: true # Seite vor Suchmaschinenindizes verbergen
+noindex: true # Seite vor Suchmaschinen-Indizes verbergen
 seo:
-  keywords: ["docmd", "architektur", "engine"]
+  keywords: ["docmd", "architecture", "engine"]
   aiBots: true # KI-Scraper auf dieser Seite erlauben
-  ldJson: true # Article Schema injizieren
+  ldJson: true # Article-Schema einfügen
 ---
 ```
 
-::: callout tip "Basis-URL-Konfiguration" icon:link
-Definieren Sie die Eigenschaft `url` in `docmd.config.json` (z. B. `https://docs.docmd.io`), um gültige absolute kanonische Links und Bild-URLs für Social Previews zu aktivieren.
+::: callout tip "Basis-URL konfigurieren" icon:link
+Lege die Eigenschaft `url` in `docmd.config.json` fest (z. B. `https://docs.docmd.io`), damit gültige absolute kanonische Links und URLs für Social-Vorschaubilder erzeugt werden.
 :::

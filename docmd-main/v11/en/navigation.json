@@ -70,9 +70,8 @@
     "collapsible": true,
     "children": [
       {
-        "title": "API Reference",
-        "path": "/layouts/reference",
-        "badge": "GET"
+        "title": "Reference Layout",
+        "path": "/layouts/reference"
       },
       {
         "title": "Articles & Blog",
@@ -136,7 +135,7 @@
         "path": "/content/containers/param"
       },
       {
-        "title": "Color Blocks",
+        "title": "Colour Blocks",
         "path": "/content/containers/colors"
       },
       {
@@ -174,7 +173,7 @@
       {
         "title": "Icons",
         "path": "/content/containers/icons",
-        "tag": "New"
+        "badge": "New"
       },
       {
         "title": "Tooltips",
@@ -192,13 +191,18 @@
   },
   {
     "title": "Configuration",
-    "path": "/configuration/overview",
+    "path": "/configuration/",
     "icon": "settings",
     "collapsible": true,
     "children": [
       {
         "title": "Zero-Config",
         "path": "/configuration/zero-config"
+      },
+      {
+        "title": "Cloud Relay",
+        "path": "/configuration/cloud",
+        "badge": "New"
       },
       {
         "title": "Layout & UI",
@@ -218,7 +222,7 @@
       },
       {
         "title": "Localisation",
-        "path": "/configuration/localisation"
+        "path": "/configuration/localisation/"
       },
       {
         "title": "Translated Content",
@@ -251,7 +255,8 @@
     ]
   },
   {
-    "title": "Theming",
+    "title": "Appearance",
+    "path": "/theming/",
     "icon": "palette",
     "collapsible": true,
     "children": [
@@ -286,8 +291,29 @@
     ]
   },
   {
+    "title": "Engines",
+    "path": "/engines/",
+    "icon": "cpu",
+    "badge": "New",
+    "collapsible": true,
+    "children": [
+      {
+        "title": "JavaScript Engine",
+        "path": "/engines/js"
+      },
+      {
+        "title": "Rust Engine",
+        "path": "/engines/rust"
+      },
+      {
+        "title": "Python Engine",
+        "path": "/engines/python"
+      }
+    ]
+  },
+  {
     "title": "Plugins",
-    "path": "/plugins/usage",
+    "path": "/plugins/",
     "icon": "puzzle",
     "collapsible": true,
     "children": [
@@ -301,8 +327,7 @@
       },
       {
         "title": "OpenAPI",
-        "path": "/plugins/openapi",
-        "badge": "POST"
+        "path": "/plugins/openapi"
       },
       {
         "title": "Playground",
@@ -333,7 +358,7 @@
         "path": "/plugins/okf"
       },
       {
-        "title": "Iconify (Icons)",
+        "title": "Iconify",
         "path": "/plugins/iconify"
       },
       {
@@ -356,7 +381,7 @@
   },
   {
     "title": "Variables & Runtime",
-    "path": "/variables/overview",
+    "path": "/variables/",
     "icon": "braces",
     "collapsible": true,
     "children": [
@@ -379,38 +404,13 @@
     ]
   },
   {
-    "title": "Blog",
-    "path": "/blog/",
-    "icon": "newspaper",
-    "badge": "New"
-  },
-  {
     "title": "Migration",
-    "path": "/migration/overview",
-    "icon": "arrow-right-left",
-    "collapsible": true,
-    "children": [
-      {
-        "title": "Docusaurus",
-        "path": "/migration/docusaurus"
-      },
-      {
-        "title": "MkDocs",
-        "path": "/migration/mkdocs"
-      },
-      {
-        "title": "VitePress",
-        "path": "/migration/vitepress"
-      },
-      {
-        "title": "Astro Starlight",
-        "path": "/migration/starlight"
-      }
-    ]
+    "path": "/migration/",
+    "icon": "arrow-right-left"
   },
   {
     "title": "Deployment",
-    "path": "/deployment",
+    "path": "/deployment/",
     "icon": "upload-cloud",
     "collapsible": true,
     "children": [
@@ -462,7 +462,8 @@
   },
   {
     "title": "Reference",
-    "icon": "code-2",
+    "path": "/reference/",
+    "icon": "terminal",
     "collapsible": true,
     "children": [
       {
@@ -470,20 +471,18 @@
         "path": "/reference/cli-commands"
       },
       {
-        "title": "Build API",
-        "path": "/reference/build-api"
+        "title": "Doctor & Security Audit",
+        "path": "/reference/doctor",
+        "badge": "New"
+      },
+      {
+        "title": "Agent Skills",
+        "path": "/reference/skills",
+        "badge": "New"
       },
       {
         "title": "MCP Server",
         "path": "/reference/mcp-server"
-      },
-      {
-        "title": "Browser API",
-        "path": "/reference/browser-api"
-      },
-      {
-        "title": "Client-Side Events",
-        "path": "/reference/client-side-events"
       },
       {
         "title": "Live Editor",
@@ -492,77 +491,47 @@
     ]
   },
   {
-    "title": "Development",
-    "icon": "hammer",
+    "title": "API",
+    "path": "/api/",
+    "icon": "code-2",
     "collapsible": true,
     "children": [
       {
-        "title": "Building Templates",
-        "path": "/development/building-templates"
+        "title": "Build & Workspace API",
+        "path": "/api/build"
       },
       {
-        "title": "Building Plugins",
-        "path": "/development/building-plugins"
+        "title": "Plugin SDK",
+        "path": "/api/plugins"
       },
       {
-        "title": "Plugin Examples",
-        "path": "/development/plugin-examples"
+        "title": "Template SDK",
+        "path": "/api/templates"
       },
       {
-        "title": "Node API Reference",
-        "path": "/development/node-api-reference"
+        "title": "Node & Runtime Utilities",
+        "path": "/api/node"
       },
       {
-        "title": "Engines Overview",
-        "path": "/development/engines/overview"
+        "title": "Browser & Events API",
+        "path": "/api/browser"
       },
       {
-        "title": "JavaScript Engine",
-        "path": "/development/engines/js"
-      },
-      {
-        "title": "Rust Engine",
-        "path": "/development/engines/rust"
-      },
-      {
-        "title": "Setup",
-        "path": "/development/setup"
+        "title": "Contributing & Setup",
+        "path": "/api/contributing"
       }
     ]
   },
   {
     "title": "Release Notes",
+    "path": "/release-notes/",
     "icon": "package-check",
     "collapsible": true,
     "children": [
       {
-        "title": "v0.11.0 - Modern UI, Layouts & Security",
+        "title": "v0.11.0 - Default UI v2, Layouts, Blog & Incremental Builds",
         "path": "/release-notes/0-11-0"
       }
     ]
-  },
-  {
-    "title": "Contributing",
-    "path": "https://github.com/docmd-io/docmd?tab=contributing-ov-file",
-    "icon": "git-pull-request",
-    "external": true
-  },
-  {
-    "title": "Agent Skills",
-    "path": "https://github.com/docmd-io/docmd-skills",
-    "icon": "bot",
-    "external": true
-  },
-  {
-    "title": "GitHub",
-    "path": "https://github.com/docmd-io/docmd",
-    "icon": "github",
-    "external": true
-  },
-  {
-    "title": "Discussions",
-    "path": "https://github.com/orgs/docmd-io/discussions",
-    "icon": "message-circle",
-    "external": true
   }
 ]

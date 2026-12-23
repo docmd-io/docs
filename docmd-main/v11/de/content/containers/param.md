@@ -1,59 +1,79 @@
 ---
 title: "Parameter & Felder"
-description: "Dokumentieren Sie API-Parameter, Konfigurationsoptionen, CLI-Flags und Response-Felder mit strukturierten param-Containern."
+description: "Dokumentiere API-Parameter, Konfigurationsoptionen, CLI-Flags und Antwort-Payloads mit strukturierten param-Containern in docmd."
 ---
 
-Der `param`-Container (mit den Aliasen `field` und `response-field`) stellt strukturierte Eigenschaftsdefinitionen für API-Endpunkte, SDK-Optionen, CLI-Flags und Konfigurationsschemata dar, inklusive Status-Badges und beliebiger Verschachtelung.
+Der Container `param` (zusammen mit den Aliasen `field` und `response-field`) stellt strukturierte Eigenschaftsdefinitionen für API-Endpunkte, SDK-Optionen, CLI-Flags und Konfigurationsschemata dar. Er unterstützt reichhaltige Markdown-Beschreibungen, Status-Pills und beliebige Verschachtelungen für untergeordnete Objekteigenschaften.
 
-::: callout info "Param vs. OpenAPI-Plugin" icon:info
-Verwenden Sie `::: param` für handgeschriebene CLI-Flags, SDK-Optionen oder einzelne Endpunkt-Felder direkt in Markdown. Wenn Sie bereits eine OpenAPI-3.x- oder Swagger-Datei pflegen, nutzen Sie das [OpenAPI-Plugin](/de/plugins/openapi) (`::: openapi ./spec.yaml /:::`) für automatische Endpunkt-Doku inklusive interaktiver API-Konsole.
+::: callout info "Param im Vergleich zum OpenAPI-Plugin" icon:info
+Verwende `::: param`, wenn du einzelne CLI-Flags, SDK-Optionen oder handgeschriebene Endpunkt-Schemata direkt in Markdown dokumentierst. Wenn du bereits eine OpenAPI-3.x- oder Swagger-Spezifikation pflegst, nutze das [OpenAPI-Plugin](/plugins/openapi) (`::: openapi ./spec.yaml /:::`), um automatisch eine vollständige Endpunkt-Dokumentation samt interaktiver API-Konsole zu erzeugen.
 :::
 
-## Unterstützte Attribute
+## Container-Syntax
+
+### Benannte Attribute
+
+```markdown
+::: param name="apiKey" type="string" required in="header" default="env.API_KEY"
+Authentifizierungs-Token des Projekts, das über `Authorization: Bearer` übergeben wird.
+:::
+```
+
+### Positionale Kurzform
+
+```markdown
+::: param timeoutMs number optional default="5000"
+Zeitlimit für Anfragen in Millisekunden.
+:::
+```
+
+## Optionen & Attribute
 
 | Attribut / Alias | Standard | Beschreibung |
 | :--- | :--- | :--- |
-| `name` | 1. Position | Eigenschaftsname in fettgedruckter Monospace-Schrift. |
-| `type` | 2. Position | Typ-Pill wie `string`, `number`, `boolean`, `object` oder `string[]`. |
-| `in` | Keine | Optionale Position (`path`, `query`, `header`, `body`, `cookie`). |
-| `required` / `optional` / `deprecated` | Aus | Semantische Status-Badges (rot, neutral, gelb). |
-| `default` | Keine | Standardwert als kompakte Pill (z. B. `default="5000"`). |
-| `::: field` / `::: response-field` | Aliase | Identische Syntax für Konfigurations- und Antwortfelder. |
+| `name` | 1. Positionsargument | Eigenschaftsname in fetter Monospace-Schrift. |
+| `type` | 2. Positionsargument | Typ-Pill wie `string`, `number`, `boolean`, `object` oder `string[]`. |
+| `in` | Kein Wert | Optionales Tag für den Ort in der Anfrage (`path`, `query`, `header`, `body`, `cookie`). |
+| `required` | Aus | Zeigt ein rotes Status-Badge **required** an. |
+| `optional` | Aus | Zeigt ein dezentes Status-Badge **optional** an. |
+| `deprecated` | Aus | Zeigt ein bernsteinfarbenes Warn-Badge **deprecated** an. |
+| `default` | Kein Wert | Standardwert in einer dezenten Pill (z. B. `default="5000"`). |
+| `::: field` / `::: response-field` | Aliase | Identische Syntax zum Dokumentieren von Konfigurationsfeldern und JSON-Antwort-Payloads. |
 
 ## Live-Beispiele
 
-### Anfrageparameter (Header, Query, Verschachtelt, Veraltet)
+### Anfrageparameter (Header, Query, verschachtelte Objekte, veraltet)
 
 ::: param name="Authorization" type="string" required in="header"
 Bearer-API-Token im Format `Bearer <token>`.
 :::
 
 ::: param limit number optional in="query" default="25"
-Maximale Anzahl an Einträgen pro Seite (`1` bis `100`).
+Maximale Anzahl der zurückgegebenen Einträge pro Seite (`1` bis `100`).
 :::
 
 ::: param name="options" type="object" optional
-Optionale Überschreibungen für das Anfrageverhalten.
+Optionale Einstellungen zur Steuerung des Anfrageverhaltens.
 
 ::: param name="timeoutMs" type="number" optional default="5000"
-Maximale Wartezeit in Millisekunden vor Abbruch.
+Maximale Wartezeit, bevor die Anfrage abgebrochen wird.
 :::
 
 ::: param name="retries" type="integer" optional default="2"
-Anzahl automatischer Wiederholungen bei `5xx`-Antworten.
+Anzahl automatischer Wiederholungsversuche bei `5xx`-Antworten.
 :::
 :::
 
 ::: param name="legacyMode" type="boolean" deprecated default="false"
-Nur aus Kompatibilitätsgründen erhalten. Bitte auf `options.mode` umstellen.
+Aus Gründen der Abwärtskompatibilität mit v0.9-Clients beibehalten. Migriere auf `options.mode`.
 :::
 
-### Antwortfelder (`::: response-field` & `::: field`)
+### Antwortfelder und Aliase
 
 ::: response-field name="status" type="string"
 Gibt `"ok"` zurück, sobald der Auftrag angenommen wurde.
 :::
 
 ::: field name="jobId" type="string"
-Eindeutige UUID zum Abrufen des Build-Fortschritts über `GET /jobs/{jobId}`.
+Eindeutige UUID, die du an `GET /jobs/{jobId}` übergeben kannst, um den Build-Fortschritt abzufragen.
 :::

@@ -13,9 +13,12 @@
   "copyCode": true,
   "pageNavigation": true,
   "theme": {
-    "appearance": "light",
+    "appearance": "system",
     "palette": "terracotta",
     "codeHighlight": true
+  },
+  "cloud": {
+    "assistant": false
   },
   "layout": {
     "titleSeparator": "-",
@@ -37,7 +40,7 @@
     },
     "banners": {
       "top": {
-        "content": "Live preview of **Summer: Terracotta**. [Back to Summer Palettes](../summer/palettes-and-fonts/)",
+        "content": "Live preview of **Summer: Terracotta**. [Back to Summer Template](/templates/summer/)",
         "type": "info",
         "dismissible": false
       }
@@ -49,8 +52,7 @@
   "plugins": {
     "search": {
       "semantic": false
-    },
-    "ai": false
+    }
   },
   "navigation": [
     {
@@ -62,6 +64,11 @@
       "title": "Components",
       "path": "/components",
       "icon": "layout-grid"
+    },
+    {
+      "title": "Back to Summer",
+      "path": "/templates/summer/",
+      "icon": "arrow-left"
     }
   ]
 }

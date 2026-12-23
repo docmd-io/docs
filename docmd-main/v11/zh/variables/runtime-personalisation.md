@@ -1,17 +1,15 @@
 ---
-title: 客户端运行时与个性化
-description: 使用轻量级 docmd-runtime.js SDK 与 window.docmd 实现无刷新用户会话、响应式交互代码块与动态个性化。
+title: "客户端运行时与个性化"
+description: "使用客户端 docmd-runtime.js SDK 和 window.docmd 驱动实时用户会话、交互式代码块与免刷新动态个性化。"
 ---
 
-# 客户端运行时与个性化
+`docmd` 内置了一套轻量级、无头化的客户端运行时脚本 `docmd-runtime.js`，会自动打包进所有布局模板（包括默认模板以及 `summer` 等其他主题）。
 
-docmd 包含一个轻量级的通用客户端无头运行时脚本 `docmd-runtime.js`，该脚本已被自动整合至全部页面布局模板中（包括默认模板以及 `summer` 等扩展主题）。
+该运行时暴露了 `window.docmd` 浏览器 API，让你可以根据用户登录态、当前选中的环境或表单输入，在不刷新页面的情况下实时更新文档中的变量内容。
 
-运行时会在浏览器全局暴露 `window.docmd` 对象，使您能够在不刷新页面的情况下，根据登录状态、用户选择的地区或表单输入实时更新整站变量。
+## 将变量声明为动态变量
 
-## 声明动态变量
-
-在 `docmd.config.json` 中配置动态变量列表：
+在 `docmd.config.json` 中声明哪些变量键属于动态变量：
 
 ```json
 {
@@ -26,69 +24,69 @@ docmd 包含一个轻量级的通用客户端无头运行时脚本 `docmd-runtim
 }
 ```
 
-在执行构建时，所有声明为 dynamic（或以 `user.` 开头）的变量，均会被标记为响应式元素：
+在 `docmd` 编译页面时，所有标记为动态（或以 `user.` 为前缀）的变量都会被包裹为响应式标记：
 
 ```html
 <span data-docmd-var="user.apiKey" class="docmd-var">pk_test_sample</span>
 ```
 
-## 浏览器端 JavaScript API: `window.docmd`
+## 浏览器 JavaScript API
 
-客户端运行时提供了直观友好的 API：
+客户端运行时提供了一套简洁直观的 API：
 
 ::: grids
     ::: grid
         ::: card "设置变量" icon:sliders
         `window.docmd.var.set(key, val)`
-        实时更新 DOM 节点、文本内容与代码块中的变量值。
+        实时更新整个 DOM、文本节点以及代码块中的对应变量值。
         :::
     :::
     ::: grid
-        ::: card "读取变量" icon:search
+        ::: card "获取变量" icon:search
         `window.docmd.var.get(key)`
-        获取指定运行时变量的当前活跃值。
+        获取任意已注册运行时变量的当前生效值。
         :::
     :::
 ::: /grids
 
 ::: grids
     ::: grid
-        ::: card "列出所有变量" icon:list
+        ::: card "列出全部变量" icon:list
         `window.docmd.var.list()`
-        返回一个包含全部已注册动态变量及其当前值的对象。
+        返回包含所有已注册动态变量及其当前值的对象。
         :::
     :::
     ::: grid
-        ::: card "同步 DOM 节点" icon:refresh-cw
+        ::: card "同步 DOM" icon:refresh-cw
         `window.docmd.var.sync()`
-        重新扫描新注入的 HTML 片段并完成变量水合。
+        重新扫描并水合新注入的 HTML 或动态加载的组件。
         :::
     :::
 ::: /grids
 
-### 代码示例：动态更新变量
+### 代码示例：更新变量
 
 ```javascript
 // 设置单个变量
 window.docmd.var.set('user.apiKey', 'sk_live_99882244');
 
-// 同时更新多个变量
+// 批量设置多个变量
 window.docmd.var.set({
   'user.name': 'Sarah Connor',
-  'activeRegion': 'cn-north-1'
+  'activeRegion': 'eu-central-1'
 });
 ```
 
-页面中所有对应的 `<span data-docmd-var="...">` 节点与代码块高亮标记即刻完成更新。
+页面上所有的 `<span data-docmd-var="...">` 元素与代码块占位都会立即更新。
 
-## 交互式代码块实例
+## 交互式代码片段示例
 
-运行时个性化最直观的应用之一，是让开发者直接在文档中调试包含个人密钥的 API 指令：
+运行时个性化最实用的场景之一，就是让读者能够直接使用自己的真实密钥复制并测试 API 命令：
 
 ````markdown
-### 调用认证接口
+### API 鉴权请求
 
-在终端中执行以下命令：
+在终端中运行以下命令：
 
 ```bash
 curl -X GET https://api.acme.com/v1/profile \
@@ -96,37 +94,38 @@ curl -X GET https://api.acme.com/v1/profile \
 ```
 ````
 
-### 交互式变量在线实时演示
+### 实时交互变量演示
 
-使用下方 Playground 沙箱直接在浏览器运行时中变更 `user.apiKey`。点击“运行”或调整代码，`docmd-runtime` 将实时同步更新页面中引用的变量：
+在下方演练场中修改浏览器运行时的 `user.apiKey`。运行代码或更改密钥后，`docmd-runtime` 会立即更新本页中的所有对应变量引用：
 
-::: playground title="变量交互测试沙箱" icon:braces live
+::: playground title="交互式变量测试器" icon:braces live
 ```js
-// 在浏览器运行时中动态更新响应式变量 user.apiKey
+// 在浏览器运行时动态修改响应式变量 user.apiKey
 const demoKey = "sk_live_" + Math.random().toString(36).substring(2, 10);
 docmd.var.set("user.apiKey", demoKey);
 
-console.log("已更新 user.apiKey 为:", docmd.var.get("user.apiKey"));
-return `当前生效密钥: ${demoKey}`;
+console.log("Updated user.apiKey to:", docmd.var.get("user.apiKey"));
+return `Active API Key: ${demoKey}`;
 ```
 :::
 
-下方的代码块将根据变量变化实时重渲染：
+下方代码块会随着变量更新实时重新渲染：
 
 ```bash
 curl -X GET https://api.acme.com/v1/profile \
   -H "Authorization: Bearer {{ user.apiKey || 'YOUR_API_KEY' }}"
 ```
 
-::: callout tip "DOM XSS 免疫特性" icon:shield-check
-`docmd-runtime.js` 引擎严格通过 DOM `.textContent` 更新响应式元素。变量值绝不会被当作 HTML 或可执行脚本解析，即使变量值来源于动态用户输入，也能杜绝基于 DOM 的代码注入攻击。
+::: callout tip "免疫 DOM XSS 攻击" icon:shield-check
+`docmd-runtime.js` 引擎严格通过 `.textContent` 更新响应式 DOM 元素，绝不会将变量值作为原始 HTML 或脚本执行，即便变量值来源于用户输入也能彻底防范 DOM 型注入攻击。
 :::
 
-## 现代前端框架集成
+## 前端框架集成
 
 ::: tabs
 ::: tab "原生 JavaScript" icon:code
 ```javascript
+// 监听用户登录事件并更新文档变量
 function onUserLogin(session) {
   window.docmd.var.set({
     'user.name': session.fullName,
@@ -176,22 +175,23 @@ watchEffect(() => {
 ::: /tab
 ::: /tabs
 
-## 监听变量变化事件
+## 监听变量变更事件
 
-可通过系统事件总线监听变量修改：
+你可以订阅运行时事件总线发出的变量更新事件：
 
 ```javascript
 window.addEventListener('docmd:variable-change', (event) => {
   const { key, value } = event.detail;
-  console.log(`变量 ${key} 已变更为：`, value);
+  console.log(`Variable ${key} changed to:`, value);
 });
 ```
 
-## 跨窗口同步 (iFrame 与宿主门户)
+## 跨窗口同步（iFrame 与门户集成）
 
-若文档以 iFrame 形式嵌入在业务系统中，父级页面可通过 `postMessage` 向文档传递变量：
+如果你的文档站点被嵌入在主应用的 iframe 中，父级门户页面可以通过 `postMessage` 向文档推送变量更新：
 
 ```javascript
+// 在父级应用窗口中调用：
 const docIframe = document.getElementById('docs-frame');
 docIframe.contentWindow.postMessage({
   type: 'docmd:set-variables',
@@ -202,6 +202,8 @@ docIframe.contentWindow.postMessage({
 }, '*');
 ```
 
-::: callout tip "轻量级无头解耦设计" icon:cpu
-`docmd-runtime.js` 仅依赖数据属性选择器（`data-docmd-var`），不依赖任何特定的 CSS 类或特定 DOM 层次结构，因此在复杂的 SPA 单页路由和多样化的深浅色主题下均能稳定运行。
+`docmd-runtime.js` 监听器接收到消息后会自动更新页面中的所有变量。
+
+::: callout tip "通用无头架构" icon:cpu
+`docmd-runtime.js` 没有任何 UI 依赖，完全基于数据标记（`data-docmd-var`）运行，因此可以安全地与复杂的 SPA 路由、浅色/深色主题以及各类交互插件共存，不会引发 DOM 回归问题。
 :::

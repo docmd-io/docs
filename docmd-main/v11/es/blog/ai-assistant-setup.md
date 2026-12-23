@@ -1,187 +1,74 @@
 ---
-title: "Configuración e integración del Asistente de IA"
-description: "Cómo configurar y desplegar el Asistente de IA interactivo de docmd para soporte de documentación impulsado por RAG."
+title: "Cómo añadir un asistente de IA sin backend a tu documentación estática con Cloud Relay"
+description: "Conecta documentación estática en GitHub Pages, Cloudflare o Netlify a un asistente de IA fundamentado con tu propia clave API en cinco minutos usando la configuración cloud de nivel raíz."
 layout: article
-date: "2026-12-10"
-tags: ["AI", "Guide"]
-backLabel: "Volver al Blog"
+date: "2026-12-22"
+author:
+  name: "Equipo de docmd"
+  role: "Ingeniería"
+tags: ["IA", "Cloud Relay"]
+cover: "/assets/images/blog/ai-assistant-setup.webp"
+backLabel: "Volver al blog"
 ---
 
-El Asistente de IA de docmd proporciona a los lectores respuestas en tiempo real y conscientes del contexto derivadas directamente de su documentación en Markdown. Impulsado por `@docmd/plugin-ai` y `aiplug`, el asistente realiza Generación Aumentada por Recuperación (RAG) utilizando el índice de búsqueda precompilado de su sitio mientras mantiene las claves de API de forma segura en el lado del servidor.
+Los alojamientos estáticos como GitHub Pages, Cloudflare Pages y Netlify son económicos, fiables y rápidos, pero añadir un chat de IA suele obligarte a montar pasarelas API, rotar secretos y mantener servidores proxy. **Cloud Relay** elimina esa capa de backend: tu sitio en Markdown sigue siendo 100 % estático mientras tu propia clave cifrada de proveedor de IA responde preguntas fundamentadas a través de un relé restringido a tu origen.
 
-## Requisitos previos
+## Por qué importa la configuración `cloud` en el nivel raíz
 
-Antes de configurar el Asistente de IA, asegúrese de:
-1. `@docmd/plugin-search` esté habilitado en `docmd.config.json` (necesario para la extracción de contexto RAG).
-2. Tenga una clave de API para su proveedor preferido (OpenAI, Anthropic, Gemini, DeepSeek, Groq u Ollama).
-
-## Arquitectura de despliegue: Elija su estrategia
-
-El Asistente de IA de docmd admite dos modelos de despliegue principales:
-
-| Arquitectura | Ideal para | Infraestructura backend | Seguridad de la clave API |
-| :--- | :--- | :--- | :--- |
-| **Retransmisión gratuita docmd Cloud** | Sitios estáticos (GitHub Pages, Cloudflare Pages, Netlify, Vercel, S3) | Cero servidores, impulsado por el relay serverless administrado de docmd | Cifrado en reposo con hardware KMS |
-| **Servidor autohospedado** | Aplicaciones dinámicas Node.js, contenedores Docker, intranets privadas | Servidor propio Node.js (`docmd dev` / `docmd serve`) | Variables de entorno en el servidor |
-| **LLM local (Ollama)** | Redes aisladas, desarrollo local, cero dependencias en la nube | Estación de trabajo local con `ollama` | Endpoint local en localhost |
-
----
-
-## Estrategia 1: Retransmisión gratuita docmd Cloud (Cero infraestructura)
-
-Para alojamiento estático Jamstack, docmd proporciona una plataforma de retransmisión en la nube gratuita en [cloud.docmd.io](https://cloud.docmd.io) que redirige las solicitudes de manera segura sin exponer sus claves de API ni requerir el mantenimiento de un backend Node.js.
-
-### 1. Crear un proyecto en la nube
-1. Vaya a [cloud.docmd.io](https://cloud.docmd.io) e inicie sesión.
-2. Haga clic en **Crear nuevo proyecto (Create New Project)**, ingrese un nombre (ej. `Documentación de Desarrolladores`) y su **Dirección de dominio asociada** (ej. `docs.mycompany.com`).
-3. Si desarrolla localmente, marque la opción **Habilitar pruebas en localhost (127.0.0.1 / localhost)**.
-
-### 2. Configurar la clave BYOK del proveedor
-1. En el panel de su proyecto, vaya a **Configuración del modelo y clave BYOK**.
-2. Seleccione su proveedor de IA (OpenAI, Anthropic, Google Gemini, Groq, DeepSeek, etc.).
-3. Elija el nombre del modelo (ej., `gpt-4o-mini`, `claude-3-5-haiku-20241022`, `gemini-1.5-flash`).
-4. Ingrese la clave de API del proveedor, haga clic en **Probar conexión** y guarde la clave y configuración.
-
-### 3. Agregar el ID del proyecto a `docmd.config.json`
-Vaya a la pestaña **Integración**, copie el fragmento de configuración y actualice su `docmd.config.json`:
+En `docmd` v0.11, `@docmd/plugin-ai` es opcional para que los sitios de documentación estándar no carguen ni un byte de scripts ni CSS de IA. Cuando quieras activar el asistente, declara un único bloque `cloud` en la raíz de `docmd.config.json`:
 
 ```json "docmd.config.json"
 {
-  "plugins": {
-    "search": {
-      "indexBody": true
-    },
-    "ai": {
-      "assistant": true,
-      "projectId": "docmd_aiv77jc8ms8qtpvd",
-      "position": "bottom-center",
-      "greeting": "¿Cómo puedo ayudar con esta documentación hoy?",
+  "cloud": {
+    "projectId": "docmd_your_project_id",
+    "assistant": {
+      "enabled": true,
+      "thinking": false,
+      "greeting": "Pregunta cualquier cosa sobre nuestro SDK, CLI o despliegue.",
       "suggestions": [
-        "¿Cómo empiezo?",
-        "Mostrar opciones de configuración",
-        "Explicar conceptos clave"
+        "¿Cómo configuro espacios de trabajo multiproyecto?",
+        "¿Cómo funciona la búsqueda semántica sin conexión?"
       ]
     }
   }
 }
 ```
 
-Ahora compile e implemente sus archivos estáticos en cualquier host (GitHub Pages, S3, Cloudflare Pages). El asistente del cliente establecerá automáticamente una sesión segura a través de la retransmisión.
+## Cómo conectar tu propia clave de proveedor (BYOK)
 
----
+::: steps
+1. Inicia sesión en [cloud.docmd.io](https://cloud.docmd.io) y crea un proyecto para tu sitio de documentación.
+2. Abre la pestaña **Configuration** del proyecto, añade tu dominio de producción (por ejemplo, `docs.acme.dev`) y mantén activadas las pruebas en localhost solo mientras iteras en local.
+3. Elige cualquier proveedor oficial compatible con `aiplug` (OpenAI, Anthropic, Google Gemini, Groq, DeepSeek u OpenRouter), selecciona un modelo rápido, pega tu clave de API y haz clic en **Test connection**.
+4. Copia el `projectId` generado desde el panel **Integration** en tu `docmd.config.json` y ejecuta `npx @docmd/core build`.
+:::
 
-## Estrategia 2: Servidor autohospedado (BYOK de entorno)
+Tu clave de proveedor se guarda cifrada en reposo dentro de Cloud Relay y nunca aparece en el HTML compilado ni en el JavaScript del cliente.
 
-Si ejecuta docmd en un servidor Node.js o dentro de Docker:
+## Ajuste de la latencia de respuesta con controles de razonamiento
 
-### 1. Configuración
+Los modelos de razonamiento emplean segundos adicionales generando tokens ocultos antes de mostrar la primera palabra, lo que se siente lento dentro de un panel rápido de consulta de documentación. `docmd` establece `thinking: false` por defecto para que las respuestas empiecen a transmitirse de inmediato.
 
-Agregue el bloque de plugin `ai` a `docmd.config.json`:
+Si tu documentación abarca demostraciones matemáticas densas o depuración de arquitectura compleja donde el razonamiento profundo prima sobre la velocidad, actívalo de forma explícita:
 
 ```json "docmd.config.json"
 {
-  "plugins": {
-    "search": {
-      "indexBody": true
-    },
-    "ai": {
-      "assistant": true,
-      "provider": "openai",
-      "model": "gpt-4o-mini",
-      "position": "bottom-center",
-      "greeting": "¿Cómo puedo ayudar con esta documentación hoy?",
-      "suggestions": [
-        "¿Cómo empiezo?",
-        "Mostrar opciones de configuración",
-        "Explicar conceptos clave"
-      ],
-      "contextLimit": 5,
-      "captcha": false
+  "cloud": {
+    "projectId": "docmd_your_project_id",
+    "assistant": {
+      "enabled": true,
+      "thinking": "low"
     }
   }
 }
 ```
 
-::: callout tip title:"Modelos recomendados" icon:sparkles
-Para un equilibrio óptimo entre la velocidad de respuesta y el costo, recomendamos utilizar modelos de razonamiento rápido como `gpt-4o-mini` (OpenAI), `claude-3-5-haiku-20241022` (Anthropic) o `gemini-1.5-flash` (Google).
-:::
+## Análisis de las preguntas reales de tus lectores
 
-### 2. Estructuración de credenciales de proveedor
+Una vez desplegado, abre la pestaña **Analytics** en Cloud Relay para consultar el total de preguntas, la latencia media y las páginas de documentación sobre las que más se pregunta. Las páginas que disparan una y otra vez preguntas parecidas son la señal más clara de que un encabezado, un ejemplo o un mensaje de error en tu documentación necesita mayor claridad.
 
-Para mantener cero filtraciones de credenciales, las claves de API del proveedor se leen exclusivamente de variables de entorno en su servidor:
+## Lecturas adicionales
 
-```bash
-# OpenAI
-export OPENAI_API_KEY="sk-..."
-
-# Anthropic
-export ANTHROPIC_API_KEY="sk-ant-..."
-
-# Google Gemini
-export GEMINI_API_KEY="AIzaSy..."
-
-# Clave de respaldo genérica
-export AI_API_KEY="su-clave-api"
-```
-
-Inicie su servidor con `docmd dev` o `docmd serve`. El cajón del asistente se comunica con su servidor mediante controladores de acciones RPC seguros.
-
-## Ajuste fino de RAG y contexto de búsqueda
-
-El Asistente de IA utiliza datos de `@docmd/plugin-search` para extraer fragmentos de documentación de verdad fundamental antes de ejecutar las indicaciones.
-
-### 1. Aumento de la profundidad del contexto
-
-Ajuste `contextLimit` para controlar cuántos fragmentos de Markdown se pasan al modelo:
-
-```json
-{
-  "plugins": {
-    "ai": {
-      "contextLimit": 8
-    }
-  }
-}
-```
-
-Valores más altos de `contextLimit` mejoran la precisión de la respuesta para preguntas complejas que abarcan múltiples páginas, pero aumentan el consumo de tokens de la indicación.
-
-### 2. Protección contra el uso excesivo de bots
-
-Evite el abuso de scripts automatizados configurando límites de velocidad de ventana deslizante o habilitando desafíos CAPTCHA de Prueba de Trabajo integrados:
-
-```json
-{
-  "plugins": {
-    "ai": {
-      "captcha": true,
-      "rateLimit": {
-        "maxRequests": 10,
-        "windowMs": 60000
-      }
-    }
-  }
-}
-```
-
-## Despliegue de LLM local (Ollama)
-
-Para entornos aislados o pruebas locales, configure `@docmd/plugin-ai` para apuntar a una instancia local de Ollama:
-
-```json "docmd.config.json"
-{
-  "plugins": {
-    "ai": {
-      "provider": "ollama",
-      "model": "llama3.2:3b",
-      "baseUrl": "http://localhost:11434"
-    }
-  }
-}
-```
-
-Asegúrese de que Ollama se esté ejecutando localmente (`ollama serve`) antes de compilar o iniciar docmd.
-
-::: callout info "Integración de temas" icon:palette
-El disparador flotante y el cajón glasmórfico del Asistente de IA se adaptan automáticamente a la apariencia de su tema activo (modo claro u oscuro) y respetan los límites de diseño de la barra de menú.
-:::
+- [Configuración de Cloud Relay](../configuration/cloud.md)
+- [Referencia del plugin de asistente de IA](../plugins/ai.md)
+- [Directorio de proveedores de aiplug](/aiplug/)

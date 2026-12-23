@@ -1,13 +1,9 @@
 ---
-title: "MCP 服务端"
-description: "用于与 AI 开发工具集成的 Model Context Protocol (MCP) 服务端参考。"
+title: "MCP 服务器"
+description: "通过 npx @docmd/core mcp 基于 Model Context Protocol 将 Markdown 文档直接开放给 Cursor、Claude Desktop、Claude Code、Windsurf 和 Copilot。"
 ---
 
-docmd 内置了原生的 Model Context Protocol (MCP) 服务端，允许 AI 开发智能体通过本地传输通道以程序化方式与你的文档工作区交互。
-
-## 技术概述
-
-[Model Context Protocol](external:https://modelcontextprotocol.io/) 是一个用于将 AI 模型连接到本地工作区工具的开放规范。docmd 实现层为 `stdio` 传输层：客户端将 `docmd mcp` 作为子进程启动，并通过标准输入/输出流交换 JSON-RPC 2.0 消息。
+在任意 `docmd` 项目中运行 `npx @docmd/core mcp`，即可通过 `stdio` JSON-RPC 2.0 将你的 Markdown 文档直接开放给 Cursor、Claude Desktop、Claude Code、Windsurf 及其他兼容 MCP 的编码代理。AI 代理无需额外服务端配置，即可在本地检索文档、列出文件、读取原始 Markdown、校验失效链接并拉取完整的 `llms-full.txt` 上下文。已部署的站点也可以通过 [`docmd serve`](../deployment/docmd-serve#mcp-over-http) 以 HTTP 形式开放同一套工具。
 
 ## 启动与配置
 
@@ -17,7 +13,7 @@ docmd mcp
 
 ### Claude Desktop 集成
 
-添加到你的 `claude_desktop_config.json`：
+将以下内容添加到 `claude_desktop_config.json`：
 
 ```json "claude_desktop_config.json"
 {
@@ -25,15 +21,15 @@ docmd mcp
     "docmd": {
       "command": "npx",
       "args": ["@docmd/core", "mcp"],
-      "cwd": "/your/docs/project/path"
+      "cwd": "/path/to/your/docs/project"
     }
   }
 }
 ```
 
-### Cursor 与 IDE 设置
+### Cursor 与 IDE 配置
 
-在编辑器的 MCP 设置中配置：
+在编辑器的 MCP 配置中添加：
 
 ```json "mcp_settings.json"
 {
@@ -42,22 +38,22 @@ docmd mcp
 }
 ```
 
-## 可用的 Tool Handler
+## 可用工具列表
 
-MCP 服务端暴露以下核心 Tool Handler：
+MCP 服务器提供以下核心工具：
 
-| Tool | 技术用途 |
+| 工具名称 | 功能说明 |
 | :--- | :--- |
-| **`search_docs`** | 在 Markdown 源文件之间执行全文搜索。返回文件位置和匹配的行号。遵守 `config.exclude` — 被排除的文件不会出现在结果中。 |
-| **`list_docs`** | 列出工作区内的相对 Markdown 文件路径（可选按子目录限定范围）。遵守 `config.exclude`。 |
-| **`read_doc`** | 读取指定文件路径的原始 Markdown 源码内容。访问权限被严格限制在项目根目录下。 |
-| **`get_config`** | 审查已解析的配置参数 (`docmd.config.json`)。敏感键（API Token、Secret ID）会被自动打码。 |
-| **`validate_docs`** | 在 Markdown 源码之间执行链接校验检查。返回死链报告。遵守 `config.exclude`。 |
-| **`get_llms_context`** | 获取针对 LLM prompt 摄取优化的统一 `llms-full.txt` 上下文载荷。 |
+| **`search_docs`** | 在 Markdown 源文件中执行全文检索，返回文件路径与匹配行号。严格遵循 `config.exclude`，被排除的文件不会出现在结果中。 |
+| **`list_docs`** | 列出工作区内的相对 Markdown 文件路径（可按子目录筛选）。遵循 `config.exclude`。 |
+| **`read_doc`** | 读取指定路径的原始 Markdown 源文件内容，访问范围严格限制在项目根目录内。 |
+| **`get_config`** | 查看解析后的站点配置参数（`docmd.config.json`），API 令牌与密钥等敏感字段会自动脱敏。 |
+| **`validate_docs`** | 对 Markdown 源文件执行链接校验，返回包含具体位置的失效链接报告。遵循 `config.exclude`。 |
+| **`get_llms_context`** | 获取面向大模型提示词优化的统一 `llms-full.txt` 上下文内容。 |
 
-## HTTP MCP 服务
+## 基于 HTTP 的 MCP
 
-[`docmd serve`](../deployment/docmd-serve#http-mcp-服务) 可在生产服务器的 `POST /mcp` 端点开放这些工具。该功能默认处于关闭状态：
+[`docmd serve`](../deployment/docmd-serve#mcp-over-http) 可在生产服务器的 `POST /mcp` 路径上开放这些工具。该能力默认关闭：
 
 ```json "docmd.config.json"
 {
@@ -67,27 +63,27 @@ MCP 服务端暴露以下核心 Tool Handler：
 }
 ```
 
-通过 HTTP 访问时，所有工具均为纯只读模式：`get_llms_context` 直接返回正在服务的站点的 `llms-full.txt`，而无需重新构建。带有 `Origin` 标头的请求必须与 `serve.mcp.origins` 匹配；不带该标头的请求（非浏览器 MCP 客户端）将被接受。端点是无状态的：每次请求返回一个 JSON 响应，无会话保持。
+在 HTTP 模式下，所有工具均为只读：`get_llms_context` 会直接返回当前托管站点的 `llms-full.txt`，而不会触发重新构建。携带 `Origin` 请求头的请求必须匹配 `serve.mcp.origins`；不带 `Origin` 的请求（非浏览器 MCP 客户端）会被直接接受。该端点是无状态的，每次请求返回单个 JSON 响应，不维护会话状态。
 
 ```bash
 claude mcp add --transport http docmd https://docs.example.com/mcp
 ```
 
-## 协议合规细节
+## 协议兼容性说明
 
-docmd 支持标准 MCP 规范：
+`docmd` 完整遵循标准 MCP 规范：
 
-* **传输机制**: `stdio`（通过标准 I/O 传递 JSON-RPC 2.0 消息）；在 `docmd serve` 下支持无状态 HTTP。
-* **日志**: 通过 `stderr` 发送带外诊断日志。
-* **生命周期流程**: `initialize` : `notifications/initialized` : Tool 调用。
-* **能力**: 暴露 `tools`、`resources` 和 `prompts`。
+* **传输方式**：本地采用 `stdio`（通过标准输入输出传输 JSON-RPC 2.0 消息）；在 `docmd serve` 下提供无状态 HTTP 传输。
+* **日志输出**：带外诊断日志通过 `stderr` 输出，不干扰协议通道。
+* **生命周期流程**：`initialize` -> `notifications/initialized` -> 工具调用。
+* **暴露能力**：支持 `tools`、`resources` 和 `prompts`。
 
 ## 安全控制
 
-* **本地进程沙箱**: `docmd mcp` 严格作为子进程运行，不打开任何外部网络端口。在 HTTP 下，该端点为自选开启（opt-in）且只读，本身不包含内置鉴权机制：若文档私有，请通过反向代理保护。
-* **路径边界校验**: 文件 I/O 操作被限制在项目根目录内，且 `read_doc` 仅返回源文档目录内的 Markdown。
-* **`config.exclude` 执行**: `search_docs`、`list_docs` 和 `validate_docs` 遵守配置中定义的 `config.exclude` glob 模式 — 从站点构建中排除的文件和目录同样会从 MCP 工具结果中排除。这确保 AI 智能体只能看到有意发布的文档。
+* **本地进程沙箱**：`docmd mcp` 严格作为子进程运行，不监听外部网络端口。HTTP 模式默认关闭、严格只读且不内置鉴权；如果文档属于私有内容，请通过前置反向代理保护该端点。
+* **路径边界校验**：所有文件 I/O 操作均限制在项目根目录内，且 `read_doc` 仅允许读取源目录中的 Markdown 文件。
+* **强制执行 `config.exclude`**：`search_docs`、`list_docs` 和 `validate_docs` 均遵循你在配置中定义的 `config.exclude` Glob 规则，从站点构建中排除的文件和目录同样不会对 MCP 工具可见，确保 AI 代理只能访问有意公开的文档内容。
 
-::: callout tip "MCP 与 llms.txt 的使用场景" icon:zap
-当 AI 智能体在代码编辑期间需要交互式工具访问来搜索文件或校验链接时，请使用 **MCP**。当在单个 prompt 操作中传递完整的站点上下文载荷时，请使用 **`llms-full.txt`**。
+::: callout tip "何时使用 MCP 与 llms.txt" icon:zap
+当 AI 代理需要在编码过程中交互式检索文档、按需读取单页或校验链接时，使用 **MCP**；当需要在单次提示词中直接灌入整站完整文档上下文时，使用 **`llms-full.txt`**。
 :::

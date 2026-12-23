@@ -1,105 +1,87 @@
 ---
-title: "Menubar Configuration"
-description: "Configure the top navigation menubar, dropdown links, brand logos, and utility menus in docmd."
+title: "Menubar"
+description: "Configure top navigation links, nested dropdowns, right-side icon-only links, and unified sticky header integration."
+type: reference
 ---
 
-The `menubar` is a primary top navigation bar that provides global context across your documentation sub-sites. Position it as a fixed bar at the absolute viewport top or inline above the page header.
+`layout.menubar` adds top-level cross-site navigation for sections such as `Docs`, `API`, `Blog`, `Cloud`, and social icon links. In the Default template, enabling the menubar merges it cleanly into the single sticky top header.
 
-## Configuration Schema
-
-Configure menubar items in the `layout.menubar` block of `docmd.config.json`:
+## Configuration schema
 
 ```json "docmd.config.json"
 {
   "layout": {
     "menubar": {
       "enabled": true,
-      "position": "top", 
+      "position": "top",
       "left": [
-        { "type": "title", "text": "Brand", "url": "/", "icon": "home" },
-        { "text": "Documentation", "url": "/docs" },
-        { 
-          "type": "dropdown", 
-          "text": "Ecosystem", 
+        { "text": "Docs", "url": "/" },
+        { "text": "API", "url": "/api/" },
+        { "text": "Blog", "url": "/blog/" },
+        {
+          "type": "dropdown",
+          "text": "Ecosystem",
           "items": [
-            { "text": "GitHub", "url": "https://github.com/docmd-io/docmd" },
-            { "text": "Live Editor", "url": "https://live.docmd.io" }
+            { "text": "Cloud Relay", "url": "https://cloud.docmd.io", "description": "Zero-backend BYOK AI portal", "external": true },
+            { "text": "Live Editor", "url": "https://live.docmd.io", "description": "Browser Markdown studio", "external": true }
           ]
         }
       ],
       "right": [
-        { "text": "Support", "url": "/support", "icon": "help-circle" }
+        { "icon": "message-circle", "url": "https://github.com/orgs/docmd-io/discussions", "external": true, "ariaLabel": "Discussions" },
+        { "icon": "github", "url": "https://github.com/docmd-io/docmd", "external": true, "ariaLabel": "GitHub" }
       ]
     }
   }
 }
 ```
 
-### Configuration Options
-
 | Property | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `enabled` | `Boolean` | `false` | Master toggle for menubar visibility. |
-| `position` | `String` | `'top'` | `'top'` (fixed at absolute top of viewport) or `'header'` (inline above the page title). |
-| `left` | `Array` | `[]` | Navigation items aligned to the left of the menubar. |
-| `right` | `Array` | `[]` | Navigation items aligned to the right of the menubar. |
+| `enabled` | `boolean` | `false` | Enables the menubar. |
+| `position` | `"top" \| "header"` | `"top"` | Fixed at viewport top or inline above the page header (Classic and Summer). |
+| `left` | `MenubarItem[]` | `[]` | Items aligned to the left region. |
+| `right` | `MenubarItem[]` | `[]` | Items aligned to the right region (rendered before Search and Theme controls). |
 
-## Supported Item Types
+## Supported item types
 
-The `left` and `right` arrays support three primary element types:
+Each item in `left` or `right` accepts `text` (alias `title`), `url` (alias `path`), `icon`, `ariaLabel`, `description`, `external`, and `items`:
 
-### 1. Standard Link
-Renders a text link with optional icon and new-tab behaviour:
-- `text`: Link label text.
-- `url`: Relative path or external URL.
-- `icon`: Optional Lucide icon name.
-- `external`: When `true`, opens in a new browser tab.
+- **Standard link**: supply `text` and `url` (plus optional `icon` and `external: true`).
+- **Icon-only utility link**: omit `text`, supply `icon` and `ariaLabel` (ideal for GitHub, Discussions, Discord, or Live Editor icons in `right`).
+- **Brand title**: set `"type": "title"` to render a weighted brand header link.
+- **Nested dropdown**: set `"type": "dropdown"` with an `items` array; each child item supports an optional `description` line shown below its label.
 
-### 2. Brand Title
-Set `"type": "title"` to render styled brand headers (e.g. bold weights with home icon triggers).
+## Unified top header in Default template
 
-### 3. Nested Dropdown Menu
-Set `"type": "dropdown"` and supply an `items` array to render interactive flyout dropdown submenus.
+In the Default template, enabling `layout.menubar` merges your links into the single sticky top header rather than stacking two bars:
 
-## Utility Menu Integration
+- **Left items** sit immediately after your brand logo and horizontal scroll smoothly with faded edges if links exceed viewport width.
+- **Right items** render cleanly before Search, Theme Switch, and Sponsor controls, separated by a vertical hairline.
+- **Mobile drawer**: below `1024px`, all menubar links and dropdowns fold automatically into the slide-out navigation drawer.
 
-To position global utilities (such as full-text search, dark/light theme switch, and sponsorship links) in the menubar, set `optionsMenu.position` to `'menubar'`:
+Classic and Summer templates render standalone `position: "top"` and `position: "header"` bars.
 
-```json "docmd.config.json"
-{
-  "layout": {
-    "optionsMenu": {
-      "position": "menubar"
-    }
-  }
-}
-```
+## Utility menu placement and styling
 
-Utilities align to the **right region** automatically, rendering after any custom links defined in `right`.
-
-::: callout info title:"Relocation Fallback" icon:sparkles
-If the `menubar` is disabled while `optionsMenu.position` is set to `'menubar'`, utilities fall back automatically to the `sidebar-top` position.
-:::
-
-## Custom Styling
-
-Customise menubar styling by overriding CSS custom properties in your custom stylesheets. See [Custom CSS & JS](../theming/custom-css-js.md):
+To place global Search and Theme controls inside a standalone menubar (Classic/Summer), set `layout.optionsMenu.position` to `"menubar"`. Override menubar tokens in custom CSS:
 
 ```css
 :root {
-  --menubar-h: 56px;
+  --menubar-h: 46px;
   --menubar-bg: var(--bg-color);
   --menubar-border: var(--border-color);
   --menubar-text: var(--text-color);
 }
 ```
 
-## Unified Top Header Integration (Default Template)
+## Related
 
-In the Default Template (`v0.11.0+`), enabling `layout.menubar` merges your menubar items directly into the **single sticky top header** instead of stacking a second bar:
-
-- **Left items** appear immediately after your brand logo and project switcher, separated by a crisp `/` divider, with floating nested dropdown menus.
-- **Right items** render cleanly before Search, Theme Switch, and other header options, separated by a subtle vertical rule.
-- **Mobile drawer**: On screens narrower than `1024px`, all menubar links and dropdown groups collapse into the slide-out navigation drawer automatically.
-
-Classic and Summer templates continue to honour standalone `position: "top"` and `position: "header"` bars.
+::: grids
+    ::: grid
+        ::: tile "Layout & UI Zones" url:"./layout-ui.md" icon:"layout" description:"Configure headers, options menus, TOC dock, and footers." /:::
+    :::
+    ::: grid
+        ::: tile "Site Banner" url:"./site-banner.md" icon:"megaphone" description:"Add dismissible top announcements above the menubar." /:::
+    :::
+:::

@@ -1,48 +1,48 @@
 ---
-title: "Contenedor de Blogs y Articulos"
-description: "Inserta cuadriculas y listas de articulos dinamicas con filtro de etiquetas y paginacion usando ::: blogs."
+title: "Blogs y artículos"
+description: "Incrusta cuadrículas de artículos dinámicas, filtrables y paginadas o listas editoriales en cualquier página con ::: blogs."
 ---
 
-The `::: blogs` container (alias `::: articles`) queries articles across your site at build time and renders them as a responsive Preview Tile grid or clean editorial list, complete with interactive client-side tag filtering and pagination.
+El contenedor `::: blogs` (alias `::: articles`) recopila artículos de todo tu sitio en tiempo de compilación y los muestra como una cuadrícula adaptable de tarjetas de vista previa o una lista editorial limpia, con filtrado interactivo por etiquetas en el cliente y paginación.
 
-## Quick Usage
+## Uso rápido
 
 ```markdown
 ::: blogs view:grid limit:6 cols:2 filter:true /:::
 ```
 
-## Live Grid Preview
+## Vista previa en cuadrícula
 
-Here is a live `::: blogs` container pulling directly from this documentation site's `/blog/` articles:
+Aquí tienes un contenedor `::: blogs` en vivo que toma los artículos directamente desde `/blog/` en este mismo sitio de documentación:
 
 ::: blogs view:grid limit:4 cols:2 filter:true /:::
 
-## Live List Preview
+## Vista previa en lista
 
-Switch to `view:list` for compact changelog-style or editorial lists, optionally scoped to specific tags:
+Cambia a `view:list` para mostrar listas compactas de tipo historial o archivo editorial, filtradas de forma opcional por etiquetas concretas:
 
 ```markdown
-::: blogs view:list limit:3 tags:"AI" filter:false /:::
+::: blogs view:list limit:3 tags:"IA" filter:false /:::
 ```
 
-::: blogs view:list limit:3 tags:"AI" filter:false /:::
+::: blogs view:list limit:3 tags:"IA" filter:false /:::
 
-## Configuration Options
+## Opciones de configuración
 
-| Attribute | Values | Default | Description |
+| Atributo | Valores | Valor por defecto | Descripción |
 | :--- | :--- | :--- | :--- |
-| `view` | `grid` \| `list` | `grid` | Renders Preview Tile cards (`grid`) or clean editorial rows (`list`). |
-| `cols` | `2` \| `3` | `2` | Number of columns in `grid` mode (responsive on smaller screens). |
-| `limit` | `number` | `6` | Articles shown per page (`0` disables pagination and shows all). |
-| `filter` | `true` \| `false` | `true` | Shows interactive tag filter chips above the collection when 2+ tags exist. |
-| `tags` | `"AI,Release"` | *(all)* | Pre-filters the collection to articles matching any listed tag. |
-| `dir` | `"/blog"` | *(all)* | Restricts matching articles to a specific directory prefix. |
-| `sort` | `newest` \| `oldest` \| `title` | `newest` | Controls sort order using frontmatter `date` or `title`. |
-| `show` | `"image,date,author,tags,excerpt,readingTime"` | *(all)* | Explicitly choose which metadata fields appear on cards. |
-| `hide` | `"image,author"` | *(none)* | Hide specific fields without rewriting the full `show` list. |
-| `featured` | `true` \| `false` | `false` | Show only articles with `featured: true` in frontmatter. |
-| `empty` | `"No posts yet."` | *(default)* | Custom fallback message when zero articles match. |
+| `view` | `grid` \| `list` | `grid` | Renderiza tarjetas de vista previa (`grid`) o filas editoriales limpias (`list`). |
+| `cols` | `2` \| `3` | `2` | Número de columnas en modo `grid` (se adapta en pantallas pequeñas). |
+| `limit` | `number` | `6` | Artículos mostrados por página (`0` desactiva la paginación y muestra todos). |
+| `filter` | `true` \| `false` | `true` | Muestra chips interactivos de filtro por etiquetas encima de la colección cuando hay 2 o más etiquetas. |
+| `tags` | `"IA,Lanzamiento"` | *(todas)* | Pre-filtra la colección para mostrar solo artículos que coincidan con alguna de las etiquetas indicadas. |
+| `dir` | `"/blog"` | *(todos)* | Restringe los artículos incluidos a un prefijo de directorio específico. |
+| `sort` | `newest` \| `oldest` \| `title` | `newest` | Controla el orden usando `date` o `title` del frontmatter. |
+| `show` | `"image,date,author,tags,excerpt,readingTime"` | *(todos)* | Elige explícitamente qué campos de metadatos aparecen en las tarjetas. |
+| `hide` | `"image,author"` | *(ninguno)* | Oculta campos concretos sin tener que reescribir toda la lista `show`. |
+| `featured` | `true` \| `false` | `false` | Muestra únicamente artículos con `featured: true` en el frontmatter. |
+| `empty` | `"Aún no hay publicaciones."` | *(por defecto)* | Mensaje personalizado cuando no coincide ningún artículo. |
 
-::: callout tip "Which Pages Are Collected?" icon:sparkles
-`::: blogs` automatically collects any non-draft page with `layout: article` (or `layout: blog`) or placed inside `/blog/` or `/articles/`. Set `draft: true` or `listed: false` in frontmatter to exclude a page.
+::: callout tip "¿Qué páginas se recopilan?" icon:sparkles
+`::: blogs` recopila automáticamente cualquier página que no sea borrador con `layout: article` (o `layout: blog`) o ubicada dentro de `/blog/` o `/articles/`. Usa `draft: true` o `listed: false` en el frontmatter para excluir una página.
 :::

@@ -1,59 +1,77 @@
 ---
-title: "Tarjetas de Vista Previa"
-description: "Crea tarjetas de navegación enlazadas con iconos, imágenes de portada, insignias y cuadrículas equilibradas en docmd."
+title: "Mosaicos de vista previa"
+description: "Crea tarjetas de vista previa enlazadas con iconos, imágenes de portada, insignias y cuadrículas equilibradas en docmd."
 ---
 
-El contenedor `tile` (alias `preview-tile`) genera tarjetas completamente clicables con icono Lucide o banner 16:9, insignia opcional, descripción en Markdown y pie alineado al fondo. Ocupan todo el ancho de forma independiente o se equilibran en altura dentro de `::: grids`.
+El contenedor `tile` (alias `preview-tile`) crea vistas previas de navegación clicables en toda la tarjeta con una insignia de icono Lucide o un banner de portada 16:9, una insignia de estado opcional, descripción en Markdown y un pie de acción alineado en la parte inferior. Los mosaicos ocupan todo el ancho cuando se usan de forma independiente y se ajustan automáticamente a la misma altura dentro de `::: grids`.
 
-## Atributos Compatibles
+## Sintaxis del contenedor
 
-| Atributo | Por defecto | Descripción |
+### Mosaico con icono
+
+```markdown
+::: tile "Primeros pasos" url:"/getting-started/quick-start" icon:"rocket" badge:"Guía" cta:"Leer guía"
+Instala docmd y compila tu primer sitio en menos de 30 segundos.
+:::
+```
+
+### Mosaico con imagen de portada
+
+```markdown
+::: tile "Plantilla Default" url:"/templates/default/" image:"/assets/images/docmd-preview-en.webp" badge:"v0.11"
+Diseño editorial sin bordes con paletas dinámicas y asistente de IA integrado.
+:::
+```
+
+## Opciones y atributos
+
+| Atributo | Valor por defecto | Descripción |
 | :--- | :--- | :--- |
-| `title` | 1.º posicional | Encabezado de la tarjeta. |
-| `url` / `href` / `link` | 2.º posicional | URL de destino (omite para tarjeta estática; enlaces externos abren en nueva pestaña con `↗`). |
-| `icon` | Ninguno | Icono Lucide en una insignia con tinte de acento. |
-| `image` / `img` / `cover` | Ninguno | Imagen de portada en un banner superior 16:9. |
-| `badge` / `tag` | Ninguno | Píldora de estado opcional arriba a la derecha. |
-| `cta` | `Explore` / `Open` | Texto personalizado del pie de acción. |
+| `title` | 1.er argumento posicional | Encabezado del mosaico mostrado en negrita. |
+| `url` / `href` / `link` | 2.o argumento posicional | URL de destino. Omítelo para mostrar una tarjeta estática sin enlace. Las URL externas `https://` se abren en una nueva pestaña con una flecha externa (`↗`). |
+| `icon` | Ninguno | Nombre de icono de Lucide mostrado dentro de una insignia con el color de acento. |
+| `image` / `img` / `cover` | Ninguno | URL de imagen de portada mostrada en un banner superior 16:9 (`http(s):` o relativa a la raíz `/...`). |
+| `badge` / `tag` | Ninguno | Insignia opcional en forma de píldora alineada arriba a la derecha del encabezado. |
+| `cta` | `Explore` / `Open` | Etiqueta personalizada del enlace inferior que acompaña a la flecha. |
 
-## Ejemplos en Vivo
+## Ejemplos en vivo
 
-### Cuadrícula Equilibrada de Tarjetas con Iconos
-
-::: grids
-::: grid
-::: tile "Grupos de Código" url:"/es/content/containers/code-group" icon:"code-2" badge:"Nuevo"
-Pestañas de código sincronizadas entre páginas sin depender de un solo ecosistema.
-:::
-:::
-::: grid
-::: tile "Referencia OpenAPI" url:"/es/plugins/openapi" icon:"terminal" badge:"Interactivo" cta:"Explorar OpenAPI"
-Documentación en dos columnas con ejemplos sincronizados y Consola API en vivo o simulada.
-:::
-:::
-:::
-
-### Banner con Imagen de Portada y Enlace Externo
+### Cuadrícula de mosaicos con icono de igual altura
 
 ::: grids
 ::: grid
-::: tile "Vista Previa de Documentación" url:"/templates/default/" image:"/assets/images/docmd-preview-en.webp" badge:"Plantilla" cta:"Ver plantilla"
-Espaciado editorial limpio, paletas en vivo y navegación sin configuración.
+::: tile "Grupos de código sincronizados" url:"/content/containers/code-group" icon:"code-2" badge:"Nuevo"
+Bloques de código en pestañas independientes del lenguaje que recuerdan las preferencias del lector entre páginas.
 :::
 :::
 ::: grid
-::: tile "docmd en GitHub" url:"https://github.com/docmd-io/docmd" icon:"github" badge:"Código Abierto" cta:"Ver repositorio"
-Explora el código fuente del monorepo, notas de versión y plugins en GitHub.
+::: tile "Referencia OpenAPI" url:"/plugins/openapi" icon:"terminal" badge:"Interactivo" cta:"Explorar OpenAPI"
+Documentación de endpoints en dos columnas amplias con ejemplos sincronizados y consola de API en vivo o simulada.
 :::
 :::
 :::
 
-### Tarjeta de Ancho Completo y Tarjeta Estática
+### Mosaico con imagen de portada y mosaico con enlace externo
 
-::: tile "Árbol de Archivos y Visor Diff" url:"/es/content/containers/diff" icon:"git-compare" cta:"Comparar diffs"
-Las tarjetas independientes se expanden limpiamente al ancho de la columna principal.
+::: grids
+::: grid
+::: tile "Vista previa visual de la documentación" url:"/templates/default/" image:"/assets/images/docmd-preview-en.webp" badge:"Plantilla" cta:"Ver plantilla Default"
+Espaciado editorial limpio, cambio de paleta en vivo y navegación sin configuración.
+:::
+:::
+::: grid
+::: tile "docmd en GitHub" url:"https://github.com/docmd-io/docmd" icon:"github" badge:"Código abierto" cta:"Ver repositorio"
+Explora el código fuente del monorepo, las notas de lanzamiento y los complementos de la comunidad en GitHub.
+:::
+:::
 :::
 
-::: tile "Tarjeta Estática (Sin Enlace)" icon:"layers" badge:"Info"
-Omite `url` cuando quieras destacar una capacidad sin enlazar a otra página.
+### Mosaicos independientes de ancho completo y estáticos
+
+::: tile "Árbol de archivos y visor de diferencias" url:"/content/containers/diff" icon:"git-compare" cta:"Comparar diferencias"
+Los mosaicos independientes se expanden con limpieza para cubrir la columna principal de lectura sin necesidad de envolverlos en una cuadrícula.
+:::
+
+::: tile "Mosaico de vista previa estático (sin enlace)" icon:"layers" badge:"Info"
+Omite `url` cuando quieras mostrar una tarjeta destacada sin comportamiento de navegación.
 :::

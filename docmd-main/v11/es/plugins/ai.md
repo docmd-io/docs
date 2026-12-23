@@ -1,52 +1,31 @@
 ---
 title: "Plugin Asistente de IA"
-description: "Habilite asistencia de documentación interactiva basada en búsquedas impulsada por la integración multiproveedor de aiplug."
+description: "Configura el asistente de documentación RAG opcional mediante cloud a nivel superior (Cloud Relay) o endpoints BYOK autoalojados, con controles del modo de razonamiento."
+type: plugin
 ---
 
-El plugin `@docmd/plugin-ai` introduce un panel superpuesto de Asistente de IA interactivo en su sitio de documentación. Utiliza los índices precompilados de `@docmd/plugin-search` para realizar Generación Aumentada por Recuperación (RAG), consultando secciones específicas de la documentación para ofrecer respuestas contextuales con enlaces directos a las fuentes.
+::: tag "Incluido (Opcional)" color:"info" /::: `@docmd/plugin-ai` (impulsado por [`docmd-assistant`](/assistant/) y [`aiplug`](/aiplug/)) añade un asistente de chat fundamentado con Generación Aumentada por Recuperación (RAG) a tu documentación. No genera ningún recurso en el cliente a menos que se configure a través de la clave de nivel superior `cloud` o de `plugins.ai`.
 
-## Capacidades Principales
+## Configuración rápida
 
-* **Disparador Flotante y Panel Glassmorphic**: Disparador discreto con acceso rápido (`Ctrl+K`) que se expande en un panel de chat adaptable al tema.
-* **Búsqueda Determinista y Verificación Fundamentada**: Aplica un flujo de recuperación en dos pasos (búsqueda orientada seguida de la lectura completa de la página autorizada) con validación de disponibilidad para rutas internas y URLs externas.
-* **Consulta de URLs Externas y Gobernanza Cloud**: Permite consultar recursos de referencia HTTP/HTTPS remotos cuando está habilitado en `docmd.config.json` y autorizado por las políticas de docmd Cloud Relay.
-* **Compactación Invisible del Historial**: Reduce las rondas anteriores de conversación en segundo plano para cumplir los límites de carga útil del relay en sesiones prolongadas.
-* **Retransmisión Gratuita docmd Cloud Relay**: Despliegue en hosts estáticos (GitHub Pages, Cloudflare Pages, Netlify, Vercel) sin necesidad de infraestructura de backend.
-* **Seguridad BYOK en Servidor y Cifrado KMS**: Las claves de API se cifran en reposo mediante KMS en docmd Cloud o se resuelven en el servidor (`AI_API_KEY`, `OPENAI_API_KEY`), garantizando que no se expongan credenciales en los paquetes web del cliente.
-* **Integración Multiproveedor**: Desarrollado sobre `aiplug` con compatibilidad nativa para OpenAI, Anthropic, Gemini, DeepSeek, Groq e instancias locales de Ollama.
-* **Neutralidad de Tema**: Se adapta automáticamente a los modos claro y oscuro en todas las plantillas estándar y personalizadas.
+### Sitios estáticos con Cloud Relay (Recomendado)
 
-## Opciones de Configuración
-
-Configure las opciones del asistente en `docmd.config.json`.
-
-### Opción A: Retransmisión Gratuita docmd Cloud (Sitios Estáticos)
-
-Para sitios estáticos (GitHub Pages, Cloudflare Pages, Netlify, Vercel, S3), conéctese al servicio gratuito de retransmisión de docmd Cloud mediante su `projectId`:
+Configura `cloud` en el nivel superior de `docmd.config.json` con tu ID de proyecto de [cloud.docmd.io](https://cloud.docmd.io):
 
 ```json "docmd.config.json"
 {
-  "plugins": {
-    "ai": {
-      "assistant": true,
-      "projectId": "docmd_aiv77jc8ms8qtpvd",
-      "position": "bottom-center",
-      "allowExternalUrls": false,
-      "greeting": "¿Cómo puedo ayudarte hoy con esta documentación?",
-      "placeholder": "Haz una pregunta a la IA...",
-      "suggestions": [
-        "¿Cómo empiezo?",
-        "Mostrar opciones de configuración",
-        "Explicar conceptos clave"
-      ]
-    }
+  "cloud": {
+    "projectId": "docmd_your_project_id",
+    "assistant": true
   }
 }
 ```
 
-### Opción B: Servidor Autohospedado (Variables de Entorno BYOK)
+Consulta la [guía de Cloud Relay](../configuration/cloud.md) para crear un proyecto, restringir los orígenes permitidos y almacenar claves BYOK cifradas.
 
-Cuando docmd se ejecuta en un servidor Node.js o contenedor Docker:
+### Servidor autoalojado (variables de entorno BYOK)
+
+Cuando alojes el sitio con `docmd serve` o Node.js/Docker, define tu proveedor y modelo en `plugins.ai` y proporciona tu clave de API mediante variables de entorno del servidor (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY` o `AI_API_KEY`):
 
 ```json "docmd.config.json"
 {
@@ -55,127 +34,55 @@ Cuando docmd se ejecuta en un servidor Node.js o contenedor Docker:
       "assistant": true,
       "provider": "openai",
       "model": "gpt-4o-mini",
-      "position": "bottom-center",
-      "allowExternalUrls": false,
-      "greeting": "¿Cómo puedo ayudarte hoy con esta documentación?",
-      "placeholder": "Haz una pregunta a la IA...",
-      "suggestions": [
-        "¿Cómo empiezo?",
-        "Mostrar opciones de configuración",
-        "Explicar conceptos clave"
-      ],
-      "contextLimit": 5,
-      "rateLimit": {
-        "maxRequests": 10,
-        "windowMs": 60000
-      }
+      "thinking": false
     }
   }
 }
 ```
 
-## Referencia de Opciones
+## Referencia de opciones
 
-| Opción | Tipo | Predeterminado | Descripción técnica |
+Todas las opciones siguientes funcionan tanto en `cloud.assistant` (cuando se pasa como objeto) como en `plugins.ai`:
+
+| Opción | Tipo | Valor por defecto | Descripción |
 | :--- | :--- | :--- | :--- |
-| `assistant` | `boolean` | `true` | Habilita o deshabilita el disparador interactivo del Asistente de IA. |
-| `projectId` | `string` | `undefined` | ID de proyecto de [docmd Cloud](https://cloud.docmd.io) para retransmisión serverless gratuita en sitios estáticos. |
-| `cloud` | `object` | `undefined` | Objeto de opciones de retransmisión en la nube (ej. `{ "projectId": "docmd_ai..." }`). |
-| `endpoint` | `string` | `'https://api.docmd.io/v1/ai/chat'` (cuando se define `projectId`) | URL del endpoint de retransmisión de chat de IA personalizado. |
-| `allowExternalUrls` | `boolean` | `false` | Permite a la herramienta del asistente consultar URLs HTTP/HTTPS externas. |
-| `captcha` | `boolean` | `false` | Habilita desafíos CAPTCHA de Prueba de Trabajo de código abierto contra bots antes de la ejecución. |
-| `provider` | `string` | `'openai'` | Proveedor de LLM para servidores autohospedados (`'openai'`, `'anthropic'`, `'gemini'`, `'deepseek'`, `'groq'`, `'ollama'`). |
-| `model` | `string` | Predeterminado del proveedor | ID del modelo específico (ej. `gpt-4o-mini`, `claude-3-5-haiku-20241022`). |
-| `position` | `string` | `'bottom-center'` | Ubicación del disparador flotante en pantalla (`'bottom-center'`, `'bottom-right'`, `'bottom-left'`). |
-| `greeting` | `string` | `'¿Cómo puedo ayudar...'` | Mensaje de bienvenida inicial en el panel de chat. |
-| `placeholder` | `string` | `'Haz una pregunta a la IA...'` | Texto de marcador de posición del campo de entrada. |
-| `suggestions` | `string[]` | Preguntas predeterminadas | Botones de indicaciones rápidas recomendadas. |
-| `contextLimit` | `number` | `5` | Número máximo de fragmentos de documentación RAG pasados a la ventana de contexto del LLM. |
-| `rateLimit` | `object` | `{ maxRequests: 10, windowMs: 60000 }` | Límite de velocidad de ventana deslizante para proteger los modelos de LLM contra el uso excesivo de API. |
+| `enabled` / `assistant` | `boolean` | `false` | Activa el cliente y la interfaz del asistente de IA. |
+| `projectId` | `string` | `""` | ID de proyecto en Cloud Relay (es preferible usar `cloud.projectId` en el nivel superior). |
+| `endpoint` | `string` | `"https://api.docmd.io/v1/ai/chat"` | URL de la API de chat (se asigna automáticamente si se indica `projectId`). |
+| `thinking` | `boolean \| string` | `false` | Controla los tokens de razonamiento (`false`, `true`, `"none"`, `"minimal"`, `"low"`, `"medium"`, `"high"`; alias `reasoning`). Desactivado por defecto para ofrecer respuestas rápidas. |
+| `provider` | `string` | `"openai"` | ID de proveedor de `aiplug` autoalojado (`openai`, `anthropic`, `gemini`, `groq`, `deepseek`, `ollama`, etc.). |
+| `model` | `string` | Valor por defecto del proveedor | Identificador del modelo destino. |
+| `position` | `string` | `"bottom-center"` | Ubicación del disparador flotante en plantillas sin acople en el TOC (`"bottom-center"`, `"bottom-right"`, `"bottom-left"`). |
+| `greeting` | `string` | Saludo predeterminado | Mensaje inicial de bienvenida que aparece en la ventana emergente del chat. |
+| `placeholder` | `string` | Marcador predeterminado | Texto de marcador de posición del campo de entrada. |
+| `suggestions` | `string[]` | `[]` | Chips de preguntas sugeridas que se muestran antes del primer mensaje. |
+| `systemPrompt` | `string` | Prompt integrado | Instrucciones personalizadas añadidas al prompt del sistema fundamentado. |
+| `contextLimit` | `number` | `5` | Número máximo de fragmentos de búsqueda suministrados por consulta. |
+| `captcha` | `boolean` | `true` | Activa una protección ligera contra bots basada en prueba de trabajo antes de enviar consultas. |
+| `rateLimit` | `object` | `{ maxRequests: 10, windowMs: 60000 }` | Límite de peticiones por cliente con ventana deslizante. |
+| `fetchExternalUrls` | `boolean` | `false` | Permite consultar enlaces externos HTTP/HTTPS de documentación (alias `allowExternalUrls`; regido por la política del proyecto cuando se usa Cloud Relay). |
+| `messageActions` | `boolean` | `false` | Muestra controles de copiar/reintentar en los mensajes del asistente. |
 
-## Consulta de URLs Externas y Gobernanza en el Portal Cloud
+## Flujo de recuperación y compactación del historial
 
-Si su documentación hace referencia a especificaciones, estándares externos o repositorios complementarios, active la lectura de URLs externas en `docmd.config.json`:
+1. **Búsqueda dirigida**: ejecuta una única consulta `search_documentation` contra tu índice de búsqueda local.
+2. **Lectura autorizada de páginas**: lee la página mejor posicionada mediante `read_documentation_page` y verifica que los enlaces existan antes de citar URLs.
+3. **Compactación en segundo plano**: las conversaciones con más de seis turnos compactan los mensajes anteriores en resúmenes breves de hechos para que las peticiones sigan siendo rápidas y dentro de los límites de tamaño.
 
-```json
-{
-  "plugins": {
-    "ai": {
-      "allowExternalUrls": true
-    }
-  }
-}
-```
+## Seguridad y aislamiento de credenciales
 
-### Regla de Prioridad de Cloud Relay
+Las claves de API de los proveedores nunca se incrustan en el HTML estático ni en los paquetes JavaScript del cliente. Las credenciales residen exclusivamente cifradas en reposo dentro de Cloud Relay o en variables de entorno del servidor en tu entorno autoalojado.
 
-::: callout important title:"Prevalencia de las Políticas de Seguridad en Cloud Relay" icon:shield
-Las directivas de seguridad establecidas en el portal de docmd Cloud siempre prevalecen sobre las opciones locales de `docmd.config.json`.
+## Relacionado
+
+::: grids
+    ::: grid
+        ::: tile "Configuración de Cloud Relay" url:"../configuration/cloud.md" icon:"cloud" description:"Conecta sitios estáticos sin infraestructura de backend." /:::
+    :::
+    ::: grid
+        ::: tile "Biblioteca docmd-assistant" url:"/assistant/" icon:"bot" description:"Runtime independiente del asistente, protocolo de herramientas y adaptadores de proveedores." /:::
+    :::
+    ::: grid
+        ::: tile "Biblioteca aiplug" url:"/aiplug/" icon:"plug" description:"Explora los más de 434 proveedores oficiales de IA compatibles con docmd." /:::
+    :::
 :::
-
-Cuando las consultas se canalizan a través de docmd Cloud Relay, la política del proyecto en la nube determina de manera estricta si se permiten peticiones salientes:
-
-1. Inicie sesión en [cloud.docmd.io](https://cloud.docmd.io).
-2. Diríjase a **Configuración del proyecto (Project Configuration)** &rarr; **Permisos y capacidades (Permissions & Capabilities)**.
-3. Active **Permitir consulta de URLs externas (Allow External URL Fetching)**.
-4. Si esta opción está deshabilitada en la nube, el relay rechazará las peticiones externas aun cuando `allowExternalUrls: true` esté configurado localmente.
-
-### Verificación Fundamentada de Documentos
-
-El asistente comprueba de manera rigurosa la existencia de un documento antes de citarlo. Al ejecutar `read_documentation_page`:
-* Se evalúa si el archivo o la URL externa responde satisfactoriamente.
-* Si se produce un error 404 o el recurso no existe, el asistente informa explícitamente que la página no está disponible en lugar de inventar contenidos.
-
-## Canalización de Recuperación Determinista y Compactación de Conversación
-
-Para asegurar tiempos de respuesta inmediatos y evitar bucles de llamadas a herramientas, `@docmd/plugin-ai` implementa un flujo determinista:
-
-1. **Búsqueda Orientada**: Ejecuta una única consulta concisa mediante `search_documentation`.
-2. **Lectura Autorizada**: Lee íntegramente la página más relevante con `read_documentation_page`.
-3. **Síntesis Directa**: Redacta una respuesta fundamentada con bloques de código comprobados y enlaces a las fuentes.
-
-### Compactación Invisible del Historial
-
-Para conversaciones de más de seis intercambios, el asistente compacta las rondas anteriores en resúmenes contextuales automáticos. Esto previene el desbordamiento de límites de caracteres en el relay (evitando errores por cargas superiores a 50.000 caracteres) sin perder el hilo de la conversación.
-
-## Configuración de la retransmisión gratuita de docmd Cloud
-
-Si despliega su documentación como archivos estáticos en GitHub Pages, Cloudflare Pages, Netlify o Vercel, no es necesario ejecutar un servidor backend independiente para retransmitir consultas de IA. docmd ofrece un servicio gratuito de retransmisión en la nube en [cloud.docmd.io](https://cloud.docmd.io):
-
-1. **Crear una cuenta y proyecto**: Inicie sesión en [cloud.docmd.io](https://cloud.docmd.io) y cree un nuevo proyecto.
-2. **Definir dominio asociado**: En **Configuración del proyecto (Project Configuration)**, especifique el dominio de su documentación (ej. `docs.mycompany.com`). Solo las solicitudes procedentes de este dominio estarán autorizadas.
-3. **Habilitar pruebas en localhost (Desarrollo)**: Para pruebas locales, active la casilla **Habilitar pruebas en localhost (127.0.0.1 / localhost)**. Desactívela antes del lanzamiento público en producción.
-4. **Configurar modelo y clave BYOK**: En **Configuración del modelo y clave BYOK**, seleccione su proveedor de IA (OpenAI, Anthropic, Gemini, Groq, DeepSeek, etc.), introduzca el modelo y su clave de API, pulse en **Probar conexión (Test Connection)** y luego en **Guardar clave y configuración**. Las claves se cifran en reposo con tecnología de módulo de seguridad de hardware (KMS).
-5. **Agregar el ID del proyecto a la configuración**: En la pestaña **Integración**, copie el fragmento con su `projectId` y péguelo en `docmd.config.json`:
-   ```json
-   {
-     "plugins": {
-       "ai": {
-         "assistant": true,
-         "projectId": "docmd_aiv77jc8ms8qtpvd"
-       }
-     }
-   }
-   ```
-
-## Seguridad del lado del servidor (BYOK autohospedado)
-
-::: callout warning title:"Cero filtraciones de credenciales" icon:alert-triangle
-`@docmd/plugin-ai` procesa estrictamente las credenciales de API en el lado del servidor o a través de la retransmisión cifrada por KMS de docmd Cloud. Las claves de API del proveedor nunca se renderizan en el HTML del cliente ni en los paquetes de JavaScript estáticos.
-:::
-
-Cuando ejecute docmd como servidor Node.js, establezca las variables de entorno antes de iniciar:
-
-```bash
-export OPENAI_API_KEY="sk-..."
-# o
-export ANTHROPIC_API_KEY="sk-ant-..."
-# o fallback general
-export AI_API_KEY="su-clave-de-api"
-```
-
-## Flujo de Ejecución de la Arquitectura
-
-1. **Registro en Compilación**: Durante el build, `@docmd/plugin-ai` registra las acciones RPC (`ai:chat`) o inyecta el cliente del relay en la nube con su `projectId`.
-2. **Generación Aumentada por Recuperación (RAG)**: Al recibir una consulta, se analiza el índice de búsqueda y se envían los fragmentos pertinentes al modelo.
-3. **Transmisión de Respuestas**: Las respuestas se transmiten en tiempo real con enlaces Markdown clicables hacia las secciones citadas.

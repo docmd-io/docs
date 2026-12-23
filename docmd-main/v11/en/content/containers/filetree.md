@@ -28,7 +28,7 @@ The `filetree` container transforms standard indented Markdown lists into visual
 | `::: filetree "Title"` | Optional header bar with title (omit the title for a borderless minimal tree). |
 | Trailing `/` or nested children | Rendered as a folder with a tinted folder icon. |
 | Code extensions (`.ts`, `.js`, `.json`, `.rs`, `.py`, `.yml`, `.css`, etc.) | Rendered with a dedicated code-file icon. |
-| `**name**` or `*name*` | Highlights the row with the active template accent color (works on both files and folders). |
+| `**name**` or `*name*` | Highlights the row with the active template accent colour (works on both files and folders). |
 | `# comment` | Renders an aligned muted annotation on the right side of the row. |
 | `...` | Renders a subtle ellipsis row indicating omitted sibling files. |
 

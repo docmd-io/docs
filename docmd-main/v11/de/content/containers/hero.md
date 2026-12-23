@@ -1,94 +1,92 @@
 ---
 title: "Hero-Bereiche"
-description: "Erstellen Sie wirkungsvolle Landing-Page-Header und Marketing-Highlights in Markdown in docmd."
+description: "Erstelle Landingpage-Header mit geteilten Medienbereichen, sanftem Leuchteffekt und Scroll-Snap-Slidern direkt in Markdown."
+type: container
 ---
 
-Der `hero`-Container erstellt visuell ansprechende Landing-Page-Header mit Unterstützung für geteilte Medien-Layouts, Hintergrund-Glow-Effekte und interaktive Karussells.
+Der Container `hero` erzeugt vollflächige Landingpage-Header mit geteiltem Text- und Medienlayout, radialem Hintergrundleuchten und mehrseitigen Karussells, ganz ohne eigene HTML-Layouts schreiben zu müssen.
 
-## Container-Syntax
-
-```markdown
-::: hero [layout:split|slider] [glow:true|false] # Hero-Container Öffner
-::: slide # Einzelnes Karussell-Slide Öffner
-# Isomorphe Kern-Engine
-Rendert statisch und führt nahtlos auf Client-Seite aus.
-::: /slide # Expliziter Slide-Schließer
-
-::: slide # Zweites Slide Öffner
-# KI-Kontext-Optimierung
-Strukturbewusstes Parsing für LLM-Agenten.
-::: /slide
-::: /hero # Expliziter Hero-Schließer
-```
-
-## Funktionen & Unterstützte Attribute
-
-| Parameter / Eigenschaft | Typ | Beschreibung |
-| :--- | :--- | :--- |
-| **Layout-Variante** | `layout:split` \| `layout:slider` | `split` unterteilt in Text- und Medienbereich; `slider` erstellt ein Karussell. |
-| **Glow-Effekt** | `glow:true` \| `glow:false` | Fügt einen subtilen radialen Farbverlauf hinter den Header ein. |
-| **Sub-Container** | `::: slide` ... `::: /slide` | Definiert ein einzelnes Karussell-Panel. Legacy `== slide` wird unterstützt. |
-| **Schließ-Tags** | `::: /hero`, `::: /slide`, `:::` | Unterstützt benannte Schließ-Tags oder generische `:::`-Schließer. |
-
-
-## Anwendungsbeispiele
-
-### Geteiltes Layout (Split Layout)
-
-Verwenden Sie den Trenner `== side`, um Inhalte in einen Haupttextbereich und einen sekundären Medienbereich aufzuteilen:
-
-```markdown
-::: hero layout:split glow:true # Geteiltes Header-Layout
-# docmd
-Isomorphe Ausführungs-Engine. KI-optimierte Dokumentation.
-
-::: button title:"Schnellstart-Leitfaden" url:"../../getting-started/quick-start.md" color:blue
-
-== side
-::: embed url:"https://www.youtube.com/watch?v=0CSyIBHQy9g"
-::: /hero
-```
+## Live-Vorschau
 
 ::: hero layout:split glow:true
-# docmd
-Isomorphe Ausführungs-Engine. KI-optimierte Dokumentation.
+<p style="font-size:2rem;font-weight:750;line-height:1.15;margin:0 0 0.5rem;">docmd</p>
 
-::: button "Schnellstart-Leitfaden" ../../getting-started/quick-start.md color:blue
+Isomorpher Markdown-Compiler. Dokumentation für Menschen und KI-Agenten.
+
+::: button "Schnellstart" url:"../../getting-started/quick-start.md" icon:"rocket" /:::
 
 == side
-::: embed "https://www.youtube.com/watch?v=0CSyIBHQy9g"
+::: embed "https://www.youtube.com/watch?v=0CSyIBHQy9g" /:::
 ::: /hero
 
-### Slider-Layout
-
-Verwenden Sie explizite `::: slide` Sub-Container, um ein interaktives Karussell aus Hero-Inhaltspanels zu erstellen:
+## Syntax
 
 ```markdown
-::: hero layout:slider # Interaktiver Slider-Container
-::: slide # Panel 1
-# Isomorphe Kern-Engine
-Rendert statisch und führt nahtlos auf Client-Seite aus.
+::: hero layout:slider glow:true
+::: slide
+# Schnelle statische Builds
+Kompiliere Markdown in einem einzigen Befehl zu statischem HTML, Offline-Suche und KI-Ausgaben.
 ::: /slide
 
-::: slide # Panel 2
-# KI-Kontext-Optimierung
-Strukturbewusstes Parsing für LLM-Agenten.
+::: slide
+# KI-bereites Wissen
+Erzeuge automatisch llms.txt, OKF-Konzeptgraphen und einen lokalen MCP-Server.
 ::: /slide
 ::: /hero
 ```
+
+## Optionen und Attribute
+
+| Attribut | Werte | Standard | Beschreibung |
+| :--- | :--- | :--- | :--- |
+| `layout` | `split` \| `slider` | Standardmäßig zentriert | `split` trennt Text und Medien über `== side`; `slider` erstellt ein Scroll-Snap-Karussell. |
+| `glow` | `true` \| `false` | `false` | Fügt ein dezentes radiales Akzentleuchten hinter dem Hero-Container hinzu. |
+| `::: slide` | Untercontainer | - | Umschließt jede einzelne Karussell-Folie innerhalb von `layout:slider` (das ältere `== slide` wird ebenfalls unterstützt). |
+| `== side` | Trenner | - | Trennt den Haupttext (links) von den Medien (rechts) innerhalb von `layout:split`. |
+
+## Beispiele
+
+### Geteiltes Header-Layout
+
+```markdown
+::: hero layout:split glow:true
+# docmd
+Dokumentation für Menschen und KI-Agenten.
+
+::: button "Schnellstart" url:"../../getting-started/quick-start.md" icon:"rocket" /:::
+
+== side
+::: embed "https://www.youtube.com/watch?v=0CSyIBHQy9g" /:::
+::: /hero
+```
+
+### Mehrseitiges Karussell
 
 ::: hero layout:slider
 ::: slide
-# Isomorphe Kern-Engine
-Rendert statisch und führt nahtlos auf Client-Seite aus.
+<p style="font-size:1.75rem;font-weight:750;line-height:1.2;margin:0 0 0.45rem;">Isomorphe Core-Engine</p>
+
+Kompiliert statisch zur Build-Zeit und läuft direkt im Browser für sofortige Live-Vorschauen.
 ::: /slide
 
 ::: slide
-# KI-Kontext-Optimierung
-Strukturbewusstes Parsing für LLM-Agenten.
+<p style="font-size:1.75rem;font-weight:750;line-height:1.2;margin:0 0 0.45rem;">KI-Kontextgenerierung</p>
+
+Erstellt bei jedem Build automatisch strukturierte `llms.txt`-Dateien und Open-Knowledge-Format-Bundles.
 ::: /slide
 ::: /hero
 
-::: callout tip "Hero Design Best Practices" icon:lightbulb
-Verwenden Sie `glow:true` auf Seiten mit dunklem Theme für einen erstklassigen visuellen Effekt. Platzieren Sie `::: button` Elemente im Haupttextbereich vor `== side`, um eine korrekte Stapelreihenfolge auf Mobilgeräten zu gewährleisten.
+::: callout tip "Stapelreihenfolge auf Mobilgeräten" icon:lightbulb
+Platziere primäre Handlungsaufforderungen (`::: button`) vor `== side`, damit Text und Buttons auf schmalen Bildschirmen oberhalb von Bildern oder Videos erscheinen.
+:::
+
+## Weiterführend
+
+::: grids
+    ::: grid
+        ::: tile "Landingpage-Layout" url:"../../layouts/landing.md" icon:"layout-dashboard" description:"Kombiniere Hero-Bereiche mit Landingpages in voller Breite." /:::
+    :::
+    ::: grid
+        ::: tile "Vorschau-Kacheln" url:"./tile.md" icon:"layout-grid" description:"Lasse auf einen Hero-Header anklickbare Feature-Kacheln folgen." /:::
+    :::
 :::

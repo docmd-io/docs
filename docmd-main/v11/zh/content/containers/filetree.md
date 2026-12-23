@@ -1,43 +1,59 @@
 ---
-title: "文件树 (Filetree)"
-description: "通过缩进 Markdown 列表在 docmd 中渲染清晰的目录与项目文件树。"
+title: "文件树"
+description: "在 docmd 中直接将缩进的 Markdown 列表渲染为清晰的目录与项目文件树。"
 ---
 
-`filetree` 容器将标准缩进 Markdown 列表渲染为带文件夹、代码与文档图标、缩进参考线、高亮条目和右对齐注释的可视化项目结构树。
+`filetree` 容器可将标准的缩进 Markdown 列表转换为可视化的项目目录结构，自动附带文件夹、代码和文档图标、缩进参考线、高亮条目以及右侧对齐的注释说明。
 
-## 语法与格式规则
+## 容器语法
 
-| 语法 / 选项 | 渲染效果 |
+```markdown
+::: filetree "项目结构"
+- docs/ # 文档根目录
+  - **index.md** # 首页（高亮显示）
+  - guides/
+    - quickstart.md
+    - configuration.md
+  - ... # 其他文件
+- assets/
+  - logo.svg
+- docmd.config.json # 站点配置文件
+:::
+```
+
+## 选项与格式规则
+
+| 写法 / 选项 | 渲染效果 |
 | :--- | :--- |
-| `::: filetree "标题"` | 可选顶部标题栏（省略标题可获得极简文件树）。 |
-| 以 `/` 结尾或包含子项 | 渲染为目录及文件夹图标。 |
-| 代码后缀（`.ts`、`.js`、`.json`、`.rs`、`.py`、`.css`） | 自动匹配代码文件图标。 |
-| `**名称**` 或 `*名称*` | 使用当前模板强调色高亮整行（支持文件与目录）。 |
-| `# 注释` | 在行尾右对齐显示浅色注释说明。 |
-| `...` | 渲染省略号占位行，表示更多未列出文件。 |
+| `::: filetree "Title"` | 可选的带标题顶部栏（省略标题则渲染为无边框极简文件树）。 |
+| 末尾带 `/` 或包含子项 | 渲染为带有着色文件夹图标的目录节点。 |
+| 代码扩展名（`.ts`、`.js`、`.json`、`.rs`、`.py`、`.yml`、`.css` 等） | 使用专用的代码文件图标渲染。 |
+| `**name**` 或 `*name*` | 使用当前模板的强调色高亮该行（文件和文件夹均适用）。 |
+| `# comment` | 在该行右侧渲染对齐的浅色注释。 |
+| `...` | 渲染为柔和的省略号行，用于表示已省略的同级文件。 |
 
 ## 实时示例
 
-### 带标题与高亮注释的目录树
+### 带标题、高亮与注释的项目目录树
 
 ::: filetree "工作区结构"
 - docs/ # Markdown 源文件
-  - **index.md** # 首页入口
-  - **content/** # 高亮目录
+  - **index.md** # 入口页面
+  - **content/** # 高亮文件夹
     - frontmatter.md
     - containers/
       - code-group.md
       - diff.md
       - colors.md
-  - ... # 更多文档页面
+  - ... # 更多页面
 - assets/
   - logo.svg
 - scripts/
-  - build.ts # TypeScript 脚本
-- docmd.config.json # 站点配置清单
+  - build.ts # TypeScript 构建脚本
+- docmd.config.json # 配置清单
 :::
 
-### 极简无标题文件树
+### 极简无标题目录树
 
 ::: filetree
 - src/

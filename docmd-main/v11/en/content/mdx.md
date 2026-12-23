@@ -1,27 +1,16 @@
 ---
 title: "MDX Components"
-description: "Author documentation with MDX and JSX components using the official mdx plugin and lite-mdx."
+description: "Write JSX tags, built-in component mappings, attributes, and sandboxed JavaScript expressions in .md and .mdx files using lite-mdx."
+type: reference
 ---
 
-`docmd` provides built-in support for MDX and JSX components through the `@docmd/plugin-mdx` plugin. Powered by `lite-mdx`, it compiles JSX tags into accessible HTML and native `docmd` containers during build time with zero client JavaScript runtime overhead.
+`@docmd/plugin-mdx` (powered by `lite-mdx`) compiles JSX components and inline expressions at build time into native HTML and `docmd` containers with zero client-side React runtime. Both `.md` and `.mdx` files are supported, and you can mix JSX tags freely alongside `::: container` blocks in the same page.
 
-Both `.md` and `.mdx` file extensions can be used interchangeably.
+## Enabling MDX
 
-::: callout tip "Why Use MDX in docmd?" icon:sparkles
-MDX provides a familiar authoring syntax for teams migrating from frameworks like Nextra, Docusaurus, or Mintlify, allowing existing component markup to render without rewriting Markdown files.
-:::
+`@docmd/plugin-mdx` is bundled with `@docmd/core` and runs automatically. To register custom JSX components or shared expression scope, configure `plugins.mdx` in `docmd.config.ts` or `docmd.config.js` (or enable explicitly in `docmd.config.json`):
 
-## Installation
-
-Install the official MDX plugin:
-
-```bash
-docmd add mdx
-```
-
-Alternatively, register the plugin in your `docmd.config.json`:
-
-```json
+```json "docmd.config.json"
 {
   "plugins": {
     "mdx": {}
@@ -29,109 +18,101 @@ Alternatively, register the plugin in your `docmd.config.json`:
 }
 ```
 
-## Built-in Component Mappings
+## Built-in component mappings
 
-The plugin maps common documentation components directly to `docmd` containers:
+Ten common documentation components map directly to native `docmd` containers: `Callout`, `Card`, `Cards`, `Grid`, `Badge`, `Tag`, `Steps`, `Step`, `Tabs`, and `Tab`.
 
-### Callouts (`<Callout>`)
+### Callouts
 
 ```jsx
-<Callout type="tip" title="Pro Tip">
-  Use standard JSX tags or docmd containers in the same file.
-</Callout>
-
-<Callout type="warning" title="Caution">
-  Ensure your dependencies are updated before building.
+<Callout type="tip" title="Zero runtime overhead">
+  Standard Markdown such as **bold**, `code`, and lists renders normally inside JSX blocks.
 </Callout>
 ```
 
 | Prop | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `type` | `String` | `info` | Callout style variant (`info`, `tip`, `warning`, `danger`). |
-| `title` | `String` | `undefined` | Header title displayed at the top of the callout. |
-| `icon` | `String` | `undefined` | Optional Lucide icon name or Iconify identifier. |
+| `type` | `string` | `"info"` | Visual style: `info`, `tip`, `warning`, or `danger`. |
+| `title` | `string` | `undefined` | Heading shown at the top of the callout. |
+| `icon` | `string` | `undefined` | Optional Lucide or Iconify icon identifier. |
 
-### Cards and Grid Layouts (`<Card>`, `<Cards>`)
-
-Group links and reference items into responsive grid layouts:
+### Cards and grids
 
 ```jsx
 <Cards cols={2}>
   <Card title="Quick Start" href="/getting-started/quick-start" icon="rocket">
-    Learn how to initialise and configure your first docmd documentation site.
+    Build your first documentation site in under a minute.
   </Card>
   <Card title="CLI Reference" href="/reference/cli-commands" icon="terminal">
-    Command-line interface commands, flags, and diagnostic tools.
+    All 14 CLI commands, flags, and diagnostic checks.
   </Card>
 </Cards>
 ```
 
-| Prop | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `cols` | `Number` | `2` | Grid columns (`1`, `2`, `3`, or `4`). |
-| `title` | `String` | `undefined` | Card header title. |
-| `href` | `String` | `undefined` | Link target URL. |
-| `icon` | `String` | `undefined` | Card icon identifier. |
-
-### Tabs (`<Tabs>`, `<Tab>`)
-
-Present platform-specific code snippets or multi-language instructions:
+### Badges and tags
 
 ```jsx
-<Tabs>
-  <Tab label="pnpm">
-    ```bash
-    pnpm add docmd
-    ```
-  </Tab>
-  <Tab label="npm">
-    ```bash
-    npm install docmd
-    ```
-  </Tab>
-  <Tab label="bun">
-    ```bash
-    bun add docmd
-    ```
-  </Tab>
-</Tabs>
+<Badge text="v0.11.0" type="info" />
+<Tag text="Stable" type="success" />
 ```
 
-Compound tag notation is also supported:
+### Tabs and compound notation
+
+Both nested tags (`<Tabs>` + `<Tab>`) and dotted compound notation (`<Tabs.Tab>`) are supported:
 
 ```jsx
 <Tabs>
-  <Tabs.Tab label="macOS">
-    `brew install docmd`
+  <Tabs.Tab label="pnpm">
+    ```bash
+    pnpm add -D @docmd/core
+    ```
   </Tabs.Tab>
-  <Tabs.Tab label="Linux">
-    `curl -fsSL https://docmd.io/install.sh | sh`
+  <Tabs.Tab label="npm">
+    ```bash
+    npm install -D @docmd/core
+    ```
   </Tabs.Tab>
 </Tabs>
 ```
 
-### Steps (`<Steps>`)
-
-Create numbered step-by-step installation guides and tutorials:
+### Steps
 
 ```jsx
 <Steps>
-  ### Initialise Project
-  Run `docmd init` in your project directory.
-
-  ### Add Content
-  Write your documentation pages in `docs/` using Markdown or MDX.
-
-  ### Build Site
-  Compile production-ready static files with `docmd build`.
+  <Step title="Initialise project">
+    Run `npx @docmd/core init` in your repository.
+  </Step>
+  <Step title="Build static site">
+    Run `npx @docmd/core build` to generate `./site/`.
+  </Step>
 </Steps>
 ```
 
-## Custom Components & Scope
+## JSX attributes and expressions
 
-To register custom JSX components or expose shared variables to `{ expressions }`, use a JavaScript configuration file (`docmd.config.js` or `docmd.config.mjs`):
+`lite-mdx` supports string attributes, numeric/boolean braces (`cols={3}`), boolean shorthand (`interactive`), object/array literals (`config={{ theme: "dark" }}`), spread attributes (`{...props}`), and JSX comments (`{/* hidden note */}`).
 
-```js
+Interpolate frontmatter, site configuration, or sandboxed expressions inside `{ }`:
+
+```mdx
+---
+title: "SDK Reference"
+version: "0.11.0"
+---
+
+Documentation for **{config.title}** (release `{frontmatter.version}`).
+Copyright © {new Date().getFullYear()} docmd.io.
+```
+
+::: callout info "Sandboxed evaluation and code isolation" icon:shield
+Expressions evaluate inside a restricted build-time sandbox with access only to `frontmatter`, `config`, custom `scope`, and safe built-ins. JSX inside fenced code blocks and inline backticks is preserved literally and never executed.
+:::
+
+## Custom components and scope
+
+Register custom render functions and shared scope variables in `docmd.config.ts` or `docmd.config.mjs`:
+
+```js "docmd.config.mjs"
 export default {
   plugins: {
     mdx: {
@@ -147,20 +128,24 @@ export default {
 };
 ```
 
-You can then invoke `<Highlight tone="accent">...</Highlight>` and `{productName}` in any `.md` or `.mdx` page. Custom components override built-in mappings when given the same name.
+Custom components override built-in mappings when given the same name.
 
-## Syntax Comparison
+## Native containers vs MDX
 
-You can choose between native container syntax and JSX tags based on personal preference or existing project conventions:
-
-| Feature | Native Containers (`:::`) | MDX Components (`<Component>`) |
+| Capability | Native containers (`:::`) | MDX components (`<Tag>`) |
 | :--- | :--- | :--- |
-| **Syntax Style** | Markdown-native (`::: callout`) | JSX/React-style (`<Callout>`) |
-| **Dependencies** | Zero external dependencies | Built-in via `@docmd/plugin-mdx` |
-| **Compound Tags** | Nested containers | Dotted notation (`<Tabs.Tab>`) |
-| **Expressions** | Template variables (`$var`) | Dynamic expressions (`{expr}`) |
-| **Portability** | Cleanest plain Markdown | Drop-in compatible with Docusaurus / Nextra |
+| Authoring style | Pure Markdown | JSX / React-like |
+| Variable interpolation | `{{ variable }}` | `{frontmatter.key}` / `{expr}` |
+| Migration ergonomics | Cleanest plain text | Drop-in compatible with Docusaurus / Nextra |
+| Client JS runtime | None | None (compiled at build time) |
 
-::: callout tip "Full Syntax Reference" icon:book-open
-For complete details on expressions, attribute types, and comment syntax, see the [MDX Syntax Guide](syntax/mdx.md).
+## Related
+
+::: grids
+    ::: grid
+        ::: tile "Containers Directory" url:"./containers/index.md" icon:"blocks" description:"Explore native Markdown containers that require no JSX." /:::
+    :::
+    ::: grid
+        ::: tile "lite-mdx Library" url:"/lite-mdx/" icon:"package" description:"Read the standalone lite-mdx parser and compiler documentation." /:::
+    :::
 :::

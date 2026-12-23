@@ -47,13 +47,13 @@ Use the `open` keyword for sections that should render expanded by default while
 
 ```markdown
 ::: collapsible open title:"Environment Prerequisites"
-1. Node.js v18+ (LTS recommended)
+1. Node.js 20+ (LTS recommended)
 2. pnpm, npm, or yarn package manager
 ::: /collapsible
 ```
 
 ::: collapsible open "Environment Prerequisites"
-1. Node.js v18+ (LTS recommended)
+1. Node.js 20+ (LTS recommended)
 2. pnpm, npm, or yarn package manager
 :::
 
@@ -66,7 +66,7 @@ Collapsible containers accept any Markdown content, including code snippets and 
 ```json
 {
   "status": "success",
-  "data": { "version": "0.9.0" }
+  "data": { "version": "0.11.0" }
 }
 ```
 :::
@@ -76,7 +76,7 @@ Collapsible containers accept any Markdown content, including code snippets and 
 ```json
 {
   "status": "success",
-  "data": { "version": "0.9.0" }
+  "data": { "version": "0.11.0" }
 }
 ```
 :::

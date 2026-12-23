@@ -1,121 +1,90 @@
 ---
 title: "Localización"
-description: "Sirva documentación en múltiples idiomas con enrutamiento prioritario por idioma, navegación traducida y respaldo automático."
+description: "Publica documentación multiidioma con enrutamiento por idioma primero, respaldo automático al idioma predeterminado, selectores compactos automáticos y modo de cadenas."
+type: guide
 ---
 
-Agregue soporte multilingüe a su sitio de documentación. docmd sirve cada idioma en su propio prefijo de URL, traduce cadenas del sistema de la interfaz y recurre de forma elegante cuando falta una traducción.
+Configura `i18n` en `docmd.config.json` para publicar documentación en varios idiomas. `docmd` sirve el idioma predeterminado en `/`, antepone prefijos `/{id}/` a los idiomas adicionales, traduce las cadenas de la interfaz del sistema y recurre automáticamente al idioma predeterminado siempre que una página aún no esté traducida.
 
-## Agregar idiomas a su configuración
+## Configuración mínima
 
 ```json "docmd.config.json"
 {
   "i18n": {
     "default": "en",
+    "position": "sidebar-top",
     "locales": [
       { "id": "en", "label": "English" },
-      { "id": "hi", "label": "हिन्दी" },
+      { "id": "de", "label": "Deutsch" },
+      { "id": "es", "label": "Español" },
       { "id": "zh", "label": "中文" }
     ]
   }
 }
 ```
 
-El idioma `default` se renderiza en la raíz del sitio (`/`). Todos los demás idiomas se renderizan en `/{id}/`. Usted elige los ID, las etiquetas y qué idioma es el predeterminado: no hay suposiciones codificadas de forma rígida. Si desea el hindi como predeterminado, establezca `default: 'hi'` y el hindi se renderizará en `/` mientras que el inglés se renderizará en `/en/`.
+| Propiedad | Tipo | Valor por defecto | Descripción |
+| :--- | :--- | :--- | :--- |
+| `default` | `string` | Primer idioma | ID del idioma servido en `/`. Los demás idiomas se sirven en `/{id}/`. |
+| `locales` | `Locale[]` | Obligatorio | Arreglo de definiciones de idioma (`id`, `label`, `dir`, `tag`, `translations`, `banners`, `layout`). |
+| `position` | `string` | `"options-menu"` | Ubicación del selector: `"options-menu"`, `"sidebar-top"` o `"sidebar-bottom"`. |
+| `stringMode` | `boolean` | `false` | Traduce páginas HTML personalizadas con `layout: blank` mediante atributos `data-i18n` y mapas JSON. |
+| `inPlace` | `boolean` | `false` | Reemplaza cadenas `data-i18n` en el cliente sin cambiar de URL (ideal para SPAs o portales personalizados). |
 
-| Clave | Tipo | Descripción |
-|:----|:-----|:------------|
-| `default` | `string` | ID de idioma que se renderiza en `/`. Por defecto es el primer idioma si se omite. |
-| `locales` | `array` | Lista de objetos de idioma. Cada uno debe tener un `id`. |
-| `position` | `string` | Dónde aparece el selector de idiomas. `options-menu` (predeterminado), `sidebar-top` o `sidebar-bottom`. |
-| `stringMode` | `boolean` | Cuando es `true`, genera páginas de idioma desde una sola fuente utilizando el reemplazo de atributos `data-i18n`. Por defecto es `false`. |
-| `inPlace` | `boolean` | Cuando es `true` (con script del lado del cliente), intercambia cadenas sin navegación de URL. Solo para SPA/paneles de control. Por defecto es `false`. |
+### Campos de cada entrada de idioma
 
-Cada objeto de idioma acepta:
+| Campo | Tipo | Valor por defecto | Descripción |
+| :--- | :--- | :--- | :--- |
+| `id` | `string` | Obligatorio | Nombre de carpeta y prefijo de URL (por ejemplo, `en`, `de`, `fr-ca`). |
+| `label` | `string` | Igual que `id` | Nombre visible mostrado en el selector de idioma. |
+| `dir` | `"ltr" \| "rtl"` | Automático | Dirección del texto (detecta `rtl` automáticamente para `ar`, `he`, `fa`, `ur`, `dv`, `ps`, `yi`). |
+| `tag` | `string \| object` | `undefined` | Insignia de estado opcional (por ejemplo, `"beta"` o `{ "text": "WIP", "color": "amber" }`). |
+| `translations` | `object` | `{}` | Sobrescrituras personalizadas de cadenas de interfaz (consulta [Cadenas de interfaz y SEO](./ui-strings.md)). |
 
-| Clave | Tipo | Predeterminado | Descripción |
-|:----|:-----|:--------|:------------|
-| `id` | `string` | - | Cualquier identificador que elija (por ejemplo, `en`, `hi`, `fr-ca`). Se utiliza como nombre de carpeta y prefijo de URL. Requerido. |
-| `label` | `string` | Igual que `id` | Nombre a mostrar mostrado en el selector de idiomas. |
-| `dir` | `string` | `ltr` | Dirección del texto. Establezca en `rtl` para árabe, hebreo, etc. |
-| `translations` | `object` | `{}` | Anulaciones de cadenas de UI personalizadas (consulte [Cadenas de UI personalizadas](ui-strings.md)). |
+## Estructura de URL y versionado
 
-## Estructura de URL
+Cuando se combina con [Versionado](../versioning.md), los prefijos de idioma van primero (`/{locale}/{version}/page`):
 
-El idioma predeterminado no tiene prefijo de URL. Los idiomas no predeterminados se anidan en `/{id}/`. Cuando se combina con el [control de versiones](../versioning.md), la URL es `/{locale}/{version}/page`.
-
-```
-/  # idioma predeterminado, versión actual
-/getting-started  # página del idioma predeterminado
-/05/  # idioma predeterminado, versión anterior
-/hi/  # idioma no predeterminado, versión actual
-/hi/getting-started  # página del idioma no predeterminado
-/hi/05/  # idioma no predeterminado, versión anterior
+```text
+/                       # Idioma predeterminado, versión actual
+/getting-started/       # Página en el idioma predeterminado
+/10/                    # Idioma predeterminado, versión anterior
+/de/                    # Alemán, versión actual
+/de/10/                 # Alemán, versión anterior
 ```
 
-El selector de idiomas conserva su página y versión actuales cuando cambia de idioma. El selector de versiones conserva su idioma actual.
+Al cambiar de idioma se conservan automáticamente la página activa y la versión actual.
 
-## Directorios de idioma faltantes
+## Idiomas faltantes y respaldos
 
-Si se declara un idioma en `locales` pero su directorio fuente no existe (por ejemplo, no hay carpeta `docs/hi/`), docmd **desactiva** automáticamente ese idioma en el selector de idiomas. El idioma aún aparece en el menú desplegable (con una insignia de "N/A" y un estilo grisáceo), pero al hacer clic en él no hace nada.
+Si un directorio de idioma declarado no existe en disco, `docmd` lo mantiene visible en el desplegable en estado deshabilitado para que los lectores nunca encuentren un error 404. Si falta una página concreta en un idioma secundario, `docmd` muestra de forma limpia la versión del idioma predeterminado acompañada de un aviso localizado.
 
-Esto evita errores 404 cuando enumera idiomas planificados antes de que su contenido esté listo.
-
-## Posicionar el selector de idiomas
-
-<img width="500" src="/assets/previews/menu-i18n.webp">
-
-Controle dónde aparece el selector de idiomas mediante la opción `position`:
-
-```json "docmd.config.json"
-{
-  "i18n": {
-    "position": "sidebar-top"
-  }
-}
-```
+## Ubicación del selector de idioma y modo compacto automático
 
 | Posición | Comportamiento |
-|:---------|:----------|
-| `options-menu` | Icono de globo compacto junto al interruptor de tema y la búsqueda. Predeterminado. |
-| `sidebar-top` | Desplegable completo con etiqueta en la parte superior de la barra lateral. |
-| `sidebar-bottom` | Desplegable completo con etiqueta en la parte inferior de la barra lateral. |
+| :--- | :--- |
+| `options-menu` *(por defecto)* | Icono compacto de traducción (`文A`) junto a los controles de búsqueda y tema. |
+| `sidebar-top` | Desplegable en la parte superior de la barra lateral junto a los selectores de versión y proyecto. |
+| `sidebar-bottom` | Desplegable anclado en la parte inferior de la barra lateral. |
 
-## Modo cadena (solo páginas noStyle)
+Cuando `sidebar-top` aloja a la vez un selector de versión (con una insignia `tag`) y un selector de idioma en la misma fila, `docmd` compacta automáticamente el selector de idioma a su icono de traducción en cuanto el ancho horizontal se estrecha, desplegando la lista completa al hacer clic.
 
-El i18n estándar utiliza directorios separados por idioma (`docs/en/`, `docs/hi/`), cada uno con sus propios archivos Markdown. El **Modo cadena** es una alternativa más simple diseñada específicamente para [páginas noStyle](../../content/no-style-pages.md): páginas que usan HTML directo en lugar de Markdown.
+## Modo de cadenas para páginas HTML en blanco
 
-```json "docmd.config.json"
-  "i18n": {
-    "default": "en",
-    "stringMode": true,
-    "locales": [
-      { "id": "en", "label": "English" },
-      { "id": "zh", "label": "中文" }
-    ]
-  }
-```
+El modo de directorios (carpetas Markdown separadas `en/`, `de/`, `zh/`) es el predeterminado para la prosa de documentación. Para páginas a medida con `layout: blank` escritas en HTML puro, activa `"stringMode": true` para traducir elementos marcados mediante atributos `data-i18n` y diccionarios `assets/i18n/{locale}.json`.
 
-Con `stringMode: true`:
+Consulta [Internacionalización por reemplazo de cadenas en páginas en blanco](../../layouts/blank.md#string-replacement-i18n-for-custom-html) para ver la sintaxis completa de `data-i18n` y los detalles de la API de cliente.
 
-1. Los archivos fuente permanecen en el directorio raíz `docs/` (sin subdirectorios de idioma)
-2. El idioma predeterminado se compila en `/` como de costumbre
-3. Para cada idioma no predeterminado, docmd clona el HTML renderizado y aplica **reemplazo de cadenas en el servidor** utilizando archivos JSON de `assets/i18n/{locale}.json`
-4. La salida va a `/{locale}/` (por ejemplo, `/zh/index.html`) con SEO completo (etiquetas hreflang, atributo `lang` correcto)
-5. Si falta un archivo de traducción, la página se renderiza con el texto del idioma predeterminado
+## Relacionado
 
-Para conocer todos los detalles sobre la sintaxis del atributo `data-i18n` y el formato del archivo JSON, consulte [reemplazo de cadenas noStyle](../../content/no-style-pages.md#string-replacement-i18n-for-nostyle).
-
-::: callout warning "El Modo cadena no traduce el contenido Markdown" icon:info
-El reemplazo de cadenas funciona buscando atributos `data-i18n` en el HTML renderizado. El contenido Markdown estándar (`## Encabezado`, párrafos, listas) se renderiza en etiquetas HTML simples sin estos atributos, por lo que no hay nada que el reemplazador pueda encontrar.
-
-- **Sitios de documentación** : utilice el modo directorio (el predeterminado). Cada idioma tiene sus propios archivos Markdown con prosa totalmente traducida.
-- **Páginas de inicio, sitios de marketing, paneles de control** : utilice el modo cadena. Estas son páginas noStyle con HTML personalizado donde usted controla cada etiqueta y puede agregar atributos `data-i18n`.
-
-Si su sitio tiene ambos (por ejemplo, una página de inicio noStyle más documentación), utilice el modo directorio para la documentación y agregue atributos `data-i18n` a su página noStyle. El modo cadena traducirá el HTML noStyle mientras que el modo directorio gestionará el contenido de la documentación.
+::: grids
+    ::: grid
+        ::: tile "Contenido traducido" url:"./translated-content.md" icon:"languages" description:"Estructura de carpetas, respaldos por archivo y navegación lateral traducida." /:::
+    :::
+    ::: grid
+        ::: tile "Cadenas de interfaz y SEO" url:"./ui-strings.md" icon:"globe" description:"Sobrescribe las cadenas integradas de la interfaz y las etiquetas hreflang automáticas." /:::
+    :::
+    ::: grid
+        ::: tile "Páginas en blanco (sin estilos)" url:"../../layouts/blank.md" icon:"file-code" description:"Usa reemplazo de cadenas data-i18n en páginas de inicio en HTML personalizado." /:::
+    :::
 :::
-
-## Próximos pasos
-
-- [Contenido traducido](translated-content.md): estructura de directorios, escritura de traducciones, navegación
-- [Cadenas de UI y SEO](ui-strings.md): personalización del texto del sistema, etiquetas hreflang
-- [Reemplazo de cadenas noStyle](../../content/no-style-pages.md#string-replacement-i18n-for-nostyle): sintaxis de atributos `data-i18n` y formato JSON para páginas noStyle

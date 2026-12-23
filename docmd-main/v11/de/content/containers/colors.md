@@ -1,17 +1,28 @@
 ---
 title: "Farbblöcke"
-description: "Zeigen Sie Design-System-Paletten, Marken-Tokens und Klick-zum-Kopieren-Farbchips als Karten oder kompakte Pills in docmd."
+description: "Präsentiere Design-System-Paletten, Marken-Tokens und klickbare Farbmuster zum Kopieren im Raster- oder kompakten Pill-Layout."
+type: container
 ---
 
-Der `color`- / `colors`-Container rendert interaktive Farbkarten und kompakte Pills für Design-Systeme, Markenrichtlinien und Theme-Tokens. Jede Karte berechnet automatisch die relative WCAG-Luminanz für gut lesbare Hover-Hinweise, zeigt RGB-Werte für Hex-Farben an und kopiert den Farbwert per Klick in die Zwischenablage.
+Die Container `colors` und `color` stellen interaktive Palettenkarten und kompakte Pills für Design-Systeme und Theme-Dokumentationen dar. Jeder Block berechnet die relative WCAG-Luminanz für gut lesbaren Kontrast, zeigt RGB-Werte für Hex-Angaben an und kopiert den rohen Farbwert per Klick in die Zwischenablage.
 
-## Container-Syntax
+## Live-Vorschau
 
-### Standard-Palettengitter
+::: colors
+#0369a1 "Ocean Primary" "Primäre Links und Akzente"
+#0d9488 "Teal Accent" "Hervorhebungen und positive Zustände"
+#6366f1 "Indigo Accent" "Interaktive Steuerelemente"
+#0f172a "Slate Dark" "Primäre Überschriftenfarbe"
+#f8fafc "Light Surface" "Sanfte Hintergrundfläche"
+:::
+
+## Syntax
+
+### Standard-Palettenraster
 
 ```markdown
 ::: colors
-#0369a1 "Ocean Primary" "Primäre Links und Fokusrahmen"
+#0369a1 "Ocean Primary" "Primäre Links und Fokusringe"
 #0d9488 "Teal Accent" "Erfolgsindikatoren"
 #6366f1 "Indigo Accent" "Interaktive Steuerelemente"
 #f8fafc "Light Surface" "Standard-Seitenhintergrund"
@@ -20,7 +31,7 @@ Der `color`- / `colors`-Container rendert interaktive Farbkarten und kompakte Pi
 
 ### Kompakte Pill-Leiste
 
-Mit `compact` werden platzsparende horizontale Farb-Pills dargestellt:
+Füge `compact` hinzu, um horizontale Inline-Token-Pills anzuzeigen:
 
 ```markdown
 ::: colors compact
@@ -37,27 +48,17 @@ Mit `compact` werden platzsparende horizontale Farb-Pills dargestellt:
 ::: color #0369a1 "Ocean Primary" "Markenakzent" /:::
 ```
 
-## Optionen & Syntax
+## Optionen und Attribute
 
-| Option / Feld | Pflicht | Beschreibung |
+| Feld | Erforderlich | Beschreibung |
 | :--- | :---: | :--- |
-| `::: colors` / `::: color` | Ja | Öffnet einen mehr- oder einzeiligen Farb-Container (`swatch` / `swatches` funktionieren als Aliase). |
-| `compact` | Nein | Rendert horizontale Farb-Pills statt hoher Palettenkarten. |
-| Farbwert (1. Token) | Ja | Validierter CSS-Farbwert: `#hex` (3, 4, 6 oder 8 Stellen), `rgb()`, `rgba()`, `hsl()`, `hsla()`, `oklch()` oder `oklab()`. |
-| `"Label"` (in Anführungszeichen) | Nein | Lesbarer Token-Name (Standard: Farbcode in Großbuchstaben). |
-| `"Hinweis"` (2. Zeichenkette) | Nein | Optionale Verwendungsnotiz im Kartenmodus. |
+| `::: colors` / `::: color` | Ja | Öffnet einen mehrzeiligen oder einzeiligen Farbblock (`swatches` und `swatch` werden als Aliase unterstützt). |
+| `compact` | Nein | Zeigt horizontale, kompakte Pills statt vollständiger Karten an. |
+| Farbwert (1. Token) | Ja | Gültiger CSS-Farbwert: `#hex` (3, 4, 6 oder 8 Stellen), `rgb()`, `rgba()`, `hsl()`, `hsla()`, `oklch()` oder `oklab()`. |
+| `"Label"` | Nein | Lesbarer Token-Name (standardmäßig der Farbwert in Großbuchstaben). |
+| `"Note"` | Nein | Optionale Verwendungsbeschreibung, die im Kartenlayout unter den Farbwerten erscheint. |
 
-## Live-Beispiele
-
-### Palettenkarten (Klicken zum Kopieren)
-
-::: colors
-#0369a1 "Ocean Primary" "Primäre Links und Akzente"
-#0d9488 "Teal Accent" "Hervorhebungen und Erfolg"
-#6366f1 "Indigo Accent" "Interaktive Elemente"
-#0f172a "Slate Dark" "Überschriftenfarbe"
-#f8fafc "Light Surface" "Helle Oberfläche"
-:::
+## Beispiele
 
 ### Kompaktes Pill-Layout
 
@@ -71,12 +72,23 @@ Mit `compact` werden platzsparende horizontale Farb-Pills dargestellt:
 
 ### Einzeilige Deklaration
 
-::: color #0369a1 "Ocean Primary" "Standard-Akzent von docmd" /:::
+::: color #0369a1 "Ocean Primary" "Standard-Akzentfarbe von docmd" /:::
 
-### Moderne CSS-Farbräume (`rgb`, `hsl`, `oklch`)
+### Moderne CSS-Farbräume
 
 ::: colors
-rgb(14, 165, 233) "RGB Sky" "Klassische sRGB-Syntax"
+rgb(14, 165, 233) "RGB Sky" "Klassische sRGB-Kanalsyntax"
 hsl(160, 84%, 39%) "HSL Emerald" "Farbton, Sättigung, Helligkeit"
-oklch(0.62 0.21 259) "OKLCH Cobalt" "Wahrnehmungsgleicher Farbraum"
+oklch(0.62 0.21 259) "OKLCH Cobalt" "Wahrnehmungsgleichförmiger Farbraum"
+:::
+
+## Weiterführend
+
+::: grids
+    ::: grid
+        ::: tile "Schriftarten & Branding" url:"../../theming/fonts-branding.md" icon:"palette" description:"Konfiguriere eigene Palettenfarben und Typografie-Presets." /:::
+    :::
+    ::: grid
+        ::: tile "Templates-Übersicht" url:"../../theming/templates.md" icon:"layout-template" description:"Sieh dir die integrierten Paletten für Default, Classic und Summer an." /:::
+    :::
 :::

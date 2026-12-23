@@ -1,47 +1,12 @@
 ---
 title: "Diff Viewer"
-description: "Render interactive unified and side-by-side line diffs from inline code blocks or project files in docmd."
+description: "Render unified and side-by-side line diffs from inline fenced code blocks or project files with interactive view toggling."
+type: container
 ---
 
-The `diff` container computes a deterministic line-by-line diff at build time and renders it with addition/deletion counts, line numbers, and a client-side **Unified / Split** view toggle.
+The `diff` container computes a deterministic line-by-line diff at build time and renders addition/deletion counts, line numbers, and a client-side **Unified / Split** toggle.
 
-## Container Syntax
-
-### Inline Code Blocks
-
-Place two fenced code blocks inside `::: diff` (first block is **Before**, second block is **After**):
-
-````markdown
-::: diff title="docmd.config.json" view:unified
-```json [Before]
-{ "theme": { "name": "sky" } }
-```
-```json [After]
-{ "template": "default", "theme": { "palette": "ocean" } }
-```
-:::
-````
-
-### File-Backed Diff
-
-Compare two files inside your project root using `before` and `after` (aliases `from` and `to`):
-
-```markdown
-::: diff before="assets/snippets/v10-theme.json" after="assets/snippets/v11-theme.json" title="Theme Config Migration" /:::
-```
-
-## Options & Attributes
-
-| Attribute | Default | Description |
-| :--- | :--- | :--- |
-| `title:"..."` | Optional | Header title displayed in the top bar (positional quoted string also supported). |
-| `view:unified` \| `view:split` | `unified` | Sets the initial layout mode. Readers can toggle between Unified and Split interactively. |
-| `before` / `after` | None | Relative file paths inside the project root for file-backed diffs (aliases: `from` / `to`). |
-| ```` ```lang [Label] ```` | `Before` / `After` | Custom pane labels shown in Split mode headers. |
-
-## Live Examples
-
-### Unified View (Default)
+## Live preview
 
 ::: diff title="docmd.config.json"
 ```json [v0.10]
@@ -58,14 +23,50 @@ Compare two files inside your project root using `before` and `after` (aliases `
   "title": "My Docs",
   "template": "default",
   "theme": {
-    "palette": "ocean",
-    "appearance": "light"
+    "palette": "indigo",
+    "appearance": "system"
   }
 }
 ```
 :::
 
-### Side-by-Side Split View (`view:split`)
+## Syntax
+
+### Inline code blocks
+
+Place two fenced code blocks inside `::: diff` (the first is **Before**, the second is **After**):
+
+````markdown
+::: diff title="docmd.config.json" view:unified
+```json [Before]
+{ "theme": { "name": "sky" } }
+```
+```json [After]
+{ "template": "default", "theme": { "palette": "indigo" } }
+```
+:::
+````
+
+### File-backed diff
+
+Compare two files inside your project root using `before` and `after` (aliases `from` and `to`) with canonical `/:::` self-closing:
+
+```markdown
+::: diff before="assets/snippets/v10-theme.json" after="assets/snippets/v11-theme.json" title="Theme Config Migration" /:::
+```
+
+## Options and attributes
+
+| Attribute | Default | Description |
+| :--- | :--- | :--- |
+| `title:"..."` | Optional | Header title shown in the top bar (positional quoted string also supported). |
+| `view:unified` \| `view:split` | `unified` | Sets the initial view mode; readers can switch interactively. |
+| `before` / `after` | None | Relative paths inside the project root for file-backed diffs (aliases `from` / `to`). |
+| `beforeLabel` / `afterLabel` | `Before` / `After` | Custom pane labels (or specify `[Label]` on inline code fences). |
+
+## Examples
+
+### Side-by-side split view
 
 ::: diff title="Navigation Handler" view:split
 ```ts [Before]
@@ -81,12 +82,23 @@ export async function navigate(url: string) {
 ```
 :::
 
-### Live File-Backed Diff (`before` & `after`)
+### File-backed diff
 
-This diff reads two real JSON snippet files directly from the repository at build time:
+This diff reads two real JSON files directly from the repository at build time:
 
 ::: diff before="assets/snippets/v10-theme.json" after="assets/snippets/v11-theme.json" title="v10-theme.json -> v11-theme.json" /:::
 
-::: callout info "Project-Root Security Confinement" icon:shield-check
-File-backed diffs strictly validate `before` and `after` paths against the project root with symlink resolution (`realpathSync`) and block secret or sensitive project files (`.env`, private keys, `.git`, `package.json`, and `docmd.config.*`).
+::: callout info "Project-root security confinement" icon:shield-check
+File-backed diffs resolve symlinks with `realpathSync` against the project root and block sensitive files (`.env`, private keys, `.git`, `package.json`, and `docmd.config.*`).
+:::
+
+## Related
+
+::: grids
+    ::: grid
+        ::: tile "Code Groups" url:"./code-group.md" icon:"folder-code" description:"Display synced multi-language code blocks side by side in tabs." /:::
+    :::
+    ::: grid
+        ::: tile "Code Blocks" url:"../syntax/code.md" icon:"code" description:"Standard syntax highlighting and fenced code titles." /:::
+    :::
 :::

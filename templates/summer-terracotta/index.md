@@ -1,58 +1,34 @@
 ---
 title: "Summer: Terracotta"
-description: "Mediterranean baked clay accents paired with warm sunlit linen surfaces and ember dark mode."
+description: "Earthy Mediterranean terracotta clay and warm sand surfaces."
 ---
 
-# Summer: Terracotta
+Earthy Mediterranean terracotta clay and warm sand surfaces.
 
-Mediterranean baked clay accents paired with warm sunlit linen surfaces and ember dark mode.
+## Switch palette
+
+::: tag "Sunset (Base)" url:"/templates/summer/" /::: ::: tag "Terracotta" color:"primary" icon:"check" /::: ::: tag "Lagoon" url:"/templates/summer-lagoon/" /::: ::: tag "Marigold" url:"/templates/summer-marigold/" /:::
+
+## Configuration
 
 ```json "docmd.config.json"
 {
   "template": "summer",
   "theme": {
-    "palette": "terracotta"
+    "palette": "terracotta",
+    "appearance": "system"
   }
 }
 ```
 
-## Palette Swatches
+## Palette swatches
 
 ::: colors compact
-::: color "Terracotta Light" #c2410c
-::: color "Terracotta Dark" #fb923c
-::: color "Warm Surface" #faf3ec
-::: /colors
+#c2410c "Terracotta"
+#fb923c "Terracotta Dark"
+#fff7ed "Sand Tint"
+:::
 
-## Switch Summer Palette
+## Next steps
 
-::: grids
-    ::: grid
-        ::: card title:"Summer Default" icon:layout-template
-        Sunlit citrus accent on crisp white surfaces.
-
-        [Open Summer](../summer/){.docmd-button}
-        ::: /card
-    ::: /grid
-    ::: grid
-        ::: card title:"Summer: Terracotta" icon:flame
-        Mediterranean baked clay accents paired with warm sunlit linen surfaces and ember dark mode.
-
-        [Open Terracotta](../summer-terracotta/){.docmd-button}
-        ::: /card
-    ::: /grid
-    ::: grid
-        ::: card title:"Summer: Lagoon" icon:waves
-        Coastal turquoise accents with airy sea-glass surfaces and twilight cove dark mode.
-
-        [Open Lagoon](../summer-lagoon/){.docmd-button}
-        ::: /card
-    ::: /grid
-    ::: grid
-        ::: card title:"Summer: Marigold" icon:sun
-        Golden hour honey accents on sunlit cream surfaces with warm late-dusk dark mode.
-
-        [Open Marigold](../summer-marigold/){.docmd-button}
-        ::: /card
-    ::: /grid
-::: /grids
+::: button "Open Component Showcase" url:"/components" icon:"layout-grid" /::: ::: button "Back to Summer Template" url:"/templates/summer/" icon:"arrow-left" /:::

@@ -1,121 +1,90 @@
 ---
-title: "国际化"
-description: "以本地化优先的路由、翻译后的导航与自动回退，为文档站点提供多语言支持。"
+title: "多语言本地化"
+description: "通过语言优先路由、默认语言优雅回退、自适应紧凑切换器以及字符串模式发布多语言文档。"
+type: guide
 ---
 
-为您的文档站点添加多语言支持。docmd 在各自的 URL 前缀下提供每种本地化版本，翻译系统 UI 字符串，并在缺失翻译时优雅回退。
+在 `docmd.config.json` 中配置 `i18n`，即可发布多语言版本文档。`docmd` 将默认语言部署在根路径 `/`，将其余语言挂载至 `/{id}/`，自动翻译系统 UI 字符串，并在某个页面尚未翻译时自动回退至默认语言版本。
 
-## 在配置中添加语言
+## 最小化配置
 
 ```json "docmd.config.json"
 {
   "i18n": {
     "default": "en",
+    "position": "sidebar-top",
     "locales": [
       { "id": "en", "label": "English" },
-      { "id": "hi", "label": "हिन्दी" },
+      { "id": "de", "label": "Deutsch" },
+      { "id": "es", "label": "Español" },
       { "id": "zh", "label": "中文" }
     ]
   }
 }
 ```
 
-`default` 本地化版本渲染在站点根路径（`/`）。所有其他本地化版本渲染在 `/{id}/` 下。您可以选择 ID、标签以及哪种语言是默认：这里没有硬编码的假设。如果您希望将印地语设为默认，只需设置 `default: 'hi'`，印地语就会渲染在 `/`，而英语渲染在 `/en/`。
+| 属性 | 类型 | 默认值 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `default` | `string` | 首个语言 | 挂载于 `/` 的默认语言 ID。其余语言挂载于 `/{id}/`。 |
+| `locales` | `Locale[]` | 必填 | 语言配置数组（支持 `id`、`label`、`dir`、`tag`、`translations`、`banners`、`layout`）。 |
+| `position` | `string` | `"options-menu"` | 切换器摆放位置：`"options-menu"`、`"sidebar-top"` 或 `"sidebar-bottom"`。 |
+| `stringMode` | `boolean` | `false` | 通过 `data-i18n` 属性和 JSON 词典翻译 `layout: blank` 自定义 HTML 页面。 |
+| `inPlace` | `boolean` | `false` | 在客户端原地替换 `data-i18n` 字符串而不触发 URL 跳转（适用于自定义 SPA/门户页）。 |
 
-| 键 | 类型 | 说明 |
-|:----|:-----|:------------|
-| `default` | `string` | 在 `/` 渲染的本地化 ID。若省略，默认为第一个本地化版本。 |
-| `locales` | `array` | 本地化对象列表。每个对象必须具有 `id`。 |
-| `position` | `string` | 语言切换器出现的位置。`options-menu`（默认）、`sidebar-top` 或 `sidebar-bottom`。 |
-| `stringMode` | `boolean` | 为 `true` 时，使用 `data-i18n` 属性替换从单一源生成本地化页面。默认 `false`。 |
-| `inPlace` | `boolean` | 为 `true` 时（配合客户端脚本），无需 URL 导航即可切换字符串。仅用于 SPA/Dashboard。默认 `false`。 |
+### 语言条目字段
 
-每个本地化对象接受：
+| 字段 | 类型 | 默认值 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `id` | `string` | 必填 | 目录名称与 URL 前缀（例如 `en`、`de`、`fr-ca`）。 |
+| `label` | `string` | 同 `id` | 语言切换器中展示的语言名称。 |
+| `dir` | `"ltr" \| "rtl"` | 自动判断 | 文本书写方向（对 `ar`、`he`、`fa`、`ur`、`dv`、`ps`、`yi` 自动识别为 `rtl`）。 |
+| `tag` | `string \| object` | `undefined` | 可选状态徽章（例如 `"beta"` 或 `{ "text": "WIP", "color": "amber" }`）。 |
+| `translations` | `object` | `{}` | 自定义 UI 字符串覆写（详见 [UI 字符串与 SEO 本地化](./ui-strings.md)）。 |
 
-| 键 | 类型 | 默认值 | 说明 |
-|:----|:-----|:--------|:------------|
-| `id` | `string` | - | 您选择的任意标识符（如 `en`、`hi`、`fr-ca`）。用作文件夹名与 URL 前缀。必填。 |
-| `label` | `string` | 与 `id` 相同 | 在语言切换器中显示的名称。 |
-| `dir` | `string` | `ltr` | 文本方向。对阿拉伯语、希伯来语等设为 `rtl`。 |
-| `translations` | `object` | `{}` | 自定义 UI 字符串覆盖（请参阅 [自定义 UI 字符串](ui-strings.md)）。 |
+## URL 结构与多版本协同
 
-## URL 结构
+与 [版本管理](../versioning.md) 同时使用时，语言前缀位于版本前缀之前（`/{locale}/{version}/page`）：
 
-默认本地化版本没有 URL 前缀。非默认本地化版本嵌套在 `/{id}/` 下。与 [版本管理](../versioning.md) 结合使用时，URL 为 `/{locale}/{version}/page`。
-
-```
-/  # 默认本地化版本，当前版本
-/getting-started  # 默认本地化版本页面
-/05/  # 默认本地化版本，旧版本
-/hi/  # 非默认本地化版本，当前版本
-/hi/getting-started  # 非默认本地化版本页面
-/hi/05/  # 非默认本地化版本，旧版本
+```text
+/                       # 默认语言，当前版本
+/getting-started/       # 默认语言页面
+/10/                    # 默认语言，历史版本
+/de/                    # 德语版本，当前版本
+/de/10/                 # 德语版本，历史版本
 ```
 
-切换语言时会保留您当前的页面与版本。切换版本时会保留您当前的本地化版本。
+切换语言时会自动保持当前所在页面与版本号不变。
 
-## 缺失的本地化目录
+## 缺失语言与单页回退机制
 
-如果在 `locales` 中声明了某个本地化版本，但其源目录不存在（例如没有 `docs/hi/` 文件夹），docmd 会自动在语言切换器中**禁用**该本地化版本。该本地化版本仍会出现在下拉列表中：带有 "N/A" 徽标和灰色样式：但点击不会生效。
+如果配置中声明的某个语言目录在磁盘上尚不存在，`docmd` 会在下拉列表中保留该选项并将其置为禁用状态，防止读者误点进入 404。如果非默认语言缺少某一具体页面，`docmd` 会平滑回退至默认语言页面，并展示本地化的回退提示横幅。
 
-这可以避免在内容就绪之前列出已规划语言时出现 404 错误。
+## 语言切换器位置与自适应紧凑模式
 
-## 定位语言切换器
+| 位置 | 显示行为 |
+| :--- | :--- |
+| `options-menu` *（默认）* | 紧凑的翻译图标（`文A`），与搜索和主题切换控件并列。 |
+| `sidebar-top` | 位于侧边栏顶部，与版本切换器和项目切换器并排显示。 |
+| `sidebar-bottom` | 固定在侧边栏底部的下拉菜单。 |
 
-<img width="500" src="/assets/previews/menu-i18n.webp">
+当 `sidebar-top` 同一行同时放置了带有 `tag` 徽章的版本切换器和语言切换器时，一旦水平空间受限，`docmd` 会自动将语言切换器折叠为翻译图标，点击后再展开完整列表。
 
-使用 `position` 选项控制语言切换器出现的位置：
+## 空白 HTML 页面的字符串模式
 
-```json "docmd.config.json"
-{
-  "i18n": {
-    "position": "sidebar-top"
-  }
-}
-```
+目录模式（使用独立的 `en/`、`de/`、`zh/` Markdown 目录）是常规文档的默认模式。对于采用原生 HTML 编写的定制化 `layout: blank` 页面，可开启 `"stringMode": true`，结合 `data-i18n` 属性与 `assets/i18n/{locale}.json` 词典实现翻译。
 
-| 位置 | 行为 |
-|:---------|:----------|
-| `options-menu` | 紧凑的地球图标，与主题切换和搜索并列。默认。 |
-| `sidebar-top` | 完整下拉，含标签，位于侧边栏顶部。 |
-| `sidebar-bottom` | 完整下拉，含标签，位于侧边栏底部。 |
+完整的 `data-i18n` 语法及客户端 API 请参阅 [空白页面的字符串替换国际化](../../layouts/blank.md#string-replacement-i18n-for-custom-html)。
 
-## 字符串模式（仅适用于 noStyle 页面）
+## 相关内容
 
-标准 i18n 使用每个本地化版本一个目录（`docs/en/`、`docs/hi/`），每个目录有自己的 Markdown 文件。**字符串模式** 是一种更简单的替代方案，专为 [noStyle 页面](../../content/no-style-pages.md) 设计：即使用原始 HTML 而非 Markdown 的页面。
-
-```json "docmd.config.json"
-  "i18n": {
-    "default": "en",
-    "stringMode": true,
-    "locales": [
-      { "id": "en", "label": "English" },
-      { "id": "zh", "label": "中文" }
-    ]
-  }
-```
-
-启用 `stringMode: true` 后：
-
-1. 源文件保持在根 `docs/` 目录中（无本地化子目录）
-2. 默认本地化版本照常构建在 `/`
-3. 对于每个非默认本地化版本，docmd 克隆渲染后的 HTML，并使用 `assets/i18n/{locale}.json` 中的 JSON 文件进行**服务端字符串替换**
-4. 输出进入 `/{locale}/`：例如 `/zh/index.html`：并附带完整的 SEO（hreflang 标签、正确的 `lang` 属性）
-5. 若翻译文件缺失，页面会使用默认语言文本渲染
-
-关于 `data-i18n` 属性语法与 JSON 文件格式的完整细节，请参阅 [noStyle 字符串替换](../../content/no-style-pages.md#string-replacement-i18n-for-nostyle)。
-
-::: callout warning "字符串模式不会翻译 Markdown 内容" icon:info
-字符串替换的工作原理是在渲染后的 HTML 中查找 `data-i18n` 属性。标准 Markdown 内容（`## Heading`、段落、列表）会渲染为不带这些属性的纯 HTML 标签：因此替换器无内容可查找。
-
-- **文档站点** : 使用目录模式（默认）。每个本地化版本拥有自己的 Markdown 文件，包含完整翻译的正文。
-- **落地页、营销站点、Dashboard** : 使用字符串模式。这些是 noStyle 页面，具有自定义 HTML，您可以控制每个标签并添加 `data-i18n` 属性。
-
-如果您的站点同时包含两者：例如，noStyle 落地页加文档：请对文档使用目录模式，并对您的 noStyle 页面添加 `data-i18n` 属性。字符串模式会翻译 noStyle HTML，而目录模式处理文档内容。
+::: grids
+    ::: grid
+        ::: tile "多语言内容组织" url:"./translated-content.md" icon:"languages" description:"了解目录布局、单文件回退与多语言侧边栏导航。" /:::
+    :::
+    ::: grid
+        ::: tile "UI 字符串与 SEO" url:"./ui-strings.md" icon:"globe" description:"覆写内置 UI 文案并了解自动 hreflang 标签。" /:::
+    :::
+    ::: grid
+        ::: tile "空白（无样式）页面" url:"../../layouts/blank.md" icon:"file-code" description:"在自定义 HTML 落地页中使用 data-i18n 字符串替换。" /:::
+    :::
 :::
-
-## 后续步骤
-
-- [翻译后的内容](translated-content.md):, 目录结构、撰写翻译、导航
-- [UI 字符串与 SEO](ui-strings.md):, 自定义系统文本、hreflang 标签
-- [noStyle 字符串替换](../../content/no-style-pages.md#string-replacement-i18n-for-nostyle):, noStyle 页面的 `data-i18n` 属性语法与 JSON 格式

@@ -37,6 +37,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/cache@v4
+        with:
+          path: |
+            .docmd
+            ~/.docmd-search/models
+          key: docmd-cache-${{ runner.os }}-${{ hashFiles('**/docmd.config.*') }}
+          restore-keys: |
+            docmd-cache-${{ runner.os }}-
+
       - uses: docmd-io/deploy@v1
         id: build
 

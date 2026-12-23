@@ -1,32 +1,30 @@
 ---
-title: "Plugin de contexto para LLM"
-description: "Optimice su documentación para agentes de IA y modelos de lenguaje mediante la generación automática de archivos llms.txt y llms-full.txt."
+title: "Plugin de contexto LLM"
+description: "Genera automáticamente llms.txt, llms-full.txt y llms.json en cada compilación de docmd para que ChatGPT, Claude, Cursor y Perplexity consuman documentación Markdown limpia."
 ---
 
-El plugin `@docmd/plugin-llms` implementa el estándar `llms.txt` para producir archivos de contexto legibles por máquinas durante la compilación. Herramientas de IA, extensiones de IDE (como Cursor y Copilot) y agentes autónomos consumen estos archivos para construir representaciones de alta precisión del contenido de su documentación.
-
-El plugin se encuentra **activo por defecto**. Defina la propiedad [`url`](../configuration/overview.md) en `docmd.config.json` para garantizar que las rutas emitidas sean URLs canónicas absolutas.
+`docmd` genera automáticamente `/llms.txt`, `/llms-full.txt` y `/llms.json` en la raíz del directorio compilado `site/` en cada compilación mediante `@docmd/plugin-llms` (**activado por defecto**, sin configuración previa). Define la clave de nivel superior [`url`](../configuration/index.md) en `docmd.config.json` para que se emitan URLs absolutas canónicas destinadas a buscadores de IA, Cursor, Claude y ChatGPT.
 
 ## Archivos generados
 
-Durante la compilación, se crean tres archivos en la raíz del directorio de salida:
+Durante la compilación del sitio se crean tres archivos en la raíz de salida:
 
-* `llms.txt`, Resumen estructurado con títulos, descripciones y URLs canónicas de cada página.
-* `llms-full.txt`, Contexto integral con el contenido Markdown sin procesar de cada página añadido al final.
-* `llms.json`, Manifiesto en formato JSON con metadatos tipados (título, URL, descripción, prioridad).
+* `llms.txt`: resumen estructurado que enumera títulos de páginas, descripciones y URLs canónicas.
+* `llms-full.txt`: contexto completo de la documentación con el contenido Markdown sin procesar añadido a cada entrada.
+* `llms.json`: manifiesto JSON legible por máquina con metadatos tipados (título, URL, descripción y prioridad).
 
-Además, se insertan etiquetas `<link>` en el `<head>` de cada página para facilitar su descubrimiento por rastreadores.
+Las etiquetas `<link>` de descubrimiento se inyectan automáticamente en el `<head>` de cada página.
 
 ## Opciones de configuración
 
-Configure los parámetros de contexto LLM en `docmd.config.json`:
+Configura los parámetros de contexto LLM en `docmd.config.json`:
 
-| Opción | Tipo | Por defecto | Descripción técnica |
+| Opción | Tipo | Valor por defecto | Descripción técnica |
 | :--- | :--- | :--- | :--- |
-| `enabled` | `boolean` | `true` | Habilita o deshabilita la generación de archivos de contexto para LLM. |
-| `fullContext` | `boolean` | `true` | Genera `llms-full.txt` con el cuerpo completo en Markdown. |
-| `maxTokenLimit` | `number` | `null` | Límite máximo opcional de caracteres/tokens para la salida del paquete. |
-| `i18n` | `boolean` | `false` | Genera archivos específicos por idioma (`llms.<locale>.txt`) junto a los predeterminados. |
+| `enabled` | `boolean` | `true` | Activa o desactiva la generación de archivos de contexto LLM. |
+| `fullContext` | `boolean` | `true` | Genera `llms-full.txt` con el cuerpo Markdown completo. |
+| `maxTokenLimit` | `number` | `null` | Límite opcional de caracteres o tokens para los paquetes de contexto generados. |
+| `i18n` | `boolean` | `false` | Escribe archivos por idioma (`llms.<locale>.txt`) junto con el conjunto predeterminado. |
 
 ### Ejemplo de configuración global
 
@@ -44,13 +42,13 @@ Configure los parámetros de contexto LLM en `docmd.config.json`:
 
 ## Comportamiento del idioma predeterminado
 
-Por defecto, el plugin genera archivos sin sufijo (`llms.txt`, `llms-full.txt`, `llms.json`) para el **idioma predeterminado**, garantizando compatibilidad con las herramientas de IA que esperan nombres estándar en la raíz.
+Por defecto, el plugin genera archivos sin sufijo (`llms.txt`, `llms-full.txt`, `llms.json`) para el **idioma predeterminado**. Esto garantiza la compatibilidad con herramientas de IA que esperan los nombres estándar en la raíz.
 
-En sitios monolingües se genera un único conjunto en la raíz. En sitios con varios idiomas, el idioma predeterminado se ubica en las rutas sin sufijo.
+En sitios de un solo idioma se produce un único conjunto de archivos en la raíz. En sitios multiidioma, el contenido del idioma predeterminado se sirve en las rutas raíz sin sufijo.
 
-## Paquetes de contexto multilingües
+## Paquetes de contexto multiidioma
 
-Para generar archivos de contexto dedicados para idiomas secundarios, configure `i18n: true`:
+Para generar archivos de contexto dedicados a los idiomas secundarios, establece `i18n: true`:
 
 ```json "docmd.config.json"
 {
@@ -62,40 +60,40 @@ Para generar archivos de contexto dedicados para idiomas secundarios, configure 
 }
 ```
 
-Al habilitar esta opción, la salida incluye:
+Cuando se activa, la salida de compilación incluye:
 
 ```text
 site/llms.txt  # Idioma predeterminado (sin sufijo)
 site/llms-full.txt  # Idioma predeterminado (sin sufijo)
 site/llms.json  # Idioma predeterminado (sin sufijo)
-site/llms.es.txt  # Idioma español (con sufijo)
-site/llms-full.es.txt  # Idioma español (con sufijo)
 site/llms.de.txt  # Idioma alemán (con sufijo)
 site/llms-full.de.txt  # Idioma alemán (con sufijo)
 site/llms.zh.txt  # Idioma chino (con sufijo)
 site/llms-full.zh.txt  # Idioma chino (con sufijo)
 ```
 
+El idioma predeterminado mantiene las rutas sin sufijo para que las integraciones externas sigan funcionando sin interrupciones.
+
 ## Seguridad y saneamiento
 
-Todas las cadenas controladas por el usuario (títulos y descripciones) se someten a saneamiento estricto:
+Todas las cadenas controladas por el usuario (títulos y descripciones) pasan por un saneamiento estricto antes de escribirse en el paquete:
 
-* **Integridad de enlaces**: Los caracteres de control Markdown (`` ` ``, `[`, `]`, saltos de línea) en los títulos se escapan para evitar sintaxis `[título](ruta)` corrupta.
-* **Protección contra inyección en hojas de cálculo**: A las cadenas que comienzan con `=`, `+`, `-` o `@` se les antepone una comilla simple (`'`) para evitar ejecuciones de fórmulas.
+* **Integridad de enlaces**: los caracteres de control de Markdown (`` ` ``, `[`, `]`, saltos de línea) en los títulos de página se escapan para evitar sintaxis `[title]\(target-path\)` rota.
+* **Defensa frente a inyección en CSV y hojas de cálculo**: las cadenas que comienzan por `=`, `+`, `-` o `@` reciben una comilla simple (`'`) al inicio para neutralizar la ejecución de fórmulas en celdas.
 
-## Exclusión de páginas
+## Excluir páginas de contenido
 
-Para excluir notas internas, borradores o documentos confidenciales de los archivos de contexto para IA, configure `llms: false` en el [Frontmatter de página](../content/frontmatter.md):
+Para excluir notas internas, borradores o documentos confidenciales de los archivos de contexto de IA, establece `llms: false` en el [frontmatter de la página](../content/frontmatter.md):
 
 ```yaml
 ---
-title: "Lista de verificación interna de lanzamiento"
+title: "Lista interna de verificación de lanzamiento"
 llms: false # Excluye la página de llms.txt y llms-full.txt
 ---
 ```
 
-Las páginas excluidas continuarán mostrándose en el sitio web y en el buscador local.
+Las páginas excluidas siguen siendo visibles en la salida HTML estándar y en la búsqueda local del sitio.
 
 ::: callout tip "Grafos de conocimiento estructurados" icon:cpu
-Para paquetes de conocimiento con grafos de conceptos tipados y visualizaciones interactivas, combine este plugin con el [Plugin de paquetes OKF](./okf.md).
+Si necesitas paquetes de contexto de IA profundamente estructurados (incluyendo grafos de conceptos tipados y visualizaciones de nodos), combina este plugin con el [Plugin de paquete OKF](./okf.md).
 :::

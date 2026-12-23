@@ -1,92 +1,73 @@
 ---
-title: "docmd Docs - Official Documentation, Guides & API Reference"
-description: "Open-source documentation compiler. One Markdown source, one command, generates website, search, AI context, agent protocols, and knowledge formats together."
+title: "Documentation for docmd - Open-Source Markdown Compiler"
+description: "Open-source Markdown compiler generating static HTML docs, offline keyword and vector search, llms.txt, OKF bundles, and a local MCP server in one command."
+keywords: ["markdown documentation generator", "static documentation site", "llms.txt generator", "mcp server docs", "offline docs search", "docmd"]
 titleAppend: false
+type: landing
 ---
 
-::: hero
+![docmd documentation compiler](/assets/images/docs/docmd-hero.webp){.size-large .align-centre}
 
 # docmd
 
-Documentation for humans and AI agents. One command compiles Markdown into a website, search index, AI context, and knowledge formats, zero configuration.
+`docmd` is an open-source (MIT) Markdown documentation compiler for Node.js 20+. Point it at any folder of `.md` files with `npx @docmd/core dev` to generate a fast static HTML documentation site (zero React or Vue runtime), offline keyword and vector search, `llms.txt`, Open Knowledge Format (OKF) bundles, and a local IDE MCP server from one source.
 
-::: button "Get Started" ./getting-started/quick-start.md icon:rocket ::: /button ::: button "GitHub" external:https://github.com/docmd-io/docmd color:#24292e icon:github ::: /button
+::: button "Quick Start" url:"./getting-started/quick-start.md" icon:"rocket" /::: ::: button "API Reference" url:"./api/index.md" icon:"code-2" /::: ::: button "GitHub" url:"https://github.com/docmd-io/docmd" color:"#24292e" icon:"github" /:::
 
-:::
+## Start in one command
 
-## Overview
+Run `docmd` in any directory containing Markdown files. The compiler detects your pages, builds sidebar navigation, and indexes search automatically.
 
-docmd is an open-source documentation compiler. It takes your Markdown files and generates a complete documentation stack, website, search, AI context, and more, in a single build.
-
-::: tabs
-== tab "npm" icon:box
-```bash
+::: code-group
+```bash [npm]
 npx @docmd/core dev
 ```
-== tab "pnpm" icon:boxes
-```bash
+```bash [pnpm]
 pnpm dlx @docmd/core dev
 ```
-== tab "yarn" icon:scroll
-```bash
+```bash [yarn]
 yarn dlx @docmd/core dev
 ```
-== tab "Bun" icon:zap
-```bash
+```bash [Bun]
 bunx @docmd/core dev
 ```
 :::
 
-Run this single command. The engine builds your site, generates navigation, and enables search automatically.
+## Core capabilities
 
-## Core Capabilities
-
-Everything needed for solid documentation ships built in. No extra plugins required for the essentials.
+Every essential documentation capability ships built in. Add plugins or switch execution engines only when your project needs them.
 
 ::: grids
     ::: grid
-        ::: card "Instant Setup" icon:rocket
-        Start immediately without boilerplate. The engine auto-detects files and structures navigation in seconds.
-        :::
+        ::: tile "Zero-Config & Engines" url:"./engines/index.md" icon:"rocket" description:"Start in one command with incremental .docmd/ caching, SPA navigation, and JavaScript, Rust, or Python execution engines." /:::
     :::
     ::: grid
-        ::: card "AI Assistant" icon:sparkles
-        Built-in RAG-powered chat assistant. Delivers instant, context-aware answers directly on your documentation site.
-        :::
+        ::: tile "Layouts & Built-in Blog" url:"./layouts/index.md" icon:"layout-template" description:"Switch per page between doc, article, landing, API reference, and blank layouts with automatic RSS 2.0 feeds." /:::
     :::
     ::: grid
-        ::: card "AI Context" icon:brain-circuit
-        Generates `llms.txt` and `llms-full.txt` automatically. Your docs stay readable to AI assistants.
-        :::
+        ::: tile "Offline & Semantic Search" url:"./plugins/search.md" icon:"search" description:"Client-side MiniSearch full-text search by default, plus optional Int8 local vector search with Arctic-XS and Granite Multilingual." /:::
     :::
     ::: grid
-        ::: card "Native MCP Server" icon:terminal
-        Built-in Model Context Protocol server with native tools. AI agents query and validate your docs over a local stdio connection, no network, no remote service.
-        :::
+        ::: tile "AI Assistant, MCP & OKF" url:"./configuration/cloud.md" icon:"sparkles" description:"Grounded RAG chat via Cloud Relay or BYOK, plus automatic llms.txt, Open Knowledge Format graphs, Agent Skills, and local MCP." /:::
     :::
     ::: grid
-        ::: card "OKF Bundles" icon:database
-        Generates an Open Knowledge Format bundle and typed concept graph for AI agents. Read [more](external:https://cloud.google.com/blog/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing).
-        :::
+        ::: tile "Workspaces, Versions & i18n" url:"./configuration/workspaces.md" icon:"layers" description:"Compile multiple repositories, releases, and languages into one unified build with shared assets and graceful fallbacks." /:::
     :::
     ::: grid
-        ::: card "Local-First Search" icon:search
-        Fast, client-side full-text search powered by MiniSearch. Works out of the box across versions and locales.
-        :::
-    :::
-    ::: grid
-        ::: card "Live Previews" icon:monitor
-        Render Markdown instantly in the browser with the `docmd.compile` API. Power live editors, CMS previews, and in-app docs.
-        :::
-    :::
-    ::: grid
-        ::: card "Native Translation" icon:globe
-        First-class i18n support. Features locale-first routing, individual search indexes, and translated UI strings.
-        :::
+        ::: tile "Doctor, Security & APIs" url:"./reference/doctor.md" icon:"shield-check" description:"Built-in lite-audit security and link checks alongside typed Plugin, Template, Node, and Browser SDKs." /:::
     :::
 :::
 
-::: callout info "Rich Content Containers" icon:info
-Go beyond standard Markdown. Use structured visual patterns like steps, tabs, cards, grids, and callouts directly in your text.
-::: button "Explore Containers" ./content/containers/index.md icon:blocks
+## Next steps
+
+::: grids
+    ::: grid
+        ::: tile "Quick Start" url:"./getting-started/quick-start.md" icon:"play" description:"Run your first local preview and production build in under a minute." /:::
+    :::
+    ::: grid
+        ::: tile "Explore Containers" url:"./content/containers/index.md" icon:"blocks" description:"Use callouts, synced code groups, diffs, filetrees, API parameters, and inline icons directly in Markdown." /:::
+    :::
+    ::: grid
+        ::: tile "Browse Templates" url:"./theming/templates.md" icon:"palette" description:"Compare Default, Classic, and Summer templates with curated colour palettes and typography presets." /:::
+    :::
 :::

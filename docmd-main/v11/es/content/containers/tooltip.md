@@ -1,63 +1,63 @@
 ---
-title: Contenedor de Tooltip (Información Emergente)
-description: Aprende a utilizar el contenedor ::: tip en docmd para mostrar información emergente interactiva y explicaciones de términos con enlace.
+title: "Información emergente"
+description: "Muestra descripciones emergentes al pasar el cursor y explicaciones clicables de términos en Markdown mediante los contenedores ::: tip y ::: tooltip en docmd."
 ---
 
-El contenedor `::: tip` (también disponible como `::: tooltip`) muestra información emergente interactiva y explicaciones de términos en línea dentro de oraciones o alrededor de elementos en bloque.
+El contenedor `::: tip` (también disponible como `::: tooltip`) renderiza descripciones emergentes interactivas y explicaciones de términos en línea dentro de un párrafo o alrededor de elementos de bloque.
 
-## Sintaxis de Contenedor (Container Syntax)
+## Sintaxis del contenedor
 
 ```markdown
-# Tooltip en Línea
-::: tip "Explicación emergente al pasar el cursor" [term:"Término mostrado"] [url:"URL_destino"] ::: /tip
+# Información emergente en línea
+::: tip "Explicación al pasar el cursor" [term:"Texto del término mostrado"] [url:"url_destino"] ::: /tip
 
-# Tooltip a Nivel de Bloque
-::: tip "Explicación emergente al pasar el cursor" [url:"URL_destino"]
-Contenido encerrado dentro del bloque del contenedor tooltip...
+# Información emergente a nivel de bloque
+::: tip "Explicación al pasar el cursor" [url:"url_destino"]
+Contenido incluido dentro del bloque del contenedor...
 ::: /tip
 ```
 
-## Características y Atributos Soportados
+## Funciones y atributos compatibles
 
 | Parámetro / Atributo | Tipo | Descripción |
 | :--- | :--- | :--- |
-| **Explicación Emergente** | `"String"` | Texto principal mostrado dentro del diálogo flotante al pasar el cursor (1er parámetro posicional o `text:"..."`). |
-| **Término Mostrado** | `term:"String"` | Cadena de texto renderizada en el cuerpo del documento. Si se omite, toma el texto de la explicación emergente. |
-| **URL de Enlace de Destino** | `url:URL` | Convierte el elemento en un hipervínculo interactivo. Soporta `external:https://...` para nuevas pestañas. |
-| **Alias Soportados** | `::: tip`, `::: tooltip` | Ambos nombres de contenedor se comportan de manera idéntica en modo en línea y bloque. |
+| **Explicación emergente** | `"String"` | Texto principal mostrado dentro del globo flotante al pasar el cursor (primer parámetro posicional o `text:"..."`). |
+| **Término mostrado** | `term:"String"` | Cadena de texto renderizada en el cuerpo del documento. Si se omite, se usa el texto de la explicación emergente. |
+| **URL de enlace destino** | `url:URL` | Convierte el elemento en un hipervínculo interactivo. Admite `external:https://...` para abrir en una nueva pestaña. |
+| **Alias** | `::: tip`, `::: tooltip` | Ambos nombres de contenedor se comportan de forma idéntica en modo en línea y en bloque. |
 
-## Ejemplos de Uso
+## Ejemplos de uso
 
-### Tooltip de Término en Línea
+### Información emergente de término en línea
 
-Renderiza explicaciones emergentes en línea para jerga técnica o características destacadas:
+Muestra explicaciones flotantes en línea para términos técnicos o funciones destacadas:
 
 ```markdown
-Docmd cuenta con un diseño ::: tip "Sin configuración de compilación previa" term:"Zero-Config" ::: /tip.
+`docmd` tiene un diseño ::: tip "No requiere configuración de compilación" term:"sin configuración" ::: /tip.
 ```
 
-Docmd cuenta con un diseño ::: tip "Sin configuración de compilación previa" term:"Zero-Config" ::: /tip.
+`docmd` tiene un diseño ::: tip "No requiere configuración de compilación" term:"sin configuración" ::: /tip.
 
-### Tooltip con Enlace de Destino
+### Información emergente con enlace de destino
 
-Añade `url:` para hacer que el término mostrado sea interactivo mientras ofrece una vista previa al pasar el cursor:
+Añade `url:` para que el término mostrado sea clicable mientras muestra la vista previa al pasar el cursor:
 
 ```markdown
-Conoce más sobre la ::: tip "Motor de compilación estática sin configuración" term:"Arquitectura de Docmd" url:"external:https://github.com/docmd-io/docmd" ::: /tip en nuestro repositorio.
+Descubre más sobre la ::: tip "Motor de compilación estática sin configuración" term:"arquitectura de docmd" url:"external:https://github.com/docmd-io/docmd" ::: /tip en nuestro repositorio.
 ```
 
-Conoce más sobre la ::: tip "Motor de compilación estática sin configuración" term:"Arquitectura de Docmd" url:"external:https://github.com/docmd-io/docmd" ::: /tip en nuestro repositorio.
+Descubre más sobre la ::: tip "Motor de compilación estática sin configuración" term:"arquitectura de docmd" url:"external:https://github.com/docmd-io/docmd" ::: /tip en nuestro repositorio.
 
-### Envoltorio de Tooltip a Nivel de Bloque
+### Contenedor emergente a nivel de bloque
 
-Envuelve líneas de texto o encabezados dentro de tooltips a nivel de bloque:
+Envuelve texto multilínea o encabezados dentro de contenedores emergentes de bloque:
 
 ```markdown
-::: tip "Shell Interactivo de Diagramas"
-Pasa el cursor sobre este bloque para ver la explicación del contexto del shell de diagramas.
+::: tip "Entorno interactivo de diagramas"
+Pasa el cursor sobre este bloque para ver la explicación contextual del contenedor.
 ::: /tip
 ```
 
-::: tip "Shell Interactivo de Diagramas"
-Pasa el cursor sobre este bloque para ver la explicación del contexto del shell de diagramas.
+::: tip "Entorno interactivo de diagramas"
+Pasa el cursor sobre este bloque para ver la explicación contextual del contenedor.
 ::: /tip

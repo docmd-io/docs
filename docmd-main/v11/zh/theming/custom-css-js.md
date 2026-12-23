@@ -1,18 +1,18 @@
 ---
-title: "自定义样式与脚本"
-description: "注入您自己的 CSS 与 JS 文件以扩展 docmd 的功能与品牌。"
+title: "自定义 CSS 与 JS"
+description: "在 docmd 站点中注入自定义 CSS 和 JavaScript 文件，扩展页面样式、品牌视觉与客户端交互行为。"
 ---
 
-虽然 `docmd` 主题已经非常灵活，但您可能希望注入自己的样式表或交互式脚本。这可以通过配置中的 `theme.customCss` 和 `theme.customJs` 数组来完成。
+虽然 `docmd` 内置主题已经提供了灵活的视觉默认效果，但你仍可以通过 `docmd.config.json` 中的 `theme.customCss` 和 `theme.customJs` 数组选项，注入自定义样式表和交互脚本。
 
 ## 自定义样式与脚本配置
 
-自定义样式表与客户端脚本均对称组织在 `theme` 配置块下：
+自定义样式表和客户端脚本统一配置在 `theme` 配置块下：
 
 ```json "docmd.config.json"
 {
+  "template": "default",
   "theme": {
-    "name": "default",
     "customCss": [
       "/assets/css/branding.css"
     ],
@@ -23,13 +23,13 @@ description: "注入您自己的 CSS 与 JS 文件以扩展 docmd 的功能与�
 }
 ```
 
-::: callout info title:"向后兼容性" icon:history
-在 docmd 的早期版本中，自定义 JavaScript 通过顶层 `"customJs"` 数组配置，自定义 CSS 通过 `"customCss"` 配置。这两个顶层键作为回退依然完全受支持，但推荐采用嵌套在 `"theme"` 下的现代标准。
+::: callout info title:"向后兼容" icon:history
+在早期版本的 `docmd` 中，自定义 JavaScript 和 CSS 分别配置在顶层 `"customJs"` 和 `"customCss"` 数组中。这两个顶层键目前仍作为兼容回退被完整支持，但推荐采用嵌套在 `"theme"` 下的现代标准写法。
 :::
 
-## 自定义 CSS
+## 自定义 CSS 覆盖
 
-使用 `theme.customCss` 来覆盖现有样式或添加新样式。
+使用 `theme.customCss` 覆盖默认主题变量或添加新的布局样式规则：
 
 ```json "docmd.config.json"
 {
@@ -41,14 +41,15 @@ description: "注入您自己的 CSS 与 JS 文件以扩展 docmd 的功能与�
 }
 ```
 
-### 工作原理
-1.  将您的 CSS 文件放在项目的 assets 文件夹中（例如 `docs/assets/css/branding.css`）。
-2.  `docmd` 会自动将其复制到构建文件夹，并向每个页面注入一个 `<link>` 标签。
-3.  自定义 CSS 在主题样式**之后**加载，确保您的覆盖具有优先级。
+### 生效流程
 
-## 自定义 JavaScript
+1. 将 CSS 文件放入项目的资源目录中（例如 `docs/assets/css/branding.css`）。
+2. 构建时 `docmd` 会自动将该资源复制到输出目录，并在页面头部注入对应的 `<link>` 标签。
+3. 自定义 CSS 会在主题样式**之后**加载，确保你的自定义声明可以干净利落地覆盖默认主题样式。
 
-使用 `theme.customJs` 数组来注入客户端脚本，添加交互功能或集成第三方分析服务：
+## 自定义 JavaScript 集成
+
+使用 `theme.customJs` 注入客户端脚本，实现自定义交互功能或接入第三方统计服务：
 
 ```json "docmd.config.json"
 {
@@ -60,23 +61,25 @@ description: "注入您自己的 CSS 与 JS 文件以扩展 docmd 的功能与�
 }
 ```
 
-### 生命周期感知
-脚本被注入到 `<body>` 标签底部。由于 `docmd` 是一个**单页应用 (SPA)**，请记住：
-*   在链接之间导航时，页面不会完全重新加载。
-*   您可能需要监听自定义生命周期事件以在新页面上重新初始化脚本。
+### 适配 SPA 路由生命周期
 
-完整事件列表与使用示例请参阅 [客户端事件](../api/client-side-events.md)。
+自定义脚本会加载在 `<body>` 元素的末尾。由于 `docmd` 在客户端导航时以**单页应用（SPA）**模式运行：
 
-::: callout tip
-添加自定义 CSS 和 JS 让 AI 模型（例如 ChatGPT）能够建议更具针对性的 UI 改进。如果您提到"我有一个自定义的 `branding.css` 文件"，模型可以提供不会与核心 `docmd` 引擎冲突的特定选择器。
+* 点击站内链接时不会发生整页刷新。
+* 需要查询 DOM 或绑定事件监听器的脚本应订阅 SPA 路由生命周期事件，以确保切换页面后仍能重新初始化。
+
+完整的事件签名与代码示例请参阅[浏览器与事件 API](../api/browser.md)。
+
+## 层叠加载顺序
+
+样式表与脚本遵循可预测的三阶段加载顺序，确保你的自定义规则始终拥有最高优先级：
+
+1. **核心与主题**：首先加载基础样式与配色方案。
+2. **模板与插件**：接着加载结构化布局模板与插件资源。
+3. **自定义 CSS 与 JS**：最后加载 `customCss` 与 `customJs`，确保自定义声明能够覆盖默认规则。
+
+如需了解结构级布局定制，请参阅[模板系统](templates.md)。
+
+::: callout tip "隔离自定义样式作用域" icon:lightbulb
+建议在 `assets/` 下分别维护 `/css` 和 `/js` 子目录，保持资源结构整洁。在 `branding.css` 中使用明确的类名可以有效避免与核心 `docmd` 容器样式产生冲突。
 :::
-
-## 层叠顺序
-
-样式表与脚本按可预测的三阶段顺序加载，以确保您的自定义规则始终拥有最高优先级：
-
-1. **核心与主题**：基础样式和主题配色优先加载。
-2. **模板与插件**：结构布局模板和插件资源随后加载。
-3. **自定义 CSS 与 JS**：您的 `customCss` 和 `customJs` 文件最后加载，确保您的自定义声明覆盖默认样式。
-
-了解更多关于结构布局自定义的内容，请参阅 [模板](templates.md)。

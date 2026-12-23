@@ -1,59 +1,77 @@
 ---
-title: "Vorschaukacheln"
-description: "Erstellen Sie verlinkte Vorschaukarten mit Icons, Coverbildern, Badges und gleichmäßigen Rasterlayouts in docmd."
+title: "Vorschau-Kacheln"
+description: "Erstelle verlinkte Vorschau-Karten mit Icons, Titelbildern, Badges und ausgewogenen Rasterlayouts in docmd."
 ---
 
-Der `tile`-Container (Alias `preview-tile`) erzeugt vollflächig klickbare Navigationskarten mit Lucide-Icon-Badge oder 16:9-Coverbild, optionalem Status-Badge, Markdown-Beschreibung und sauber ausgerichteter Fußzeile.
+Der Container `tile` (Alias `preview-tile`) erstellt vollflächig anklickbare Navigationskarten mit einem Lucide-Icon-Badge oder einem 16:9-Titelbild, einem optionalen Status-Badge, einer Markdown-Beschreibung und einer unten ausgerichteten Aktionszeile. Alleinstehende Kacheln füllen die gesamte Breite aus und strecken sich innerhalb von `::: grids` automatisch auf einheitliche Höhe.
 
-## Unterstützte Attribute
+## Container-Syntax
+
+### Icon-Kachel
+
+```markdown
+::: tile "Erste Schritte" url:"/getting-started/quick-start" icon:"rocket" badge:"Guide" cta:"Anleitung lesen"
+Installiere docmd und kompiliere deine erste Website in unter 30 Sekunden.
+:::
+```
+
+### Kachel mit Titelbild
+
+```markdown
+::: tile "Default-Template" url:"/templates/default/" image:"/assets/images/docmd-preview-en.webp" badge:"v0.11"
+Rahmenloses redaktionelles Layout mit Live-Farbpaletten und angedocktem KI-Assistenten.
+:::
+```
+
+## Optionen & Attribute
 
 | Attribut | Standard | Beschreibung |
 | :--- | :--- | :--- |
-| `title` | 1. Position | Titel der Kachel. |
-| `url` / `href` / `link` | 2. Position | Ziel-URL (ohne URL statische Karte; externe Links öffnen im neuen Tab mit `↗`). |
-| `icon` | Keine | Lucide-Icon im akzentfarbenen Badge. |
-| `image` / `img` / `cover` | Keine | Coverbild im 16:9-Kopfbereich. |
-| `badge` / `tag` | Keine | Optionales Status-Pill rechts oben. |
-| `cta` | `Explore` / `Open` | Benutzerdefiniertes Link-Label in der Fußzeile. |
+| `title` | 1. Positionsargument | Fett dargestellte Überschrift der Kachel. |
+| `url` / `href` / `link` | 2. Positionsargument | Ziel-URL. Weglassen für eine statische, nicht verlinkte Vorschaukarte. Externe `https://`-URLs öffnen sich mit einem externen Pfeil (`↗`) in einem neuen Tab. |
+| `icon` | Kein Wert | Name eines Lucide-Icons, das in einem farblich getönten Akzent-Badge angezeigt wird. |
+| `image` / `img` / `cover` | Kein Wert | URL eines Titelbilds für ein 16:9-Medienbanner am oberen Rand (`http(s):` oder relativ zum Root `/...`). |
+| `badge` / `tag` | Kein Wert | Optionales Pill-Badge rechts oben im Kopfbereich der Kachel. |
+| `cta` | `Explore` / `Open` | Eigene Beschriftung für den unteren Aktionslink neben dem Pfeil. |
 
 ## Live-Beispiele
 
-### Gleichhohes Icon-Raster
+### Gleich hohes Raster aus Icon-Kacheln
 
 ::: grids
 ::: grid
-::: tile "Code-Gruppen" url:"/de/content/containers/code-group" icon:"code-2" badge:"Neu"
-Sprachunabhängige, synchronisierte Code-Tabs über mehrere Seiten hinweg.
+::: tile "Synchronisierte Code-Gruppen" url:"/content/containers/code-group" icon:"code-2" badge:"Neu"
+Sprachunabhängige Code-Tabs, die sich die Auswahl der Lesenden seitenübergreifend merken.
 :::
 :::
 ::: grid
-::: tile "OpenAPI-Referenz" url:"/de/plugins/openapi" icon:"terminal" badge:"Interaktiv" cta:"OpenAPI ansehen"
-Zweispaltige Endpunkt-Dokumentation mit Code-Beispielen und interaktiver API-Konsole.
+::: tile "OpenAPI-Referenz" url:"/plugins/openapi" icon:"terminal" badge:"Interaktiv" cta:"OpenAPI ansehen"
+Breite zweispaltige Endpunkt-Dokumentation mit synchronisierten Codebeispielen und interaktiver Live- oder Mock-API-Konsole.
 :::
 :::
 :::
 
-### Coverbild-Banner & Externer Link
+### Titelbild-Kachel & Kachel mit externem Link
 
 ::: grids
 ::: grid
-::: tile "Visuelle Dokumentationsvorschau" url:"/templates/default/" image:"/assets/images/docmd-preview-en.webp" badge:"Template" cta:"Vorschau öffnen"
-Rahmenloses Editorial-Layout mit Live-Paletten und integriertem KI-Assistenten.
+::: tile "Visuelle Dokumentationsvorschau" url:"/templates/default/" image:"/assets/images/docmd-preview-en.webp" badge:"Template" cta:"Default ansehen"
+Saubere redaktionelle Abstände, Live-Farbpalettenwechsel und Navigation ohne Konfiguration.
 :::
 :::
 ::: grid
 ::: tile "docmd auf GitHub" url:"https://github.com/docmd-io/docmd" icon:"github" badge:"Open Source" cta:"Repository öffnen"
-Quellcode, Release-Notes und Community-Plugins im Monorepo ansehen.
+Entdecke den Quellcode des Monorepos, Release-Notes und Community-Plugins auf GitHub.
 :::
 :::
 :::
 
-### Einzelne Vollbreiten- & Statische Kachel
+### Alleinstehende Kacheln in voller Breite & statische Kacheln
 
-::: tile "Dateibaum & Diff-Viewer" url:"/de/content/containers/diff" icon:"git-compare" cta:"Diffs vergleichen"
-Alleinstehende Kacheln füllen die Hauptspalte ohne zusätzliches Grid-Wrapper-Element aus.
+::: tile "Dateibaum & Diff-Ansicht" url:"/content/containers/diff" icon:"git-compare" cta:"Diffs vergleichen"
+Alleinstehende Kacheln füllen die Hauptlesespalte sauber aus, ganz ohne umschließendes Raster.
 :::
 
-::: tile "Statische Kachel (ohne Link)" icon:"layers" badge:"Info"
-Ohne `url`-Attribut entsteht eine ruhige hervorgehobene Informationskarte.
+::: tile "Statische Vorschau-Kachel (ohne Link)" icon:"layers" badge:"Info"
+Lass `url` weg, wenn du eine hervorgehobene Feature-Karte ohne Navigationsfunktion möchtest.
 :::

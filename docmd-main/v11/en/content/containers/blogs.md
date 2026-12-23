@@ -1,5 +1,5 @@
 ---
-title: "Blogs & Articles Container"
+title: "Blogs & Articles"
 description: "Embed dynamic, filterable, paginated article grids and editorial lists anywhere with ::: blogs."
 ---
 

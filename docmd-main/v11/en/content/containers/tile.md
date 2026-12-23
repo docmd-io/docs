@@ -73,5 +73,5 @@ Standalone tiles expand cleanly to fill the main reading column without needing 
 :::
 
 ::: tile "Static Preview Tile (No Link)" icon:"layers" badge:"Info"
-Omit `url` when you want a crisp highlighted feature card without navigation behavior.
+Omit `url` when you want a highlighted feature card without navigation behaviour.
 :::

@@ -1,70 +1,76 @@
 ---
-title: "Hell- & Dunkelmodus"
-description: "So konfigurieren Sie den Standard-Anzeigemodus und verwalten den Theme-Switcher für die beste Nutzererfahrung."
+title: "Heller & dunkler Modus"
+description: "Konfiguriere das Standard-Erscheinungsbild für hellen, dunklen oder System-Modus, den Umschalter sowie flackerfreie data-theme-CSS-Hooks in allen docmd-Templates."
+type: guide
 ---
 
-`docmd` wird mit hellen und dunklen Farbschemata ausgeliefert. Es folgt automatisch der System-Präferenz des Nutzers und erlaubt es ihm, diese über einen UI-Umschalter zu überschreiben.
+Jedes `docmd`-Template enthält aufeinander abgestimmte helle und dunkle Farb-Tokens sowie ein flackerfreies Inline-Initialisierungsskript. Den Standardmodus steuerst du über `theme.appearance` in `docmd.config.json`.
 
-## Standard-Anzeigemodus
-
-Sie legen den Anfangszustand Ihrer Dokumentation in `docmd.config.json` fest.
+## Standard-Erscheinungsbild
 
 ```json "docmd.config.json"
 {
+  "template": "default",
   "theme": {
-    "name": "sky",
-    "appearance": "system"
+    "appearance": "system",
+    "palette": "default"
   }
 }
 ```
 
-*   **`system`** (Standard): Entspricht der OS-Präferenz des Nutzers (empfohlen).
-*   **`light`**: Erzwingt den Hellmodus beim ersten Laden.
-*   **`dark`**: Erzwingt den Dunkelmodus beim ersten Laden.
+| Wert | Verhalten |
+| :--- | :--- |
+| `"system"` *(Standard)* | Folgt automatisch der Betriebssystem-Einstellung `prefers-color-scheme`. |
+| `"light"` | Startet unabhängig von der Systemeinstellung im hellen Modus. |
+| `"dark"` | Startet unabhängig von der Systemeinstellung im dunklen Modus. |
 
-## Umschalter konfigurieren
+## Theme-Umschalter steuern
 
-Der Theme-Switcher ist Teil des **Optionsmenüs**. Sie können seine Sichtbarkeit und Position im `layout`-Objekt steuern.
+Der Umschalter für hell/dunkel im Header ist standardmäßig aktiviert. Um ihn auszublenden und deine Website auf ein festes Erscheinungsbild festzulegen, setze `layout.optionsMenu.components.themeSwitch` auf `false`:
 
 ```json "docmd.config.json"
 {
+  "theme": {
+    "appearance": "dark"
+  },
   "layout": {
     "optionsMenu": {
-      "position": "header",
       "components": {
-        "themeSwitch": true
+        "themeSwitch": false
       }
     }
   }
 }
 ```
 
-## Funktionsweise
+Leser können außerdem überall auf der Seite <kbd>T</kbd> drücken, um zwischen hellem und dunklem Modus zu wechseln.
 
-Die Engine wendet ein `data-theme`-Attribut auf das `<body>`-Tag an:
+## HTML-Attribut und CSS-Überschreibungen
 
-*   `<body data-theme="light">`
-*   `<body data-theme="dark">`
+Noch vor dem ersten Zeichnen (First Paint) setzt `docmd` `data-theme="light"` oder `data-theme="dark"` am Wurzelelement `<html>` (`:root`). So sprichst du den dunklen Modus in deinem eigenen Stylesheet sauber an:
 
-Wenn Sie ein themed Design wie `sky` verwenden, wird das Attribut zu `sky-light` oder `sky-dark`.
-
-### CSS-Variablen
-
-Themes verwenden für alle Farben CSS-Variablen. Überschreiben Sie sie in Ihrem eigenen CSS, um einen der beiden Modi neu zu stylen.
-
-```css
+```css "assets/css/custom.css"
 :root {
-  --docmd-primary: #4f46e5; /* Primärer Akzent für den Hellmodus */
+  --accent-color: #0369a1;
 }
 
-html[data-theme="dark"] {
-  --docmd-primary: #818cf8; /* Primärer Akzent für den Dunkelmodus */
+:root[data-theme="dark"] {
+  --accent-color: #38bdf8;
+  --bg-color: #090b10;
 }
 ```
 
-## Nutzerpersistenz
-Wenn ein Nutzer den Modus manuell umschaltet, wird seine Präferenz in `localStorage` gespeichert. `docmd` liest diesen Wert bei jedem Seitenaufruf sofort, um „Theme-Flickering" (FOUC) zu verhindern.
+## Speicherung der Auswahl
 
-::: callout tip
-Bei der Inhaltserstellung bevorzugen LLMs hochkontrastreiche Strukturen. `docmd` stellt sicher, dass Code-Snippets und Callouts in beiden Modi zugänglich bleiben, sodass `llms-full.txt`-Payloads korrekt als semantische Blöcke verstanden werden, unabhängig davon, welcher Modus beim Build aktiv war.
+Wechselt ein Leser manuell zwischen hellem und dunklem Modus, wird die Wahl in `localStorage` gespeichert und bei jedem weiteren Seitenaufruf synchron noch vor dem Rendern des CSS wiederhergestellt, damit es niemals zu einem weißen Aufblitzen kommt.
+
+## Weiterführend
+
+::: grids
+    ::: grid
+        ::: tile "Schriften & Branding" url:"./fonts-branding.md" icon:"palette" description:"Integrierte Paletten, eigene Farb-Tokens und Typografie-Voreinstellungen konfigurieren." /:::
+    :::
+    ::: grid
+        ::: tile "Eigenes CSS & JS" url:"./custom-css-js.md" icon:"file-code" description:"Eigene Stylesheets und SPA-fähige Client-Skripte einbinden." /:::
+    :::
 :::

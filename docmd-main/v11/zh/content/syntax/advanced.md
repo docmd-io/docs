@@ -1,106 +1,116 @@
 ---
 title: "高级 Markdown 语法"
-description: "扩展格式功能：任务列表、自定义元素属性、脚注与语义定义。"
+description: "在 docmd 中使用任务列表、Emoji 短代码、自定义元素属性、脚注、定义列表以及全局缩写。"
+type: reference
 ---
 
-除标准 Markdown 外，docmd 还支持源自 GitHub 风格 Markdown (GFM) 与自定义属性插件的高保真扩展。这些工具提供对文档结构和样式的细粒度控制。
+在标准 CommonMark 与表格之上，`docmd` 内置了 GitHub Flavored Markdown 扩展以及安全的元素属性块，让你无需回退到原始 HTML 即可丰富技术文档的表达力。
 
 ## 任务列表
 
-为路线图追踪和发布规划创建交互式或只读的清单。
+使用 `[ ]` 和 `[x]` 记录检查清单与迁移步骤：
 
 ```markdown
-- [x] Engine optimisation complete
-- [ ] Plugin API finalisation
-- [ ] Documentation audit
+- [x] 运行 `docmd build`
+- [x] 使用 `docmd doctor` 验证构建产物
+- [ ] 发布静态 `site/` 目录
 ```
 
-- [x] Engine optimisation complete
-- [ ] Plugin API finalisation
-- [ ] Documentation audit
+- [x] 运行 `docmd build`
+- [x] 使用 `docmd doctor` 验证构建产物
+- [ ] 发布静态 `site/` 目录
 
-## Emoji
+## 行内 Emoji 短代码
 
-使用标准的短代码添加视觉个性。Emoji 代码与周围文本内联渲染。
+标准 Emoji 短代码可直接在正文中渲染：
 
 ```markdown
-We :heart: high-performance documentation! :rocket: :sparkles:
+快速发布文档 :rocket: 告别臃肿的运行时开销 :sparkles:
 ```
 
-We :heart: high-performance documentation! :rocket: :sparkles:
+快速发布文档 :rocket: 告别臃肿的运行时开销 :sparkles:
+
+如果希望界面图标更加清晰，并能自动继承文字颜色和字号，建议使用 [图标容器](../containers/icons.md)。
 
 ## 自定义元素属性
 
-使用 `{}` 语法为标题、图片和链接分配唯一的 ID 和 CSS 类。
+使用 `{ }` 语法为标题、图片和链接附加标识符、样式类或无障碍属性。出于安全考量，`docmd` 允许使用 `id`、`class`、`target`、`rel`、`title`、`alt`、`width`、`height`、`loading`、`decoding`、`data-*` 和 `aria-*` 属性。
 
-### 自定义 ID
+### 元素标识符
 
-便于深度链接到具体的技术子章节。
+为任意标题显式指定锚点 ID：
 
 ```markdown
-## Performance Benchmarks {#benchmarks-2026}
+## 性能基准测试 {#benchmarks-2026}
 ```
 
-### CSS 类
+### CSS 工具类
 
-无需触及 CSS 即可对特定元素应用样式工具类。
+直接在 Markdown 中应用样式类：
 
 ```markdown
-## Centre-Aligned Section {.text-centre .text-blue}
+![居中图表](/assets/diagram.webp){.size-medium .align-centre}
 ```
 
-### 按钮式链接
+### 按钮样式的链接
 
-将任何标准的 Markdown 链接转换为带样式的号召性用语按钮。
+通过 `.docmd-button` 将任意标准 Markdown 链接渲染为按钮样式：
 
 ```markdown
-[Download Latest Release](#download){.docmd-button}
+[下载最新版本](#download){.docmd-button}
 ```
 
 ## 脚注
 
-以脚注形式添加引用或技术深度内容。引擎会自动收集并在页面底部渲染它们。
+在正文任意位置添加引用或补充注释，`docmd` 会自动在页面底部汇总并编号：
 
 ```markdown
-Architectural decisions are documented in the RFC.[^1]
+构建流水线会将增量指纹写入 `.docmd/` 目录。[^1]
 
-[^1]: RFC-42: Isomorphic Rendering Pipeline.
+[^1]: 删除 `.docmd/` 或传入 `--no-cache` 即可强制执行完整的冷重建。
 ```
 
-Architectural decisions are documented in the RFC.[^1]
+构建流水线会将增量指纹写入 `.docmd/` 目录。[^1]
 
-[^1]: RFC-42: Isomorphic Rendering Pipeline.
+[^1]: 删除 `.docmd/` 或传入 `--no-cache` 即可强制执行完整的冷重建。
 
 ## 定义列表
 
-非常适合 API 参数描述和术语表。
+使用冒号开头的定义行来排版术语表或简短的属性解释：
 
 ```markdown
-PropName
-: The unique identifier for the configuration key.
+Frontmatter
+: 声明在 Markdown 文件顶部 `---` 分隔线之间的 YAML 元数据。
 
-DefaultValue
-: The value used when no override is specified.
+Workspace
+: 多项目根目录配置，可将多个子站点统一编译至同一个输出目录。
 ```
 
-PropName
-: The unique identifier for the configuration key.
+Frontmatter
+: 声明在 Markdown 文件顶部 `---` 分隔线之间的 YAML 元数据。
 
-DefaultValue
-: The value used when no override is specified.
+Workspace
+: 多项目根目录配置，可将多个子站点统一编译至同一个输出目录。
 
-## 缩写
+## 全局缩写
 
-在页面内全局定义缩写。将鼠标悬停在术语上即可显示其完整定义。
+在页面任意位置定义一次缩写，文中每次出现该词都会自动渲染为带悬停提示的无障碍 `<abbr>` 标签：
 
 ```markdown
 *[SPA]: Single Page Application
-The docmd router enables a seamless SPA experience.
+docmd 路由器可以在纯静态 HTML 之上提供 SPA 级别的阅读体验。
 ```
 
 *[SPA]: Single Page Application
-The docmd router enables a seamless SPA experience.
+docmd 路由器可以在纯静态 HTML 之上提供 SPA 级别的阅读体验。
 
-::: callout tip "AI 的上下文精确性"
-定义和缩略语为 AI 智能体提供了高质量的技术信号。明确的语义定义可防止 `llms.txt` 上下文流中的词义歧义。
+## 相关文档
+
+::: grids
+    ::: grid
+        ::: tile "容器组件目录" url:"../containers/index.md" icon:"blocks" description:"浏览全部内置的结构化 Markdown 容器。" /:::
+    :::
+    ::: grid
+        ::: tile "MDX 组件" url:"../mdx.md" icon:"component" description:"在 .md 和 .mdx 文件中编写 JSX 组件与沙箱表达式。" /:::
+    :::
 :::

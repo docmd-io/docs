@@ -1,132 +1,107 @@
 ---
-title: "Verlinken & Referenzieren"
-description: "Meistern Sie interne Querverweise, URL-Normalisierung, externe Neue-Tab-Auslöser und statische Asset-Referenzen in docmd."
+title: "Verlinkung & Referenzen"
+description: "Schreibe relative Markdown-Links mit automatischer URL-Normalisierung, Abschnittsankern, externen Links für neue Tabs und unverarbeiteten raw-Asset-Links."
+type: reference
 ---
 
-`docmd` bietet ein dateisystembewusstes Verlinkungssystem. Schreiben Sie Links mit Referenzen auf `.md`-Quelldateien ganz natürlich, der Compiler normalisiert Zielpfade automatisch in saubere, kanonische URLs.
+`docmd` normalisiert interne Markdown-Links automatisch zur Build-Zeit. Verlinke direkt auf `.md`-Quelldateien über relative Pfade, damit Links sowohl in deinem Editor als auch auf der kompilierten Website funktionieren.
 
-::: callout info "Automatische Pfadnormalisierung" icon:info
-Schreiben Sie Zielpfade mit `.md`-Erweiterungen, nachgestellten Schrägstrichen oder direkten Dateinamen (`overview.md`, `overview/` oder `overview`). Der Build-Compiler löst sie in identische kanonische URLs auf.
-:::
+## Regeln zur URL-Normalisierung
 
-## Mechanik der URL-Normalisierung
+Der Compiler schreibt relative Ziele in Markdown-Texten, Buttons, Tags und `navigation.json` in kanonische Verzeichnisrouten um:
 
-Während der Build-Kompilierung normalisiert `docmd` interne Linkziele automatisch über Markdown-Fließtext, Button-Container, Tags und Navigationsbäume hinweg:
-
-| Eingabepfad | Kompilierte Ausgabe-URL | Auflösungsregel |
+| Eingabepfad | Kompilierte URL | Regel |
 | :--- | :--- | :--- |
-| `overview.md` | `overview/` | Entfernt `.md`-Erweiterung, fügt nachgestellten `/` an. |
-| `overview` | `overview/` | Fügt nachgestellten `/` automatisch an. |
-| `overview/` | `overview/` | Behält das bestehende kanonische Format bei. |
-| `release-1.0.md` | `release-1.0/` | Erhält Punkte in Seitendateinamen. |
-| `api/commands.md` | `api/commands/` | Normalisiert Unterverzeichnis-Route. |
-| `localisation/index.md` | `localisation/` | Entfernt `index`, löst Verzeichnis-Stamm auf. |
-| `../index.md` | `../` | Löst übergeordneten Verzeichnis-Stamm auf. |
-| `overview.md#settings` | `overview/#settings` | Behält URL-Hash-Fragment bei. |
-| `api.md?tab=curl` | `api/?tab=curl` | Erhält Abfrage-Parameter über relative Pfadverschiebungen. |
-| `https://example.com` | `https://example.com` | Behält externe URL unverändert bei. |
+| `overview.md` | `overview/` | Entfernt `.md` und hängt `/` an |
+| `overview` | `overview/` | Hängt ein abschließendes `/` an |
+| `overview/` | `overview/` | Behält den kanonischen Verzeichnispfad bei |
+| `release-1.0.md` | `release-1.0/` | Behält Punkte im Dateinamen bei |
+| `localisation/index.md` | `localisation/` | Entfernt `index`, um auf den Ordnerstamm aufzulösen |
+| `../index.md` | `../` | Löst auf das übergeordnete Verzeichnis auf |
+| `overview.md#settings` | `overview/#settings` | Behält Hash-Fragmente bei |
+| `api.md?tab=curl` | `api/?tab=curl` | Behält Query-Parameter bei |
+| `https://example.com` | `https://example.com` | Lässt externe URLs unverändert |
 
-## Interne Dokumentenlinks
+## Interne Dokument-Links
 
-Referenzieren Sie interne Dokumente unter Verwendung relativer Dateisystempfade:
+Schreibe relative Dateisystempfade ausgehend von der aktuellen Datei:
 
-| Link-Ziel | Syntax-Beispiel |
+| Ziel | Syntax-Beispiel |
 | :--- | :--- |
-| **Gleichrangige Seite** | `[System Overview](overview.md)` |
-| **Dateinamen mit Punkten** | `[Release 1.0 Milestone](release-1.0.md)` |
-| **Unterverzeichnis-Seite** | `[API Reference](api/node-api.md)` |
-| **Verzeichnis-Index** | `[Localisation](localisation/index.md)` |
-| **Übergeordnetes Verzeichnis** | `[Back to Home](../index.md)` |
-| **Seite mit Abfrageparametern** | `[Install Command](install.md?tab=docker)` |
+| Seite im selben Ordner | `[Codeblöcke](./code.md)` |
+| Seite im Unterverzeichnis | `[API-Referenz](../../layouts/reference.md)` |
+| Verzeichnis-Index | `[Lokalisierung](../../configuration/localisation/index.md)` |
+| Übergeordnetes Verzeichnis | `[Frontmatter](../frontmatter.md)` |
+| Seite mit Query-String | `[Installation](../../getting-started/installation.md?tab=pnpm)` |
 
-## Abschnitts-Anker-Links
+## Abschnittsanker-Links
 
-Navigieren Sie zu bestimmten Dokument-Überschriften unter Verwendung von URL-Hash-Fragmenten:
+Verweise mit `#`-Fragmenten gezielt auf Überschriften derselben oder einer anderen Seite:
 
 ```markdown
-<!-- Seiteninterner Anker -->
-[Jump to Roadmap](#project-roadmap)
-
-<!-- Seitenübergreifender Anker -->
-[Review CLI Flags](../api/cli-commands.md#available-flags)
+[Zu Protokollen springen](#protocols-and-asset-paths)
+[CLI-Flags](../../reference/cli-commands.md#global-options)
 ```
 
-Hash-Fragmente bleiben durch die URL-Normalisierung erhalten. Der seitenübergreifende Link oben kompiliert zu `../api/cli-commands/#available-flags`.
-
-::: callout tip "Überschriften-ID-Stile: Verschachtelt vs. GitHub" icon:hash
-Standardmäßig generiert `docmd` kontextbezogene (hierarchische) Überschriften-IDs, die übergeordnete Abschnittsnamen enthalten (z. B. wird `## Konfiguration` unter `# Setup` zu `#setup-konfiguration`).
-
-Um den flachen Slug-Stil von GitHub für Repositories zu verwenden, die mit GitHub oder externen Renderern geteilt werden, konfigurieren Sie `"markdown": { "headingIds": "github" }` in `docmd.config.json` oder fügen Sie `headingIds: github` zum Seiten-Frontmatter hinzu. Im GitHub-Modus erzeugen Überschriften flache, unverschachtelte Anker (z. B. `#konfiguration`, und `--` bleibt erhalten, wenn Satzzeichen wie `&` entfernt werden).
+::: callout tip "Verschachtelte vs. GitHub-Überschriften-IDs" icon:hash
+Standardmäßig (`markdown.headingIds: "nested"`) schließen Überschriftenanker übergeordnete Überschriften mit ein, um Kollisionen zu vermeiden (zum Beispiel `#setup-configuration`). Setze `"markdown": { "headingIds": "github" }` in `docmd.config.json` oder `headingIds: github` im Frontmatter für flache, GitHub-kompatible Slugs.
 :::
 
-## Öffnen externer Links in neuen Tabs
+## Externe Links in neuem Tab
 
-Stellen Sie `external:` vor jedes URL-Ziel, um das Öffnen des Links in einem neuen Browser-Tab zu erzwingen (`target="_blank"`):
-
-```markdown
-[Open in New Tab](external:./configuration/overview.md)
-[GitHub Repository](external:https://github.com/docmd-io/docmd)
-```
-
-Die Präfix-Zeichenfolge `external:` wird aus den gerenderten HTML-href-Attributen entfernt.
-
-## Direkte unverarbeitete Asset-Links (`raw:`)
-
-Verwenden Sie das Präfix `raw:`, um die URL-Normalisierung zu umgehen und direkt auf statische herunterladbare Dateien zu verweisen:
+Stelle einer URL `external:` voran, um `target="_blank" rel="noopener noreferrer"` auszugeben. Das Präfix `external:` wird aus dem fertigen `href` entfernt:
 
 ```markdown
-[Download Raw Source](raw:docs/readme.md)
+[GitHub-Repository](external:https://github.com/docmd-io/docmd)
+[Anleitung im neuen Tab öffnen](external:../../configuration/index.md)
 ```
 
-## Reichhaltige Container & interaktive Elemente
+## Unverarbeitete Raw-Asset-Links
 
-Button- (`::: button`) und Tag- (`::: tag`) Container unterstützen alle Verlinkungs-Präfixe, einschließlich der Modifikatoren `external:` und `raw:`:
+Stelle einem Ziel `raw:` voran, um die URL-Normalisierung zu umgehen, wenn du direkt auf eine herunterladbare Quell- oder Manifestdatei verlinkst:
 
 ```markdown
-::: button title:"Quick Start Guide" url:"./getting-started/quick-start.md" icon:rocket
-::: button title:"GitHub Repository" url:"external:https://github.com/docmd-io/docmd" icon:github
-::: button title:"Download Manifest" url:"raw:docs/manifest.json" icon:download
-
-::: tag title:"v0.9.0 Release" link:release-notes/0-9-0.md icon:tag color:#22c55e
-::: tag title:"External Site" link:external:https://docmd.io icon:external-link
+[Schema herunterladen](raw:schema/docmd.schema.json)
 ```
 
-## Navigations-Konfigurations-Links
+## Links in Containern und Navigation
 
-Routeneinträge in `navigation.json` und `docmd.config.json` werden während der Build-Kompilierung automatisch normalisiert:
+Inline-Container (`::: button`, `::: tag`, `::: icon`) akzeptieren dieselben relativen Pfade sowie die Präfixe `external:` und `raw:`:
+
+```markdown
+::: button "Schnellstart" url:"../../getting-started/quick-start.md" icon:"rocket" /:::
+::: button "GitHub" url:"external:https://github.com/docmd-io/docmd" icon:"github" /:::
+::: tag "v0.11.0" url:"../../release-notes/0-11-0.md" color:"success" /:::
+```
+
+Setze in `navigation.json` `"external": true` bei Einträgen, die sich in einem neuen Tab öffnen sollen:
 
 ```json "navigation.json"
 [
-  { "title": "Overview", "path": "configuration/overview" },
-  { "title": "Overview", "path": "configuration/overview.md" },
-  { "title": "Overview", "path": "configuration/overview/" }
+  { "title": "Konfiguration", "path": "/configuration/" },
+  { "title": "GitHub", "path": "https://github.com/docmd-io/docmd", "external": true }
 ]
 ```
 
-Um das Öffnen eines Navigationselements in einem neuen Tab zu erzwingen, setzen Sie `"external": true`:
+## Protokolle und Asset-Pfade
 
-```json "navigation.json"
-[
-  {
-    "title": "GitHub",
-    "path": "https://github.com/docmd-io/docmd",
-    "external": true
-  }
-]
-```
+Standardprotokolle und statische Root-Pfade werden unverändert durchgereicht:
 
-::: callout tip "Verlinkung zu Kategorie-Verzeichnissen" icon:lightbulb
-Wenn Sie auf die Indexseite eines Unterverzeichnisses verlinken, referenzieren Sie den Ordnerpfad direkt (`localisation/`), anstatt `index.md` anzuhängen.
+- **HTTPS-Links**: `[docmd-Startseite](https://docmd.io)` öffnet im aktuellen Tab, sofern kein `external:` vorangestellt ist.
+- **E-Mail-Links**: `[Support](mailto:help@docmd.io)` öffnet das E-Mail-Programm der Lesenden.
+- **Statische Assets**: `[Archiv herunterladen](/assets/release.zip)` umgeht die Umschreibung von Markdown-Routen.
+
+::: callout tip "Aussagekräftige Linktexte" icon:sparkles
+Formuliere sprechende Linktexte (`[PWA-Caching konfigurieren](../../plugins/pwa.md)`) statt generischer Phrasen wie „hier klicken“. Sprechende Anker erleichtern die Navigation per Screenreader und liefern KI-Agenten klare Verknüpfungen in `llms.txt` und OKF-Bundles.
 :::
 
-## Protokolle & Asset-Pfade
+## Weiterführend
 
-Der Compiler behält standardmäßige Netzwerkprotokolle und statische Asset-Pfade bei:
-
-- **HTTPS-Protokolle**: `[docmd Homepage](https://docmd.io)` (öffnet im selben Tab, außer `external:` ist vorangestellt).
-- **Mail-Protokolle**: `[Support Desk](mailto:help@docmd.io)` (löst E-Mail-Client aus).
-- **Statische Assets**: `[Download Asset](/assets/bin/docmd-mac.zip)` (umgeht URL-Normalisierung).
-
-::: callout tip "Beschreibende Anker für KI-Kontext" icon:sparkles
-Verwenden Sie **beschreibenden Ankertext** (`[PWA-Caching konfigurieren](../plugins/pwa.md)`) anstelle generischer Beschriftungen (`[Mehr lesen](../plugins/pwa.md)`). Expliziter Linktext verbessert das semantische Verständnis für Such-Indexierer und KI-Agenten.
+::: grids
+    ::: grid
+        ::: tile "Buttons-Container" url:"../containers/buttons.md" icon:"mouse-pointer-click" description:"Gestalte interne und externe Links als auffällige Aktions-Buttons." /:::
+    :::
+    ::: grid
+        ::: tile "Doctor & Link-Prüfung" url:"../../reference/doctor.md" icon:"shield-check" description:"Erkenne defekte interne Links und ungültige Asset-Verweise vor dem Deployment." /:::
+    :::
 :::

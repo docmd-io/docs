@@ -1,9 +1,7 @@
 ---
-title: Built-in Variables Reference
+title: "Built-in Variables"
 description: Complete reference of all zero-config built-in variables automatically provided by docmd during build and runtime.
 ---
-
-# Built-in Variables Reference
 
 docmd automatically registers a rich set of built-in variables during every build. These variables require zero configuration and can be used immediately in markdown content, template banners, footer copyright strings, and meta tags.
 
@@ -11,7 +9,7 @@ docmd automatically registers a rich set of built-in variables during every buil
 
 | Variable | Alias | Example Value | Description |
 | :--- | :--- | :--- | :--- |
-| `docmd.version` | `DOCMD_VERSION` | `0.9.9` | The current docmd compiler version running the build. |
+| `docmd.version` | `DOCMD_VERSION` | `0.11.0` | The current docmd compiler version running the build. |
 | `docmd.buildYear` | `BUILD_YEAR` | `2026` | The 4-digit calendar year when the documentation was built. |
 | `docmd.buildDate` | `BUILD_DATE` | `2026-10-31` | The ISO calendar date (YYYY-MM-DD) of the build. |
 | `docmd.buildTime` | `BUILD_TIME` | `2026-10-31T10:50:00Z` | The full ISO 8601 UTC timestamp of the build. |

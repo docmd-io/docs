@@ -1,165 +1,114 @@
 ---
 title: "多项目工作区"
-description: "在 docmd 中从单个仓库构建并部署多项目文档站点，享受共享资源和项目切换器。"
+description: "将多个独立文档项目、配套程序库和模板演示站编译为统一站点，共享静态资源并配备项目切换器。"
+type: guide
 ---
 
-工作区允许你从单个仓库构建并部署多个独立的文档项目。每个子项目维护其自己的配置选项，同时继承工作区根目录定义的全局默认值。
+工作区（Workspaces）可将同一仓库中的多个文档项目编译至统一的 `site/` 输出目录，并挂载在不同的 URL 前缀下（例如 `/`、`/sdk/`、`/cli/`）。每个子项目自动继承根级默认配置，只需覆写各自独有的设置。
 
-```text
-docs.example.com/  # 主产品文档
-docs.example.com/sdk/  # SDK API 参考
-docs.example.com/cli/  # CLI 工具指南
-```
+![多项目工作区架构图](/assets/images/blog/multi-repo-workspaces.webp){.size-large .align-centre}
 
-## 目录搭建
+## 目录结构
 
-将你的仓库组织为单独的项目子目录。共享的静态资源和全局工作区配置保存在仓库根目录：
-
-```text
+::: filetree "工作区仓库"
 my-docs/
-├── assets/  # 共享静态资源（被所有项目继承）
-├── main-docs/
-│   ├── docmd.config.json  # 项目级配置（覆盖根默认值）
-│   └── docs/  # 主项目 Markdown 内容
-├── sdk-docs/
-│   ├── docmd.config.json  # SDK 项目配置
-│   └── docs/  # SDK 项目 Markdown 内容
-├── docmd.config.json  # 工作区根配置
-└── package.json
-```
+  assets/ # 所有项目共享的 Logo、CSS 与图片资源
+  main-docs/
+    docmd.config.json # 子项目级覆写配置
+    index.md
+  sdk-docs/
+    docmd.config.json
+    index.md
+  **docmd.config.json** # 根工作区清单
+  package.json
+:::
 
-## 工作区配置架构
+## 工作区配置
 
-根 `docmd.config.json` 文件使用 `workspace` 键声明项目。顶层参数（如 `theme`、`menubar`、`logo`）作为所有子项目的 **全局默认值**：
+在根级 `docmd.config.json` 的顶层 `workspace` 字段下声明子项目。根级配置中的任意键（`template`、`theme`、`cloud`、`layout.banners`、`plugins`）均会自动作为所有子项目的默认回退值：
 
 ```json "docmd.config.json"
 {
   "workspace": {
-    "projects": [
-      { "prefix": "/",    "src": "main-docs", "title": "Docs" },
-      { "prefix": "/sdk", "src": "sdk-docs",  "title": "SDK Reference" }
-    ],
     "switcher": {
       "enabled": true,
-      "position": "sidebar-top"
+      "position": "sidebar-top",
+      "showPath": false
+    },
+    "projects": {
+      "Core": [
+        { "prefix": "/", "src": "main-docs", "title": "Docs", "tag": "v0.11" }
+      ],
+      "Libraries": [
+        { "prefix": "/sdk", "src": "sdk-docs", "title": "SDK Reference" }
+      ],
+      "Demos": [
+        { "prefix": "/demo-dark", "src": "demos/dark", "title": "Dark Demo", "hidden": true }
+      ]
     }
   },
-  "theme": { "name": "default", "appearance": "system" },
-  "logo": {
-    "light": "assets/logo-dark.svg",
-    "dark": "assets/logo-light.svg"
-  },
-  "menubar": [
-    { "text": "GitHub", "url": "https://github.com/docmd-io/docmd", "external": true }
-  ]
+  "template": "default",
+  "theme": { "appearance": "system", "palette": "default" }
 }
 ```
 
-### `workspace` 选项
+### 工作区选项
 
-| 属性 | 类型 | 描述 |
-| :--- | :--- | :--- |
-| `projects` | `Array` | 项目条目列表。必须且仅有一个项目指定 `prefix: "/"`。 |
-| `switcher` | `Object` | 控制 [项目切换器](#项目切换器-ui) 的位置与渲染。 |
+| 属性 | 类型 | 默认值 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `workspace.projects` | `object \| array` | 必填 | 分组映射（`{ "Group": [...] }`）、扁平数组或 `[{ group, items }]`。必须且只能有一个项目声明 `prefix: "/"`。 |
+| `workspace.assets` | `string` | `"assets"` | 所有子项目共同继承的共享资源目录。 |
+| `workspace.switcher.enabled` | `boolean` | `true` | 当存在两个及以上项目时显示项目切换器下拉菜单。 |
+| `workspace.switcher.position` | `string` | `"sidebar-top"` | 摆放位置：`"sidebar-top"`、`"sidebar-bottom"`、`"options-menu"` 或 `"header"`。 |
+| `workspace.switcher.showPath` | `boolean` | `false` | 在项目切换器下拉菜单中于项目标题旁显示 URL 前缀（别名 `showPrefix`）。默认仅显示简洁标题。 |
 
 ### 项目条目字段
 
-| 字段 | 类型 | 是否必填 | 描述 |
-| :--- | :--- | :--- | :--- |
-| `prefix` | `String` | 是 | URL 路由前缀。根项目使用 `"/"`。 |
-| `src` | `String` | 是 | 包含项目内容和可选 `docmd.config.json` 的子目录路径。 |
-| `title` | `String` | 否 | 在项目切换器 UI 下拉菜单中显示的名称。 |
+| 字段 | 类型 | 必填 | 说明 |
+| :--- | :--- | :---: | :--- |
+| `prefix` | `string` | 是 | 唯一的 URL 路由前缀（根项目为 `"/"`）。 |
+| `src` | `string` | 是 | 存放该项目内容及可选 `docmd.config.json` 的相对目录。 |
+| `title` | `string` | 否 | 在项目切换器中展示的标题。 |
+| `icon` | `string` | 否 | 可选的 Lucide 图标名称。 |
+| `tag` | `string \| object` | 否 | 状态徽章（例如 `"beta"` 或 `{ "text": "New", "color": "green" }`；别名 `badge`）。 |
+| `hidden` | `boolean` | 否 | 正常编译该项目，但除非当前正访问该项目，否则不在切换器中列出。 |
 
-## 项目级覆盖
+## 配置级联规则
 
-子项目可以维护专用的 `docmd.config.json` 清单。在项目级定义的参数将 **覆盖** 工作区根默认值：
+配置项按从低到高的三层优先级依次解析：
 
-```json "docmd.config.json"
-{
-  "title": "SDK Reference",
-  "src": "docs",
-  "plugins": {
-    "search": {},
-    "openapi": {}
-  }
-}
-```
+1. **根工作区 `docmd.config.json`**：跨所有项目的全局默认配置。
+2. **子项目 `docmd.config.json`**：针对当前子项目覆写根级配置。
+3. **子项目 `navigation.json`**：始终对该子项目的侧边栏拥有最高优先级。
 
-如果子项目省略了本地配置文件，编译器会使用工作区默认值应用零配置自动路由。
+## 共享资源与构建工作流
 
-## 配置层叠层级
+根目录 `assets/` 中的共享文件会自动复制到每次构建中；若子项目的本地 `assets/` 中存在相同相对路径的文件，则会覆写共享文件。
 
-配置选项通过 3 层优先级模型层叠生效：
-
-| 层级 | 优先级 | 描述 |
-| :--- | :--- | :--- |
-| **根工作区配置** | 基础默认值 | 首先应用到所有工作区项目。 |
-| **项目配置 (`docmd.config.json`)** | 较高 | 覆盖该特定项目的根工作区默认值。 |
-| **项目导航 (`navigation.json`)** | 最高优先级 | 始终优先于渲染侧边栏。 |
-
-::: callout info title:"导航优先级" icon:info
-项目级 `navigation.json` 清单 **始终优先** 于根工作区配置中定义的任何全局 `navigation` 数组。
-:::
-
-## 项目切换器 UI
-
-项目切换器会渲染一个无障碍下拉组件，允许读者在工作区子项目之间切换：
-
-```json "docmd.config.json"
-{
-  "workspace": {
-    "switcher": {
-      "enabled": true,
-      "position": "sidebar-top"
-    }
-  }
-}
-```
-
-| 位置 | 渲染位置 |
-| :--- | :--- |
-| `sidebar-top`（默认） | 固定在侧边栏顶部，导航链接上方。 |
-| `sidebar-bottom` | 固定在侧边栏底部。 |
-| `options-menu` | 集成到标头选项菜单中，置于搜索和主题切换旁边。 |
-
-当声明了两个或更多工作区项目时，项目切换器会自动渲染。
-
-## 资源管理
-
-- **共享资源**: 将 Logo、Favicon 和全局自定义 CSS 放在根 `assets/` 目录中。所有工作区项目在开发和构建编译期间均继承这些资源。
-- **项目资源**: 子项目可以维护本地 `assets/` 子目录。发生文件名冲突时，项目特定的资源会覆盖共享根资源。
-
-## 开发与构建命令
-
-::: tabs
-== tab "开发服务器" icon:play
-运行多项目开发服务器：
-```bash
+::: code-group
+```bash [本地开发]
 npx @docmd/core dev
 ```
-构建所有工作区项目并在单个 HTTP 端口上服务。文件编辑会触发有针对性的按项目热更新，而无需重建整个工作区。
-== tab "生产构建" icon:box
-生成生产包：
-```bash
+```bash [生产构建]
 npx @docmd/core build
 ```
-输出单个统一静态目录。所有项目编译到各自的子路径中，无需反向代理设置。
 :::
 
-## 工作区约束
+在 `dev` 模式下，修改文件只会触发受影响子项目的精准热重建；在 `build` 模式下，所有子项目会合并输出至根级 `out` 目录（`site/`）。
 
-1. **根项目要求**: 必须且仅有一个项目分配 `prefix: "/"`。
-2. **唯一路由前缀**: 每个项目必须使用唯一的 URL 前缀字符串。
-3. **根级 `out` 控制**: 输出目录 (`out`) 仅在工作区根级配置；子项目配置不得指定 `out`。
+## 约束条件
 
-## 配置架构迁移
+- 必须且仅能有一个项目声明 `prefix: "/"`。
+- 每个项目的 `prefix` 必须全局唯一。
+- 仅在根级 `docmd.config.json` 中配置 `out`，不要在子项目配置中指定。
 
-要将旧工作区定义升级到现代 `workspace` 架构格式，请执行自动化 CLI 迁移助手：
+## 相关内容
 
-::: callout tip "自动配置升级" icon:sparkles
-运行 `npx @docmd/core migrate --upgrade` 自动将旧配置文件重写为 v0.9.0 工作区架构。
+::: grids
+    ::: grid
+        ::: tile "版本管理" url:"./versioning.md" icon:"git-branch" description:"在任意工作区子项目中叠加多版本文档。" /:::
+    :::
+    ::: grid
+        ::: tile "工作区与多语言博客实战" url:"../blog/multi-repo-workspaces.md" icon:"newspaper" description:"看看 docs.docmd.io 如何整合工作区、多版本与 4 种语言。" /:::
+    :::
 :::
-
-## 分组项目切换器
-
-从 v0.11.0 起，`workspace.projects` 支持分组对象映射语法（`{ "Core": [...], "Templates": [...] }`），每个分组名称只需定义一次即可在项目切换器中清晰呈现。

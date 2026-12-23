@@ -1,38 +1,39 @@
 ---
-title: "资源管理"
-description: "docmd 在构建过程中如何处理 CSS、JavaScript 和图片资源。"
+title: "静态资源管理"
+description: "在 docmd 中通过 assets/、public/ 以及共享多项目工作区资源目录管理静态 CSS、JavaScript、字体与图片。"
 ---
 
-`docmd` 采用"镜像与映射"的方式来处理资源。这确保了您的本地开发路径与生产构建保持一致。
+`docmd` 对静态资源采用“镜像与映射（Mirror & Map）”架构，确保本地开发时的文件路径与生产编译输出完全一致。
 
 ## 目录结构
 
-默认情况下，`docmd` 会在项目根目录查找 `assets/` 文件夹。
+默认情况下，`docmd` 会处理位于项目根目录的 `assets/` 目录：
 
 ```bash
 my-docs/
-  ├── assets/          # 源资源
+  ├── assets/          # 源静态资源（图片、字体、CSS、JS）
   │   ├── css/
   │   ├── js/
   │   └── images/
-  ├── docs/            # 内容
+  ├── docs/            # Markdown 文档内容
   ├── docmd.config.json
-  └── site/            # 构建输出（自动镜像）
+  └── site/            # 编译后的生产输出（自动镜像）
 ```
 
-## 自动复制
+## 自动资源镜像
 
-当您运行 `npx @docmd/core build` 或 `npx @docmd/core dev` 时：
-1.  **镜像逻辑**：您的 `assets/` 文件夹的全部内容会递归地复制到 `site/assets/`。
-2.  **稳定性**：我们使用强化的复制引擎，并具备自动重试机制，以防止在 macOS 和现代 SSD 上出现"File Busy"或"ENOENT"错误。
-3.  **引用**：您应该始终使用**根相对路径**从 Markdown 或配置中引用资源：
+当你运行 `npx @docmd/core build` 或 `npx @docmd/core dev` 时：
+
+1. **镜像逻辑**：`assets/` 目录下的全部内容会递归复制到 `site/assets/`。
+2. **构建稳定性**：资源复制采用经过加固的异步复制引擎，内置指数退避重试机制，可有效避免 macOS 和 SSD 卷上的文件系统锁错误。
+3. **路径引用**：在 Markdown 和配置文件中请使用**根相对路径**引用资源：
     ```markdown
-    ![Logo](/assets/images/logo.png)
+    ![架构图](/assets/images/architecture.png)
     ```
 
 ## 自定义 CSS 与 JS 集成
 
-要将您的资源链接到每个页面，请将它们添加到主题配置中：
+通过 `docmd.config.json` 中的 `theme` 配置，在所有页面引入自定义样式表或脚本资源：
 
 ```json "docmd.config.json"
 {
@@ -43,22 +44,22 @@ my-docs/
 }
 ```
 
-::: callout info "AI 识别策略 :robot:"
-*   **按类型组织**：将 `/css`、`/js` 和 `/images` 分开。这有助于 AI 智能体在您要求它们"编辑页头颜色"时即时定位相关的样式或脚本。
-*   **使用描述性文件名**：将图片命名为 `authentication-flow-diagram.png` 比 `img_01.png` 为 `llms.txt` 爬虫提供更多上下文。
+::: callout tip "面向 AI 索引器的资源组织建议" icon:lightbulb
+* **结构化子目录**：将 `/css`、`/js` 和 `/images` 分开存放。清晰的目录划分有助于 AI 代理快速定位相关样式与静态资源。
+* **具象化文件名**：相比于 `image1.png` 这类泛化命名，使用 `authentication-flow-diagram.png` 这样具有描述性的文件名可以为搜索引擎和 `llms.txt` 爬虫提供更丰富的语义上下文。
 :::
 
-## 网站根目录静态资源（`public/`）
+## 根目录公共静态资源（`public/` 与 `static`）
 
-对于必须直接位于网站根目录下而不是 `/assets/` 中的静态文件（例如 `robots.txt`、`CNAME`、`funding.json`、网站图标或域名级校验文件），`docmd` 内置了一流的 **Public Root Assets** 处理机制。
+对于必须直接位于网站根目录（而非 `/assets/` 下）的静态文件（如 `robots.txt`、`CNAME`、`funding.json`、favicon 或域名级清单文件），`docmd` 提供了开箱即用的**根目录静态资源**管线。
 
 ### 零配置自动检测
 
-只需在项目根目录（或 `docs/` 内容目录）下创建一个 `public/` 文件夹：
+只需在项目根目录（或 `docs/` 内容目录内）创建一个 `public/` 文件夹：
 
 ```bash
 my-docs/
-  ├── public/                  # 网站根目录静态资源（零配置）
+  ├── public/                  # 根目录静态资源（零配置）
   │   ├── CNAME                # -> https://example.com/CNAME
   │   ├── robots.txt           # -> https://example.com/robots.txt
   │   ├── funding.json         # -> https://example.com/funding.json
@@ -66,17 +67,17 @@ my-docs/
   │   │   └── funding.json     # -> https://example.com/.well-known/funding.json
   │   └── work/
   │       └── fund.json        # -> https://example.com/work/fund.json
-  ├── assets/                  # 网页通用资源（镜像至 /assets/）
+  ├── assets/                  # Web 资源（镜像至 /assets/）
   ├── docs/                    # Markdown 文档
   ├── docmd.config.json
-  └── site/                    # 编译构建输出
+  └── site/                    # 编译输出目录
 ```
 
-`public/` 目录中的所有文件和嵌套子目录结构都会原样复制到构建输出根目录（`site/`），保持完整的层级关系。
+`public/` 中的所有文件及嵌套子目录都会按原样直接复制到输出根目录（`site/`），完整保留目录层级。
 
-### 自定义配置（`static`）
+### 自定义静态路径
 
-您可以在 `docmd.config.json` 中使用 `static` 属性自定义要保留在根目录的文件或文件夹：
+你也可以通过 `docmd.config.json` 中的 `static` 属性，自定义要复制到站点根目录的文件或目录：
 
 ```json "docmd.config.json"
 {
@@ -84,11 +85,11 @@ my-docs/
 }
 ```
 
-* **保留目录层级**：指定文件夹（如 `"work"`）会在 `site/work/...` 下完整保留（例如 `work/fund.json` 生成为 `https://example.com/work/fund.json`）。
-* **单选或多选**：支持配置单个字符串或由多个目录/文件路径组成的数组。
-* **容错构建**：若配置的路径在磁盘上不存在，`docmd` 会在构建日志中输出友好的警告提示（`[static] Configured path "..." does not exist, skipping.`），并继续正常完成构建，绝不会导致构建崩溃。
-* **彻底禁用**：若不需要复制根目录静态资源，可设置 `"static": false`。
+* **保留目录层级**：指定类似 `"work"` 的目录会完整保留在 `site/work/...`（例如 `work/fund.json` 将对应 `https://example.com/work/fund.json`）。
+* **支持单条或多条路径**：可传入单个字符串，也可传入包含多个目录或单个文件的字符串数组。
+* **容错构建**：若某个配置的路径在磁盘上不存在，`docmd` 会打印警告（`[static] Configured path "..." does not exist, skipping.`）并正常完成构建，不会中断流程。
+* **关闭复制**：将 `"static": false` 即可完全禁用根目录静态资源复制。
 
-### 开发服务器实时更新
+### 开发服务器实时同步
 
-在使用 `docmd dev` 进行本地开发时，开发服务器会自动监听 `public/` 及所有配置的静态目录。新增、修改或删除文件都会立即触发重新构建并自动刷新浏览器。
+使用 `docmd dev` 进行本地开发时，开发服务器会自动监听 `public/` 以及所有已配置的 `static` 目录。新增、修改或删除文件都会即时触发重建并刷新浏览器预览。

@@ -1,54 +1,40 @@
 ---
-title: "Layout- & UI-Zonen"
-description: "Konfigurieren Sie Dokumentations-Layoutbereiche, Header-Widgets, Sidebar-Bäume und Footer-Parameter in docmd.config.json."
+title: "Layout & UI-Zonen"
+description: "Konfiguriere Header, Titelformatierung, Seitenaktions-Pills, das TOC-Utility-Dock, Tastaturkürzel, den Fokusmodus, das Optionsmenü und den Footer."
+type: reference
 ---
 
-Eine Standard-`docmd`-Seite besteht aus sechs zentralen funktionalen UI-Zonen:
+Jede `docmd`-Seite besteht aus sechs Layout-Zonen, die unter `layout` in `docmd.config.json` konfiguriert werden: Menüleiste, Header, Seitenleiste, Inhaltsbereich, Inhaltsverzeichnis (TOC) und Footer.
 
-1. **Menubar**: Vollbreite obere Navigationsleiste für globale projektübergreifende Links.
-2. **Header**: Persistenter sekundärer Header, der Seitentitel, Brotkrumen und das Optionsmenü anzeigt.
-3. **Sidebar**: Primärer Navigationsbaum für die Inhaltsstruktur der Website.
-4. **Inhaltsbereich (Content Area)**: Zentraler Markdown-Rendering-Container mit automatisierten Brotkrumen.
-5. **Inhaltsverzeichnis (TOC)**: Rechtsseitige Überschriften-Navigation für aktive Artikel.
-6. **Footer**: Unterer Bereich zur Anzeige von Copyright-Hinweisen, Branding-Attributierung und Footer-Link-Spalten.
+## Header und Titelformatierung
 
-## Komponenten-Layoutoptionen
-
-Konfigurieren Sie Schnittstellenzonen im `layout`-Abschnitt Ihres `docmd.config.json`-Manifests.
-
-### Die Menubar-Zone
-
-Die Menubar bietet eine globale Website-Navigation und unterstützt Logos, Links und verschachtelte Dropdown-Menüs:
-
-- **Platzierung**: Fixiert am absoluten Viewport-`top` oder innerhalb des `header` positioniert.
-- **Dokumentation**: Siehe [Menubar-Konfiguration](./menubar.md) für vollständige Eigenschaften und Anpassungsoptionen.
-
-### Die Seiten-Header-Zone
-
-Der Header zeigt aktive Seitentitel, Brotkrumen und Optionsmenüs an:
-
-- **Globaler Umschalter**: Aktivieren oder deaktivieren Sie den Header global über `layout.header.enabled`. Schalten Sie Brotkrumen über `layout.breadcrumbs` um.
-- **Überschreibung pro Seite**: Fügen Sie `hideTitle: true` zum [Frontmatter](../content/frontmatter.md) eines Dokuments hinzu, um dessen Header-Titel lokal auszublenden.
-
-### Titelformat & Trennzeichen
-
-Konfigurieren Sie, wie Dokumenttitel und Site-Titel in Ihren Dokumentationsvorlagen zusammengesetzt werden:
+Steuere die Sichtbarkeit des oberen Headers, Breadcrumbs und Trennzeichen im Browser-`<title>`:
 
 ```json "docmd.config.json"
 {
   "layout": {
+    "header": { "enabled": true },
+    "breadcrumbs": true,
     "titleSeparator": "-",
     "titleAppend": true
   }
 }
 ```
 
-- `titleSeparator`: Das Trennzeichen zwischen Seitentitel und Site-Titel im Browser-Tab `<title>` und in Social-Media-Vorschauen. Der Standardwert ist ein mittelgroßer Bindestrich (`"-"`). Der Compiler fügt automatisch einzelne Leerzeichen um nicht-leere Trennzeichen ein (`" - "`), sodass einfache Zeichen wie `"-"` oder `"|"` genügen.
-- `titleAppend`: Bestimmt, ob der Site-Titel an Seitentitel angehängt wird (standardmäßig `true`). Auf `false` setzen, um nur den Seitentitel auszugeben. Kann im Frontmatter pro Seite überschrieben werden (`titleAppend: false`).
+| Eigenschaft | Typ | Standard | Beschreibung |
+| :--- | :--- | :--- | :--- |
+| `layout.header.enabled` | `boolean` | `true` | Blendet die dauerhafte obere Header-Leiste ein oder aus. |
+| `layout.breadcrumbs` | `boolean` | `true` | Zeigt hierarchische Breadcrumbs über den Seitentiteln an. |
+| `layout.titleSeparator` | `string` | `"-"` | Trennzeichen, das mit Leerzeichen zwischen Seitentitel und Website-Titel eingefügt wird. |
+| `layout.titleAppend` | `boolean` | `true` | Hängt den globalen Website-Titel an `<title>` und Social-Cards an. |
+| `layout.spa` | `boolean` | `true` | Aktiviert clientseitiges SPA-Routing ohne komplettes Neuladen. |
+| `layout.transitions` | `boolean` | `true` | Aktiviert weiche Deckkraft-Übergänge zwischen Seiten. |
 
-### Kontextuelle Kopier- & Druck-Widgets
+Verwende `hideTitle: true` oder `titleAppend: false` im Frontmatter, um einzelne Seiten gezielt zu überschreiben.
 
-Direkt über dem Artikelinhalt bietet `docmd` kontextbezogene Lese-Utilities: Ein-Klick-Kopieren des rohen Markdown-Quellcodes, strukturierte KI-Kontext-Prompts (enthält Seiten-URL, Titel, Beschreibung und Fließtext) sowie das Drucken von Seiten:
+## Seitenaktionen und Kopier-Widgets
+
+Über jedem Artikel im Default-Template klappen kompakte Aktions-Pills beim Darüberfahren aus und bieten **Kopieren** (Markdown, KI-Kontext, Seiten-URL), **Exportieren** (`.md`, `.txt`, `.json`, Drucken/PDF) sowie **KI fragen** (direkte Prompt-Links für **ChatGPT**, **Claude**, **Gemini**, **Grok**, **Cursor** und **GitHub Copilot**):
 
 ```json "docmd.config.json"
 {
@@ -56,85 +42,96 @@ Direkt über dem Artikelinhalt bietet `docmd` kontextbezogene Lese-Utilities: Ei
     "copyWidgets": {
       "enabled": true,
       "raw": true,
-      "context": true
+      "context": true,
+      "aiShare": true
     },
     "print": false
   }
 }
 ```
 
-- `copyWidgets.enabled`: Auf `false` setzen, um die Kopier-Widget-Leiste vollständig zu deaktivieren.
-- `copyWidgets.raw`: Auf `false` setzen, um die Schaltfläche „Markdown kopieren" auszublenden.
-- `copyWidgets.context`: Auf `false` setzen, um die Schaltfläche „Kontext kopieren" auszublenden.
-- `print`: Standardmäßig deaktiviert (`false`). Wenn aktiviert (`true`), wird eine Drucken-Schaltfläche in der Aktionszeile neben den Kopier-Widgets (und in der Fokusmodus-Symbolleiste) gerendert. Die Druckschaltfläche befindet sich niemals im Header oder der Menüleiste.
+- `copyWidgets.enabled`: Deaktiviert die gesamte Aktionszeile, wenn auf `false` gesetzt.
+- `copyWidgets.raw` / `context` / `aiShare`: Schaltet einzelne Menüaktionen ein oder aus.
+- `print`: Standardmäßig deaktiviert; bei `true` erscheint eine Drucken-/PDF-Aktion neben den Kopier-Widgets und im Fokusmodus.
 
-### Fokusmodus (Ablenkungsfreies Lesen)
+## TOC-Utility-Dock
 
-Der Fokusmodus blendet Seitenleisten, Header, Inhaltsverzeichnisse und schwebende Elemente aus und bietet eine saubere Leseoberfläche für lange technische Dokumentationen:
+Auf Desktop-Viewports (`> 1240px`) verankert das rechte TOC-Rail im Default-Template unten ein Utility-Dock mit folgenden Elementen:
+
+- **Zuletzt aktualisiert**: Dreht sich direkt vor Ort um und zeigt eine Liste **Letzte Commits**, bereitgestellt von `@docmd/plugin-git`.
+- Schnellaktionen für **Diese Seite bearbeiten** und **Nach oben scrollen**.
+- **Angedockte KI-Prompt-Leiste**: Sobald `cloud.assistant` oder `plugins.ai` aktiv ist, dockt der Assistent sauber am unteren Rand des TOC-Rails an und öffnet sich nach oben als Chat-Popover.
+
+## Tastaturkürzel
+
+Die integrierte Tastaturnavigation funktioniert in den Templates Default, Classic und Summer und ignoriert Eingaben automatisch, solange in Formularfeldern oder geöffneten Dialogen getippt wird:
+
+| Tastaturkürzel | Aktion |
+| :--- | :--- |
+| <kbd>?</kbd> | Übersicht der Tastaturkürzel öffnen oder schließen |
+| <kbd>Cmd/Ctrl</kbd>+<kbd>K</kbd> | Suchdialog öffnen |
+| <kbd>Cmd/Ctrl</kbd>+<kbd>I</kbd> | KI-Assistenten fokussieren oder öffnen |
+| <kbd>[</kbd> | Seitenleiste ein- oder ausklappen |
+| <kbd>T</kbd> | Zwischen hellem und dunklem Modus wechseln |
+| <kbd>←</kbd> / <kbd>→</kbd> | Zur vorherigen / nächsten Seite navigieren |
+| <kbd>G</kbd> dann <kbd>T</kbd> | Nach oben scrollen |
+| <kbd>Alt</kbd>+<kbd>F</kbd> | Fokusmodus umschalten (sofern aktiviert) |
+| <kbd>Esc</kbd> | Aktiven Dialog, Menü oder Fokusmodus schließen |
+
+## Fokusmodus
+
+Der Fokusmodus blendet Seitenleisten, Header, TOC-Rails und schwebende Widgets für ablenkungsfreies Lesen aus:
 
 ```json "docmd.config.json"
 {
   "layout": {
-    "focusMode": false
+    "focusMode": true
   }
 }
 ```
 
-- **Standardstatus**: Standardmäßig deaktiviert (`false`).
-- **Wenn aktiviert**: Zeigt einen Fokus-Umschalter im Optionsmenü an und aktiviert das Tastenkürzel <kbd>Alt</kbd>+<kbd>F</kbd>.
-- **Bedienelemente im Fokusmodus**: Nur drei essenzielle Steuerelemente erscheinen oben rechts: Drucken (wenn `layout.print` aktiviert ist), Hell/Dunkel-Umschalter und Fokusmodus verlassen (<kbd>Esc</kbd> oder <kbd>Alt</kbd>+<kbd>F</kbd>).
+Standardmäßig deaktiviert (`false`). Ist er aktiviert, erscheint ein Schalter im Optionsmenü, und <kbd>Alt</kbd>+<kbd>F</kbd> startet den Fokusmodus mit einer minimalen schwebenden Toolbar (Drucken sofern aktiviert, Theme-Umschalter und Beenden).
 
-::: callout info title:"Rückwärtskompatibilität" icon:sparkles
-Für bestehende Projekte löst docmd frühere Konfigurationen, wie `print`, `focusMode`, `customJs` auf Root-Ebene und `theme.copyWidgets`, automatisch mit vollständiger Rückwärtskompatibilität auf.
-:::
+## Optionsmenü
 
-### Optionsmenü (Dienstprogramme)
-
-Das `optionsMenu` gruppiert globale Dienstprogramme wie **Suche**, **Theme-Modus-Umschalter**, **Fokusmodus** und **Sponsoring-Links**:
+`layout.optionsMenu` platziert globale Steuerelemente (**Suche**, **Theme-Umschalter**, **Fokusmodus** und **Sponsor**):
 
 ```json "docmd.config.json"
 {
   "layout": {
     "optionsMenu": {
-      "position": "header", 
+      "position": "header",
       "components": {
-        "search": true,      
+        "search": true,
         "themeSwitch": true,
-        "focusMode": true,
-        "sponsor": "https://github.com/sponsors/mgks"
+        "focusMode": false,
+        "sponsor": "https://github.com/sponsors/docmd-io"
       }
     }
   }
 }
 ```
 
-::: callout info title:"Automatische Verlagerung als Fallback" icon:sparkles
-Wenn `optionsMenu` einem Container zugewiesen ist, der deaktiviert ist, verschiebt der Compiler das Optionsmenü automatisch nach `sidebar-top`, um die Barrierefreiheit zu gewährleisten.
-:::
+Gültige Werte für `position`: `"header"` (Standard), `"menubar"`, `"sidebar-top"` oder `"sidebar-bottom"`. Ist die gewählte Zielzone deaktiviert, wandern die Steuerelemente automatisch nach `"sidebar-top"`.
 
-### Sidebar & Navigation
+## Footer-Bereich
 
-Die Sidebar dient als primäre Navigationshierarchie:
-
-- **Verhalten**: Unterstützt Desktop-Einklappen, sanfte Zustandsübergänge und verfolgechtes Routing.
-- **Dokumentation**: Siehe [Navigationskonfiguration](./navigation.md).
-
-### Footer-Bereich
-
-`docmd` bietet `minimal`- und `complete`-Footer-Layouts:
+Wähle zwischen `minimal` (einzeilige Leiste, Standard) und `complete` (mehrspaltiges Verzeichnis):
 
 ```json "docmd.config.json"
 {
   "layout": {
     "footer": {
-      "style": "complete", 
-      "description": "Dokumentation erstellt mit docmd.",
+      "style": "complete",
+      "description": "Documentation built with docmd.",
+      "copyright": "© 2026 Acme Inc.",
       "branding": true,
+      "outputLinks": true,
       "columns": [
         {
           "title": "Community",
           "links": [
-            { "text": "GitHub", "url": "https://github.com/docmd-io/docmd" }
+            { "text": "GitHub", "url": "https://github.com/docmd-io/docmd", "external": true }
           ]
         }
       ]
@@ -143,10 +140,18 @@ Die Sidebar dient als primäre Navigationshierarchie:
 }
 ```
 
-::: callout tip "Richtlinien für die visuelle Hierarchie" icon:lightbulb
-Reservieren Sie die obere Menubar für domänenübergreifende Navigation und verwenden Sie die Sidebar für eine tiefe Dokumentationsstruktur. Eine klare Trennung hält die Navigation sowohl für Benutzer als auch für Web-Crawler intuitiv.
+Setze `"outputLinks": false`, um die automatischen maschinenlesbaren Footer-Pills (`llms.txt`, `OKF`, `Sitemap`, `RSS`) auszublenden.
+
+## Weiterführend
+
+::: grids
+    ::: grid
+        ::: tile "Menüleisten-Konfiguration" url:"./menubar.md" icon:"panel-top" description:"Konfiguriere linke Links, verschachtelte Dropdowns und rechte Icon-Steuerelemente." /:::
+    :::
+    ::: grid
+        ::: tile "Navigations-Konfiguration" url:"./navigation.md" icon:"list-tree" description:"Strukturiere Seitenleistengruppen, Badges und Breadcrumbs." /:::
+    :::
+    ::: grid
+        ::: tile "Site-Banner" url:"./site-banner.md" icon:"megaphone" description:"Platziere Ankündigungsleisten sowie Kartenbanner in Seitenleiste oder TOC." /:::
+    :::
 :::
-
-## Tastaturkürzel & `?`-Übersicht
-
-Drücken Sie überall außerhalb von Eingabefeldern `?`, um die Tastaturkürzel-Übersicht zu öffnen: `Cmd/Ctrl+K` (Suche), `Cmd/Ctrl+I` (AI-Assistent), `[` (Seitenleiste), `T` (Hell/Dunkel), `←`/`→` (Vorherige/Nächste Seite), `G` dann `T` (Nach oben) und `Esc` (Schließen).

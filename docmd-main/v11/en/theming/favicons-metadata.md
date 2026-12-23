@@ -1,5 +1,5 @@
 ---
-title: "Customising Favicons & Metadata"
+title: "Favicons & Metadata"
 description: "Configure site favicons, OpenGraph cards, and Twitter metadata in docmd for social sharing and search engines."
 ---
 

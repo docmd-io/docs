@@ -1,5 +1,5 @@
 ---
-title: "Navigation Configuration"
+title: "Navigation"
 description: "Structure sidebar navigation, organise categories, and configure icons for readers and search engines in docmd."
 ---
 
@@ -8,8 +8,6 @@ description: "Structure sidebar navigation, organise categories, and configure i
 ## The Navigation Schema
 
 The `navigation` array in `docmd.config.json` controls the sidebar. Each object represents a direct page link or a nested category group:
-
-<img width="260" src="/assets/previews/navigation-hierarchy.webp">
 
 ```json "docmd.config.json"
 {
@@ -72,8 +70,6 @@ Omit the `path` property. The category header acts as a non-clickable title grou
 
 The engine resolves contextual breadcrumbs for every page dynamically, rendering them above the main page header:
 
-<img width="500" src="/assets/previews/navigation-breadcrumb.webp">
-
 - **Automatic Path Tracing**: The engine traces the active route through the navigation tree to build breadcrumb segments.
 - **Active Page Indicator**: The current document is displayed as the unlinked final item.
 - **Responsive Layout**: Breadcrumbs adapt dynamically to small mobile viewports.
@@ -132,4 +128,4 @@ Attach a `badge` (or `tag`) to any item in `navigation.json` to highlight new pa
 ```
 
 - **Automatic HTTP Method Styling**: `GET` (green), `POST` (blue), `PUT`/`PATCH` (amber), `DELETE` (red), and `WS`/`SSE` (purple) render as monospace method tags automatically.
-- **Preset & Custom Colors**: Pass `{ "text": "Beta", "color": "purple" }` using `accent`, `green`, `blue`, `amber`, `red`, `purple`, `gray`, or any `#hex` color.
+- **Preset & Custom Colours**: Pass `{ "text": "Beta", "color": "purple" }` using `accent`, `green`, `blue`, `amber`, `red`, `purple`, `gray`, or any `#hex` colour.

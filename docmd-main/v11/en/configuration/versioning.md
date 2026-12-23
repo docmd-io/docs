@@ -1,61 +1,68 @@
 ---
-title: "Versioning Engine"
-description: "Serve multi-version documentation with instant version switching, sticky URL path preservation, and isolated build outputs in docmd."
+title: "Versioning"
+description: "Serve multiple documentation releases simultaneously with sticky route switching, status tag badges, and per-version banner or layout overrides."
+type: guide
 ---
 
-`docmd` features a native Versioning Engine that allows you to manage and serve multiple release versions simultaneously. The compiler automatically handles URL routing, version switcher menus, and sticky navigation state preservation.
+Configure `versions` in `docmd.config.json` to publish multiple documentation releases from a single build. The active release compiles to the site root (`/`), older or preview releases compile to `/{id}/`, and switching versions keeps readers on the same page path whenever it exists.
 
-## Directory Organisation
+## Directory organisation
 
-Organise documentation into versioned source directories. The standard convention maintains the current active version in `docs/` and legacy or preview releases in directories prefixed with `docs-`:
-
-```text
+::: filetree "Versioned docs"
 my-project/
-├── docs/           # Current Active Release (Main)
-├── docs-v1/        # Legacy Release
-├── docmd.config.json
-```
+  docs/ # Active release (current)
+  docs-v1/ # Previous release
+  **docmd.config.json**
+:::
 
-## Configuration Schema
-
-<img width="500" src="/assets/previews/menu-versioning.webp">
-
-Configure versions in the `versions` block of `docmd.config.json`:
+## Minimal configuration
 
 ```json "docmd.config.json"
 {
   "versions": {
-    "current": "v2",           
-    "position": "sidebar-top", 
+    "current": "v2",
+    "position": "sidebar-top",
     "all": [
-      { "id": "v2", "dir": "docs",    "label": "v2.x (Latest)" },
-      { "id": "v1", "dir": "docs-v1", "label": "v1.x" }
+      { "id": "v2", "dir": "docs", "label": "v2.0", "tag": "latest" },
+      { "id": "v1", "dir": "docs-v1", "label": "v1.x", "tag": { "text": "LTS", "color": "amber" } }
     ]
   }
 }
 ```
 
-## Core Engine Features
+## Options reference
 
-### 1. Root SEO Route (Active Version)
-The `current` version builds directly into your site root (e.g. `example.com/`). This ensures organic search traffic and external links land on your latest documentation.
+| Property | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `versions.current` | `string` | First entry `id` | Release compiled to `/` for canonical SEO routing. |
+| `versions.position` | `string` | `"sidebar-top"` | Switcher placement (`"sidebar-top"`, `"sidebar-bottom"`, or `"header"` in Summer/Classic). |
+| `versions.all` | `Version[]` | Required | Ordered list of release definitions (alias `list`). |
 
-### 2. Isolated Version Subdirectories
-Non-current releases build into dedicated subfolders named after their `id`:
-- `v2` (Active Release) : `example.com/`
-- `v1` (Legacy Release) : `example.com/v1/`
+### Version entry fields
 
-### 3. Sticky Route Preservation
-When readers toggle between versions using the dropdown selector, `docmd` preserves relative path locations. If a user is reading `example.com/getting-started` and switches to **v1**, they are redirected automatically to `example.com/v1/getting-started` (if the target document exists).
+| Field | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `id` | `string` | Required | Short URL-safe identifier (for example `v2`, `11`, `beta`). |
+| `dir` | `string` | `"docs-<id>"` | Source folder path for this release. |
+| `label` | `string` | Same as `id` | Display label shown in the switcher dropdown. |
+| `tag` | `string \| object` | `undefined` | Status badge (`"beta"`, `"LTS"`, or `{ "text": "beta", "color": "blue" }`; alias `badge`). |
+| `navigation` | `NavItem[]` | Local `navigation.json` | Optional per-version sidebar override. |
+| `banners` / `layout` | `object` | Root defaults | Optional per-version announcement banner (such as an outdated-docs warning) or layout override. |
 
-### 4. Static Asset Isolation
-Each version inherits shared assets from the global `assets/` directory. The compiler isolates compiled assets during build time to prevent styling or script conflicts across versions.
+## Key behaviours
 
-### 5. Version-Specific Navigation Sidebars
-Each version can maintain an independent `navigation.json` manifest. Refer to [Navigation Configuration](./navigation.md) for cascading resolution details.
+- **Root SEO route**: The `current` version serves at `/`, while non-current versions serve at `/{id}/`.
+- **Sticky route switching**: Switching from `/getting-started/` in `v2` to `v1` navigates straight to `/v1/getting-started/` if that page exists.
+- **Auto-compact sibling switchers**: When a version dropdown with a `tag` badge shares a row with the language switcher in `sidebar-top`, the language switcher compacts automatically to its translate icon when horizontal width is tight.
+- **Per-version banners**: Attach `banners.top` to older versions to warn readers they are browsing archived docs and link directly back to `/`.
 
-## Versioning Guidelines
+## Related
 
-1. **URL-Friendly IDs**: Use concise, alphanumeric identifiers such as `v1`, `v2`, or `beta`.
-2. **Consistent File Hierarchies**: Maintain parallel directory structures across versions to maximise sticky path switching accuracy.
-3. **Single Configuration File**: Do not create separate configuration manifests for each version; `docmd` processes all versions in a single unified build pass.
+::: grids
+    ::: grid
+        ::: tile "Localisation" url:"./localisation/index.md" icon:"languages" description:"Combine versioning with multi-language routing (/{locale}/{version}/)." /:::
+    :::
+    ::: grid
+        ::: tile "Site Banner" url:"./site-banner.md" icon:"megaphone" description:"Show outdated-version notices on archived releases." /:::
+    :::
+:::

@@ -1,167 +1,114 @@
 ---
 title: "Multi-Project Workspaces"
-description: "Build and deploy multi-project documentation sites from a single repository with shared assets and project switchers in docmd."
+description: "Compile multiple independent documentation projects, libraries, and template demos into one unified site with shared assets and a project switcher."
+type: guide
 ---
 
-Workspaces allow you to build and deploy multiple independent documentation projects from a single repository. Each sub-project maintains its own configuration options while inheriting global defaults defined at the workspace root.
+Workspaces compile multiple documentation projects from a single repository into one consolidated `site/` build under distinct URL prefixes (for example `/`, `/sdk/`, `/cli/`). Each project inherits root defaults and overrides only what it needs.
 
-```text
-docs.example.com/  # Main Product Documentation
-docs.example.com/sdk/  # SDK API Reference
-docs.example.com/cli/  # CLI Tooling Guide
-```
+![Multi-project workspace architecture](/assets/images/blog/multi-repo-workspaces.webp){.size-large .align-centre}
 
-## Directory Setup
+## Directory setup
 
-Organise your repository into separate project subdirectories. Shared static assets and global workspace configurations reside at the repository root:
-
-```text
+::: filetree "Workspace repository"
 my-docs/
-├── assets/  # shared static assets (inherited by all projects)
-├── main-docs/
-│   ├── docmd.config.json  # project-level config (overrides root defaults)
-│   └── docs/  # main project Markdown content
-├── sdk-docs/
-│   ├── docmd.config.json  # SDK project config
-│   └── docs/  # SDK project Markdown content
-├── docmd.config.json  # workspace root configuration
-└── package.json
-```
+  assets/ # Shared logos, CSS, and images inherited by all projects
+  main-docs/
+    docmd.config.json # Project-level overrides
+    index.md
+  sdk-docs/
+    docmd.config.json
+    index.md
+  **docmd.config.json** # Root workspace manifest
+  package.json
+:::
 
-## Workspace Configuration Schema
+## Workspace configuration
 
-The root `docmd.config.json` file uses the `workspace` key to declare projects. Top-level parameters (e.g. `theme`, `menubar`, `logo`) act as **global defaults** across all sub-projects:
+Declare projects under top-level `workspace` in your root `docmd.config.json`. Any root key (`template`, `theme`, `cloud`, `layout.banners`, `plugins`) acts as a fallback default for every project:
 
 ```json "docmd.config.json"
 {
   "workspace": {
+    "switcher": {
+      "enabled": true,
+      "position": "sidebar-top",
+      "showPath": false
+    },
     "projects": {
       "Core": [
-        { "prefix": "/", "src": "main-docs", "title": "Docs" }
+        { "prefix": "/", "src": "main-docs", "title": "Docs", "tag": "v0.11" }
       ],
       "Libraries": [
         { "prefix": "/sdk", "src": "sdk-docs", "title": "SDK Reference" }
+      ],
+      "Demos": [
+        { "prefix": "/demo-dark", "src": "demos/dark", "title": "Dark Demo", "hidden": true }
       ]
-    },
-    "switcher": {
-      "enabled": true,
-      "position": "sidebar-top"
     }
   },
   "template": "default",
-  "theme": { "appearance": "system", "palette": "default" },
-  "logo": {
-    "light": "assets/logo-dark.svg",
-    "dark": "assets/logo-light.svg"
-  },
-  "menubar": [
-    { "text": "GitHub", "url": "https://github.com/docmd-io/docmd", "external": true }
-  ]
+  "theme": { "appearance": "system", "palette": "default" }
 }
 ```
 
-### `workspace` Options
+### Workspace options
 
-| Property | Type | Description |
-| :--- | :--- | :--- |
-| `projects` | `Object \| Array` | Grouped map (`{ "Group Name": [...] }`) or flat array of project entries. Exactly one project must assign `prefix: "/"`. |
-| `switcher` | `Object` | Controls the [Project Switcher](#the-project-switcher-ui) position and rendering. |
+| Property | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `workspace.projects` | `object \| array` | Required | Grouped map (`{ "Group": [...] }`), flat array, or `[{ group, items }]`. Exactly one project must have `prefix: "/"`. |
+| `workspace.assets` | `string` | `"assets"` | Shared assets folder inherited by every project. |
+| `workspace.switcher.enabled` | `boolean` | `true` | Shows the Project Switcher dropdown when two or more projects exist. |
+| `workspace.switcher.position` | `string` | `"sidebar-top"` | Placement: `"sidebar-top"`, `"sidebar-bottom"`, `"options-menu"`, or `"header"`. |
+| `workspace.switcher.showPath` | `boolean` | `false` | Displays URL route prefixes beside project titles in the switcher dropdown (alias `showPrefix`). Defaults to clean titles only. |
 
-### Project Entry Fields
+### Project entry fields
 
 | Field | Type | Required | Description |
-| :--- | :--- | :--- | :--- |
-| `prefix` | `String` | Yes | URL route prefix. Use `"/"` for the root project. |
-| `src` | `String` | Yes | Subdirectory path containing project content and optional `docmd.config.json`. |
-| `title` | `String` | No | Display name rendered in the Project Switcher UI dropdown. |
-| `hidden` | `Boolean` | No | Builds the project normally without listing it in the switcher dropdown (shown only while active). |
+| :--- | :--- | :---: | :--- |
+| `prefix` | `string` | Yes | Unique URL route prefix (`"/"` for the root project). |
+| `src` | `string` | Yes | Relative folder containing project content and optional `docmd.config.json`. |
+| `title` | `string` | No | Display title shown in the Project Switcher. |
+| `icon` | `string` | No | Optional Lucide icon name. |
+| `tag` | `string \| object` | No | Status badge (for example `"beta"` or `{ "text": "New", "color": "green" }`; alias `badge`). |
+| `hidden` | `boolean` | No | Compiles the project normally without listing it in the switcher unless currently active. |
 
-## Project-Level Overrides
+## Configuration cascade
 
-Sub-projects can maintain dedicated `docmd.config.json` manifests. Parameters defined at the project level **override** workspace root defaults:
+Settings resolve in three layers from lowest to highest priority:
 
-```json "docmd.config.json"
-{
-  "title": "SDK Reference",
-  "src": "docs",
-  "plugins": {
-    "search": {},
-    "openapi": {}
-  }
-}
-```
+1. **Root workspace `docmd.config.json`**: global defaults across all projects.
+2. **Sub-project `docmd.config.json`**: overrides root settings for that project.
+3. **Sub-project `navigation.json`**: always takes precedence for that project's sidebar.
 
-If a sub-project omits a local config file, the compiler applies zero-config automatic routing using workspace defaults.
+## Shared assets and build workflow
 
-## Configuration Cascading Hierarchy
+Shared files in root `assets/` are copied into every build; a sub-project's local `assets/` file with the same relative path overrides the shared file.
 
-Configuration options cascade through a 3-layer precedence model:
-
-| Layer | Priority | Description |
-| :--- | :--- | :--- |
-| **Root Workspace Config** | Base Default | Applied first across all workspace projects. |
-| **Project Config (`docmd.config.json`)** | Higher | Overrides root workspace defaults for that specific project. |
-| **Project Navigation (`navigation.json`)** | Top Priority | Always takes precedence for rendering sidebars. |
-
-::: callout info title:"Navigation Precedence" icon:info
-A project-level `navigation.json` manifest **always takes precedence** over any global `navigation` array defined in the root workspace config.
-:::
-
-## The Project Switcher UI
-
-The Project Switcher renders an accessible dropdown component enabling readers to jump between workspace sub-projects:
-
-```json "docmd.config.json"
-{
-  "workspace": {
-    "switcher": {
-      "enabled": true,
-      "position": "sidebar-top"
-    }
-  }
-}
-```
-
-| Position | Rendering Location |
-| :--- | :--- |
-| `sidebar-top` (default) | Pinned at the top of the sidebar, above navigation links. |
-| `sidebar-bottom` | Pinned at the bottom of the sidebar. |
-| `options-menu` | Integrated into the header options menu alongside search and theme switches. |
-
-The Project Switcher renders automatically when two or more workspace projects are declared.
-
-## Asset Management
-
-- **Shared Assets**: Place logos, favicons, and global custom CSS in the root `assets/` directory. All workspace projects inherit these assets during development and build compilation.
-- **Project Assets**: Sub-projects can maintain local `assets/` subdirectories. Project-specific assets override shared root assets when filenames collide.
-
-## Development & Build Commands
-
-::: tabs
-== tab "Development Server" icon:play
-Run the multi-project dev server:
-```bash
+::: code-group
+```bash [Development]
 npx @docmd/core dev
 ```
-Builds all workspace projects and serves them on a single HTTP port. File edits trigger targeted, per-project hot updates without rebuilding the whole workspace.
-== tab "Production Build" icon:box
-Generate production bundle:
-```bash
+```bash [Production build]
 npx @docmd/core build
 ```
-Outputs a single unified static directory. All projects compile into their respective subpaths without requiring reverse proxy setups.
 :::
 
-## Workspace Constraints
+During `dev`, editing a file triggers a targeted rebuild of only the affected project. During `build`, all projects merge into the root `out` directory (`site/`).
 
-1. **Root Project Requirement**: Exactly one project must assign `prefix: "/"`.
-2. **Unique Route Prefixes**: Every project must use a unique URL prefix string.
-3. **Root-Level `out` Control**: Output directory (`out`) is configured exclusively at the workspace root level; sub-project configs must not specify `out`.
+## Constraints
 
-## Configuration Schema Migration
+- Exactly one project must declare `prefix: "/"`.
+- Every project must have a unique `prefix`.
+- Configure `out` only in the root `docmd.config.json`, not in sub-project configs.
 
-To upgrade legacy workspace definitions to the modern `workspace` schema format, execute the automated CLI migration helper:
+## Related
 
-::: callout tip "Automated Config Upgrade" icon:sparkles
-Run `npx @docmd/core migrate --upgrade` to automatically rewrite legacy configuration files to the v0.9.0 workspace schema.
+::: grids
+    ::: grid
+        ::: tile "Versioning" url:"./versioning.md" icon:"git-branch" description:"Combine multi-version docs inside any workspace project." /:::
+    :::
+    ::: grid
+        ::: tile "Workspaces & i18n Blog Guide" url:"../blog/multi-repo-workspaces.md" icon:"newspaper" description:"See how docs.docmd.io combines workspaces, versions, and 4 locales." /:::
+    :::
 :::

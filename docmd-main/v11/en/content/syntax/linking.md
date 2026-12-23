@@ -1,132 +1,107 @@
 ---
 title: "Linking & Referencing"
-description: "Master internal cross-linking, URL normalisation, external new-tab triggers, and static asset references in docmd."
+description: "Write relative Markdown links with automatic URL normalisation, section anchors, external new-tab triggers, and unprocessed raw asset links."
+type: reference
 ---
 
-`docmd` provides a filesystem-aware linking system. Write links referencing source `.md` files naturally, the compiler normalises target paths into clean, canonical URLs automatically.
+`docmd` normalises internal Markdown links automatically at build time. Link directly to source `.md` files using relative paths so links work both in your editor and on the compiled site.
 
-::: callout info "Automatic Path Normalisation" icon:info
-Write target paths using `.md` extensions, trailing slashes, or direct filenames (`overview.md`, `overview/`, or `overview`). The build compiler resolves them to identical canonical URLs.
-:::
+## URL normalisation rules
 
-## URL Normalisation Mechanics
+The compiler rewrites relative targets across Markdown prose, buttons, tags, and `navigation.json` into canonical directory routes:
 
-During build compilation, `docmd` normalises internal link targets automatically across Markdown prose, button containers, tags, and navigation trees:
-
-| Input Path | Compiled Output URL | Resolution Rule |
+| Input path | Compiled URL | Rule |
 | :--- | :--- | :--- |
-| `overview.md` | `overview/` | Strips `.md` extension, appends trailing `/`. |
-| `overview` | `overview/` | Appends trailing `/` automatically. |
-| `overview/` | `overview/` | Retains existing canonical format. |
-| `release-1.0.md` | `release-1.0/` | Preserves dots in page filenames. |
-| `api/commands.md` | `api/commands/` | Normalises subdirectory route. |
-| `localisation/index.md` | `localisation/` | Strips `index`, resolves directory root. |
-| `../index.md` | `../` | Resolves parent directory root. |
-| `overview.md#settings` | `overview/#settings` | Preserves URL hash fragment. |
-| `api.md?tab=curl` | `api/?tab=curl` | Preserves query strings across depth shifts. |
-| `https://example.com` | `https://example.com` | Retains external URL untouched. |
+| `overview.md` | `overview/` | Strips `.md` and appends `/` |
+| `overview` | `overview/` | Appends trailing `/` |
+| `overview/` | `overview/` | Preserves canonical directory path |
+| `release-1.0.md` | `release-1.0/` | Preserves dots inside filenames |
+| `localisation/index.md` | `localisation/` | Strips `index` to resolve folder root |
+| `../index.md` | `../` | Resolves parent directory root |
+| `overview.md#settings` | `overview/#settings` | Preserves hash fragments |
+| `api.md?tab=curl` | `api/?tab=curl` | Preserves query parameters |
+| `https://example.com` | `https://example.com` | Leaves external URLs untouched |
 
-## Internal Document Links
+## Internal document links
 
-Reference internal documents using relative filesystem paths:
+Write relative filesystem paths from the current file:
 
-| Link Target | Syntax Example |
+| Target | Syntax example |
 | :--- | :--- |
-| **Sibling Page** | `[System Overview](overview.md)` |
-| **Filenames with Dots** | `[Release 1.0 Milestone](release-1.0.md)` |
-| **Subdirectory Page** | `[API Reference](api/node-api.md)` |
-| **Directory Index** | `[Localisation](localisation/index.md)` |
-| **Parent Directory** | `[Back to Home](../index.md)` |
-| **Page with Query Strings** | `[Install Command](install.md?tab=docker)` |
+| Sibling page | `[Code Blocks](./code.md)` |
+| Subdirectory page | `[API Reference](../../layouts/reference.md)` |
+| Directory index | `[Localisation](../../configuration/localisation/index.md)` |
+| Parent directory | `[Frontmatter](../frontmatter.md)` |
+| Page with query string | `[Installation](../../getting-started/installation.md?tab=pnpm)` |
 
-## Section Anchor Links
+## Section anchor links
 
-Navigate to specific document headings using URL hash fragments:
+Target specific headings on the same page or another page with `#` fragments:
 
 ```markdown
-<!-- Intra-page section anchor -->
-[Jump to Roadmap](#project-roadmap)
-
-<!-- Cross-page section anchor -->
-[Review CLI Flags](../api/cli-commands.md#available-flags)
+[Jump to protocols](#protocols-and-asset-paths)
+[CLI flags](../../reference/cli-commands.md#global-options)
 ```
 
-Hash fragments are preserved through URL normalisation. The cross-page link above compiles to `../api/cli-commands/#available-flags`.
-
-::: callout tip "Heading ID Styles: Nested vs. GitHub" icon:hash
-By default, `docmd` generates contextual (hierarchical) heading IDs that incorporate parent section names (e.g. `## Configuration` under `# Setup` becomes `#setup-configuration`).
-
-To match GitHub's flat slug style for repositories shared with GitHub or external renderers, configure `"markdown": { "headingIds": "github" }` in `docmd.config.json` or add `headingIds: github` to page frontmatter. In GitHub mode, headings produce flat un-nested anchors (e.g. `#configuration`, and `--` is preserved when punctuation like `&` is stripped).
+::: callout tip "Nested vs GitHub heading IDs" icon:hash
+By default (`markdown.headingIds: "nested"`), heading anchors incorporate parent headings to avoid collisions (for example `#setup-configuration`). Set `"markdown": { "headingIds": "github" }` in `docmd.config.json`, or `headingIds: github` in frontmatter, for flat GitHub-compatible slugs.
 :::
 
-## Opening External Links in New Tabs
+## External new-tab links
 
-Prepend `external:` to any URL target to force the link to open in a new browser tab (`target="_blank"`):
+Prefix any URL with `external:` to render `target="_blank" rel="noopener noreferrer"`. The `external:` prefix is stripped from the final `href`:
 
 ```markdown
-[Open in New Tab](external:./configuration/overview.md)
 [GitHub Repository](external:https://github.com/docmd-io/docmd)
+[Open guide in new tab](external:../../configuration/index.md)
 ```
 
-The `external:` prefix string is stripped from rendered HTML href attributes.
+## Raw unprocessed asset links
 
-## Direct Unprocessed Asset Links (`raw:`)
-
-Use the `raw:` prefix to bypass URL normalisation and target static downloadable files directly:
+Prefix a target with `raw:` to bypass URL normalisation when linking directly to a downloadable source or manifest file:
 
 ```markdown
-[Download Raw Source](raw:docs/readme.md)
+[Download schema](raw:schema/docmd.schema.json)
 ```
 
-## Rich Containers & Interactive Elements
+## Links in containers and navigation
 
-Button (`::: button`) and Tag (`::: tag`) containers support all linking prefixes, including `external:` and `raw:` modifiers:
+Inline containers (`::: button`, `::: tag`, `::: icon`) accept the same relative paths, `external:`, and `raw:` prefixes:
 
 ```markdown
-::: button title:"Quick Start Guide" url:"./getting-started/quick-start.md" icon:rocket
-::: button title:"GitHub Repository" url:"external:https://github.com/docmd-io/docmd" icon:github
-::: button title:"Download Manifest" url:"raw:docs/manifest.json" icon:download
-
-::: tag title:"v0.9.0 Release" link:release-notes/0-9-0.md icon:tag color:#22c55e
-::: tag title:"External Site" link:external:https://docmd.io icon:external-link
+::: button "Quick Start" url:"../../getting-started/quick-start.md" icon:"rocket" /:::
+::: button "GitHub" url:"external:https://github.com/docmd-io/docmd" icon:"github" /:::
+::: tag "v0.11.0" url:"../../release-notes/0-11-0.md" color:"success" /:::
 ```
 
-## Navigation Configuration Links
-
-Route entries in `navigation.json` and `docmd.config.json` are normalised automatically during build compilation:
+In `navigation.json`, set `"external": true` on entries that should open in a new tab:
 
 ```json "navigation.json"
 [
-  { "title": "Overview", "path": "configuration/overview" },
-  { "title": "Overview", "path": "configuration/overview.md" },
-  { "title": "Overview", "path": "configuration/overview/" }
+  { "title": "Configuration", "path": "/configuration/" },
+  { "title": "GitHub", "path": "https://github.com/docmd-io/docmd", "external": true }
 ]
 ```
 
-To force a navigation item to open in a new tab, set `"external": true`:
+## Protocols and asset paths
 
-```json "navigation.json"
-[
-  {
-    "title": "GitHub",
-    "path": "https://github.com/docmd-io/docmd",
-    "external": true
-  }
-]
-```
+Standard protocols and static root paths pass through untouched:
 
-::: callout tip "Linking to Category Directories" icon:lightbulb
-When linking to a subdirectory's index page, reference the folder path directly (`localisation/`) rather than appending `index.md`.
+- **HTTPS links**: `[docmd Homepage](https://docmd.io)` opens in the current tab unless prefixed with `external:`.
+- **Mail links**: `[Support](mailto:help@docmd.io)` opens the reader's email client.
+- **Static assets**: `[Download archive](/assets/release.zip)` bypasses Markdown route rewriting.
+
+::: callout tip "Descriptive anchor text" icon:sparkles
+Write descriptive link text (`[Configure PWA caching](../../plugins/pwa.md)`) rather than generic labels (`click here`). Descriptive anchors improve screen-reader navigation and give AI agents clear graph edges in `llms.txt` and OKF bundles.
 :::
 
-## Protocols & Asset Paths
+## Related
 
-The compiler preserves standard network protocols and static asset paths:
-
-- **HTTPS Protocols**: `[docmd Homepage](https://docmd.io)` (opens in same tab unless `external:` is prefixed).
-- **Mail Protocols**: `[Support Desk](mailto:help@docmd.io)` (triggers email client).
-- **Static Assets**: `[Download Asset](/assets/bin/docmd-mac.zip)` (bypasses URL normalisation).
-
-::: callout tip "Descriptive Anchors for AI Context" icon:sparkles
-Use **descriptive anchor text** (`[Configure PWA caching](../plugins/pwa.md)`) instead of generic labels (`[Read more](../plugins/pwa.md)`). Explicit link text improves semantic understanding for search indexers and AI agents.
+::: grids
+    ::: grid
+        ::: tile "Buttons Container" url:"../containers/buttons.md" icon:"mouse-pointer-click" description:"Style internal and external links as prominent action buttons." /:::
+    :::
+    ::: grid
+        ::: tile "Doctor & Link Validation" url:"../../reference/doctor.md" icon:"shield-check" description:"Detect broken internal links and invalid asset references before deploy." /:::
+    :::
 :::

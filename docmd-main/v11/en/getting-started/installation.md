@@ -1,123 +1,108 @@
 ---
 title: "Installation"
-description: "Install @docmd/core globally, locally within a project, or run containerised via the official Docker image. Requires Node.js 20+."
+description: "Run docmd with zero installation via npx @docmd/core, install locally or globally on Node.js 20+, or run via Docker and browser bundles."
+type: guide
 ---
 
-Choose the installation method that fits your workflow. Node.js 20 or higher is required for local builds.
+You can run `docmd` immediately with `npx @docmd/core dev` without installing anything permanently, or install `@docmd/core` locally in a repository or globally on **Node.js 20+**. No Python, Ruby, or native build toolchain is required for the default JavaScript engine.
 
-## 1. Local Installation (Recommended)
+## Local installation
 
-Running `docmd` locally keeps your documentation configuration versioned directly with your source code.
+Installing `@docmd/core` as a development dependency pins the compiler version inside your repository so every contributor and CI runner gets identical builds.
 
-::: tabs
-== tab "npm" icon:box
-```bash
-# Install as a development dependency
+::: code-group
+```bash [npm]
 npm install -D @docmd/core
-
-# Initialise a new project
 npx docmd init
 ```
-== tab "pnpm" icon:boxes
-```bash
-# Install as a development dependency
+```bash [pnpm]
 pnpm add -D @docmd/core
-
-# Initialise a new project
-pnpm dlx docmd init
+pnpm exec docmd init
 ```
-== tab "yarn" icon:scroll
-```bash
-# Install as a development dependency
+```bash [yarn]
 yarn add -D @docmd/core
-
-# Initialise a new project
-yarn dlx docmd init
+yarn docmd init
 ```
-== tab "Bun" icon:zap
-```bash
-# Install as a development dependency
+```bash [Bun]
 bun add -D @docmd/core
-
-# Initialise a new project
 bunx docmd init
 ```
-== tab "Docker" icon:container
-```bash
-# Pull the official multi-architecture image
-docker pull ghcr.io/docmd-io/docmd:latest
-
-# Build documentation from local docs/ to site/
-docker run -v $(pwd)/docs:/docs -v $(pwd)/site:/site ghcr.io/docmd-io/docmd:latest build
-```
-
-See the [Docker Deployment Guide](../deployment/docker.md) for Docker Compose and Kubernetes configurations.
 :::
 
-<img width="500" src="/assets/previews/terminal-npx-init.webp">
-
-::: callout tip "Shorthand Scripts" icon:sparkles
-Once installed locally, you can use `npx docmd dev` to start the live preview server, or add build scripts directly to your `package.json`.
+::: callout tip "Package scripts" icon:sparkles
+Add `"docs:dev": "docmd dev"` and `"docs:build": "docmd build"` to your `package.json` so your team can run builds without prefixing `npx`.
 :::
 
-## 2. Global Installation
+## Global installation
 
-Install the package globally to create or preview sites anywhere on your system without creating a local project.
+Install `@docmd/core` globally to run `docmd` in any directory without adding a `package.json`.
 
-::: tabs
-== tab "npm" icon:box
-```bash
+::: code-group
+```bash [npm]
 npm install -g @docmd/core
 ```
-== tab "pnpm" icon:boxes
-```bash
+```bash [pnpm]
 pnpm add -g @docmd/core
 ```
-== tab "yarn" icon:scroll
-```bash
+```bash [yarn]
 yarn global add @docmd/core
 ```
-== tab "Bun" icon:zap
-```bash
+```bash [Bun]
 bun add -g @docmd/core
 ```
 :::
 
-Once installed, the `docmd` binary is available globally:
+Once installed, call `docmd` directly:
 
 ```bash
-docmd dev   # Start a local development server
-docmd build # Build static site output
+docmd dev
+docmd build
+docmd doctor
 ```
 
-## 3. Browser-Only Integration
+## Docker image
 
-Embed the rendering engine directly inside an existing web application via CDN.
+Run `docmd` without installing Node.js locally using the official multi-architecture container image (`linux/amd64` and `linux/arm64`):
 
-::: callout info "Specialised Library Integration" icon:help-circle
-This bypasses the CLI and loads the parsing engine directly in the browser. Use this for dynamic portals and interactive client-side rendering rather than static SEO websites.
-:::
+```bash
+docker pull ghcr.io/docmd-io/docmd:latest
+docker run --rm -v "$(pwd)/docs:/docs" -v "$(pwd)/site:/site" ghcr.io/docmd-io/docmd:latest build
+```
 
-Add the stylesheet and JavaScript engine to your HTML header.
+See the [Docker Deployment Guide](../deployment/docker.md) for Docker Compose and production server setups.
+
+## Browser bundle
+
+Load the isomorphic parser directly in a web application via CDN when building live editors, CMS previews, or in-app documentation drawers:
 
 ```html
-<!-- Core Stylesheet -->
 <link rel="stylesheet" href="https://unpkg.com/@docmd/ui/assets/css/docmd-main.css">
-
-<!-- Isomorphic Rendering Engine -->
 <script src="https://unpkg.com/@docmd/live/public/docmd-live.js"></script>
 ```
 
-See the [Browser API Guide](../reference/browser-api.md) for complete integration details.
+For `docmd.compile()` usage and DOM events, see the [Browser & Events API](../api/browser.md).
 
-## 4. Troubleshooting
+## Troubleshooting
 
-### Permission Denied (`EACCES` Errors)
-Do not use `sudo` for global installs on macOS or Linux. Fix permission conflicts using a Node.js version manager like [nvm](external:https://github.com/nvm-sh/nvm) or [fnm](external:https://github.com/Schniz/fnm).
+### Permission errors on macOS and Linux
 
-### PowerShell Execution Policies (Windows)
-If Windows blocks command execution, open PowerShell as administrator and enable current-user script execution.
+Avoid running global installs with `sudo`. If npm reports `EACCES` permission errors, install Node.js through a version manager such as [nvm](https://github.com/nvm-sh/nvm) or [fnm](https://github.com/Schniz/fnm).
+
+### PowerShell execution policy on Windows
+
+If Windows blocks running the `docmd` script in PowerShell, open PowerShell as Administrator and allow signed local scripts for your user:
 
 ```powershell
 Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
 ```
+
+## Related
+
+::: grids
+    ::: grid
+        ::: tile "Quick Start" url:"./quick-start.md" icon:"rocket" description:"Preview and build your first site in under a minute." /:::
+    :::
+    ::: grid
+        ::: tile "CLI Commands" url:"../reference/cli-commands.md" icon:"terminal" description:"Complete reference for all 14 CLI commands and flags." /:::
+    :::
+:::

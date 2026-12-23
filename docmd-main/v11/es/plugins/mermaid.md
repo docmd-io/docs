@@ -1,24 +1,23 @@
 ---
-title: "Plugin de Diagramas Mermaid"
-description: "Integración zero-config para diagramas Mermaid.js con sincronización automática de temas e inyección diferida de recursos."
+title: "Plugin Mermaid"
+description: "Configura temas globales de diagramas Mermaid, carga condicional ESM y paquetes IIFE sin conexión mediante @docmd/plugin-mermaid."
+type: plugin
 ---
 
-El plugin `@docmd/plugin-mermaid` integra [Mermaid.js](external:https://mermaid.js.org/) en `docmd`. Registra tanto el análisis de bloques de código estándar (` ```mermaid `) como el renderizador de contenedor explícito `::: mermaid` para diagramas SVG interactivos.
+::: tag "Integrado" color:"success" /::: `@docmd/plugin-mermaid` compila tanto contenedores `::: mermaid` como bloques de código cercados `mermaid` estándar en diagramas SVG interactivos con cambio automático entre tema claro y oscuro.
 
-
-::: callout success "Empaquetado sin Conexión y para Entornos Aislados v0.9.3+" icon:zap
-A partir de **v0.9.3**, `@docmd/plugin-mermaid` empaqueta el entorno de ejecución de Mermaid localmente como un script IIFE clásico autónomo. Los diagramas se renderizan 100% sin conexión y sin dependencias de CDN (`jsdelivr.net`), ideal para entornos aislados y navegación local `file://`.
+::: callout tip "¿Buscas la sintaxis de diagramas y ejemplos?" icon:git-branch
+Consulta la página del [Contenedor de diagramas Mermaid](../content/containers/mermaid.md) para ver la sintaxis de contenedores, bloques cercados GFM y ejemplos en vivo de diagramas de flujo y secuencia.
 :::
 
-## Configuración del Plugin
+## Configuración rápida
 
-Configure las opciones globales en su `docmd.config.json`:
+Mermaid viene incluido y activado por defecto. Configura los valores globales en `docmd.config.json`:
 
 ```json "docmd.config.json"
 {
   "plugins": {
     "mermaid": {
-      "enabled": true,
       "theme": "default",
       "darkTheme": "dark",
       "zoom": true
@@ -27,33 +26,28 @@ Configure las opciones globales en su `docmd.config.json`:
 }
 ```
 
-| Opción | Tipo | Predeterminado | Descripción |
+## Referencia de opciones
+
+| Opción | Tipo | Valor por defecto | Descripción |
 | :--- | :--- | :--- | :--- |
-| `enabled` | `boolean` | `true` | Habilita o deshabilita la representación de diagramas a nivel global. |
-| `theme` | `string` | `"default"` | Tema claro predeterminado para diagramas (`default`, `forest`, `neutral`). |
-| `darkTheme` | `string` | `"dark"` | Tema oscuro predeterminado para sincronización con modo oscuro. |
-| `zoom` | `boolean` | `true` | Habilita controles interactivos de desplazamiento y zoom de forma predeterminada. |
+| `enabled` | `boolean` | `true` | Activa o desactiva el procesamiento de Mermaid a nivel global. |
+| `theme` | `string` | `"default"` | Tema de Mermaid en modo claro (`default`, `neutral`, `forest`, `base`). |
+| `darkTheme` | `string` | `"dark"` | Tema de Mermaid en modo oscuro aplicado automáticamente cuando `data-theme="dark"`. |
+| `zoom` | `boolean` | `true` | Activa los controles interactivos de desplazamiento y zoom por defecto. |
 
-::: callout tip "Desactivación del Plugin" icon:slash
-Si `@docmd/plugin-mermaid` se desactiva o se omite en `docmd.config.json`, tanto el renderizado del contenedor `::: mermaid` como el análisis del bloque de código ` ```mermaid ` se desactivan limpiamente y no se inyectan recursos JS en el cliente.
+## Fragmentación condicional y modo sin conexión
+
+- **Cero sobrecarga en páginas sin diagramas**: los scripts de ejecución de Mermaid solo se inyectan en las páginas que contienen al menos un diagrama.
+- **Carga ESM dividida en fragmentos**: las compilaciones de producción cargan fragmentos ESM modulares de Mermaid bajo demanda.
+- **Compilaciones sin conexión (`--offline`)**: al compilar con `docmd build --offline`, `@docmd/plugin-mermaid` empaqueta un script IIFE local autocontenido para que los diagramas se rendericen sin acceso a la red.
+
+## Relacionado
+
+::: grids
+    ::: grid
+        ::: tile "Contenedor de diagramas Mermaid" url:"../content/containers/mermaid.md" icon:"git-branch" description:"Atributos de contenedor, respaldo de bloques de código GFM y ejemplos en vivo." /:::
+    :::
+    ::: grid
+        ::: tile "Banderas de compilación CLI" url:"../reference/cli-commands.md" icon:"terminal" description:"Descubre las compilaciones --offline y el empaquetado de recursos." /:::
+    :::
 :::
-
-## Uso y Creación de Diagramas
-
-`docmd` admite un modelo híbrido para la creación de diagramas:
-
-* **[Guía del Contenedor Mermaid](../content/containers/mermaid.md)**: Explore la sintaxis recomendada del contenedor `::: mermaid` para títulos por diagrama, alineación, temas personalizados y etiquetas de cierre explícitas.
-* **Bloques de Código Estándar**: Utilice bloques de código estándar (` ```mermaid `) para un 100% de compatibilidad con GitHub Flavored Markdown (GFM).
-
-### Ejemplo Rápido
-
-```markdown
-::: mermaid title:"Flujo de Autenticación" align:center zoom:true # Contenedor
-sequenceDiagram
-    autonumber
-    Client->>Server: POST /login
-    Server-->>Client: 200 OK (Token)
-::: /mermaid
-```
-
-Para consultar la referencia completa de sintaxis, visite la **[Referencia del Contenedor Mermaid](../content/containers/mermaid.md)**.

@@ -1,25 +1,25 @@
 ---
-title: "NGINX-Bereitstellung"
-description: "Stellen Sie kompilierte statische docmd-Dokumentation auf NGINX-Webservern bereit."
+title: "Deployment mit NGINX"
+description: "Hoste kompilierte statische docmd-Dokumentationen selbst mit NGINX über npx @docmd/core deploy --nginx, inklusive Clean-URL-Routing, Caching-Headern und eigener 404-Seite."
 ---
 
-NGINX bietet eine hochperformante Auslieferung statischer Dateien für docmd-Kompilierungen.
+NGINX liefert kompilierte docmd-Websites mit hoher Performance als statische Dateien aus.
 
-## Manifest-Generierung
+## Konfiguration erzeugen
 
-Generieren Sie eine vorkonfigurierte `nginx.conf`, die Ihren Projekteinstellungen entspricht:
+Erstelle eine vorkonfigurierte `nginx.conf` passend zu deinen Projekteinstellungen:
 
 ```bash
 npx @docmd/core deploy --nginx
 ```
 
-Die generierte Konfiguration umfasst:
+Die erzeugte Konfiguration enthält:
 
-* **`server_name`**: Aus der Eigenschaft `url` in `docmd.config.json` extrahiert (Standard ist `localhost`).
-* **SPA-Fallback**: Enthält bedingt `try_files $uri $uri/ /index.html;`, wenn `layout.spa: true` ist.
-* **Sicherheit & Komprimierung**: Konfiguriert GZIP-Komprimierung und Sicherheits-Header (`X-Content-Type-Options`, `X-Frame-Options`).
+* **`server_name`**: Wird aus der Eigenschaft `url` in `docmd.config.json` abgeleitet (Standard: `localhost`).
+* **SPA-Fallback**: Fügt `try_files $uri $uri/ /index.html;` automatisch hinzu, wenn `layout.spa: true` aktiv ist.
+* **Sicherheit & Komprimierung**: Konfiguriert GZIP-Komprimierung sowie Sicherheits-Header (`X-Content-Type-Options`, `X-Frame-Options`).
 
-## Konfigurationsstruktur
+## Aufbau der Konfiguration
 
 ```nginx "nginx.conf"
 server {
@@ -41,15 +41,15 @@ server {
                text/xml application/xml application/xml+rss text/javascript
                image/svg+xml;
 
-    # SPA-Routing-Fallback (bedingt bei layout.spa)
+    # SPA-Routing-Fallback (abhängig von layout.spa)
     location / {
         try_files $uri $uri/ /index.html;
     }
 
-    # Eigene 404-Weiterleitung
+    # Eigene 404-Fehlerseite
     error_page 404 /404.html;
 
-    # Statisches Asset-Caching (6 Monate, unveränderlich)
+    # Caching statischer Assets (6 Monate, unveränderlich)
     location ~* \.(?:ico|css|js|gif|jpe?g|png|webp|avif|woff2?|eot|ttf|otf|svg)$ {
         expires 6M;
         access_log off;
@@ -58,13 +58,13 @@ server {
 }
 ```
 
-## Bereitstellungsschritte
+## Deployment-Schritte
 
-1. Website kompilieren: `npx @docmd/core build`
-2. Kompilierte Assets (`site/`) in den Web-Stamm Ihres Servers übertragen (z. B. `/var/www/html/` oder `/usr/share/nginx/html/`).
-3. `nginx.conf` in `/etc/nginx/conf.d/default.conf` kopieren.
-4. NGINX neu laden: `sudo systemctl reload nginx`
+1. Kompiliere die Website: `npx @docmd/core build`
+2. Übertrage die kompilierten Dateien (`site/`) in das Web-Stammverzeichnis deines Servers (z. B. `/var/www/html/` oder `/usr/share/nginx/html/`).
+3. Kopiere `nginx.conf` nach `/etc/nginx/conf.d/default.conf`.
+4. Lade NGINX neu: `sudo systemctl reload nginx`
 
-::: callout tip "Neu-Generierung" icon:refresh-cw
-Führen Sie beim Aktualisieren von `url` oder `layout.spa` in `docmd.config.json` erneut `npx @docmd/core deploy --nginx --force` aus, um Konfigurationsänderungen zu synchronisieren.
+::: callout tip "Neu erzeugen" icon:refresh-cw
+Wenn du `url` oder `layout.spa` in `docmd.config.json` aktualisierst, führe `npx @docmd/core deploy --nginx --force` erneut aus, um die Konfiguration abzugleichen.
 :::

@@ -1,89 +1,87 @@
 ---
-title: Referenz der integrierten Variablen
-description: Vollständige Referenz aller sofort verfügbaren integrierten Variablen in docmd zur Build-Zeit und im Browser.
+title: "Integrierte Variablen"
+description: Vollständige Referenz aller integrierten Zero-Config-Variablen, die docmd automatisch zur Build-Zeit und Laufzeit bereitstellt.
 ---
 
-# Referenz der integrierten Variablen
-
-docmd registriert bei jedem Build automatisch eine Reihe integrierter Variablen. Diese Variablen erfordern keinerlei Konfiguration und stehen sofort in Markdown-Dateien, Bannern, Fußzeilen und Metatags zur Verfügung.
+`docmd` registriert bei jedem Build automatisch eine umfangreiche Sammlung integrierter Variablen. Sie erfordern keinerlei Konfiguration und lassen sich sofort in Markdown-Inhalten, Template-Bannern, Footer-Copyright-Texten und Meta-Tags nutzen.
 
 ## System- & Build-Variablen
 
 | Variable | Alias | Beispielwert | Beschreibung |
 | :--- | :--- | :--- | :--- |
-| `docmd.version` | `DOCMD_VERSION` | `0.9.9` | Die aktuelle Compiler-Version von docmd. |
-| `docmd.buildYear` | `BUILD_YEAR` | `2026` | Das 4-stellige Kalenderjahr des aktuellen Builds. |
-| `docmd.buildDate` | `BUILD_DATE` | `2026-10-31` | Das ISO-Datum (JJJJ-MM-TT) des Builds. |
-| `docmd.buildTime` | `BUILD_TIME` | `2026-10-31T10:50:00Z` | Der vollständige ISO-8601 UTC-Zeitstempel. |
+| `docmd.version` | `DOCMD_VERSION` | `0.11.0` | Die aktuell verwendete `docmd`-Compiler-Version. |
+| `docmd.buildYear` | `BUILD_YEAR` | `2026` | Das vierstellige Kalenderjahr, in dem die Dokumentation gebaut wurde. |
+| `docmd.buildDate` | `BUILD_DATE` | `2026-10-31` | Das ISO-Kalenderdatum (`YYYY-MM-DD`) des Builds. |
+| `docmd.buildTime` | `BUILD_TIME` | `2026-10-31T10:50:00Z` | Der vollständige ISO-8601-UTC-Zeitstempel des Builds. |
 
-::: callout info "Live ausgewertete System-Variablen" icon:sparkles
-Diese Werte werden in diesem Dokumentations-Build live bereitgestellt:
+::: callout info "Live-Systemvariablen" icon:sparkles
+Diese Variablen werden live in diesem Dokumentations-Build gerendert:
 - **Compiler-Version:** `v{{ docmd.version }}`
-- **Kalenderjahr:** `{{ docmd.buildYear }}`
+- **Build-Jahr:** `{{ docmd.buildYear }}`
 - **Build-Zeitstempel:** `{{ docmd.buildTime }}`
 :::
 
-### Dynamisches Copyright-Jahr in der Fußzeile
+### Dynamisches Copyright-Jahr im Footer
 
-Verwenden Sie `\{{ docmd.buildYear }}` in Ihrer `docmd.config.json`, damit das Copyright-Jahr bei jedem Deployment aktuell bleibt:
+Verwende in `docmd.config.json` `\{{ docmd.buildYear }}`, damit dein Copyright-Jahr bei jedem Deployment automatisch aktuell bleibt:
 
 ```json
 {
   "footer": {
-    "copyright": "Copyright © \{{ docmd.buildYear }} Acme Technologies. Alle Rechte vorbehalten."
+    "copyright": "Copyright © \{{ docmd.buildYear }} Acme Technologies, Inc. Alle Rechte vorbehalten."
   }
 }
 ```
 
 ## Git- & Repository-Metadaten
 
-Befindet sich das Projekt in einem Git-Repository, extrahiert docmd Versionskontroll-Metadaten:
+Innerhalb eines Git-Repositories liest `docmd` die Repository-Metadaten aus und stellt entsprechende Versionskontroll-Variablen bereit:
 
 | Variable | Alias | Beispielwert | Beschreibung |
 | :--- | :--- | :--- | :--- |
 | `docmd.gitCommit` | `git.commit`, `GIT_COMMIT` | `7a9b1c2` | Der 7-stellige Kurz-SHA des aktuellen Git-Commits. |
 | `docmd.gitBranch` | `git.branch`, `GIT_BRANCH` | `main` | Der Name des aktuell aktiven Git-Branches. |
 
-### Commit-Informationen in Markdown einbinden
+### Commit-Informationen in Markdown anzeigen
 
-Nutzen Sie die Template-Syntax in Markdown-Dateien:
+Verwende die Variablen-Syntax in Markdown, um Commit-Details aus dem Repository einzubinden:
 
 ```markdown
-> Diese Dokumentation wurde aus Commit `\{{ docmd.gitCommit }}` auf Branch `\{{ docmd.gitBranch }}` am \{{ docmd.buildDate }} generiert.
+> Diese Dokumentation wurde aus Commit `\{{ docmd.gitCommit }}` auf Branch `\{{ docmd.gitBranch }}` am \{{ docmd.buildDate }} erzeugt.
 ```
 
-::: callout info "Live Git-Metadaten" icon:git-branch
-Diese Dokumentationsseite wurde aus Commit `{{ docmd.gitCommit || 'HEAD' }}` auf Branch `{{ docmd.gitBranch || 'main' }}` am {{ docmd.buildDate }} erstellt.
+::: callout info "Live-Git-Metadaten" icon:git-branch
+Diese Dokumentationsseite wurde aus Commit `{{ docmd.gitCommit || 'HEAD' }}` auf Branch `{{ docmd.gitBranch || 'main' }}` am {{ docmd.buildDate }} kompiliert.
 :::
 
-## Site- & Seiten-Kontextvariablen
+## Website- & Seitenkontext-Variablen
 
-docmd stellt kontextbezogene Variablen für das Projekt und das aktuell verarbeitete Dokument bereit:
+`docmd` stellt Kontextvariablen bereit, die die Projektkonfiguration und das aktuell gerenderte Dokument abbilden:
 
 | Variable | Beispielwert | Beschreibung |
 | :--- | :--- | :--- |
-| `site.title` | `docmd docs` | Der in `docmd.config.json` konfigurierte Site-Titel. |
+| `site.title` | `docmd docs` | Der in `docmd.config.json` konfigurierte Website-Titel. |
 | `site.base` | `/` | Der konfigurierte Basis-URL-Pfad. |
-| `page.title` | `Referenz der integrierten Variablen` | Der Titel der aktuellen Seite (aus Frontmatter oder Überschrift). |
-| `page.slug` | `variables/built-in-variables` | Der relative URL-Pfad der aktuellen Seite ohne Dateiendung. |
-| `page.path` | `variables/built-in-variables.md` | Der relative Dateipfad der Quell-Markdown-Datei. |
+| `page.title` | `Referenz zu integrierten Variablen` | Der Titel der aktuellen Seite (aus dem Frontmatter oder `# Erste Überschrift`). |
+| `page.slug` | `variables/built-in-variables` | Der relative URL-Pfad bzw. Slug der aktuellen Seite ohne Dateiendung. |
+| `page.path` | `variables/built-in-variables.md` | Der relative Pfad zur Markdown-Quelldatei der Seite. |
 
-### Dynamischer Header-Kontext
+### Dynamischer Seitenkontext in Überschriften
 
 ```markdown
 # Willkommen bei \{{ site.title }}
 
-Sie betrachten derzeit **\{{ page.title }}** (`\{{ page.slug }}`).
+Du liest gerade **\{{ page.title }}** (`\{{ page.slug }}`).
 ```
 
 ::: card "Aktueller Seitenkontext" icon:file-text
 - **Seitentitel:** {{ page.title }}
 - **Seiten-Slug:** `{{ page.slug }}`
-- **Dateipfad:** `{{ page.path }}`
-- **Site-Titel:** {{ site.title }}
-- **Site-Basis:** `{{ site.base || '/' }}`
+- **Dateipfad der Seite:** `{{ page.path }}`
+- **Website-Titel:** {{ site.title }}
+- **Website-Basis:** `{{ site.base || '/' }}`
 :::
 
-::: callout tip "Verwendung in Konfigurationsfeldern" icon:lightbulb
-Alle integrierten Variablen können direkt in Feldern wie `layout.banners.top.content` oder `footer.copyright` referenziert werden.
+::: callout tip "Interpolation in Konfigurationsfeldern" icon:lightbulb
+Alle integrierten Variablen stehen auch in Konfigurationsfeldern wie `layout.banners.top.content` und `footer.copyright` zur Verfügung. Sie werden bereits im ersten Kompilierungsdurchlauf vor dem Rendern aufgelöst.
 :::

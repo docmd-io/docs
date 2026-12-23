@@ -1,26 +1,30 @@
 ---
 title: "CSS Variables"
-description: "CSS custom properties exposed by @docmd/template-classic."
+description: "Core colour, layout, typography, and image CSS custom properties exposed by the Classic template."
 ---
 
-# Classic CSS Variables
+Override any token below inside a stylesheet registered under `theme.customCss`. Custom CSS loads last in the cascade so your overrides take precedence cleanly without `!important`.
 
-Override any Classic token inside your `theme.customCss` file on `:root` and `:root[data-theme="dark"]`.
+## Core tokens
 
-| Variable | Light Default | Role |
-| :--- | :--- | :--- |
-| `--bg-color` | `#ffffff` | Main content canvas background |
-| `--text-color` | `#1f1f20` | Primary body copy |
-| `--text-heading` | `#09090b` | Heading ink |
-| `--text-muted` | `#6b6b75` | Secondary labels and breadcrumbs |
-| `--link-color` | `#068ad5` | Links and active nav highlight |
-| `--link-color-hover` | `#0b76b3` | Link hover color |
-| `--sidebar-bg` | `#fafafa` | Left sidebar background |
-| `--sidebar-width` | `260px` | Desktop sidebar width |
-| `--header-h` | `44px` | Sticky header height |
-| `--border-color` | `#e4e4e7` | Borders and rules |
-| `--code-bg` | `#fafafa` | Code block background |
-| `--radius-sm` / `--radius-md` | `4px` / `6px` | Base corner radii |
-| `--font-family-sans` | `"Inter", system-ui, ...` | Primary UI font |
-| `--font-family-mono` | `"JetBrains Mono", monospace` | Monospace code font |
+| Variable | Purpose |
+| :--- | :--- |
+| `--accent-color` | Active navigation links, headings, and interactive highlights |
+| `--bg-color` | Main document canvas background |
+| `--sidebar-bg` | Fixed left sidebar surface colour |
+| `--sidebar-width` | Left navigation column width |
+| `--text-color` / `--text-muted` | Primary prose and muted metadata text |
+| `--border-color` | Sidebar, card, and table borders |
+| `--image-shadow` | Optional elevation shadow (`.with-shadow`) |
+| `--image-border-radius` | Body image corner radius |
+| `--image-border-color` | Image frame border (`.with-border`) |
+| `--font-family-sans` / `--font-family-mono` | UI prose and monospace font stacks |
 
+## Override example
+
+```css "assets/css/custom.css"
+:root {
+  --image-border-radius: 10px;
+  --image-shadow: 0 6px 20px -6px rgba(15, 23, 42, 0.12);
+}
+```

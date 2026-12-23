@@ -3,11 +3,9 @@ title: Config & Custom Variables
 description: How to define custom variables in docmd.config.json, load external variable files, and interpolate variables inside configuration strings and documentation content.
 ---
 
-# Config & Custom Variables
-
 You can define custom variables directly in `docmd.config.json`, load them from external JSON files or JavaScript modules, and use them throughout your documentation.
 
-## Defining Variables in `docmd.config.json`
+## Defining variables in configuration
 
 Add a `variables` block to your `docmd.config.json`:
 
@@ -49,7 +47,7 @@ curl -X GET https://api.acme.cloud/v2/status \
 
 ### Accessing Config Variables in Client JavaScript & Playgrounds
 
-All user variables declared in `docmd.config.json` are automatically serialized into the client runtime (`window.__DOCMD_VARIABLES__`), making them queryable in browser scripts, custom tools, and interactive playgrounds via `window.docmd.var.get()`:
+All user variables declared in `docmd.config.json` are automatically serialised into the client runtime (`window.__DOCMD_VARIABLES__`), making them queryable in browser scripts, custom tools, and interactive playgrounds via `window.docmd.var.get()`:
 
 ```javascript
 // Query variables defined in docmd.config.json

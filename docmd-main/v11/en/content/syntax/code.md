@@ -1,37 +1,40 @@
 ---
 title: "Code Blocks & Highlighting"
-description: "Document technical implementations with high-performance syntax highlighting, code block titles, and copy controls in docmd."
+description: "Render syntax-highlighted fenced code blocks with file titles, line clarity, and one-click copy buttons using lite-hl."
+type: reference
 ---
 
-`docmd` uses the fast `lite-hl` engine for native syntax highlighting. Specify the language identifier on every fenced block to apply appropriate lexical rules.
+`docmd` highlights fenced code blocks at build time using `lite-hl` with zero runtime JavaScript required for syntax colouring. Pages without code blocks skip loading highlight stylesheets automatically.
 
-## Syntax Highlighting
+## Syntax highlighting
 
-Declare the language identifier after the opening fence delimiter:
+Add a language identifier immediately after the opening triple backticks:
 
 ````markdown
 ```typescript
-async function build(config: string): Promise<void> {
-  await initialise(config);
+async function build(configPath: string): Promise<void> {
+  await compileSite(configPath);
 }
 ```
 ````
 
 ```typescript
-async function build(config: string): Promise<void> {
-  await initialise(config);
+async function build(configPath: string): Promise<void> {
+  await compileSite(configPath);
 }
 ```
 
-## Code Block Titles
+Always specify an explicit language tag rather than leaving fences untagged so both `lite-hl` and `llms.txt` tokenise snippets accurately.
 
-Supply a double-quoted filename string after the language tag to render a styled title bar above the code container:
+## Code block titles
+
+Add a double-quoted filename after the language identifier to display a title header bar above the block:
 
 ````markdown
 ```json "docmd.config.json"
 {
   "title": "My Documentation",
-  "src": "docs/"
+  "src": "docs"
 }
 ```
 ````
@@ -39,26 +42,33 @@ Supply a double-quoted filename string after the language tag to render a styled
 ```json "docmd.config.json"
 {
   "title": "My Documentation",
-  "src": "docs/"
+  "src": "docs"
 }
 ```
 
-## Supported Languages
+## Supported languages
 
-`docmd` supports popular programming languages and data formats out of the box:
+`lite-hl` supports common programming, web, shell, and data languages out of the box:
 
-- **Programming:** `javascript`, `typescript`, `python`, `rust`, `go`, `ruby`, `csharp`, `c`, `cpp`
-- **Web Languages:** `html`, `css`, `markdown`
-- **Data & Shell:** `json`, `yaml`, `bash`, `powershell`, `dockerfile`, `toml`
-- **Diagrams & Logs:** `mermaid`, `changelog`
+- **Programming**: `javascript`, `typescript`, `python`, `rust`, `go`, `ruby`, `csharp`, `c`, `cpp`, `java`, `php`, `swift`, `kotlin`
+- **Web and markup**: `html`, `css`, `scss`, `xml`, `markdown`, `jsx`, `tsx`
+- **Data and shell**: `json`, `jsonc`, `yaml`, `toml`, `bash`, `sh`, `powershell`, `dockerfile`, `sql`, `graphql`, `diff`
+- **Diagrams and specs**: `mermaid`, `openapi`
 
-## AI Context Strategy
+## Copy buttons and highlight themes
 
-When writing code snippets for human readers and AI agents:
+Copy buttons are enabled by default (`copyCode: true` or `layout.copyCode: true`). Disable syntax highlighting globally with `theme.codeHighlight: false` in `docmd.config.json`.
 
-1. **Explicit Language Tags**: Use explicit language identifiers (`typescript`, `bash`, `json`) rather than relying on auto-detection to ensure accurate tokenisation for `llms.txt`.
-2. **Explanatory Inline Comments**: Use inline comments to explain architectural decisions and non-obvious logic.
+## Related
 
-::: callout tip "One-Click Copy Utilities" icon:copy
-Enable `theme.copyCode: true` in `docmd.config.json` to display interactive copy-to-clipboard buttons on code block headers.
+::: grids
+    ::: grid
+        ::: tile "Code Groups" url:"../containers/code-group.md" icon:"folder-code" description:"Create synced multi-language and package-manager code tabs." /:::
+    :::
+    ::: grid
+        ::: tile "Diff Viewer" url:"../containers/diff.md" icon:"git-compare" description:"Display unified or side-by-side inline and file-backed diffs." /:::
+    :::
+    ::: grid
+        ::: tile "Interactive Playground" url:"../containers/playground.md" icon:"play" description:"Turn JS, HTML, and CSS snippets into live runnable sandboxes." /:::
+    :::
 :::

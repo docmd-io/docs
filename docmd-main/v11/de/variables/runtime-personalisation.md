@@ -1,17 +1,15 @@
 ---
-title: Client-Laufzeit & Personalisierung
-description: Nutzen Sie das docmd-runtime.js SDK und window.docmd für reaktive Benutzersitzungen, interaktive Codebeispiele und Personalisierung ohne Neuladen.
+title: Client-Runtime & Personalisierung
+description: Nutze das clientseitige SDK docmd-runtime.js und window.docmd für Live-Benutzersitzungen, interaktive Codeblöcke und dynamische Personalisierung ohne Neuladen der Seite.
 ---
 
-# Client-Laufzeit & Personalisierung
+`docmd` enthält das leichtgewichtige, headless Client-Runtime-Skript `docmd-runtime.js`, das automatisch in jedem Layout-Template gebündelt ist (einschließlich des Default-Templates und weiterer Themes wie `summer`).
 
-docmd enthält ein schlankes, headless Client-Laufzeitskript namens `docmd-runtime.js`, das automatisch in jedes Layout-Template eingebunden wird (inklusive des Standard-Templates und externer Themes wie `summer`).
+Die Runtime stellt die Browser-API `window.docmd` bereit, mit der du Variablen anhand von Benutzer-Authentifizierung, gewählten Umgebungen oder Formulareingaben dynamisch aktualisieren kannst, ohne die Seite neu zu laden.
 
-Die Laufzeit stellt die Browser-API `window.docmd` bereit, mit der Variablen basierend auf Benutzeranmeldung, gewählten Umgebungen oder Formulareingaben in Echtzeit aktualisiert werden können — ganz ohne Neuladen der Seite.
+## Variablen als dynamisch markieren
 
-## Variablen als dynamisch deklarieren
-
-Legen Sie in Ihrer `docmd.config.json` fest, welche Variablenschlüssel dynamisch sind:
+Deklariere in deiner `docmd.config.json`, welche Variablenschlüssel dynamisch sind:
 
 ```json
 {
@@ -26,42 +24,42 @@ Legen Sie in Ihrer `docmd.config.json` fest, welche Variablenschlüssel dynamisc
 }
 ```
 
-Beim Kompilieren umschließt docmd jede dynamische Variable (oder mit `user.` beginnende Variable) mit einem reaktiven Markierungs-Element:
+Beim Kompilieren verpackt `docmd` jede als dynamisch markierte (oder mit `user.` beginnende) Variable in einen reaktiven Marker:
 
 ```html
 <span data-docmd-var="user.apiKey" class="docmd-var">pk_test_sample</span>
 ```
 
-## Browser JavaScript-API: `window.docmd`
+## Browser-JavaScript-API
 
-Die Client-Laufzeit bietet ein ergonomisches API:
+Die Client-Runtime bietet eine klare, ergonomische API:
 
 ::: grids
     ::: grid
         ::: card "Variablen setzen" icon:sliders
         `window.docmd.var.set(key, val)`
-        Aktualisiert Variablenwerte im gesamten DOM und in allen Codeblöcken in Echtzeit.
+        Aktualisiert Variablenwerte im DOM, in Textknoten und in Code-Snippets in Echtzeit.
         :::
     :::
     ::: grid
-        ::: card "Variable abfragen" icon:search
+        ::: card "Variablen abrufen" icon:search
         `window.docmd.var.get(key)`
-        Gibt den aktiven Wert einer registrierten Laufzeitvariable zurück.
+        Liest den aktuellen Wert einer beliebigen registrierten Runtime-Variable aus.
         :::
     :::
 ::: /grids
 
 ::: grids
     ::: grid
-        ::: card "Alle auflisten" icon:list
+        ::: card "Variablen auflisten" icon:list
         `window.docmd.var.list()`
-        Liefert ein Objekt mit allen aktuell registrierten dynamischen Variablen.
+        Gibt ein Objekt mit allen aktuell registrierten dynamischen Variablen und ihren Werten zurück.
         :::
     :::
     ::: grid
         ::: card "DOM synchronisieren" icon:refresh-cw
         `window.docmd.var.sync()`
-        Scannt neu eingefügte HTML-Fragmente und rehydriert Variablenmarker.
+        Durchsucht neu eingefügtes HTML oder dynamisch geladene Komponenten erneut und aktualisiert deren Marker.
         :::
     :::
 ::: /grids
@@ -69,7 +67,7 @@ Die Client-Laufzeit bietet ein ergonomisches API:
 ### Code-Beispiel: Variablen aktualisieren
 
 ```javascript
-// Einzelne Variable setzen
+// Eine einzelne Variable setzen
 window.docmd.var.set('user.apiKey', 'sk_live_99882244');
 
 // Mehrere Variablen gleichzeitig setzen
@@ -79,47 +77,47 @@ window.docmd.var.set({
 });
 ```
 
-Alle `<span data-docmd-var="...">`-Elemente und Codeblock-Token im Dokument aktualisieren sich augenblicklich.
+Alle `<span data-docmd-var="...">`-Elemente und Tokens in Codeblöcken aktualisieren sich sofort im DOM.
 
-## Interaktives Codeblock-Beispiel
+## Beispiel: Interaktive Code-Snippets
 
-Ein überzeugender Anwendungsfall ist das Testen von API-Endpunkten mit benutzerdefinierten Schlüsseln:
+Eine der stärksten Anwendungen der Runtime-Personalisierung besteht darin, Leser API-Endpunkte direkt mit ihren eigenen Schlüsseln testen zu lassen:
 
 ````markdown
-### API-Authentifizierung
+### Bei der API authentifizieren
 
-Führen Sie folgenden Befehl im Terminal aus:
+Führe folgenden Befehl in deinem Terminal aus:
 
 ```bash
 curl -X GET https://api.acme.com/v1/profile \
-  -H "Authorization: Bearer \{{ user.apiKey || 'IHR_API_SCHLUESSEL' }}"
+  -H "Authorization: Bearer \{{ user.apiKey || 'YOUR_API_KEY' }}"
 ```
 ````
 
-### Interaktive Variablen-Live-Demonstration
+### Interaktive Live-Demo für Variablen
 
-Nutzen Sie den folgenden Playground, um `user.apiKey` direkt in der Browser-Laufzeitumgebung anzupassen. Beim Ausführen oder Ändern des Codes aktualisiert `docmd-runtime` alle Variablen im Dokument in Echtzeit:
+Nutze den Playground unten, um `user.apiKey` in der Browser-Runtime zu verändern. Sobald du den Code ausführst oder den Schlüssel anpasst, aktualisiert `docmd-runtime` sofort alle Variablen-Referenzen auf der gesamten Seite:
 
 ::: playground title="Interaktiver Variablen-Tester" icon:braces live
 ```js
-// Reaktive Variable user.apiKey in der Browser-Laufzeitumgebung anpassen
+// Reaktive Variable user.apiKey in der Browser-Runtime ändern
 const demoKey = "sk_live_" + Math.random().toString(36).substring(2, 10);
 docmd.var.set("user.apiKey", demoKey);
 
-console.log("Aktualisierter user.apiKey:", docmd.var.get("user.apiKey"));
+console.log("user.apiKey aktualisiert auf:", docmd.var.get("user.apiKey"));
 return `Aktiver API-Schlüssel: ${demoKey}`;
 ```
 :::
 
-Der folgende Codeblock rendert dynamisch und reagiert sofort auf Variablenänderungen:
+Der Codeblock darunter wird in Echtzeit neu gerendert, sobald sich die Variablen ändern:
 
 ```bash
 curl -X GET https://api.acme.com/v1/profile \
-  -H "Authorization: Bearer {{ user.apiKey || 'IHR_API_SCHLUESSEL' }}"
+  -H "Authorization: Bearer {{ user.apiKey || 'YOUR_API_KEY' }}"
 ```
 
-::: callout tip "DOM-XSS-Immunität" icon:shield-check
-Die `docmd-runtime.js`-Engine aktualisiert reaktive DOM-Elemente ausschließlich über `.textContent`. Variablenwerte werden niemals als HTML oder ausführbares Skript geparst, was DOM-basierte Injektionsangriffe selbst bei Werten aus dynamischen Benutzereingaben wirksam verhindert.
+::: callout tip "Schutz vor DOM-XSS" icon:shield-check
+Die `docmd-runtime.js`-Engine aktualisiert reaktive DOM-Elemente strikt über `.textContent`. Variablenwerte werden niemals als Roh-HTML oder Skript interpretiert, sodass DOM-basierte Injection-Angriffe auch bei dynamischen Benutzereingaben ausgeschlossen sind.
 :::
 
 ## Framework-Integration
@@ -127,6 +125,7 @@ Die `docmd-runtime.js`-Engine aktualisiert reaktive DOM-Elemente ausschließlich
 ::: tabs
 ::: tab "Vanilla JavaScript" icon:code
 ```javascript
+// Auf Benutzer-Login reagieren und Dokumentationsvariablen aktualisieren
 function onUserLogin(session) {
   window.docmd.var.set({
     'user.name': session.fullName,
@@ -178,20 +177,21 @@ watchEffect(() => {
 
 ## Auf Variablenänderungen reagieren
 
-Über den Event-Bus können Sie Änderungen abfangen:
+Du kannst auf Änderungen lauschen, die über den Event-Bus der Runtime ausgelöst werden:
 
 ```javascript
 window.addEventListener('docmd:variable-change', (event) => {
   const { key, value } = event.detail;
-  console.log(`Variable ${key} geändert zu:`, value);
+  console.log(`Variable ${key} changed to:`, value);
 });
 ```
 
-## Cross-Frame-Synchronisation (iFrames & Portale)
+## Frame-übergreifende Synchronisierung (iFrames & Portale)
 
-Wird die Dokumentation in einem iFrame eingebunden, kann das übergeordnete Portal Variablen via `postMessage` übertragen:
+Wenn deine Dokumentation in einem iFrame innerhalb einer Anwendung eingebettet ist, kann das übergeordnete Portal Dokumentationsvariablen per `postMessage` aktualisieren:
 
 ```javascript
+// Aus dem übergeordneten Anwendungsfenster:
 const docIframe = document.getElementById('docs-frame');
 docIframe.contentWindow.postMessage({
   type: 'docmd:set-variables',
@@ -202,6 +202,8 @@ docIframe.contentWindow.postMessage({
 }, '*');
 ```
 
-::: callout tip "Headless Engine-Architektur" icon:cpu
-`docmd-runtime.js` arbeitet völlig unabhängig von UI-Logik ausschließlich über Daten-Marker (`data-docmd-var`) und harmoniert perfekt mit SPA-Routern und Custom-Themes.
+Der Listener von `docmd-runtime.js` empfängt die Nachricht und aktualisiert alle Variablen auf der Seite automatisch.
+
+::: callout tip "Universelle Headless-Architektur" icon:cpu
+`docmd-runtime.js` hat keinerlei UI-Abhängigkeiten. Es arbeitet ausschließlich mit Datenmarkern (`data-docmd-var`) und lässt sich daher gefahrlos zusammen mit komplexen SPA-Routern, Hell-/Dunkel-Themes und interaktiven Plugins einsetzen, ohne DOM-Regressionen auszulösen.
 :::

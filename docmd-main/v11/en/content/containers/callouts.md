@@ -78,32 +78,16 @@ The internal WebSocket RPC system is officially deprecated.
 The internal WebSocket RPC system is officially deprecated.
 :::
 
-### Rich Content Composition
+### Inline Code and Links
 
-Callouts support full Markdown parsing. Embed code blocks and buttons directly within callout containers:
+Keep callouts scannable by using inline code and direct cross-references instead of full multi-line code blocks:
 
-````markdown
-::: callout tip title:"Optimised Local Testing" icon:command
-Use the preserve flag to maintain build files during local development sessions:
-
-```bash
-npx @docmd/core dev --preserve
+```markdown
+::: callout tip title:"Preserve Previous Builds" icon:terminal
+Pass `--preserve` to `npx @docmd/core dev --preserve` to keep existing output files intact during local development. See the [CLI Reference](../../reference/cli-commands.md) for all available flags.
+::: /callout
 ```
 
-::: button title:"CLI Flag Reference" url:"./#cli-commands"
-:::
-````
-
-::: callout tip "Optimised Local Testing" icon:command
-Use the preserve flag to maintain build files during local development sessions:
-
-```bash
-npx @docmd/core dev --preserve
-```
-
-::: button "CLI Flag Reference" ./#cli-commands
-:::
-
-::: callout tip "Prioritised Context for AI" icon:sparkles
-Callout containers serve as **High-Priority Anchors** in the compiled `llms.txt` context stream. Use `::: callout danger` for breaking changes, this signals to AI models that the enclosed instruction overrides default assumptions.
-:::
+::: callout tip title:"Preserve Previous Builds" icon:terminal
+Pass `--preserve` to `npx @docmd/core dev --preserve` to keep existing output files intact during local development. See the [CLI Reference](../../reference/cli-commands.md) for all available flags.
+::: /callout

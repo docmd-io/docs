@@ -1,127 +1,127 @@
 ---
-title: "Schritte (Steps)"
-description: "Wandeln Sie nummerierte Schritte und geordnete Listen in ansprechende visuelle Zeitleisten und Tutorials in docmd um."
+title: "Schritte"
+description: "Verwandle nummerierte Schritte und geordnete Listen in übersichtliche visuelle Timelines und Tutorials in docmd."
 ---
 
-Der `steps`-Container verwandelt aufeinanderfolgende Anweisungen in nummerierte vertikale Zeitleisten mit Hover-Permalinks. Er ist für technische Tutorials und Schritt-für-Schritt-Anleitungen konzipiert.
+Der Container `steps` verwandelt aufeinanderfolgende Anweisungen in nummerierte vertikale Timelines mit Permalinks beim Hovern. Er eignet sich ideal für technische Tutorials und schrittweise Anleitungen.
 
 ## Container-Syntax
 
 ```markdown
-::: steps # Äußerer sequentieller Zeitleisten-Container Öffner
-::: step [title:"Schritt-Überschrift"] # Einzelner Schritt Öffner
-Inhalt für Schritt 1 (Markdown-Text, Code-Blöcke, Hinweisfelder, Bilder)...
-::: /step # Expliziter Schritt-Schließer
+::: steps # Äußerer Wrapper für die zeitliche Abfolge
+::: step [title:"Schritt-Überschrift"] # Öffnet einen einzelnen Schritt
+Inhalt von Schritt 1 (Markdown-Text, Codeblöcke, Callouts, Bilder)...
+::: /step # Expliziter Abschluss des Schritts
 
-::: step [title:"Schritt 2 Überschrift"] # Zweiter Schritt Öffner
-Inhalt für Schritt 2...
+::: step [title:"Überschrift Schritt 2"] # Öffnet den zweiten Schritt
+Inhalt von Schritt 2...
 ::: /step
-::: /steps # Expliziter Zeitleisten-Schließer
+::: /steps # Expliziter Abschluss der Timeline
 ```
 
-## Funktionen & Unterstützte Attribute
+## Funktionen & unterstützte Attribute
 
 | Parameter / Element | Typ | Beschreibung |
 | :--- | :--- | :--- |
-| **Schritt-Titel** | `"String"` \| `title:"..."` | Überschriftentext am Kopf jedes Zeitleistenknotens (1. Parameter oder `title:"..."`). |
-| **Zeitleistenknoten** | Automatisch | Jeder `::: step`-Block inkrementiert den Schrittindex automatisch (1, 2, 3...). |
-| **Sub-Container** | `::: step` ... `::: /step` | Explizite Schritt-Wrapper. Alte Listen-Syntax (`1.`, `2.`) wird ebenfalls unterstützt. |
-| **Schließ-Tags** | `::: /steps`, `::: /step`, `:::` | Unterstützt benannte Schließ-Tags oder generische `:::`-Schließer. |
+| **Schritt-Titel** | `"String"` \| `title:"..."` | Überschrift am oberen Rand jedes Timeline-Knotens (1. Positionsargument oder `title:"..."`). |
+| **Timeline-Knoten** | Automatisch | Jeder `::: step`-Block zählt die Schrittnummer automatisch hoch (1, 2, 3...). |
+| **Untercontainer** | `::: step` ... `::: /step` | Explizite Schritt-Wrapper. Die ältere Syntax mit nummerierten Listen (`1.`, `2.`) wird weiterhin vollständig unterstützt. |
+| **Schließende Tags** | `::: /steps`, `::: /step`, `:::` | Unterstützt explizit benannte schließende Tags oder generische `:::`-Abschlüsse. |
 
 
 ## Anwendungsbeispiele
 
-### Grundlegende Workflow-Sequenz
+### Grundlegender Ablauf
 
-Eine einfache Sequenz für Developer-Onboarding-Aufgaben mit expliziten `::: step`-Containern:
+Eine klare Abfolge für das Onboarding mit expliziten `::: step`-Containern:
 
 ```markdown
-::: steps # Onboarding-Workflow
+::: steps # Onboarding-Ablauf
 ::: step "Projekt initialisieren" # Schritt 1
-Führen Sie `npx @docmd/core init` aus, um Ihre Verzeichnisstruktur zu erstellen.
+Führe `npx @docmd/core init` aus, um deine Verzeichnisstruktur anzulegen.
 ::: /step
 
-::: step "Inhalte verfassen" # Schritt 2
-Schreiben Sie Dokumentationen in Standard-Markdown-Dateien.
+::: step "Inhalte schreiben" # Schritt 2
+Schreibe deine Dokumentation in gewöhnlichen Markdown-Dateien.
 ::: /step
 
-::: step "Bauen & Bereitstellen" # Schritt 3
-Führen Sie `npx @docmd/core build` aus, um die Produktionsausgabe zu kompilieren.
+::: step "Bauen & veröffentlichen" # Schritt 3
+Führe `npx @docmd/core build` aus, um die statische Produktionsausgabe zu erstellen.
 ::: /step
 ::: /steps
 ```
 
-::: steps # Onboarding-Workflow
+::: steps # Onboarding-Ablauf
 ::: step "Projekt initialisieren" # Schritt 1
-Führen Sie `npx @docmd/core init` aus, um Ihre Verzeichnisstruktur zu erstellen.
+Führe `npx @docmd/core init` aus, um deine Verzeichnisstruktur anzulegen.
 ::: /step
 
-::: step "Inhalte verfassen" # Schritt 2
-Schreiben Sie Dokumentationen in Standard-Markdown-Dateien.
+::: step "Inhalte schreiben" # Schritt 2
+Schreibe deine Dokumentation in gewöhnlichen Markdown-Dateien.
 ::: /step
 
-::: step "Bauen & Bereitstellen" # Schritt 3
-Führen Sie `npx @docmd/core build` aus, um die Produktionsausgabe zu kompilieren.
+::: step "Bauen & veröffentlichen" # Schritt 3
+Führe `npx @docmd/core build` aus, um die statische Produktionsausgabe zu erstellen.
 ::: /step
 ::: /steps
 
-### Schritte mit eingebettetem Content
+### Schritte mit eingebetteten Inhalten
 
-Schritte unterstützen eingebettete Code-Blöcke, Hinweisfelder (Callouts) und verschachtelte Container:
+Schritte unterstützen eingebettete Codeblöcke, Callout-Hinweise und verschachtelte Container:
 
 ````markdown
-::: steps # Komplexer Bereitstellungsleitfaden
+::: steps # Erweiterte Deployment-Anleitung
 ::: step "Umgebung konfigurieren"
-Definieren Sie Optionen in `docmd.config.json`.
+Lege deine Projektoptionen in `docmd.config.json` fest.
 
-::: callout info title:"IDE-Hinweis"
-Verwenden Sie `defineConfig`, um die IDE-Autovervollständigung für Konfigurationsschlüssel zu aktivieren.
+::: callout info title:"IDE-Tipp"
+Nutze `defineConfig`, um in deiner IDE Autovervollständigung für die Konfigurationsschlüssel zu aktivieren.
 :::
 ::: /step
 
-::: step "Produktions-Build generieren"
-Führen Sie den Build-Befehl aus, um eine optimierte statische Website zu generieren.
+::: step "Produktions-Build erzeugen"
+Führe den Build-Befehl aus, um eine optimierte statische Website zu generieren.
 
 ```bash
 npx @docmd/core build
 ```
 ::: /step
 
-::: step "Auf Infrastruktur bereitstellen"
-Veröffentlichen Sie das kompilierte `site/`-Verzeichnis auf S3, Cloudflare Pages oder Vercel.
+::: step "In der Infrastruktur bereitstellen"
+Veröffentliche das kompilierte Verzeichnis `site/` auf S3, Cloudflare Pages oder Vercel.
 ::: /step
 ::: /steps
 ````
 
-::: steps # Komplexer Bereitstellungsleitfaden
+::: steps # Erweiterte Deployment-Anleitung
 ::: step "Umgebung konfigurieren"
-Definieren Sie Optionen in `docmd.config.json`.
+Lege deine Projektoptionen in `docmd.config.json` fest.
 
-::: callout info "IDE-Hinweis"
-Verwenden Sie `defineConfig`, um die IDE-Autovervollständigung für Konfigurationsschlüssel zu aktivieren.
+::: callout info "IDE-Tipp"
+Nutze `defineConfig`, um in deiner IDE Autovervollständigung für die Konfigurationsschlüssel zu aktivieren.
 :::
 ::: /step
 
-::: step "Produktions-Build generieren"
-Führen Sie den Build-Befehl aus, um eine optimierte statische Website zu generieren.
+::: step "Produktions-Build erzeugen"
+Führe den Build-Befehl aus, um eine optimierte statische Website zu generieren.
 
 ```bash
 npx @docmd/core build
 ```
 ::: /step
 
-::: step "Auf Infrastruktur bereitstellen"
-Veröffentlichen Sie das kompilierte `site/`-Verzeichnis auf S3, Cloudflare Pages oder Vercel.
+::: step "In der Infrastruktur bereitstellen"
+Veröffentliche das kompilierte Verzeichnis `site/` auf S3, Cloudflare Pages oder Vercel.
 ::: /step
 ::: /steps
 
-::: callout note "Legacy-Listen-Syntax" icon:archive
-Bestehende Dokumentationen mit geordneten Listen (`1.`, `2.`) werden weiterhin nahtlos verarbeitet:
+## Ältere Syntax mit nummerierten Listen
+
+Bestehende Dokumentationen mit nummerierten `1.`-Listen innerhalb von `::: steps` werden weiterhin unverändert geparst:
 
 ```markdown
 ::: steps
 1.  **Umgebung konfigurieren**
-    Definieren Sie Optionen in `docmd.config.json`.
+    Lege die Optionen in `docmd.config.json` fest.
 ::: /steps
 ```
-:::

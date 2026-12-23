@@ -1,34 +1,32 @@
 ---
 title: "LLM-Kontext-Plugin"
-description: "Optimieren Sie Ihre Dokumentation für KI-Agenten und LLM-Erfassung über die automatisierte Generierung von llms.txt und llms-full.txt."
+description: "Erzeuge bei jedem docmd-Build automatisch llms.txt, llms-full.txt und llms.json, damit ChatGPT, Claude, Cursor und Perplexity sauberes Dokumentations-Markdown verarbeiten können."
 ---
 
-Das `@docmd/plugin-llms`-Plugin implementiert den `llms.txt`-Standard, um während der Build-Kompilierung maschinenlesbare Kontextdateien zu erzeugen. KI-Tools, IDE-Erweiterungen (wie Cursor und Copilot) und autonome Agenten erfassen diese generierten Dateien, um hochpräzise Kontextmodelle Ihrer Website zu erstellen.
+`docmd` erzeugt bei jedem Build über `@docmd/plugin-llms` automatisch `/llms.txt`, `/llms-full.txt` und `/llms.json` im Stammverzeichnis deines kompilierten `site/`-Ordners (**standardmäßig aktiviert**, ganz ohne Einrichtung). Lege auf oberster Ebene [`url`](../configuration/index.md) in `docmd.config.json` fest, damit kanonische absolute URLs für KI-Suchmaschinen, Cursor, Claude und ChatGPT ausgegeben werden.
 
-Das Plugin ist **standardmäßig aktiviert**. Setzen Sie die Eigenschaft [`url`](../configuration/overview.md) in `docmd.config.json`, um sicherzustellen, dass absolute URLs ausgegeben werden.
+## Erzeugte Ausgabedateien
 
-## Generierte Ausgabe-Assets
+Während der Website-Kompilierung werden drei Dateien im Stammverzeichnis des Build-Ausgabeordners abgelegt:
 
-Während der Website-Kompilierung werden drei Dateien im Stammverzeichnis der Build-Ausgabe platziert:
+* `llms.txt`: Strukturierte Übersicht mit Seitentiteln, Beschreibungen und kanonischen URLs.
+* `llms-full.txt`: Vollständiger Dokumentationskontext mit dem rohen Markdown-Inhalt hinter jedem Eintrag.
+* `llms.json`: Maschinenlesbares JSON-Manifest mit typisierten Metadaten (Titel, URL, Beschreibung, Priorität).
 
-* `llms.txt`, Strukturierte Übersicht mit Seitentiteln, Beschreibungen und kanonischen URLs.
-* `llms-full.txt`, Vollständiger Dokumentationskontext mit an jeden Eintrag angehängtem rohen Markdown-Text.
-* `llms.json`, Maschinenlesbares JSON-Manifest mit typisierten Metadaten (Titel, URL, Beschreibung, Priorität).
-
-Erkennungs-`<link>`-Tags werden automatisch in die `<head>`-Header der Seiten injiziert.
+Entsprechende `<link>`-Tags zur Erkennung werden automatisch in den `<head>`-Bereich der Seiten eingefügt.
 
 ## Konfigurationsoptionen
 
-Konfigurieren Sie LLM-Kontextparameter in `docmd.config.json`:
+Konfiguriere die Parameter für den LLM-Kontext in `docmd.config.json`:
 
 | Option | Typ | Standard | Technische Beschreibung |
 | :--- | :--- | :--- | :--- |
-| `enabled` | `boolean` | `true` | Aktivieren oder deaktivieren Sie die LLM-Kontextdateigenerierung. |
-| `fullContext` | `boolean` | `true` | Generieren Sie `llms-full.txt` mit vollständigem Markdown-Text. |
-| `maxTokenLimit` | `number` | `null` | Optionale Zeichen-/Token-Obergrenze für Kontext-Bundle-Ausgaben. |
-| `i18n` | `boolean` | `false` | Schreiben Sie sprachspezifische Dateien (`llms.<locale>.txt`) neben dem Standardzeichensatz. |
+| `enabled` | `boolean` | `true` | Aktiviert oder deaktiviert die Erzeugung der LLM-Kontextdateien. |
+| `fullContext` | `boolean` | `true` | Erzeugt `llms-full.txt` mit den vollständigen Markdown-Inhalten. |
+| `maxTokenLimit` | `number` | `null` | Optionale Obergrenze für Zeichen oder Tokens in den Kontext-Bundles. |
+| `i18n` | `boolean` | `false` | Schreibt zusätzlich zum Standard-Set sprachspezifische Dateien (`llms.<locale>.txt`). |
 
-### Globales Konfigurationsbeispiel
+### Beispiel für eine globale Konfiguration
 
 ```json "docmd.config.json"
 {
@@ -42,15 +40,15 @@ Konfigurieren Sie LLM-Kontextparameter in `docmd.config.json`:
 }
 ```
 
-## Standard-Locale-Verhalten
+## Verhalten für die Standardsprache
 
-Standardmäßig generiert das Plugin dateiendungslose Dateien (`llms.txt`, `llms-full.txt`, `llms.json`) für die **Standard-Locale**. Dies wahrt die Kompatibilität mit KI-Tools, die Standard-Stammdateinamen erwarten.
+Standardmäßig erzeugt das Plugin Dateien ohne Sprach-Suffix (`llms.txt`, `llms-full.txt`, `llms.json`) für die **Standardsprache**. So bleibt die Kompatibilität mit KI-Tools gewahrt, die diese Dateinamen direkt im Stammverzeichnis erwarten.
 
-Für Websites mit einer einzigen Sprache wird ein einzelnes Set von Stammdateien erzeugt. Für mehrsprachige Websites werden Inhalte der Standard-Locale unter den Stamm-Pfade ohne Suffix bereitgestellt.
+Bei einsprachigen Websites entsteht genau ein Satz Stammdateien. Bei mehrsprachigen Websites werden die Inhalte der Standardsprache unter den Pfaden ohne Suffix bereitgestellt.
 
 ## Mehrsprachige Kontext-Bundles
 
-Um dedizierte Kontextdateien für Sekundärsprachen zu generieren, setzen Sie `i18n: true`:
+Um eigene Kontextdateien für weitere Sprachen zu erzeugen, setze `i18n: true`:
 
 ```json "docmd.config.json"
 {
@@ -62,30 +60,30 @@ Um dedizierte Kontextdateien für Sekundärsprachen zu generieren, setzen Sie `i
 }
 ```
 
-Wenn dies aktiviert ist, enthält die Build-Ausgabe:
+Wenn diese Option aktiv ist, enthält die Build-Ausgabe folgende Dateien:
 
 ```text
-site/llms.txt  # Standard-Locale (ohne Suffix)
-site/llms-full.txt  # Standard-Locale (ohne Suffix)
-site/llms.json  # Standard-Locale (ohne Suffix)
-site/llms.de.txt  # Deutsche Locale (mit Suffix)
-site/llms-full.de.txt  # Deutsche Locale (mit Suffix)
-site/llms.zh.txt  # Chinesische Locale (mit Suffix)
-site/llms-full.zh.txt  # Chinesische Locale (mit Suffix)
+site/llms.txt  # Standardsprache (ohne Suffix)
+site/llms-full.txt  # Standardsprache (ohne Suffix)
+site/llms.json  # Standardsprache (ohne Suffix)
+site/llms.de.txt  # Deutsch (mit Suffix)
+site/llms-full.de.txt  # Deutsch (mit Suffix)
+site/llms.zh.txt  # Chinesisch (mit Suffix)
+site/llms-full.zh.txt  # Chinesisch (mit Suffix)
 ```
 
-Die Standard-Locale behält Pfade ohne Suffix bei, sodass externe Integrationen weiterhin nahtlos funktionieren.
+Die Standardsprache behält ihre Pfade ohne Suffix, damit bestehende externe Integrationen reibungslos weiterlaufen.
 
-## Sicherheit & Anonymisierung
+## Sicherheit & Bereinigung
 
-Alle benutzergesteuerten Zeichenfolgen (Titel und Beschreibungen) werden vor der Bundle-Ausgabe einer strengen Bereinigung unterzogen:
+Alle benutzergesteuerten Zeichenketten (Titel und Beschreibungen) werden vor der Ausgabe streng bereinigt:
 
-* **Link-Integrität**: Markdown-Steuerzeichen (`` ` ``, `[`, `]`, Zeilenumbrüche) in Seitentiteln werden maskiert, um eine fehlerhafte `[Titel]\(Ziel-Pfad)`-Syntax zu verhindern.
-* **Schutz vor CSV-/Tabellen-Injection**: Zeichenfolgen, die mit `=`, `+`, `-` oder `@` beginnen, wird ein einzelnes Anführungszeichen (`'`) vorangestellt, um die Ausführung von Zellformeln zu neutralisieren.
+* **Link-Integrität**: Markdown-Steuerzeichen (`` ` ``, `[`, `]`, Zeilenumbrüche) in Seitentiteln werden maskiert, damit keine kaputte `[title]\(target-path\)`-Syntax entsteht.
+* **Schutz vor CSV-/Tabellenkalkulations-Injection**: Zeichenketten, die mit `=`, `+`, `-` oder `@` beginnen, erhalten ein vorangestelltes einfaches Anführungszeichen (`'`), um eine ungewollte Formelausführung in Zellen zu neutralisieren.
 
-## Ausschluss von Inhaltsseiten
+## Inhaltsseiten ausschließen
 
-Um interne Notizen, Entwurfsseiten oder sicherheitsrelevante Dokumente aus KI-Kontextdateien auszuschließen, setzen Sie `llms: false` im [Seiten-Frontmatter](../content/frontmatter.md):
+Um interne Notizen, Entwürfe oder sicherheitsrelevante Dokumente aus den KI-Kontextdateien auszuschließen, setze `llms: false` im [Seiten-Frontmatter](../content/frontmatter.md):
 
 ```yaml
 ---
@@ -94,8 +92,8 @@ llms: false # Schließt die Seite aus llms.txt und llms-full.txt aus
 ---
 ```
 
-Ausgeschlossene Seiten bleiben in der Standard-HTML-Ausgabe und in der lokalen Suche der Website sichtbar.
+Ausgeschlossene Seiten bleiben in der regulären HTML-Ausgabe und in der lokalen Suche weiterhin sichtbar.
 
 ::: callout tip "Strukturierte Wissensgraphen" icon:cpu
-Für tief strukturierte KI-Kontextgraph-Bundles (einschließlich typisierter Konzeptgraphen und Knotenvisualisierungen) kombinieren Sie dieses Plugin mit dem [OKF-Bundle-Plugin](./okf.md).
+Für tief strukturierte KI-Kontext-Graph-Bundles (inklusive typisierter Konzeptgraphen und Knotenvisualisierungen) kombiniere dieses Plugin mit dem [OKF-Bundle-Plugin](./okf.md).
 :::

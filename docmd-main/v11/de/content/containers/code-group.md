@@ -1,9 +1,9 @@
 ---
 title: "Code-Gruppen"
-description: "Gruppieren Sie Code-Blöcke in sprachunabhängige, synchronisierte Tabs mit dauerhafter Auswahl in docmd."
+description: "Gruppiere Codeblöcke in sprachunabhängigen, synchronisierten Tabs, die sich die Auswahl der Lesenden seitenübergreifend in docmd merken."
 ---
 
-Der `code-group`-Container verwandelt Standard-Code-Blöcke in synchronisierte Tabs, die über `localStorage` seitenübergreifend erhalten bleiben. Da `code-group` normalisierte Tab-Labels abgleicht, funktioniert es für jede Programmiersprache, jedes CLI-Tool, jeden Paketmanager und jedes Betriebssystem.
+Der Container `code-group` verwandelt gewöhnliche Codeblöcke in umschaltbare Tabs, die sowohl auf der aktuellen Seite als auch über Seitenwechsel hinweg per `localStorage` synchron bleiben. Anders als Widgets, die nur für Paketmanager gedacht sind, gleicht `code-group` normalisierte Tab-Beschriftungen ab und funktioniert daher mit jeder Programmiersprache, Runtime, CLI oder jedem Betriebssystem.
 
 ## Container-Syntax
 
@@ -25,15 +25,17 @@ pip install docmd-sdk
 
 | Option / Syntax | Standard | Beschreibung |
 | :--- | :--- | :--- |
-| ```` ```lang [Label] ```` | Sprachname | Setzt das Tab-Label in eckigen Klammern (vor dem Highlighting entfernt). |
-| ```` ```lang title="Label" ```` | Sprachname | Alternative Beschriftung über das `title`-Attribut. |
-| ```` ```lang ```` | Automatisch | Wandelt gängige Kürzel automatisch um (`ts` -> `TypeScript`, `py` -> `Python`, `rs` -> `Rust`, `go` -> `Go`). |
-| `group:"key"` | `"default"` | Benannter Sync-Kanal. Blöcke mit identischem Schlüssel wechseln gemeinsam. |
-| `no-sync` / `sync:false` | Synchron | Hält diesen Block unabhängig von anderen Tab-Gruppen. |
+| ```` ```lang [Label] ```` | Sprachname | Legt die Tab-Beschriftung per Klammernotation fest (wird vor dem Syntax-Highlighting entfernt). |
+| ```` ```lang title="Label" ```` | Sprachname | Legt die Tab-Beschriftung über das Standard-Attribut `title` von Codeblöcken fest. |
+| ```` ```lang ```` | Automatisch zugeordnet | Ordnet gängige Kurzformen automatisch zu (`ts` -> `TypeScript`, `py` -> `Python`, `rs` -> `Rust`, `go` -> `Go`, `sh` -> `Shell`). |
+| `group:"key"` | `"default"` | Benannter Synchronisationskanal. Gruppen mit demselben Schlüssel schalten gemeinsam um und speichern die Wahl in `localStorage`. |
+| `no-sync` / `sync:false` | Synchronisiert | Hält eine einzelne Code-Gruppe unabhängig, sodass Klicks auf ihre Tabs keine anderen Blöcke beeinflussen. |
 
 ## Live-Beispiele
 
 ### Synchronisierte Paketmanager-Tabs
+
+Wechsle den Tab im ersten Block und beobachte, wie sich der zweite Block sofort aktualisiert, ohne zu scrollen:
 
 ::: code-group group:"install"
 ```bash [npm]
@@ -84,7 +86,9 @@ resp, err := http.Get("https://api.example.com/v1/docs")
 ```
 :::
 
-### Unabhängiger Block (`no-sync`)
+### Unabhängiger Block ohne Synchronisation
+
+Dieser Block verwendet `no-sync`, sodass das Umschalten zwischen `Linux` und `macOS` keine andere Tab-Gruppe auf der Seite verändert:
 
 ::: code-group no-sync
 ```bash [macOS]
@@ -93,4 +97,8 @@ brew install docmd
 ```bash [Linux]
 curl -fsSL https://docmd.io/install.sh | sh
 ```
+:::
+
+::: callout tip "Umfangreiches Markdown innerhalb von Tabs nötig?" icon:layers
+Nutze [`::: tabs`](./tabs.md) mit `::: tabs sync` oder `::: tabs group:"name"`, wenn Tab-Bereiche neben reinen Codeblöcken auch Fließtext, Bilder, Tabellen oder verschachtelte Container enthalten sollen.
 :::

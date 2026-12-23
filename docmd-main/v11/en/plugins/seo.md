@@ -61,7 +61,7 @@ Configure site-wide SEO defaults in `docmd.config.json`. Page-level frontmatter 
 * **Social Preview Cards**: Generates Open Graph and Twitter Card tags with unified page titles and separators.
 * **Structured Data (JSON-LD)**: Injects `BreadcrumbList`, `Organization`, and `WebSite` (Sitelinks SearchAction) schemas, with support for custom frontmatter `ldJson` payloads.
 
-## `robots.txt` Resolution Order
+## Robots file resolution order
 
 The SEO plugin evaluates `robots.txt` in top-down priority order:
 

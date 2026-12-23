@@ -5,6 +5,8 @@ description: "Static API reference documentation rendered directly from OpenAPI 
 
 The `@docmd/plugin-openapi` plugin converts OpenAPI 3.x specification files (JSON or YAML) into structured, searchable API reference pages. Following Docmd's zero-JS runtime philosophy, every endpoint, parameter table, and schema model is compiled into static HTML during build processing.
 
+![Static OpenAPI compilation illustration](/assets/images/blog/openapi-generation.webp){.size-large .align-centre}
+
 ## Configuration Options
 
 Configure global OpenAPI rendering parameters in `docmd.config.json`:
@@ -53,14 +55,14 @@ assets/openapi.json
 ```
 ````
 
-## API Reference Mode (`layout: reference`) & API Console
+## API Reference Mode and Interactive Console
 
 Any page containing an OpenAPI block automatically enters **API Reference Mode** (or you can enable it manually on custom pages with `layout: reference` in frontmatter). Reference mode hides the narrow right-hand TOC rail and widens the canvas into a 2-column split across Default, Classic, and Summer templates:
 
 - **Left Column**: Method badge, copyable endpoint path, parameter tables, request body schemas, and expandable response models.
 - **Right Sticky Column**:
   - **Synced Code Samples**: Auto-generated `cURL`, `JavaScript`, `Python`, and `Go` snippets synced across endpoints via `localStorage`.
-  - **Interactive API Console**: Switch between **Mock** mode (synthesizing realistic JSON responses directly from your OpenAPI `examples` and `schema` so static sites work 100% offline with zero CORS issues) and **Live** mode (real browser `fetch()` with editable server URL, Bearer token, path/query/header parameters, JSON body, HTTP status badge, and measured latency).
+  - **Interactive API Console**: Switch between **Mock** mode (synthesising realistic JSON responses directly from your OpenAPI `examples` and `schema` so static sites work offline with zero CORS issues) and **Live** mode (real browser `fetch()` with editable server URL, Bearer token, path/query/header parameters, JSON body, HTTP status badge, and measured latency).
 
 ::: callout tip "Conditional Zero-Bloat Asset Loading" icon:zap
 OpenAPI stylesheets and the interactive API Console script are injected ONLY on pages that actually render an OpenAPI block. Non-API pages ship zero extra CSS or JavaScript.

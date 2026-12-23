@@ -1,71 +1,76 @@
 ---
 title: "Light & Dark Appearance"
-description: "Configure light and dark mode appearance modes, custom CSS variable overrides, and theme toggle controls in docmd."
+description: "Configure default light, dark, or system appearance, toggle controls, and flash-free data-theme CSS hooks across all docmd templates."
+type: guide
 ---
 
-`docmd` ships natively with responsive light and dark colour schemes. The engine automatically adapts to user operating system preferences and provides a UI toggle for manual overrides.
+Every `docmd` template ships with paired light and dark colour tokens and a flash-free inline initialisation script. Control the default mode via `theme.appearance` in `docmd.config.json`.
 
-## Default Viewing Mode
-
-Define the initial visual mode in `docmd.config.json`:
+## Default appearance
 
 ```json "docmd.config.json"
 {
+  "template": "default",
   "theme": {
-    "name": "sky",
-    "appearance": "system"
+    "appearance": "system",
+    "palette": "default"
   }
 }
 ```
 
-| Appearance Setting | Behaviour |
+| Value | Behaviour |
 | :--- | :--- |
-| **`system`** *(Default)* | Automatically matches user OS light/dark mode preference (Recommended). |
-| **`light`** | Forces light mode on initial page load. |
-| **`dark`** | Forces dark mode on initial page load. |
+| `"system"` *(default)* | Follows the reader's OS `prefers-color-scheme` preference automatically. |
+| `"light"` | Defaults to light mode regardless of OS preference. |
+| `"dark"` | Defaults to dark mode regardless of OS preference. |
 
-## Configuring the Theme Toggle
+## Theme toggle control
 
-The theme toggle button lives within the **Options Menu**. Control its visibility and position in `docmd.config.json`:
+The header light/dark toggle is enabled by default. To hide it and lock your site to a single appearance, set `layout.optionsMenu.components.themeSwitch` to `false`:
 
 ```json "docmd.config.json"
 {
+  "theme": {
+    "appearance": "dark"
+  },
   "layout": {
     "optionsMenu": {
-      "position": "header",
       "components": {
-        "themeSwitch": true
+        "themeSwitch": false
       }
     }
   }
 }
 ```
 
-## Attribute Mechanics & CSS Variables
+Readers can also press <kbd>T</kbd> anywhere on a page to switch light and dark appearance.
 
-The engine applies a `data-theme` attribute to the `<body>` element at render time:
+## HTML attribute and CSS overrides
 
-* Standard default theme: `<body data-theme="light">` or `<body data-theme="dark">`
-* Custom themed palette (e.g. `sky`): `<body data-theme="sky-light">` or `<body data-theme="sky-dark">`
+Before first paint, `docmd` sets `data-theme="light"` or `data-theme="dark"` on the root `<html>` element (`:root`). Target dark mode cleanly in your custom stylesheet:
 
-### CSS Variable Overrides
-
-Themes use CSS variables for all UI colours. Override these variables in your custom stylesheet to customise specific modes:
-
-```css
+```css "assets/css/custom.css"
 :root {
-  --docmd-primary: #4f46e5; /* Primary accent for light mode */
+  --accent-color: #0369a1;
 }
 
-html[data-theme="dark"] {
-  --docmd-primary: #818cf8; /* Primary accent for dark mode */
+:root[data-theme="dark"] {
+  --accent-color: #38bdf8;
+  --bg-color: #090b10;
 }
 ```
 
-## State Persistence
+## Persistence
 
-When users manually toggle theme modes in the UI, their selection persists in `localStorage`. `docmd` evaluates this preference immediately on every page load, preventing visual flashing (FOUC) during SPA navigation.
+When a reader toggles light or dark mode manually, their choice is saved in `localStorage` and restored synchronously before CSS paints on every subsequent page load to prevent white-flash glitches.
 
-::: callout tip "High-Contrast AI Parsing" icon:lightbulb
-Structure-aware AI parsers benefit from clear semantic boundaries. `docmd` maintains high-contrast background and text variables across both light and dark modes, ensuring code snippets and callout blocks compile cleanly into `llms.txt` context streams.
+## Related
+
+::: grids
+    ::: grid
+        ::: tile "Fonts & Branding" url:"./fonts-branding.md" icon:"palette" description:"Configure built-in palettes, custom colour tokens, and typography presets." /:::
+    :::
+    ::: grid
+        ::: tile "Custom CSS & JS" url:"./custom-css-js.md" icon:"file-code" description:"Load custom stylesheets and SPA-aware client scripts." /:::
+    :::
 :::

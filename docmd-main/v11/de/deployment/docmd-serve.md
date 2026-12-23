@@ -1,42 +1,42 @@
 ---
 title: "Produktionsserver (docmd serve)"
-description: "docmd als Produktionsserver ausführen: Einmal kompilieren, auf festem Port bereitstellen, mit optionalen Plugin-Aktionen und MCP über HTTP."
+description: "Betreibe docmd als Produktionsserver: einmal bauen, auf einem festen Port ausliefern, optional mit Plugin-Aktionen und MCP über HTTP."
 ---
 
-`docmd serve` kompiliert Ihre Website einmalig und stellt sie über einen Node.js-Prozess bereit. Es ist das Produktionsgegenstück zu `docmd dev`, ähnlich wie `preview` in Vite oder `start` in Next.js. Verwenden Sie es hinter einem Reverse-Proxy, in einem Container oder überall dort, wo reines statisches Hosting nicht ausreicht – beispielsweise wenn ein Plugin Schreibzugriffe auf die Website ausführen muss.
+`docmd serve` baut deine Website einmalig und liefert sie über einen Node.js-Prozess aus. Es ist das Produktions-Gegenstück zu `docmd dev`, ähnlich wie `preview` in Vite oder `start` in Next.js. Nutze es hinter einem Reverse Proxy, in einem Container oder überall dort, wo rein statisches Hosting nicht ausreicht, etwa wenn ein Plugin Änderungen auf die Website schreiben muss.
 
-Für eine rein statische Website bleiben `docmd build` und jeder statische Host (NGINX, Caddy, Vercel, ...) die unkomplizierteste Option.
+Für eine rein statische Website bleiben `docmd build` und ein beliebiger statischer Host (NGINX, Caddy, Vercel, ...) die einfachste Wahl.
 
 ```bash
 npx @docmd/core serve [--host <address>] [--port <number>] [--config <path>]
 ```
 
-## Unterschiede zu `dev`
+## Unterschiede zum Entwicklungsserver
 
 | | `docmd dev` | `docmd serve` |
 | :--- | :--- | :--- |
-| Build | Entwicklungs-Build, bei jeder Änderung neu erstellt | Produktions-Build, einmalig beim Start |
-| Datei-Watcher, Live-Reload | Ja | Nein |
-| Öffnet den Browser | Ja | Nein |
-| Port bereits belegt | Weicht auf den nächsten Port aus | Beendet mit Exit-Code 1 |
+| Build | Entwicklungs-Build, wird bei jeder Änderung neu gebaut | Produktions-Build, einmalig beim Start |
+| File-Watcher, Live-Reload | Ja | Nein |
+| Öffnet einen Browser | Ja | Nein |
+| Port bereits belegt | Weicht auf den nächsten Port aus | Beendet sich mit Exit-Code 1 |
 | Standard-Bind-Adresse | `127.0.0.1` | `127.0.0.1` |
-| Plugin-Aktionen | Aktiviert für vom dev-Server ausgelieferte Seiten | Deaktiviert, sofern nicht durch `serve.actions` aktiviert |
+| Plugin-Aktionen | Aktiv für vom Dev-Server ausgelieferte Seiten | Aus, sofern nicht über `serve.actions` aktiviert |
 | Health-Endpunkt | Nein | `GET /healthz` |
 
-Beim Start bindet `serve` zuerst den Port, leert dann das Ausgabeverzeichnis und kompiliert hinein. Bis dieser Build abgeschlossen ist, antwortet jede Anfrage mit `503 Service Unavailable` und `Retry-After: 1`. Der Start wird verweigert, falls das Ausgabeverzeichnis die Projektwurzel oder das Quellverzeichnis enthält, da diese gelöscht werden müssten. Workspaces werden derzeit noch nicht unterstützt.
+Beim Start bindet `serve` zuerst den Port, leert anschließend das Ausgabeverzeichnis und baut die Website hinein. Bis dieser Build abgeschlossen ist, erhält jede Anfrage `503 Service Unavailable` mit `Retry-After: 1`. Der Start wird verweigert, falls das Ausgabeverzeichnis das Projektstammverzeichnis oder das Quellverzeichnis enthält, da diese sonst gelöscht würden. Workspaces werden derzeit noch nicht unterstützt.
 
-`SIGTERM` und `SIGINT` beenden den Server sauber: Offene Anfragen erhalten bis zu 4 Sekunden Zeit zum Abschließen, danach beendet sich der Prozess mit Code 0. `docmd stop` beendet auch `serve`-Prozesse.
+`SIGTERM` und `SIGINT` fahren den Server kontrolliert herunter: Laufende Anfragen haben bis zu 4 Sekunden Zeit zum Abschluss, danach endet der Prozess mit Code 0. Auch `docmd stop` beendet laufende `serve`-Prozesse.
 
 ## Host und Port
 
-Die Adresse wird in folgender Reihenfolge aufgelöst (der erste Treffer gewinnt):
+Die Adresse wird in dieser Reihenfolge ermittelt; der erste Treffer gewinnt:
 
-1. `--host` und `--port` auf der Befehlszeile;
-2. Die Umgebungsvariablen `DOCMD_HOST` und `PORT`;
-3. `serve.host` und `serve.port` in Ihrer Konfiguration;
-4. Die Standardwerte `127.0.0.1` und `3000`.
+1. `--host` und `--port` über die Kommandozeile;
+2. die Umgebungsvariablen `DOCMD_HOST` und `PORT`;
+3. `serve.host` und `serve.port` in deiner Konfiguration;
+4. die Standardwerte `127.0.0.1` und `3000`.
 
-Um Verbindungen von anderen Rechnern oder außerhalb eines Containers zu akzeptieren, binden Sie an `0.0.0.0`:
+Um Verbindungen von anderen Rechnern oder von außerhalb eines Containers anzunehmen, binde `0.0.0.0`:
 
 ```bash
 npx @docmd/core serve --host 0.0.0.0 --port 8080
@@ -44,7 +44,7 @@ npx @docmd/core serve --host 0.0.0.0 --port 8080
 
 ## Konfiguration
 
-Der gesamte `serve`-Block ist optional. Dies sind die Standardeinstellungen:
+Der gesamte `serve`-Block ist optional. Dies sind die Standardwerte:
 
 ```json "docmd.config.json"
 {
@@ -59,22 +59,22 @@ Der gesamte `serve`-Block ist optional. Dies sind die Standardeinstellungen:
 
 | Schlüssel | Standard | Beschreibung |
 | :--- | :--- | :--- |
-| `host` | `127.0.0.1` | Netzwerk-Interface zur Bindung. |
+| `host` | `127.0.0.1` | Netzwerkschnittstelle für das Binding. |
 | `port` | `3000` | Port, auf dem gelauscht wird. |
-| `actions.enabled` | `false` | [Plugin-Aktionen](#plugin-aktionen) über WebSocket auf demselben Port akzeptieren. Nur `true` aktiviert sie. |
-| `actions.origins` | `[]` | Vollständige Origins, die den Action-Socket öffnen dürfen, z. B. `https://docs.example.com`. Erforderlich, wenn Aktionen aktiv sind. |
-| `actions.identityHeader` | `null` | Request-Header Ihres authentifizierenden Reverse-Proxys. Ohne diesen Header wird jeder Schreibvorgang verweigert. |
-| `mcp.enabled` | `false` | Die [MCP-Tools über HTTP](#mcp-uber-http) unter `POST /mcp` bereitstellen. Nur `true` aktiviert dies. |
-| `mcp.origins` | `[]` | Vollständige Origins, die `/mcp` aus einem Browser aufrufen dürfen. |
+| `actions.enabled` | `false` | Nimmt [Plugin-Aktionen](#plugin-aktionen) per WebSocket auf demselben Port entgegen. Nur der Wert `true` aktiviert sie. |
+| `actions.origins` | `[]` | Vollständige Origins, die den Action-Socket öffnen dürfen, z. B. `https://docs.example.com`. Erforderlich, sobald Aktionen aktiv sind. |
+| `actions.identityHeader` | `null` | Request-Header, den dein authentifizierender Reverse Proxy setzt. Ohne diesen Header wird jeder Schreibzugriff einer Aktion abgewiesen. |
+| `mcp.enabled` | `false` | Stellt die [MCP-Tools über HTTP](#mcp-ueber-http) unter `POST /mcp` bereit. Nur der Wert `true` aktiviert sie. |
+| `mcp.origins` | `[]` | Vollständige Origins, die `/mcp` aus einem Browser heraus aufrufen dürfen. |
 
-`build` und `dev` ignorieren den `serve`-Block. `serve` validiert ihn beim Start und bricht mit Code 1 ab, wenn eine Origin keine vollständige `http(s)`-Origin ist (`*` ist nicht zulässig), wenn Aktionen ohne Origins aktiviert sind oder wenn `identityHeader` kein gültiger Header-Name ist (oder `cookie` lautet).
+`build` und `dev` ignorieren den `serve`-Block. `serve` prüft ihn beim Start und beendet sich mit Code 1 samt Auflistung aller Probleme, wenn ein Origin kein vollständiger `http(s)`-Origin ist (`*` wird nicht akzeptiert), wenn Aktionen ohne Origins aktiviert sind oder wenn `identityHeader` kein gültiger Header-Name ist (oder `cookie` lautet).
 
-Das Start-Banner zeigt die aktiven Module:
+Das Startbanner zeigt an, welche Funktionen aktiv sind:
 
 ```text
 Local Access    http://127.0.0.1:3000
 Serving from    ./site
-Actions         on (origins: https://docs.example.com; writes need x-auth-request-email)
+Actions         on (origins: https://docs.example.com; writes need x-auth-request-user)
 MCP             on at POST /mcp (read-only; no browser origins)
 ```
 
@@ -82,14 +82,14 @@ MCP             on at POST /mcp (read-only; no browser origins)
 
 | Pfad | Beschreibung |
 | :--- | :--- |
-| `GET`/`HEAD /healthz` | `200` mit `{"status":"ok","version":"<docmd version>"}` sobald die Website kompiliert ist; zuvor `503`. Nutzen Sie dies für Container- und Load-Balancer-Health-Checks. |
-| `POST /mcp` | MCP über HTTP, wenn `serve.mcp.enabled` auf `true` steht. Andernfalls ein regulärer Pfad der Website. |
+| `GET`/`HEAD /healthz` | `200` mit `{"status":"ok","version":"<docmd version>"}`, sobald die Website gebaut ist; davor `503`. Nutze diesen Endpunkt für Container- und Load-Balancer-Health-Checks. |
+| `POST /mcp` | MCP über HTTP, wenn `serve.mcp.enabled` auf `true` steht. Andernfalls ist `/mcp` ein normaler Pfad deiner Website. |
 | WebSocket-Upgrade | Plugin-Aktionen, wenn `serve.actions.enabled` auf `true` steht. Andernfalls `404`. |
-| Alle übrigen Pfade | Ihre erstellte Website aus dem Ausgabeverzeichnis. |
+| Alles andere | Deine gebaute Website aus dem Ausgabeverzeichnis. |
 
 ## Plugin-Aktionen
 
-Plugins, die `requiresLiveServer` deklarieren und `actions` registrieren (beispielsweise [Threads](../plugins/threads)), funktionieren nur, wenn sie von einem Server gehostet werden. Unter `dev` ist dies stets der Fall. Unter `serve` aktivieren Sie es gezielt:
+Plugins, die `requiresLiveServer` deklarieren und `actions` registrieren (zum Beispiel [Threads](../plugins/threads)), funktionieren nur, solange ein Server sie hostet. Unter `dev` ist das immer der Fall. Unter `serve` aktivierst du es gezielt:
 
 ```json "docmd.config.json"
 {
@@ -97,38 +97,40 @@ Plugins, die `requiresLiveServer` deklarieren und `actions` registrieren (beispi
     "actions": {
       "enabled": true,
       "origins": ["https://docs.example.com"],
-      "identityHeader": "x-auth-request-email"
+      "identityHeader": "x-auth-request-user"
     }
   }
 }
 ```
 
-Wenn Aktionen aktiviert sind:
+Bei aktiven Aktionen gilt:
 
-* Die Website wird mit den Client-Assets von Live-Server-Plugins und der `docmd-api.js`-Brücke erstellt, die sich bei HTTPS über `wss://` verbindet.
-* Ein WebSocket-Upgrade muss einen in `origins` aufgeführten `Origin`-Header tragen. Jeder andere oder fehlende Origin erhält `403`. Geben Sie die öffentliche Domain Ihrer Leser an, nicht die interne Adresse.
-* Leseoperationen, Worker-Aufgaben und Rebuild-Anfragen stehen jeder akzeptierten Verbindung offen.
-* Schreibvorgänge via `ctx.writeFile` und `ctx.source` erfordern eine vertrauenswürdige Identität: Sie werden abgewiesen, es sei denn, `identityHeader` ist gesetzt **und** die WebSocket-Upgrade-Anfrage enthielt diesen Header mit einem nicht-leeren Wert. Der Wert wird dem Plugin als `ctx.caller.identity` übergeben.
-* Von einer Aktion geschriebene Dateien werden neu erstellt und allen Clients mit einem `system:rebuilt`-Event gemeldet. `serve` lädt Seiten nie automatisch neu.
+* Die Website wird samt den Client-Assets der Live-Server-Plugins und der Bridge `docmd-api.js` gebaut, die sich bei Auslieferung über HTTPS per `wss://` zurückverbindet.
+* Ein WebSocket-Upgrade muss einen `Origin`-Header enthalten, der in `origins` aufgeführt ist. Jeder andere oder fehlende Origin erhält `403`. Gib den öffentlichen Origin an, den deine Lesenden verwenden, nicht die interne Serveradresse.
+* Lesevorgänge, Worker-Aufgaben und Rebuild-Anfragen stehen jeder akzeptierten Verbindung offen.
+* Schreibvorgänge über `ctx.writeFile` und `ctx.source` erfordern eine vertrauenswürdige Identität: Sie werden abgelehnt, sofern `identityHeader` nicht gesetzt ist **und** die WebSocket-Upgrade-Anfrage diesen Header mit einem nicht-leeren Wert mitführt. Der Wert erreicht das Plugin als `ctx.caller.identity`.
+* Dateien, die von einer Aktion geschrieben wurden, werden neu gebaut und allen Clients über ein `system:rebuilt`-Event mitgeteilt. `serve` lädt die Seite niemals automatisch neu.
 
-Schlägt ein Plugin im `onServerReady`-Hook fehl, bricht `serve` mit Exit-Code 1 ab.
+Schlägt ein Plugin in seinem `onServerReady`-Hook fehl, beendet sich `serve` mit Code 1 und öffnet keinen Port.
 
-### Identität hinter einem Reverse-Proxy
+### Identität hinter einem Reverse Proxy
 
-docmd verfügt über kein eigenes Anmeldesystem. `identityHeader` benennt einen Header, den ein authentifizierender Reverse-Proxy jeder Anfrage hinzufügt, z. B. `X-Auth-Request-Email` von oauth2-proxy oder `Cf-Access-Authenticated-User-Email` von Cloudflare Access.
+docmd besitzt kein eigenes Login-System. `identityHeader` benennt einen Header, den ein authentifizierender Reverse Proxy jeder Anfrage hinzufügt, zum Beispiel `X-Auth-Request-User` von oauth2-proxy.
 
-::: callout warning "Nur Headern vertrauen, die Ihr Proxy kontrolliert" icon:shield-alert
-docmd kann nicht prüfen, wer den Header gesetzt hat. Er ist nur vertrauenswürdig, wenn:
+Nutze einen Header mit einer stabilen Benutzer-ID, keine E-Mail-Adresse. Plugins können diese Identität in deine Dateien schreiben: [Threads](../plugins/threads#under-docmd-serve-identity) schreibt sie in dein Markdown sowie in eine in jeder Seite eingebettete Datei und verweigert Schreibzugriffe von Identitäten, die wie eine E-Mail-Adresse aussehen.
 
-* der Proxy ihn bei jeder weitergeleiteten Anfrage setzt und Client-Kopien entfernt;
-* Clients den `serve`-Port nicht ohne den Proxy erreichen können (an `127.0.0.1` binden oder in einem privaten Netzwerk betreiben).
+::: callout warning "Vertraue nur einem Header, den dein Proxy kontrolliert" icon:shield-alert
+docmd kann nicht feststellen, wer den Header gesetzt hat. Er ist nur dann vertrauenswürdig, wenn:
 
-Andernfalls könnte jeder beliebige Schreibzugriffe ausführen. Lassen Sie `identityHeader` ungesetzt, bleiben Schreibvorgänge abgewiesen.
+* der Proxy ihn bei jeder weitergeleiteten Anfrage setzt und jede vom Client mitgesendete Kopie entfernt;
+* Clients den `serve`-Port nicht direkt erreichen können, ohne über den Proxy zu gehen (binde `127.0.0.1` oder betreibe den Port in einem privaten Netzwerk).
+
+Trifft einer dieser Punkte nicht zu, kann jeder unter beliebiger Identität schreiben. Lass `identityHeader` ungesetzt, wenn Schreibzugriffe blockiert bleiben sollen.
 :::
 
-## MCP über HTTP
+## MCP über HTTP {#mcp-ueber-http}
 
-`serve.mcp.enabled: true` stellt die Tools des [MCP-Servers](../reference/mcp-server) unter `POST /mcp` bereit, sodass KI-Agenten die bereitgestellte Dokumentation durchsuchen und lesen können, ohne das Repository lokal auschecken zu müssen.
+`serve.mcp.enabled: true` stellt die Werkzeuge des [MCP-Servers](../reference/mcp-server) unter `POST /mcp` bereit, sodass KI-Agenten die veröffentlichte Dokumentation ohne lokalen Checkout durchsuchen und lesen können.
 
 ```json "docmd.config.json"
 {
@@ -138,14 +140,14 @@ Andernfalls könnte jeder beliebige Schreibzugriffe ausführen. Lassen Sie `iden
 }
 ```
 
-* **Nur-Lese-Zugriff.** Die Tools entsprechen `docmd mcp`, jedoch schreibt nichts über HTTP auf die Festplatte: `get_llms_context` gibt die vorhandene `llms-full.txt` zurück.
-* **Gleiche Konfiguration wie der Server.** Die Tools lesen dieselbe Konfigurationsdatei wie `serve`, und `read_doc` liefert ausschließlich Markdown-Dateien innerhalb des Quellverzeichnisses.
-* **Origin-Prüfung.** Anfragen mit einem `Origin`-Header müssen `mcp.origins` entsprechen, andernfalls wird `403` zurückgegeben. Anfragen ohne `Origin` von Nicht-Browser-Clients werden akzeptiert.
-* **Transport.** Zustandsloses MCP über HTTP: Eine JSON-Antwort pro `POST`, Batch-Anfragen zulässig, keine Sessions. Das Payload-Limit beträgt 1 MiB.
+* **Nur lesend.** Es stehen dieselben Tools wie bei `docmd mcp` bereit, aber nichts über HTTP schreibt auf die Festplatte: `get_llms_context` liefert die `llms-full.txt` der ausgelieferten Website zurück, statt sie neu zu bauen.
+* **Dieselbe Konfiguration wie der Server.** Die Tools lesen die Konfigurationsdatei, mit der `serve` gestartet wurde (inklusive `--config`), und `read_doc` gibt nur Markdown aus dem Quellverzeichnis zurück, niemals Seiten, die unter `exclude` fallen.
+* **Origin-Regel.** Eine Anfrage mit `Origin`-Header, den jeder Browser bei einem `POST` sendet, muss zu `mcp.origins` passen oder erhält `403`. Eine Anfrage ohne `Origin` von einem Nicht-Browser-MCP-Client wird akzeptiert. So wird verhindert, dass fremde Websites (oder DNS-Rebinding-Angriffe) die Tools über den Browser einer lesenden Person aufrufen.
+* **Transport.** Zustandsloses MCP über HTTP: eine JSON-Antwort pro `POST`, Batches erlaubt, keine Sitzungen und kein Event-Stream. Request-Bodies sind auf 1 MiB begrenzt; andere Methoden als `POST` erhalten `405`.
 
-Der Endpunkt verfügt über keine eigene Authentifizierung. Schützen Sie `/mcp` bei privaten Dokumentationen über Ihren Reverse-Proxy.
+Der Endpunkt besitzt keine eigene Authentifizierung. Ist deine Dokumentation privat, schütze `/mcp` mit demselben Reverse Proxy wie den Rest der Website.
 
-Verbindung eines Clients, z. B. Claude Code:
+Beispiel zum Verbinden eines Clients wie Claude Code:
 
 ```bash
 claude mcp add --transport http docmd https://docs.example.com/mcp
@@ -153,4 +155,4 @@ claude mcp add --transport http docmd https://docs.example.com/mcp
 
 ## Docker
 
-Das offizielle [Docker-Image](./docker) führt standardmäßig `docmd serve --host 0.0.0.0` aus, und sein Health-Check ruft `/healthz` ab.
+Das offizielle [Docker-Image](./docker) startet standardmäßig `docmd serve --host 0.0.0.0`, und sein Health-Check ruft `/healthz` auf.

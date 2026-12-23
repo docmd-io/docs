@@ -1,54 +1,40 @@
 ---
 title: "Layout & UI Zones"
-description: "Configure documentation layout regions, header widgets, sidebar trees, and footer parameters in docmd.config.json."
+description: "Configure headers, title formatting, page action pills, the TOC utility dock, keyboard shortcuts, Focus Mode, options menu, and footers."
+type: reference
 ---
 
-A standard `docmd` page consists of six core functional UI zones:
+Every `docmd` page is composed of six layout zones configured under `layout` in `docmd.config.json`: Menubar, Header, Sidebar, Content Area, Table of Contents (TOC), and Footer.
 
-1. **Menubar**: Full-width top navigation bar for global cross-project links.
-2. **Header**: Persistent secondary header displaying page title, breadcrumbs, and options menu.
-3. **Sidebar**: Primary navigation tree for site content structure.
-4. **Content Area**: Central Markdown rendering container with automated breadcrumbs.
-5. **Table of Contents (TOC)**: Right-hand heading navigation for active articles.
-6. **Footer**: Bottom region displaying copyright notices, branding attribution, and footer link columns.
+## Header and title formatting
 
-## Component Layout Options
-
-Configure interface zones in the `layout` section of your `docmd.config.json` manifest.
-
-### The Menubar Zone
-
-The menubar provides global site navigation, supporting logos, links, and nested dropdown menus:
-
-- **Placement**: Fixed at the absolute viewport `top` or positioned within the `header`.
-- **Documentation**: See [Menubar Configuration](./menubar.md) for full properties and customisation options.
-
-### The Page Header Zone
-
-The header displays active page titles, breadcrumbs, and options menus:
-
-- **Global Toggle**: Enable or disable the header globally via `layout.header.enabled`. Toggle breadcrumbs via `layout.breadcrumbs`.
-- **Per-Page Override**: Add `hideTitle: true` to a document's [Frontmatter](../content/frontmatter.md) to hide its header title locally.
-
-### Title Format & Delimiters
-
-Configure how document titles and site titles are composed across your documentation templates:
+Control top header visibility, breadcrumbs, and browser `<title>` delimiters:
 
 ```json "docmd.config.json"
 {
   "layout": {
+    "header": { "enabled": true },
+    "breadcrumbs": true,
     "titleSeparator": "-",
     "titleAppend": true
   }
 }
 ```
 
-- `titleSeparator`: The delimiter between the page title and site title in the browser tab `<title>` and social card previews. Defaults to a standard mid-sized hyphen (`"-"`). The compiler automatically formats non-empty separators with surrounding single spaces (`" - "`), so you can supply simple characters like `"-"` or `"|"`.
-- `titleAppend`: Determines whether the site title is appended to page titles (`true` by default). Set to `false` to output only the page title. Can also be overridden on a per-page basis in frontmatter (`titleAppend: false`).
+| Property | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `layout.header.enabled` | `boolean` | `true` | Shows or hides the persistent top header bar. |
+| `layout.breadcrumbs` | `boolean` | `true` | Displays hierarchical breadcrumbs above page titles. |
+| `layout.titleSeparator` | `string` | `"-"` | Delimiter placed with spaces between page title and site title. |
+| `layout.titleAppend` | `boolean` | `true` | Appends the global site title to `<title>` and social cards. |
+| `layout.spa` | `boolean` | `true` | Enables client-side SPA routing without full reloads. |
+| `layout.transitions` | `boolean` | `true` | Enables smooth content opacity transitions between pages. |
 
-### Morphing Page Actions & Context Widgets
+Use frontmatter `hideTitle: true` or `titleAppend: false` to override individual pages.
 
-Directly above the article content in the Default Template, `docmd` renders compact circular action pills that smoothly expand on hover to reveal **Copy** (Markdown, AI Context, Page URL), **Export** (`.md`, `.txt`, `.json`, Print/PDF), and **Ask AI** (direct prompts into ChatGPT, Claude, Perplexity, Gemini, Grok, and Mistral Le Chat):
+## Page actions and copy widgets
+
+Above each article in the Default template, compact action pills expand on hover to reveal **Copy** (Markdown, AI Context, Page URL), **Export** (`.md`, `.txt`, `.json`, Print/PDF), and **Ask AI** (direct prompt links for **ChatGPT**, **Claude**, **Gemini**, **Grok**, **Cursor**, and **GitHub Copilot**):
 
 ```json "docmd.config.json"
 {
@@ -56,108 +42,96 @@ Directly above the article content in the Default Template, `docmd` renders comp
     "copyWidgets": {
       "enabled": true,
       "raw": true,
-      "context": true
+      "context": true,
+      "aiShare": true
     },
     "print": false
   }
 }
 ```
 
-- `copyWidgets.enabled`: Set to `false` to disable the copy widgets bar completely.
-- `copyWidgets.raw`: Set to `false` to hide the "Copy Markdown" option.
-- `copyWidgets.context`: Set to `false` to hide the "Copy Context" option.
-- `print`: Disabled (`false`) by default. When enabled (`true`), adds a Print/PDF action alongside copy widgets and inside the Focus Mode toolbar.
+- `copyWidgets.enabled`: disables the entire action row when `false`.
+- `copyWidgets.raw` / `context` / `aiShare`: toggles individual menu actions.
+- `print`: disabled by default; when `true`, adds a Print/PDF action alongside copy widgets and inside Focus Mode.
 
-### Fixed TOC Utility Dock
+## TOC utility dock
 
-On desktop viewports (`> 1240px`) in the Default Template, the right-hand TOC sidebar includes a fixed bottom utility dock holding:
-- **Last updated**: Click to flip in-place into a compact **Recent commits** history card with a Back button (powered by `@docmd/plugin-git`).
+On desktop viewports (`> 1240px`) in the Default template, the right-hand TOC rail anchors a bottom utility dock containing:
+
+- **Last updated**: flips in place into a **Recent commits** history list powered by `@docmd/plugin-git`.
 - **Edit this page** and **Scroll to top** quick actions.
-- **Docked AI Assistant**: When `@docmd/plugin-ai` is active, the assistant prompt bar docks cleanly at the bottom of the TOC column and expands upward into an anchored popover chat card.
+- **Docked AI prompt bar**: when `cloud.assistant` or `plugins.ai` is active, the assistant docks cleanly at the bottom of the TOC rail and opens upward into a chat popover.
 
-### Keyboard Shortcuts & `?` Cheat Sheet Modal
+## Keyboard shortcuts
 
-`docmd` includes non-intrusive keyboard navigation across Default, Classic, and Summer templates (automatically ignored when typing inside inputs, textareas, or open modals):
+Built-in keyboard navigation works across Default, Classic, and Summer templates and automatically ignores keystrokes while typing inside form inputs or open dialogues:
 
 | Shortcut | Action |
 | :--- | :--- |
-| <kbd>?</kbd> | Open or close the Keyboard Shortcuts cheat sheet modal |
-| <kbd>Cmd/Ctrl</kbd>+<kbd>K</kbd> | Open search modal |
+| <kbd>?</kbd> | Open or close the Keyboard Shortcuts cheat sheet dialogue |
+| <kbd>Cmd/Ctrl</kbd>+<kbd>K</kbd> | Open search dialogue |
 | <kbd>Cmd/Ctrl</kbd>+<kbd>I</kbd> | Focus or open AI Assistant |
 | <kbd>[</kbd> | Toggle sidebar collapse |
 | <kbd>T</kbd> | Toggle Light / Dark appearance |
 | <kbd>←</kbd> / <kbd>→</kbd> | Navigate to Previous / Next page |
-| <kbd>G</kbd> then <kbd>T</kbd> | Scroll smoothly to top |
+| <kbd>G</kbd> then <kbd>T</kbd> | Scroll to top |
 | <kbd>Alt</kbd>+<kbd>F</kbd> | Toggle Focus Mode (when enabled) |
-| <kbd>Esc</kbd> | Close active dialog, menu, or Focus Mode |
+| <kbd>Esc</kbd> | Close active dialogue, menu, or Focus Mode |
 
-### Focus Mode (Distraction-Free Reading)
+## Focus mode
 
-Focus Mode collapses sidebars, headers, table of contents, and floating elements, presenting a clean reading canvas optimised for reading long-form technical documentation:
+Focus Mode hides sidebars, headers, TOC rails, and floating widgets for distraction-free reading:
 
 ```json "docmd.config.json"
 {
   "layout": {
-    "focusMode": false
+    "focusMode": true
   }
 }
 ```
 
-- **Default State**: Disabled (`false`) by default.
-- **When Enabled**: Renders an expand/focus toggle in the options menu and enables the <kbd>Alt</kbd>+<kbd>F</kbd> shortcut.
-- **Controls in Focus Mode**: Only three essential controls appear in the top-right corner: Print (if `layout.print` is enabled), Light/Dark Theme toggle, and Exit Focus Mode (<kbd>Esc</kbd> or <kbd>Alt</kbd>+<kbd>F</kbd>).
+Disabled (`false`) by default. When enabled, a toggle appears in the options menu and <kbd>Alt</kbd>+<kbd>F</kbd> activates Focus Mode with a minimal floating toolbar (Print if enabled, Theme toggle, and Exit).
 
-::: callout info title:"Backwards Compatibility" icon:sparkles
-For existing projects upgrading from earlier versions, docmd automatically resolves legacy configurations, such as root-level `print`, `focusMode`, `customJs`, and `theme.copyWidgets`, with full backwards compatibility.
-:::
+## Options menu
 
-### Options Menu (Utilities)
-
-The `optionsMenu` groups global utilities such as **Search**, **Theme Mode Toggle**, **Focus Mode**, and **Sponsorship links**:
+`layout.optionsMenu` positions global utility controls (**Search**, **Theme Switch**, **Focus Mode**, and **Sponsor**):
 
 ```json "docmd.config.json"
 {
   "layout": {
     "optionsMenu": {
-      "position": "header", 
+      "position": "header",
       "components": {
-        "search": true,      
+        "search": true,
         "themeSwitch": true,
-        "focusMode": true,
-        "sponsor": "https://github.com/sponsors/mgks"
+        "focusMode": false,
+        "sponsor": "https://github.com/sponsors/docmd-io"
       }
     }
   }
 }
 ```
 
-::: callout info title:"Automatic Relocation Fallback" icon:sparkles
-If `optionsMenu` is assigned to a container that is disabled, the compiler automatically moves the options menu to `sidebar-top` to preserve accessibility.
-:::
+Valid `position` values: `"header"` (default), `"menubar"`, `"sidebar-top"`, or `"sidebar-bottom"`. If the target zone is disabled, utilities relocate automatically to `"sidebar-top"`.
 
-### Sidebar & Navigation
+## Footer region
 
-The sidebar is the primary navigation hierarchy:
-
-- **Behaviour**: Supports desktop collapsing, smooth state transitions, and persistent route tracking.
-- **Documentation**: See [Navigation Configuration](./navigation.md).
-
-### Footer Region
-
-`docmd` provides `minimal` and `complete` footer layouts:
+Choose between `minimal` (single-line bar, default) and `complete` (multi-column directory):
 
 ```json "docmd.config.json"
 {
   "layout": {
     "footer": {
-      "style": "complete", 
+      "style": "complete",
       "description": "Documentation built with docmd.",
+      "copyright": "© 2026 Acme Inc.",
       "branding": true,
+      "outputLinks": true,
       "columns": [
         {
           "title": "Community",
           "links": [
-            { "text": "GitHub", "url": "https://github.com/docmd-io/docmd" }
+            { "text": "GitHub", "url": "https://github.com/docmd-io/docmd", "external": true }
           ]
         }
       ]
@@ -166,6 +140,18 @@ The sidebar is the primary navigation hierarchy:
 }
 ```
 
-::: callout tip "Visual Hierarchy Guidelines" icon:lightbulb
-Reserve the top menubar for cross-domain navigation and use the sidebar for in-depth documentation structure. Clear separation keeps navigation intuitive for both users and web crawlers.
+Set `"outputLinks": false` to hide the automatic machine-readable footer pills (`llms.txt`, `OKF`, `Sitemap`, `RSS`).
+
+## Related
+
+::: grids
+    ::: grid
+        ::: tile "Menubar Configuration" url:"./menubar.md" icon:"panel-top" description:"Configure left links, nested dropdowns, and right icon-only utilities." /:::
+    :::
+    ::: grid
+        ::: tile "Navigation Configuration" url:"./navigation.md" icon:"list-tree" description:"Organise sidebar groups, badges, and breadcrumbs." /:::
+    :::
+    ::: grid
+        ::: tile "Site Banner" url:"./site-banner.md" icon:"megaphone" description:"Place announcement bars and sidebar or TOC card banners." /:::
+    :::
 :::

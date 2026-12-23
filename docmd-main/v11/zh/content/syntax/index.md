@@ -1,75 +1,89 @@
 ---
-title: "Markdown 语法基础"
-description: "适用于所有 docmd 内容的基线格式规则：排版、结构、列表与表格。"
+title: "Markdown 语法"
+description: "docmd 原生支持的标准 CommonMark 与 GitHub Flavored Markdown 语法，包括交互式表格灯箱放大功能。"
+type: reference
 ---
 
-`docmd` 遵循标准的 **GitHub 风格 Markdown (GFM)** 规范。本页涵盖适用于您项目中每个页面的核心格式原语。
+`docmd` 开箱即支持标准的 CommonMark 和 GitHub Flavored Markdown（GFM）语法。所有基础排版元素都会被编译为整洁、语义化的 HTML，既能在所有模板中清晰呈现，也能准确无误地提取到 `llms.txt` 中。
 
-## 排版
+## 基础排版元素
 
 | 样式 | 语法 | 渲染效果 |
 | :--- | :--- | :--- |
-| **加粗** | `**text**` | **强调** |
-| *斜体* | `*text*` | *弱化强调* |
-| ~~删除线~~ | `~~text~~` | ~~已弃用内容~~ |
-| `行内代码` | `` `text` `` | `engine.initialise()` |
+| 粗体 | `**粗体文本**` | **粗体文本** |
+| 斜体 | `*斜体文本*` | *斜体文本* |
+| 删除线 | `~~已删除~~` | ~~已删除~~ |
+| 行内代码 | `` `docmd build` `` | `docmd build` |
+| 键盘按键 | `<kbd>⌘</kbd> + <kbd>K</kbd>` | <kbd>⌘</kbd> + <kbd>K</kbd> |
 
 ## 标题层级
 
-`docmd` 会从您 frontmatter 中的 `title` 字段自动派生出页面的 `<h1>`。请从 `##` 开始构建标题层级。
+Frontmatter 中的 `title` 会自动渲染为页面的 `H1` 主标题。正文各章节建议从 `##`（`H2`）开始，子章节使用 `###`（`H3`）。`H2` 至 `H4` 标题会自动生成右侧的页面目录大纲（TOC）。
 
 ```markdown
-## 二级 - 主要章节
-### 三级 - 功能细节
-#### 四级 - 子细节
+## 主要章节
+
+### 子章节
+
+#### 补充说明
 ```
 
-::: callout tip "AI 的逻辑完整性"
-AI 模型与搜索引擎依赖严格的标题层级来构建您项目的精确心智模型。避免跳过层级（例如从 `##` 跳到 `####`），以保持 `llms-full.txt` 上下文流的逻辑清晰。
-:::
+保持标题简洁、表意明确，尽量避免在标题中嵌入代码块，这样右侧目录大纲会更加清晰易读。
 
 ## 列表
 
-使用无序列表表示可扫描的项目，使用有序列表表示顺序步骤。对于编号教程，请考虑使用更具表现力的 [Steps 容器](../containers/steps.md)。
+标准的无序列表和有序列表均支持多级嵌套以及内嵌代码块：
 
 ```markdown
-*   无序项
-*   另一个项
+- 第一项
+  - 嵌套细节
+- 第二项
 
-1.  第一步
-2.  第二步
+1. 运行 `docmd build`
+2. 使用 `docmd doctor` 检查站点
 ```
 
 ## 引用块
 
-标准的 `>` 语法用于突出外部引用或背景上下文。
+在行首添加 `>` 即可创建引用或简短的编者按：
 
-```markdown
-> docmd 引擎重新定义了静态站点生成与动态应用交付之间的边界。
-```
+> 当文档与它所描述的代码放在一起时，维护起来是最轻松的。
 
-> docmd 引擎重新定义了静态站点生成与动态应用交付之间的边界。
+如需结构化的提示区块（`info`、`tip`、`warning`、`danger`），请使用 [提示框容器](../containers/callouts.md)。
 
 ## 表格
 
+GFM 管道表格支持左对齐（`:---`）、居中对齐（`:---:`）和右对齐（`---:`）：
+
 ```markdown
-| 参数 | 类型 | 默认值 |
-| :--- | :--- | :--- |
-| `name` | `string` | `undefined` |
-| `active` | `boolean` | `true` |
+| 引擎 | 运行时 | 默认启用 |
+| :--- | :--- | :---: |
+| `js` | Node.js 内置实现 | 是 |
+| `rust` | NAPI-RS 原生二进制 | 否 |
+| `python` | Python 3.8+ 工作进程 | 否 |
 ```
 
-| 参数 | 类型 | 默认值 |
-| :--- | :--- | :--- |
-| `name` | `string` | `undefined` |
-| `active` | `boolean` | `true` |
+### 交互式表格灯箱
 
-## 嵌入 HTML
+宽表格会自动包裹在支持横向滚动的容器中，并显示展开按钮。点击展开按钮可在全屏视口模态框中查看表格，让读者轻松浏览密集的数据矩阵而不必局限于窄栏横向滚动。
 
-docmd 启用了原始 HTML 解析。在 Markdown 文件中直接注入自定义布局或独特样式以满足特殊 UI 需求。
+## 原始 HTML 集成
 
-```html
-<div style="padding: 2rem; border: 1px solid var(--border-colour); border-radius: 12px; text-align: centre;">
-  Bespoke UI elements live here.
-</div>
-```
+默认情况下，Markdown 中可以直接编写标准 HTML 块（`security.html: "allow"`）。你也可以通过 [安全配置](../../configuration/security.md) 在全站范围内收紧或剥离原始 HTML。
+
+## 相关文档
+
+::: grids
+    ::: grid
+        ::: tile "代码块" url:"./code.md" icon:"code" description:"语法高亮、文件标题栏以及一键复制按钮。" /:::
+    :::
+    ::: grid
+        ::: tile "图片" url:"./images.md" icon:"image" description:"尺寸缩放、对齐方式、阴影边框、画廊与灯箱预览。" /:::
+    :::
+    ::: grid
+        ::: tile "链接与引用" url:"./linking.md" icon:"link" description:"URL 规范化、章节锚点、external: 与 raw: 前缀用法。" /:::
+    :::
+    ::: grid
+        ::: tile "高级语法" url:"./advanced.md" icon:"sparkles" description:"任务列表、元素属性、脚注与全局缩写。" /:::
+    :::
+:::

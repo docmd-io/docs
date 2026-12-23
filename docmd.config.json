@@ -58,11 +58,11 @@
       }
     }
   },
+  "cloud": {
+    "projectId": "docmd_aiv77jc8ms8qtpvd",
+    "assistant": true
+  },
   "plugins": {
-    "ai": {
-      "assistant": true,
-      "projectId": "docmd_aiv77jc8ms8qtpvd"
-    },
     "iconify": {}
   }
 }

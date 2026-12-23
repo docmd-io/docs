@@ -1,105 +1,87 @@
 ---
 title: "菜单栏"
-description: "构建并定位您的菜单栏，管理导航链接，配置下拉菜单。"
+description: "配置顶部跨站导航链接、嵌套下拉菜单、右侧纯图标链接，以及与统一吸顶页头的融合展示。"
+type: reference
 ---
 
-`menubar` 是一个高级导航层。它在整个站点中提供全局上下文。可将其定位为视口顶部的固定栏，或定位在页面标题之上的相对位置。
+`layout.menubar` 用于添加顶层跨站导航，例如 `Docs`、`API`、`Blog`、`Cloud` 以及社交图标链接。在 Default 模板中，启用菜单栏后它会自动融入单一吸顶顶部页头中。
 
-## 配置
-
-在 `docmd.config.json` 的 `layout` 部分中配置菜单栏。
+## 配置 Schema
 
 ```json "docmd.config.json"
 {
   "layout": {
     "menubar": {
       "enabled": true,
-      "position": "top", 
+      "position": "top",
       "left": [
-        { "type": "title", "text": "Brand", "url": "/", "icon": "home" },
-        { "text": "Documentation", "url": "/docs" },
-        { 
-          "type": "dropdown", 
-          "text": "Ecosystem", 
+        { "text": "Docs", "url": "/" },
+        { "text": "API", "url": "/api/" },
+        { "text": "Blog", "url": "/blog/" },
+        {
+          "type": "dropdown",
+          "text": "Ecosystem",
           "items": [
-            { "text": "GitHub", "url": "https://github.com/docmd-io/docmd" },
-            { "text": "Live Editor", "url": "https://live.docmd.io" }
+            { "text": "Cloud Relay", "url": "https://cloud.docmd.io", "description": "Zero-backend BYOK AI portal", "external": true },
+            { "text": "Live Editor", "url": "https://live.docmd.io", "description": "Browser Markdown studio", "external": true }
           ]
         }
       ],
       "right": [
-        { "text": "Support", "url": "/support", "icon": "help-circle" }
+        { "icon": "message-circle", "url": "https://github.com/orgs/docmd-io/discussions", "external": true, "ariaLabel": "Discussions" },
+        { "icon": "github", "url": "https://github.com/docmd-io/docmd", "external": true, "ariaLabel": "GitHub" }
       ]
     }
   }
 }
 ```
 
-### 选项
-
-| 选项 | 类型 | 默认值 | 说明 |
+| 属性 | 类型 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- |
-| `enabled` | `Boolean` | `false` | 切换菜单栏的可见性。 |
-| `position` | `String` | `'top'` | `'top'`（固定在视口绝对顶部）或 `'header'`（定位在页面标题之上）。 |
-| `left` | `Array` | `[]` | 左对齐的导航条目。 |
-| `right` | `Array` | `[]` | 右对齐的导航条目。 |
+| `enabled` | `boolean` | `false` | 是否启用菜单栏。 |
+| `position` | `"top" \| "header"` | `"top"` | 固定在视口顶部，或内联显示于页头上方（适用于 Classic 与 Summer 模板）。 |
+| `left` | `MenubarItem[]` | `[]` | 对齐至左侧区域的菜单项。 |
+| `right` | `MenubarItem[]` | `[]` | 对齐至右侧区域的菜单项（渲染在搜索与主题控件之前）。 |
 
-## 条目类型
+## 支持的菜单项类型
 
-`left` 与 `right` 数组支持多种条目类型。
+`left` 或 `right` 中的每一项均支持 `text`（别名 `title`）、`url`（别名 `path`）、`icon`、`ariaLabel`、`description`、`external` 与 `items`：
 
-### 1. 标准链接
-最常见的条目类型。
-- `text`：显示文字。
-- `url`：路径或外部 URL。
-- `icon`：可选的 Lucide 图标名称。
-- `external`：设为 `true` 在新标签页中打开。
+- **标准链接**：提供 `text` 和 `url`（可选 `icon` 与 `external: true`）。
+- **纯图标工具链接**：省略 `text`，提供 `icon` 和 `ariaLabel`（非常适合放在 `right` 区域的 GitHub、Discussions、Discord 或 Live Editor 图标）。
+- **品牌标题**：设置 `"type": "title"` 渲染加粗的品牌头部链接。
+- **嵌套下拉菜单**：设置 `"type": "dropdown"` 并传入 `items` 数组；每个子项均支持可选的 `description` 说明文字，展示在标题下方。
 
-### 2. 标题（品牌）
-设置 `type: 'title'` 以应用品牌样式（例如加粗字体）。
+## Default 模板中的统一顶部页头
 
-### 3. 下拉菜单
-设置 `type: 'dropdown'` 并提供 `items` 数组，以创建嵌套菜单。
+在 Default 模板中，启用 `layout.menubar` 会将菜单项自然并入单个吸顶顶部页头，而不会堆叠出两层导航栏：
 
-## 实用工具集成
+- **左侧菜单项**紧随品牌 Logo 之后排列，当链接超出视口宽度时自动支持带边缘渐隐效果的平滑横向滚动。
+- **右侧菜单项**清晰排列在搜索、主题切换与赞助按钮之前，并以一条竖直细线分隔。
+- **移动端抽屉**：视口宽度小于 `1024px` 时，所有菜单栏链接和下拉菜单会自动收纳进侧滑导航抽屉。
 
-将全局搜索与主题切换托管在菜单栏中。将 `optionsMenu.position` 设为 `'menubar'`。
+Classic 和 Summer 模板则会渲染独立的 `position: "top"` 或 `position: "header"` 横栏。
 
-```json "docmd.config.json"
-{
-  "layout": {
-    "optionsMenu": {
-      "position": "menubar"
-    }
-  }
-}
-```
+## 工具菜单位置与自定义样式
 
-选项菜单会自动对齐至**右侧区域**。它会出现在 `right` 数组中定义的任何链接之后。
-
-::: callout info title:"自动回退"
-如果 `menubar` 被禁用，分配给它的实用工具会自动回退到 `sidebar-top` 位置。
-:::
-
-## 自定义样式
-
-在自定义样式表中使用 CSS 变量覆盖菜单栏外观。详情请参阅 [自定义 CSS 与 JS](../theming/custom-css-js.md)。
+如需在独立菜单栏（Classic/Summer）中放置全局搜索与主题切换控件，可将 `layout.optionsMenu.position` 设为 `"menubar"`。你也可以通过自定义 CSS 覆写菜单栏样式变量：
 
 ```css
 :root {
-  --menubar-h: 56px;
+  --menubar-h: 46px;
   --menubar-bg: var(--bg-color);
   --menubar-border: var(--border-color);
   --menubar-text: var(--text-color);
 }
 ```
 
-## Unified Top Header Integration (Default Template)
+## 相关内容
 
-In the Default Template (`v0.11.0+`), enabling `layout.menubar` merges your menubar items directly into the **single sticky top header** instead of stacking a second bar:
-
-- **Left items** appear immediately after your brand logo and project switcher, separated by a crisp `/` divider, with floating nested dropdown menus.
-- **Right items** render cleanly before Search, Theme Switch, and other header options, separated by a subtle vertical rule.
-- **Mobile drawer**: On screens narrower than `1024px`, all menubar links and dropdown groups collapse into the slide-out navigation drawer automatically.
-
-Classic and Summer templates continue to honour standalone `position: "top"` and `position: "header"` bars.
+::: grids
+    ::: grid
+        ::: tile "布局与 UI 区域" url:"./layout-ui.md" icon:"layout" description:"配置页头、选项菜单、目录停靠栏与页脚。" /:::
+    :::
+    ::: grid
+        ::: tile "站点横幅" url:"./site-banner.md" icon:"megaphone" description:"在菜单栏上方添加可关闭的顶部公告条。" /:::
+    :::
+:::

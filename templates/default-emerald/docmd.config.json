@@ -17,6 +17,9 @@
     "palette": "emerald",
     "codeHighlight": true
   },
+  "cloud": {
+    "assistant": false
+  },
   "layout": {
     "titleSeparator": "-",
     "spa": true,
@@ -37,7 +40,7 @@
     },
     "banners": {
       "top": {
-        "content": "Live preview of **Default: Emerald**. [Back to Default Palettes](../default/palettes-and-fonts/)",
+        "content": "Live preview of **Default: Emerald**. [Back to Default Template](/templates/default/)",
         "type": "info",
         "dismissible": false
       }
@@ -49,8 +52,7 @@
   "plugins": {
     "search": {
       "semantic": false
-    },
-    "ai": false
+    }
   },
   "navigation": [
     {
@@ -62,6 +64,11 @@
       "title": "Components",
       "path": "/components",
       "icon": "layout-grid"
+    },
+    {
+      "title": "Back to Default",
+      "path": "/templates/default/",
+      "icon": "arrow-left"
     }
   ]
 }

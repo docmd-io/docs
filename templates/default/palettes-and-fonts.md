@@ -1,75 +1,77 @@
 ---
 title: "Palettes & Fonts"
-description: "Built-in color palettes, custom palette objects, and typography presets for the Default template."
+description: "Explore built-in colour palettes and typography presets for the Default template."
 ---
 
-# Palettes & Fonts
+Set `theme.palette` and `theme.font` in `docmd.config.json` to style the **Default** template. Palette CSS loads conditionally only when a non-default palette or font is active.
 
-The Default template exposes its colors and heading typography through CSS custom properties. Selecting any non-default palette or font emits `data-palette` and `data-font` attributes on `<html>` and loads a single lightweight `docmd-palettes.css` stylesheet automatically.
+## Built-in palettes
 
-## Built-in Colour Palettes
+| Palette | Character | Config value |
+| :--- | :--- | :--- |
+| **Base** | Clean ocean blue accents with subtle cool surfaces. | `"palette": "default"` |
+| **Indigo** | Soft indigo sidebar tint and crisp indigo accents for developer platforms. | `"palette": "indigo"` |
+| **Emerald** | Fresh emerald accents for open-source tools and infrastructure. | `"palette": "emerald"` |
+| **Amber** | Warm amber accents for editorial guides and handbooks. | `"palette": "amber"` |
+| **Rose** | Expressive crimson accents for consumer apps and design systems. | `"palette": "rose"` |
+| **Violet** | Vibrant violet accents for AI products and SDKs. | `"palette": "violet"` |
+| **Slate** | Neutral monochrome slate with high contrast for minimal docs. | `"palette": "slate"` |
 
-| Palette | Light Accent | Dark Accent | Active Sidebar Tint | Live Preview |
-| :--- | :--- | :--- | :--- | :--- |
-| `default` | `#0369a1` | `#38bdf8` | Soft cobalt | *(Active)* |
-| `indigo` | `#4f46e5` | `#818cf8` | Soft indigo | [Preview →](../default-indigo/) |
-| `emerald` | `#047857` | `#34d399` | Soft emerald | [Preview →](../default-emerald/) |
-| `amber` | `#b45309` | `#fbbf24` | Soft amber | [Preview →](../default-amber/) |
-| `rose` | `#be123c` | `#fb7185` | Soft rose | [Preview →](../default-rose/) |
-| `violet` | `#7c3aed` | `#a78bfa` | Soft violet | [Preview →](../default-violet/) |
-| `slate` | `#0f172a` | `#f1f5f9` | Neutral slate | [Preview →](../default-slate/) |
+::: grids
+    ::: grid
+        ::: tile "Indigo" url:"/templates/default-indigo/" icon:"palette" cta:"Preview Indigo" description:"Soft indigo sidebar tint and crisp indigo accents for developer platforms." /:::
+    :::
+    ::: grid
+        ::: tile "Emerald" url:"/templates/default-emerald/" icon:"palette" cta:"Preview Emerald" description:"Fresh emerald accents for open-source tools and infrastructure." /:::
+    :::
+    ::: grid
+        ::: tile "Amber" url:"/templates/default-amber/" icon:"palette" cta:"Preview Amber" description:"Warm amber accents for editorial guides and handbooks." /:::
+    :::
+    ::: grid
+        ::: tile "Rose" url:"/templates/default-rose/" icon:"palette" cta:"Preview Rose" description:"Expressive crimson accents for consumer apps and design systems." /:::
+    :::
+    ::: grid
+        ::: tile "Violet" url:"/templates/default-violet/" icon:"palette" cta:"Preview Violet" description:"Vibrant violet accents for AI products and SDKs." /:::
+    :::
+    ::: grid
+        ::: tile "Slate" url:"/templates/default-slate/" icon:"palette" cta:"Preview Slate" description:"Neutral monochrome slate with high contrast for minimal docs." /:::
+    :::
+:::
+
+## Custom palette object
+
+Define custom light and dark colours directly in `docmd.config.json` without writing a stylesheet:
+
+```json "docmd.config.json"
+{
+  "template": "default",
+  "theme": {
+    "palette": {
+      "accent": "#0f766e",
+      "accentDark": "#2dd4bf",
+      "bg": "#ffffff",
+      "bgDark": "#090b10"
+    }
+  }
+}
+```
+
+## Typography presets
+
+| Preset | Description |
+| :--- | :--- |
+| `default` | Balanced technical sans-serif headings and body prose |
+| `editorial` | Editorial serif headings paired with clean sans body text |
+| `geometric` | Geometric sans-serif styling across headings and UI chrome |
+| `mono` | Monospace-forward technical documentation typography |
 
 ```json "docmd.config.json"
 {
   "template": "default",
   "theme": {
     "palette": "indigo",
+    "font": "editorial",
     "appearance": "system"
   }
 }
 ```
-
-## Custom Palette Object
-
-Provide an object to `theme.palette` to inject brand colors directly without adding a custom stylesheet:
-
-| Field | Accepted Formats | Description |
-| :--- | :--- | :--- |
-| `accent` | Hex, `rgb()`, `hsl()`, `oklch()` | Primary accent and link color in light mode |
-| `accentDark` | Hex, `rgb()`, `hsl()`, `oklch()` | Primary accent in dark mode (falls back to `accent`) |
-| `bg` | Hex, `rgb()`, `hsl()`, `oklch()` | Reading canvas background in light mode |
-| `bgDark` | Hex, `rgb()`, `hsl()`, `oklch()` | Reading canvas background in dark mode |
-
-```json "docmd.config.json"
-{
-  "theme": {
-    "palette": {
-      "accent": "#0d9488",
-      "accentDark": "#2dd4bf",
-      "bg": "#ffffff",
-      "bgDark": "#0b0f12"
-    }
-  }
-}
-```
-
-## Typography Presets
-
-Set `theme.font` to adjust heading and body typography cleanly:
-
-| Preset | Heading Font Stack | Body Font Stack |
-| :--- | :--- | :--- |
-| `default` | `IBM Plex Sans`, system UI sans | `IBM Plex Sans`, system UI sans |
-| `editorial` | `Georgia`, `Iowan Old Style`, `Palatino`, serif | `IBM Plex Sans`, system UI sans |
-| `mono` | `IBM Plex Mono`, `JetBrains Mono`, monospace | `IBM Plex Sans`, system UI sans |
-| `geometric` | `Plus Jakarta Sans`, `Inter`, sans | `Plus Jakarta Sans`, `Inter`, sans |
-
-```json "docmd.config.json"
-{
-  "theme": {
-    "palette": "slate",
-    "font": "editorial"
-  }
-}
-```
-

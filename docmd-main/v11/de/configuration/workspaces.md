@@ -1,165 +1,114 @@
 ---
 title: "Multi-Projekt-Workspaces"
-description: "Bauen und deployen Sie Multi-Projekt-Dokumentations-Websites aus einem einzigen Repository mit geteilten Assets und Projekt-Umschaltern in docmd."
+description: "Kompiliere mehrere eigenständige Dokumentationsprojekte, Bibliotheken und Template-Demos in eine einheitliche Website mit gemeinsamen Assets und Projektumschalter."
+type: guide
 ---
 
-Workspaces ermöglichen es Ihnen, mehrere unabhängige Dokumentationsprojekte aus einem einzigen Repository zu bauen und zu deployen. Jedes Unterprojekt behält seine eigenen Konfigurationsoptionen und erbt gleichzeitig globale Standards, die im Workspace-Root definiert sind.
+Workspaces kompilieren mehrere Dokumentationsprojekte aus einem einzigen Repository in einen gemeinsamen `site/`-Build unter eigenen URL-Präfixen (zum Beispiel `/`, `/sdk/`, `/cli/`). Jedes Projekt erbt die Root-Standards und überschreibt nur das, was es benötigt.
 
-```text
-docs.example.com/  # Haupt-Produktdokumentation
-docs.example.com/sdk/  # SDK-API-Referenz
-docs.example.com/cli/  # CLI-Tooling-Leitfaden
-```
+![Architektur eines Multi-Projekt-Workspaces](/assets/images/blog/multi-repo-workspaces.webp){.size-large .align-centre}
 
-## Verzeichnis-Einrichtung
+## Verzeichnisaufbau
 
-Organisieren Sie Ihr Repository in separate Projekt-Unterverzeichnisse. Geteilte statische Assets und globale Workspace-Konfigurationen befinden sich im Repository-Root:
-
-```text
+::: filetree "Workspace-Repository"
 my-docs/
-├── assets/  # Geteilte statische Assets (von allen Projekten vererbt)
-├── main-docs/
-│   ├── docmd.config.json  # Projektkonfiguration (überschreibt Root-Standards)
-│   └── docs/  # Hauptprojekt Markdown-Inhalte
-├── sdk-docs/
-│   ├── docmd.config.json  # SDK-Projektkonfiguration
-│   └── docs/  # SDK-Projekt Markdown-Inhalte
-├── docmd.config.json  # Workspace-Root-Konfiguration
-└── package.json
-```
+  assets/ # Gemeinsame Logos, CSS und Bilder, die alle Projekte erben
+  main-docs/
+    docmd.config.json # Projektbezogene Überschreibungen
+    index.md
+  sdk-docs/
+    docmd.config.json
+    index.md
+  **docmd.config.json** # Root-Workspace-Manifest
+  package.json
+:::
 
-## Workspace-Konfigurationsschema
+## Workspace-Konfiguration
 
-Die Datei `docmd.config.json` im Root verwendet den Schlüssel `workspace` zur Deklaration von Projekten. Top-Level-Parameter (z. B. `theme`, `menubar`, `logo`) dienen als **globale Standards** für alle Unterprojekte:
+Deklariere Projekte unter dem Root-Schlüssel `workspace` in deiner Root-`docmd.config.json`. Jeder Root-Schlüssel (`template`, `theme`, `cloud`, `layout.banners`, `plugins`) dient als Fallback-Standard für alle Projekte:
 
 ```json "docmd.config.json"
 {
   "workspace": {
-    "projects": [
-      { "prefix": "/",    "src": "main-docs", "title": "Docs" },
-      { "prefix": "/sdk", "src": "sdk-docs",  "title": "SDK Reference" }
-    ],
     "switcher": {
       "enabled": true,
-      "position": "sidebar-top"
+      "position": "sidebar-top",
+      "showPath": false
+    },
+    "projects": {
+      "Core": [
+        { "prefix": "/", "src": "main-docs", "title": "Docs", "tag": "v0.11" }
+      ],
+      "Libraries": [
+        { "prefix": "/sdk", "src": "sdk-docs", "title": "SDK Reference" }
+      ],
+      "Demos": [
+        { "prefix": "/demo-dark", "src": "demos/dark", "title": "Dark Demo", "hidden": true }
+      ]
     }
   },
-  "theme": { "name": "default", "appearance": "system" },
-  "logo": {
-    "light": "assets/logo-dark.svg",
-    "dark": "assets/logo-light.svg"
-  },
-  "menubar": [
-    { "text": "GitHub", "url": "https://github.com/docmd-io/docmd", "external": true }
-  ]
+  "template": "default",
+  "theme": { "appearance": "system", "palette": "default" }
 }
 ```
 
-### `workspace`-Optionen
+### Workspace-Optionen
 
-| Eigenschaft | Typ | Beschreibung |
-| :--- | :--- | :--- |
-| `projects` | `Array` | Liste von Projekteinträgen. Genau ein Projekt muss `prefix: "/"` zuweisen. |
-| `switcher` | `Object` | Steuert Position und Rendering des [Projekt-Umschaltmenüs](#das-projekt-umschaltmenü-ui). |
+| Eigenschaft | Typ | Standard | Beschreibung |
+| :--- | :--- | :--- | :--- |
+| `workspace.projects` | `object \| array` | Erforderlich | Gruppierte Map (`{ "Group": [...] }`), flaches Array oder `[{ group, items }]`. Genau ein Projekt muss `prefix: "/"` besitzen. |
+| `workspace.assets` | `string` | `"assets"` | Gemeinsamer Assets-Ordner, den jedes Projekt erbt. |
+| `workspace.switcher.enabled` | `boolean` | `true` | Zeigt das Projektumschalter-Dropdown an, sobald zwei oder mehr Projekte existieren. |
+| `workspace.switcher.position` | `string` | `"sidebar-top"` | Platzierung: `"sidebar-top"`, `"sidebar-bottom"`, `"options-menu"` oder `"header"`. |
+| `workspace.switcher.showPath` | `boolean` | `false` | Zeigt URL-Routenpräfixe neben den Projekttiteln im Umschalter-Dropdown an (Alias: `showPrefix`). Standardmäßig werden nur saubere Titel gezeigt. |
 
-### Felder der Projekteinträge
+### Felder eines Projekteintrags
 
 | Feld | Typ | Erforderlich | Beschreibung |
-| :--- | :--- | :--- | :--- |
-| `prefix` | `String` | Ja | URL-Routenpräfix. Verwenden Sie `"/"` für das Root-Projekt. |
-| `src` | `String` | Ja | Unterverzeichnispfad mit Projektinhalten und optionaler `docmd.config.json`. |
-| `title` | `String` | Nein | Im Projekt-Umschaltmenü angezeigter Name. |
+| :--- | :--- | :---: | :--- |
+| `prefix` | `string` | Ja | Eindeutiges URL-Routenpräfix (`"/"` für das Root-Projekt). |
+| `src` | `string` | Ja | Relativer Ordner mit Projektinhalten und optionaler `docmd.config.json`. |
+| `title` | `string` | Nein | Anzeigename im Projektumschalter. |
+| `icon` | `string` | Nein | Optionaler Lucide-Icon-Name. |
+| `tag` | `string \| object` | Nein | Status-Badge (zum Beispiel `"beta"` oder `{ "text": "New", "color": "green" }`; Alias: `badge`). |
+| `hidden` | `boolean` | Nein | Kompiliert das Projekt regulär, listet es aber nur dann im Umschalter auf, wenn es gerade aktiv ist. |
 
-## Übersteuerungen auf Projektebene
+## Konfigurationskaskade
 
-Unterprojekte können eigene `docmd.config.json`-Manifeste führen. Auf Projektebene definierte Parameter **überschreiben** die Standards des Workspace-Roots:
+Einstellungen werden in drei Ebenen von niedrigster zu höchster Priorität aufgelöst:
 
-```json "docmd.config.json"
-{
-  "title": "SDK Reference",
-  "src": "docs",
-  "plugins": {
-    "search": {},
-    "openapi": {}
-  }
-}
-```
+1. **Root-Workspace `docmd.config.json`**: Globale Standards für alle Projekte.
+2. **Unterprojekt `docmd.config.json`**: Überschreibt Root-Einstellungen für das jeweilige Projekt.
+3. **Unterprojekt `navigation.json`**: Hat immer Vorrang für die Seitenleiste dieses Projekts.
 
-Wenn ein Unterprojekt keine lokale Konfigurationsdatei hat, wendet der Compiler automatisches Zero-Config-Routing mit den Workspace-Standards an.
+## Gemeinsame Assets und Build-Workflow
 
-## Konfigurations-Kaskadierungshierarchie
+Gemeinsame Dateien im Root-Ordner `assets/` werden in jeden Build kopiert; eine lokale Datei im `assets/`-Ordner eines Unterprojekts mit demselben relativen Pfad überschreibt die gemeinsame Datei.
 
-Konfigurationsoptionen kaskadieren über ein 3-stufiges Rangfolgemodell:
-
-| Stufe | Priorität | Beschreibung |
-| :--- | :--- | :--- |
-| **Root-Workspace-Konfiguration** | Basis-Standard | Wird zuerst auf alle Workspace-Projekte angewendet. |
-| **Projektkonfiguration (`docmd.config.json`)** | Höher | Überschreibt Root-Workspace-Standards für dieses spezifische Projekt. |
-| **Projektnavigation (`navigation.json`)** | Höchste Priorität | Hat immer Vorrang beim Rendering der Sidebars. |
-
-::: callout info title:"Navigations-Vorrang" icon:info
-Ein `navigation.json`-Manifest auf Projektebene **hat immer Vorrang** vor jedem globalen `navigation`-Array, das in der Root-Workspace-Konfiguration definiert ist.
-:::
-
-## Das Projekt-Umschaltmenü UI
-
-Der Projekt-Umschalter rendert eine barrierefreie Dropdown-Komponente, die es Lesern ermöglicht, zwischen Workspace-Unterprojekten zu wechseln:
-
-```json "docmd.config.json"
-{
-  "workspace": {
-    "switcher": {
-      "enabled": true,
-      "position": "sidebar-top"
-    }
-  }
-}
-```
-
-| Position | Rendering-Ort |
-| :--- | :--- |
-| `sidebar-top` (Standard) | Oben in der Sidebar angeheftet, über den Navigationslinks. |
-| `sidebar-bottom` | Unten in der Sidebar angeheftet. |
-| `options-menu` | In das Header-Optionsmenü neben Suche und Theme-Schaltern integriert. |
-
-Der Projekt-Umschalter wird automatisch gerendert, wenn zwei oder mehr Workspace-Projekte deklariert sind.
-
-## Asset-Verwaltung
-
-- **Geteilte Assets**: Platzieren Sie Logos, Favicons und globales benutzerdefiniertes CSS im Root-Verzeichnis `assets/`. Alle Workspace-Projekte erben diese Assets während der Entwicklung und Build-Kompilierung.
-- **Projekt-Assets**: Unterprojekte können lokale `assets/`-Unterverzeichnisse führen. Projektspezifische Assets überschreiben geteilte Root-Assets bei Dateinamenskonflikten.
-
-## Entwicklungs- & Build-Befehle
-
-::: tabs
-== tab "Entwicklungsserver" icon:play
-Führen Sie den Multi-Projekt-Dev-Server aus:
-```bash
+::: code-group
+```bash [Entwicklung]
 npx @docmd/core dev
 ```
-Baut alle Workspace-Projekte und stellt sie auf einem einzigen HTTP-Port bereit. Dateibearbeitungen lösen gezielte Hot-Updates pro Projekt aus, ohne den gesamten Workspace neu zu bauen.
-== tab "Produktions-Build" icon:box
-Generieren Sie das Produktionspaket:
-```bash
+```bash [Produktions-Build]
 npx @docmd/core build
 ```
-Gibt ein einzelnes konsolidiertes statisches Verzeichnis aus. Alle Projekte kompilieren in ihre jeweiligen Unterpfade, ohne dass Reverse-Proxy-Setups erforderlich sind.
 :::
 
-## Workspace-Einschränkungen
+Während `dev` löst das Bearbeiten einer Datei einen gezielten Rebuild nur für das betroffene Projekt aus. Bei `build` laufen alle Projekte im Root-Ausgabeverzeichnis `out` (`site/`) zusammen.
 
-1. **Root-Projekt-Anforderung**: Genau ein Projekt muss `prefix: "/"` zuweisen.
-2. **Eindeutige Routenpräfixe**: Jedes Projekt muss eine eindeutige URL-Präfix-Zeichenkette verwenden.
-3. **Root-Level `out`-Steuerung**: Das Ausgabeverzeichnis (`out`) wird ausschließlich auf Workspace-Root-Ebene konfiguriert; Unterprojekt-Konfigurationen dürfen `out` nicht angeben.
+## Einschränkungen
 
-## Konfigurations-Schema-Migration
+- Genau ein Projekt muss `prefix: "/"` deklarieren.
+- Jedes Projekt muss ein eindeutiges `prefix` besitzen.
+- Konfiguriere `out` ausschließlich in der Root-`docmd.config.json`, nicht in Unterprojekt-Konfigurationen.
 
-Um ältere Workspace-Definitionen auf das moderne `workspace`-Schemaformat zu aktualisieren, führen Sie den automatisierten CLI-Migrationshelfer aus:
+## Weiterführend
 
-::: callout tip "Automatisches Konfigurations-Upgrade" icon:sparkles
-Führen Sie `npx @docmd/core migrate --upgrade` aus, um alte Konfigurationsdateien automatisch auf das v0.9.0-Workspace-Schema umzuschreiben.
+::: grids
+    ::: grid
+        ::: tile "Versionierung" url:"./versioning.md" icon:"git-branch" description:"Kombiniere mehrversionige Docs in jedem beliebigen Workspace-Projekt." /:::
+    :::
+    ::: grid
+        ::: tile "Blog-Guide zu Workspaces & i18n" url:"../blog/multi-repo-workspaces.md" icon:"newspaper" description:"Erfahre, wie docs.docmd.io Workspaces, Versionen und 4 Sprachen kombiniert." /:::
+    :::
 :::
-
-## Gruppierte Projekte (Projekt-Umschalter)
-
-Ab v0.11.0 kann `workspace.projects` als gruppierte Objekt-Map definiert werden (`{ "Core": [...], "Templates": [...] }`), sodass Gruppenüberschriften im Projekt-Umschalter nur einmal gepflegt werden müssen.

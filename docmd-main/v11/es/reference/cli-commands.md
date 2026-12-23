@@ -1,231 +1,156 @@
 ---
-title: "Comandos de la CLI"
-description: "Referencia de la interfaz de línea de comandos para docmd: comandos, marcadores y opciones para compilar y gestionar la documentación."
+title: "Comandos CLI"
+description: "Referencia completa de los 14 comandos de la CLI de docmd, opciones globales, banderas de caché de compilación, diagnósticos y gestión de Agent Skills."
+type: reference
 ---
 
-## Descripción general de comandos
+Ejecuta `docmd` con `npx @docmd/core <comando>` (o `docmd <comando>` si está instalado local o globalmente). Los 14 comandos comparten un conjunto coherente de banderas globales y detectan automáticamente `docmd.config.jsonc`, `docmd.config.json`, `docmd.config.ts` o `docmd.config.js`.
 
-| Comando | Función técnica |
+## Resumen de comandos
+
+| Comando | Propósito |
 | :--- | :--- |
-| [`npx @docmd/core init`](#npx-docmdcore-init) | Inicializar un nuevo espacio de trabajo de documentación. |
-| [`npx @docmd/core dev`](#npx-docmdcore-dev) | Iniciar el servidor de desarrollo local con recarga rápida. |
-| [`npx @docmd/core build`](#npx-docmdcore-build) | Compilar un sitio estático listo para producción. |
-| [`npx @docmd/core serve`](#npx-docmdcore-serve) | Compilar una vez y servir el sitio en producción con compresión y sondas de estado. |
-| [`npx @docmd/core live`](#npx-docmdcore-live) | Iniciar el entorno del Editor en vivo basado en el navegador. |
-| [`npx @docmd/core stop`](#npx-docmdcore-stop) | Finalizar los servidores `dev` y `serve` activos. |
-| [`npx @docmd/core deploy`](#npx-docmdcore-deploy) | Generar manifiestos de despliegue y archivos de contenedor. |
-| [`npx @docmd/core migrate`](#npx-docmdcore-migrate) | Actualizar configuraciones heredadas o migrar desde herramientas de terceros. |
-| [`npx @docmd/core validate`](#npx-docmdcore-validate) | Ejecutar la validación de enlaces y comprobar la integridad del documento Markdown. |
-| [`npx @docmd/core doctor`](#npx-docmdcore-doctor) | Ejecutar diagnósticos de entorno previos al vuelo e inspeccionar dependencias. |
-| [`npx @docmd/core mcp`](#npx-docmdcore-mcp) | Ejecutar el servidor del Protocolo de Contexto de Modelo (MCP) a través de `stdio`. |
-| [`npx @docmd/core add <plugin>`](#npx-docmdcore-add-plugin) | Instalar y configurar plugins de docmd. |
-| [`npx @docmd/core remove <plugin>`](#npx-docmdcore-remove-plugin) | Desinstalar plugins y eliminar entradas de configuración. |
+| `init` | Genera la estructura inicial de un nuevo proyecto de documentación v0.11 |
+| `dev` | Inicia el servidor de desarrollo local con recarga en caliente |
+| `build` | Compila la salida estática de producción en `./site/` |
+| `serve` | Compila una vez y sirve HTTP de producción + `/mcp` y acciones opcionales |
+| `live` | Lanza o exporta el estudio del editor en vivo en el navegador |
+| `doctor` | Audita configuraciones, enlaces, motores, plugins y seguridad estática (`lite-audit`) |
+| `skills` | Instala, actualiza, consulta o elimina Agent Skills de IA (`@docmd/skills`) |
+| `validate` | Valida archivos Markdown, enlaces relativos y referencias `src` |
+| `migrate` | Migra desde 20 plataformas o actualiza configuraciones heredadas (`--upgrade`) |
+| `deploy` | Genera configuraciones de despliegue (Cloudflare, GitHub Pages, Vercel, Netlify, Docker, NGINX, Caddy) |
+| `add` / `remove` | Instala o elimina paquetes oficiales `@docmd/plugin-*` y `@docmd/template-*` |
+| `mcp` | Inicia el servidor local del Model Context Protocol (MCP) por `stdio` |
+| `stop` | Detiene procesos en segundo plano de `docmd dev` o `docmd serve` |
 
 ## Opciones globales
 
-| Marcador de parámetro | Alias | Descripción técnica |
-| :--- | :--- | :--- |
-| `--config <path>` | `-c` | Especificar ruta personalizada al archivo de configuración (predeterminado: `docmd.config.json`). |
-| `--no-open` | - | Desactivar la apertura automática del navegador al iniciar el servidor (comando `dev`). |
-| `--verbose` | `-V` | Emitir registros de ejecución detallados. |
-| `--version` | `-v` | Emitir la versión del paquete instalado. |
-| `--help` | `-h` | Emitir instrucciones de ayuda de la CLI de comandos. |
-| `--cwd <path>` | - | Anular la ruta del directorio de trabajo de destino. |
-
-## `npx @docmd/core init`
-
-Inicializa un diseño de repositorio de documentación dentro del directorio de trabajo.
-
-```bash
-npx @docmd/core init
-```
-
-Genera:
-* `docs/index.md`: página de inicio predeterminada.
-* `docmd.config.json`: opciones de configuración estándar.
-* Scripts de compilación de `package.json` actualizados.
-
-## `npx @docmd/core dev`
-
-Inicia el servidor de desarrollo local con recarga rápida en tiempo real.
-
-```bash
-npx @docmd/core dev [opciones]
-```
-
-| Marcador de parámetro | Alias | Descripción técnica |
-| :--- | :--- | :--- |
-| `--port <number>` | `-p` | Especificar puerto del servidor web (predeterminado: `3000`). |
-| `--host <address>` | - | Interfaz de red para vincular (predeterminado: `127.0.0.1`; `0.0.0.0` para todas/LAN). |
-| `--no-open` | - | Evita abrir automáticamente el navegador web predeterminado al iniciar el servidor. |
-| `--config <path>` | `-c` | Ruta personalizada al archivo de configuración. |
-
-## `npx @docmd/core build`
-
-Compila un sitio estático de producción en su directorio de salida configurado (`site/`).
-
-```bash
-npx @docmd/core build [opciones]
-```
-
-| Marcador de parámetro | Alias | Descripción técnica |
-| :--- | :--- | :--- |
-| `--offline` | - | Reescribir rutas de recursos y enlaces a archivos relacionales `.html` para la navegación local en el sistema de archivos. |
-| `--config <path>` | `-c` | Ruta personalizada al archivo de configuración. |
-
-## `npx @docmd/core serve`
-
-Compila el sitio una vez y lo sirve en modo de producción: puerto fijo, compresión Gzip, sin monitor de archivos, sin recarga en vivo y con sondas de estado de contenedor. Consulte [Servidor de producción](../deployment/docmd-serve) para conocer el bloque de configuración de `serve`, las acciones de plugins y MCP sobre HTTP.
-
-```bash
-npx @docmd/core serve [opciones]
-```
-
-| Marcador de parámetro | Alias | Descripción técnica |
-| :--- | :--- | :--- |
-| `--host <address>` | - | Interfaz de red para vincular (predeterminado: `serve.host`, `DOCMD_HOST`, luego `127.0.0.1`; `0.0.0.0` para contenedor / LAN). |
-| `--port <number>` | `-p` | Puerto de escucha (predeterminado: `serve.port`, `PORT`, luego `3000`). Sale con código 1 si está en uso. |
-| `--config <path>` | `-c` | Ruta personalizada al archivo de configuración. |
-
-::: callout info "Sondas de estado del contenedor (/healthz)" icon:activity
-`docmd serve` expone un punto final automático `GET /healthz` que devuelve `{"status":"ok","version":"..."}` con HTTP 200 y `Cache-Control: no-store`. Utilice este punto final para Docker `HEALTHCHECK`, sondeos de actividad y disponibilidad de Kubernetes y balanceadores de carga en la nube.
-:::
-
-## `npx @docmd/core live`
-
-Inicia el entorno del Editor en vivo basado en el navegador.
-
-```bash
-npx @docmd/core live [opciones]
-```
-
-| Marcador de parámetro | Descripción técnica |
+| Bandera | Descripción |
 | :--- | :--- |
-| `--build-only` | Compilar el paquete independiente del Editor en vivo sin iniciar el servidor web de vista previa. |
+| `-c, --config <path>` | Ruta al archivo de configuración (se detecta automáticamente si se omite) |
+| `--cwd <dir>` | Ejecuta el comando en un directorio de trabajo específico |
+| `--strict` | Trata advertencias y alertas de validación como errores fatales |
+| `-V, --verbose` | Muestra diagnósticos detallados de compilación, motor e instalador |
+| `--json` | Emite salida JSON legible por máquina (`doctor`, `validate`) |
+| `-v, --version` | Imprime la versión activa de `@docmd/core` |
+| `-h, --help` | Muestra la ayuda del comando |
 
-## `npx @docmd/core stop`
-
-Finaliza los servidores de desarrollo o de producción en ejecución.
-
-```bash
-npx @docmd/core stop [opciones]
-```
-
-| Marcador de parámetro | Alias | Descripción técnica |
-| :--- | :--- | :--- |
-| `--port <number>` | `-p` | Finalizar el proceso que se ejecuta en el puerto especificado. |
-| `--force` | `-f` | Forzar la detención de procesos que se ejecutan en puertos estándar (3000, 3001, 8080, 8081). |
-
-## `npx @docmd/core deploy`
-
-Genera manifiestos de despliegue y archivos de configuración.
+## Inicializar un proyecto
 
 ```bash
-npx @docmd/core deploy [opciones]
+npx @docmd/core init [-y | --yes] [--force]
 ```
 
-| Marcador de parámetro | Descripción técnica |
-| :--- | :--- |
-| `--docker` | Emitir `Dockerfile` multietapa y `.dockerignore`. |
-| `--nginx` | Emitir `nginx.conf` para producción. |
-| `--caddy` | Emitir `Caddyfile`. |
-| `--github-pages` | Emitir `.github/workflows/deploy.yml`. |
-| `--vercel` | Emitir `vercel.json`. |
-| `--netlify` | Emitir `netlify.toml`. |
-| `--force` | Sobrescribir los manifiestos de despliegue existentes. |
+Crea `docmd.config.json` (con `$schema`, `template`, `theme` y `cloud` en el nivel superior), `docs/index.md`, `.gitignore` y los scripts en `package.json`. Pasa `-y` para aceptar los valores predeterminados sin interacción o `--force` para sobrescribir archivos existentes.
 
-## `npx @docmd/core migrate`
-
-Migra configuraciones desde versiones heredadas o motores de terceros.
+## Servidor de desarrollo
 
 ```bash
-npx @docmd/core migrate [opciones]
+npx @docmd/core dev [-p, --port 3000] [--host 127.0.0.1] [--no-open] [--strict]
 ```
 
-Marcadores de opción:
-* `--upgrade`: Traducir las claves de configuración heredadas anteriores a 0.7.x en el lugar.
-* `--dry-run`: Previsualizar los cambios de migración sin modificar el contenido del disco.
+Compila tu sitio (o espacio de trabajo), observa los archivos para recompilaciones incrementales, abre una vista previa en el navegador y busca automáticamente otro puerto si el `3000` está ocupado.
 
-## `npx @docmd/core validate`
-
-Valida los destinos de enlaces internos y la estructura de documentos en las fuentes Markdown.
+## Compilación de producción
 
 ```bash
-npx @docmd/core validate [opciones]
+npx @docmd/core build [--offline] [--no-cache] [--force] [--strict]
 ```
 
-| Marcador de parámetro | Descripción técnica |
-| :--- | :--- |
-| `--json` | Emitir errores de validación como JSON legible por máquina para la integración con CI. |
+Compila HTML, CSS y JS optimizados, índices de búsqueda, `llms.txt`, `sitemap.xml`, fuentes RSS y paquetes OKF en `./site/`. Aprovecha automáticamente la caché incremental de `.docmd/`; pasa `--no-cache` o `--force` para forzar una compilación limpia en frío, o `--offline` para empaquetar Mermaid y recursos locales sin llamadas a CDNs externas.
 
-## `npx @docmd/core doctor`
-
-Ejecuta diagnósticos de entorno previos al vuelo, valida rutas de navegación y recursos, e inspecciona el estado de plugins y plantillas. Detección automática de archivos de configuración sin requerir `--config`.
+## Servidor de producción
 
 ```bash
-npx @docmd/core doctor [opciones]
+npx @docmd/core serve [-p, --port 3000] [--host 127.0.0.1]
 ```
 
-| Marcador de parámetro | Descripción técnica |
-| :--- | :--- |
-| `--config <path>` | Ruta a un archivo de configuración que no sea el predeterminado. |
-| `--fix` | Autoinstalar plugins o plantillas oficiales que falten utilizando el gestor de paquetes detectado. |
-| `--json` | Emitir el informe de diagnóstico en formato JSON legible por máquina para CI y automatizaciones. |
+Compila una vez para producción y sirve archivos estáticos junto con `/healthz`, acciones opcionales de plugins por WebSocket (`threads`) y endpoints HTTP opcionales de MCP. Consulta [Servidor de producción](../deployment/docmd-serve.md).
 
-`doctor` realiza auditorías de diagnóstico no destructivas sin efectos secundarios de compilación:
-* **Verificación del entorno**: Audita el entorno de ejecución de Node.js (v18+, recomienda v20+), sistema operativo, arquitectura del sistema y gestor de paquetes (`pnpm`, `npm`, `yarn`, `bun`).
-* **Integridad de fuentes y recursos**: Comprueba la presencia del directorio fuente de documentación, valida que los logotipos y favicons configurados existan en disco y verifica las imágenes de banner.
-* **Validación de rutas de navegación**: Valida todos los destinos declarados en `navigation.json` contra archivos reales Markdown/MDX en disco.
-* **Auditoría de plugins y plantillas**: Identifica dependencias instaladas frente a faltantes y ejecuta enlaces de diagnóstico personalizados de plugins (`onDoctorCheck`).
-* **Corrección automática**: Al pasar `--fix`, invoca automáticamente su gestor de paquetes para instalar dependencias oficiales faltantes y resuelve los problemas con código de salida 0.
+## Editor en vivo
 
+```bash
+npx @docmd/core live [--build-only]
+```
 
-## `npx @docmd/core mcp`
+Instala automáticamente `@docmd/live` bajo demanda y lanza el editor en vivo de panel dividido en el navegador. Pasa `--build-only` para generar un paquete estático independiente del editor listo para alojar. Consulta [Editor en vivo](./live-api.md).
 
-Ejecuta el servidor del Protocolo de Contexto de Modelo (MCP) a través de `stdio` para integraciones de agentes.
+## Doctor y auditoría de seguridad
+
+```bash
+npx @docmd/core doctor [--fix] [--json]
+```
+
+Ejecuta diagnósticos conscientes del espacio de trabajo sobre esquemas de configuración, enlaces internos, anclas de encabezados, recursos locales, motores, plugins y las comprobaciones integradas de seguridad y privacidad estática de `lite-audit`. Consulta [Doctor y auditoría de seguridad](./doctor.md).
+
+## Agent Skills
+
+```bash
+npx @docmd/core skills [install | update | status | remove] [--global] [--dev] [--all] [--target <dir>]
+```
+
+Instala o sincroniza `@docmd/skills` (`docmd-skills`, `docmd-writer`, `docmd-dev`) en `.agents/skills`, `.cursor/skills`, `.claude/skills`, `.github/skills`, `.gemini/skills` o `.windsurf/skills`. Consulta [Agent Skills](./skills.md).
+
+## Validar contenido
+
+```bash
+npx @docmd/core validate [--strict] [--json]
+```
+
+Comprueba el frontmatter de Markdown, los enlaces relativos, las anclas de encabezados y las referencias de archivos `src` en contenedores sin ejecutar una compilación completa del sitio.
+
+## Migrar y actualizar
+
+```bash
+npx @docmd/core migrate [--auto | --from <platform> | --upgrade] [--dry-run]
+```
+
+Migra documentación desde 20 plataformas (`--docusaurus`, `--mkdocs`, `--vitepress`, `--starlight`, `--mintlify`, `--gitbook`, `--nextra`, `--fumadocs` y 12 más) o actualiza configuraciones heredadas de `docmd` (`--upgrade`). Consulta la [Guía de migración](../migration/index.md).
+
+## Generar configuraciones de despliegue
+
+```bash
+npx @docmd/core deploy [--cloudflare | --github-pages | --vercel | --netlify | --docker | --nginx | --caddy] [--force]
+```
+
+Genera manifiestos de despliegue listos para usar, flujos de trabajo de CI (incluyendo cachés de `.docmd` y modelos semánticos) y redirecciones en el edge. Consulta [Deployer](../deployment/deployer.md).
+
+## Gestionar plugins y plantillas
+
+```bash
+npx @docmd/core add <name>
+npx @docmd/core remove <name>
+```
+
+Instala o elimina paquetes oficiales `@docmd/plugin-*` y `@docmd/template-*` y actualiza `docmd.config.json` automáticamente.
+
+## Servidor MCP
 
 ```bash
 npx @docmd/core mcp
 ```
 
-```json "claude_desktop_config.json"
-{
-  "mcpServers": {
-    "docmd": {
-      "command": "npx",
-      "args": ["-y", "@docmd/core", "mcp"]
-    }
-  }
-}
-```
+Ejecuta un servidor local del Model Context Protocol por `stdio` para que los IDEs y asistentes de IA puedan buscar, leer y validar tu documentación directamente. Consulta [Servidor MCP](./mcp-server.md).
 
-## `npx @docmd/core add <plugin>`
-
-Instala y configura plugins oficiales o de terceros.
+## Detener servidores en segundo plano
 
 ```bash
-npx @docmd/core add <nombre-del-plugin>
+npx @docmd/core stop [-p, --port <number>] [--force]
 ```
 
-| Ejemplo de comando | Función técnica |
-| :--- | :--- |
-| `npx @docmd/core add analytics` | Instalar `@docmd/plugin-analytics`. |
-| `npx @docmd/core add search` | Instalar `@docmd/plugin-search`. |
+Detiene limpiamente procesos activos de `docmd dev` o `docmd serve`.
 
-## `npx @docmd/core remove <plugin>`
+## Relacionado
 
-Desinstala plugins y limpia los bloques de configuración correspondientes en `docmd.config.json`.
-
-```bash
-npx @docmd/core remove <nombre-del-plugin>
-```
-
-::: callout tip "Registro de terminal para agentes" icon:sparkles
-docmd da formato a la salida de la CLI mediante registros de terminal estructurados para simplificar el análisis por parte de trabajos de CI automatizados y agentes de desarrollo de IA.
+::: grids
+    ::: grid
+        ::: tile "Doctor y auditoría de seguridad" url:"./doctor.md" icon:"shield-check" description:"Guía detallada de las comprobaciones de docmd doctor y las reglas de seguridad de lite-audit." /:::
+    :::
+    ::: grid
+        ::: tile "Agent Skills" url:"./skills.md" icon:"bot" description:"Instala skills oficiales de docmd para Cursor, Claude, Copilot y Antigravity." /:::
+    :::
+    ::: grid
+        ::: tile "API de compilación y espacios de trabajo" url:"../api/build.md" icon:"code-2" description:"Invoca compilaciones de docmd de forma programática desde scripts de Node.js." /:::
+    :::
 :::
-
-### Mejoras de Doctor, Deploy y TUI (v0.11.0)
-
-- **`docmd doctor`**: Detecta enlaces internos rotos, anclas `#heading` inexistentes, imágenes/activos locales faltantes, rutas duplicadas, páginas huérfanas y secretos expuestos (AWS, GitHub, Stripe, Anthropic, Slack, claves PEM). Durante `docmd build` muestra solo una línea resumen si encuentra incidencias.
-- **`docmd deploy --cloudflare`**: Genera `wrangler.jsonc`, `_headers` y `_redirects`.
-- **TUI Minimalista**: Un solo color de acento, barra de progreso con porcentaje y una línea limpia por proyecto en workspaces.

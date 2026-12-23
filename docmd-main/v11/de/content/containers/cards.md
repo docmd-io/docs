@@ -1,24 +1,24 @@
 ---
 title: "Karten (Cards)"
-description: "Organisieren Sie Informationen in eingerahmten, visuell abgehobenen Containern für Feature-Grids und Landingpages in docmd."
+description: "Ordne Informationen in gerahmten, visuell abgegrenzten Containern für Feature-Raster und Landingpages in docmd."
 ---
 
-Karten kapseln zusammengehörige Inhalte in einem eigenen, umrandeten Rahmen mit einem optionalen Header ein und bieten eine klare visuelle Hierarchie auf Ihren Dokumentationsseiten.
+Karten fassen zusammengehörige Inhalte in einem klaren, umrahmten Container mit optionaler Kopfzeile zusammen und schaffen eine übersichtliche visuelle Hierarchie auf deinen Dokumentationsseiten.
 
 ## Container-Syntax
 
 ```markdown
-::: card [title:"Header-Titel"] [icon:Icon-Name] # Karten-Container Öffner
+::: card [title:"Überschrift"] [icon:icon_name] # Öffnendes Card-Tag
 Inhaltsblock mit Unterstützung für Markdown, Code-Snippets, Buttons und Callouts...
-::: /card # Explizites Schließ-Tag
+::: /card # Explizites schließendes Tag
 ```
 
-## Funktionen & Unterstützte Attribute
+## Funktionen & unterstützte Attribute
 
 | Parameter / Eigenschaft | Typ | Beschreibung |
 | :--- | :--- | :--- |
-| **Titel** | `"String"` \| `title:"..."` | Optionaler Header-Titel oben im Kartenrahmen (1. positionaler Parameter oder `title:"..."`). |
-| **Symbolik** | `icon:NAME` | Optional. Fügt ein [Lucide](external:https://lucide.dev/icons)-Symbol neben dem Titeltext ein. |
+| **Titel** | `"String"` \| `title:"..."` | Optionaler Kopfzeilentitel am oberen Rand der Karte (1. Positionsparameter oder `title:"..."`). |
+| **Icon** | `icon:NAME` | Optional. Fügt ein [Lucide](external:https://lucide.dev/icons)-Icon neben dem Titeltext ein. |
 | **Markdown-Inhalt** | Freitext | Unterstützt beliebige Markdown-Elemente, Codeblöcke, Listen, Buttons und verschachtelte Container. |
 
 
@@ -26,47 +26,39 @@ Inhaltsblock mit Unterstützung für Markdown, Code-Snippets, Buttons und Callou
 
 ### Feature-Highlight-Karte
 
-Verwenden Sie eine Karte, um eine einzelne technische Funktion mit einem expliziten Titel und Icon einzurahmen:
+Nutze eine Karte, um eine einzelne technische Funktion mit klarem Titel und Icon hervorzuheben:
 
 ```markdown
 ::: card title:"Asynchrone Generierung" icon:zap
-Die Core-Engine nutzt eine nicht-blockierende I/O-Pipeline und kompiliert Tausende von Seiten in Millisekunden.
+Die Core-Engine arbeitet mit einer nicht-blockierenden I/O-Pipeline und kompiliert Tausende Seiten in Millisekunden.
 ::: /card
 ```
 
 ::: card "Asynchrone Generierung" icon:zap
-Die Core-Engine nutzt eine nicht-blockierende I/O-Pipeline und kompiliert Tausende von Seiten in Millisekunden.
+Die Core-Engine arbeitet mit einer nicht-blockierenden I/O-Pipeline und kompiliert Tausende Seiten in Millisekunden.
 :::
 
-### Komposition reichhaltiger Inhalte
+### Karte mit Aktions-Button
 
-Karten akzeptieren jegliche Markdown-Inhalte, einschließlich Code-Snippets und Button-Container:
+Karten verbinden Fließtext, Inline-Code, Listen und Aktions-Buttons zu einem eigenständigen Call-to-Action-Block:
 
-````markdown
-::: card title:"Sofortige Lokalisierung"
-Bereiten Sie Ihre Dokumentation für ein globales Publikum mit integrierter i18n-Unterstützung vor.
+```markdown
+::: card title:"Lokalisierung" icon:languages
+Kompiliere übersetzte Dokumentationsbäume aus einer einzigen `docmd.config.json` mit automatischem Sprachwechsel und sprachbewusster Suche.
 
-```bash
-npx @docmd/core build
+::: button "Leitfaden zur Lokalisierung" ../../configuration/localisation/index.md /:::
+::: /card
 ```
 
-::: button title:"Leitfaden zur Lokalisierungsstrategie" url:"../getting-started/quick-start.md"
-:::
-````
+::: card title:"Lokalisierung" icon:languages
+Kompiliere übersetzte Dokumentationsbäume aus einer einzigen `docmd.config.json` mit automatischem Sprachwechsel und sprachbewusster Suche.
 
-::: card "Sofortige Lokalisierung"
-Bereiten Sie Ihre Dokumentation für ein globales Publikum mit integrierter i18n-Unterstützung vor.
-
-```bash
-npx @docmd/core build
-```
-
-::: button "Leitfaden zur Lokalisierungsstrategie" ../getting-started/quick-start.md
-:::
+::: button "Leitfaden zur Lokalisierung" ../../configuration/localisation/index.md /:::
+::: /card
 
 ### Mehrspaltiges Layout
 
-Umschließen Sie mehrere Karten mit einem `grids`-Container für ein responsives mehrspaltiges Layout:
+Umschließe mehrere Karten mit einem `grids`-Container für ein responsives mehrspaltiges Layout:
 
 ```markdown
 ::: grids
@@ -77,7 +69,7 @@ Umschließen Sie mehrere Karten mit einem `grids`-Container für ein responsives
     ::: /grid
     ::: grid
         ::: card title:"Sekundärer Knoten"
-        Konfigurationsoptionen für Replica-Instanzen.
+        Konfigurationsoptionen für Replikat-Instanzen.
         ::: /card
     ::: /grid
 ::: /grids
@@ -87,15 +79,11 @@ Umschließen Sie mehrere Karten mit einem `grids`-Container für ein responsives
     ::: grid
         ::: card "Primärer Knoten"
         Konfigurationsoptionen für Master-Instanzen.
-        :::
-    :::
+        ::: /card
+    ::: /grid
     ::: grid
         ::: card "Sekundärer Knoten"
-        Konfigurationsoptionen für Replica-Instanzen.
-        :::
-    :::
-:::
-
-::: callout tip "Semantisches Clustering für KI" icon:lightbulb
-Im `llms.txt`-Kontextstream werden Inhalte innerhalb einer `card` als **kohärenter Themen-Cluster** geparst. Die Verwendung von Karten zur Segmentierung von Konzepten verhindert Kontextlecks über unzusammenhängende Abschnitte hinweg.
-:::
+        Konfigurationsoptionen für Replikat-Instanzen.
+        ::: /card
+    ::: /grid
+::: /grids

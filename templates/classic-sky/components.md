@@ -1,90 +1,89 @@
 ---
 title: "Components"
-description: "Live components in Classic: Sky."
+description: "Live Markdown containers, code groups, diffs, filetrees, API parameters, and tables rendered in Classic: Sky."
 ---
 
-# Component Showcase
-
-Live preview of Markdown containers, code blocks, tables, and interactive elements rendered with **Classic: Sky**.
+Live showcase of `docmd` v0.11 components rendered with **Classic: Sky** (`template: "classic"`, `theme.palette: "sky"`). Toggle light and dark mode in the header to compare surface and border contrast.
 
 ## Callouts
 
 ::: callout info "Information"
-Informational callout with inline `code` and a [home link](/).
+Informational callout with inline `code` and a [template overview link](./).
 :::
 
 ::: callout tip "Tip"
-Helpful recommendation highlighted with semantic styling.
+Helpful recommendation highlighted with palette-aware styling.
 :::
 
 ::: callout warning "Warning"
-Important note to check before deploying configuration changes.
+Important notice to verify before deploying configuration changes.
 :::
 
 ::: callout danger "Danger"
-High-priority alert for destructive or irreversible operations.
+High-priority alert for destructive or irreversible actions.
 :::
 
-## Grids & Cards
+## Synced code group
 
-::: grids
-    ::: grid
-        ::: card title:"Fast Static Output" icon:zap
-        Zero framework hydration overhead and instant navigation.
-
-        ::: button "Overview" /
-        ::: /card
-    ::: /grid
-    ::: grid
-        ::: card title:"CSS Token Driven" icon:sliders
-        Customize colors, spacing, and typography via CSS variables.
-
-        ::: button "CSS Variables" /css-variables
-        ::: /card
-    ::: /grid
-::: /grids
-
-## Tabs
-
-::: tabs
-== tab "npm"
-```bash
-npm install -g @docmd/core
-docmd dev
+::: code-group
+```bash [npm]
+npm install -D @docmd/core
+npx docmd dev
 ```
-== tab "pnpm"
-```bash
-pnpm add -g @docmd/core
-docmd dev
+```bash [pnpm]
+pnpm add -D @docmd/core
+pnpm exec docmd dev
 ```
-== tab "npx"
-```bash
-npx @docmd/core dev
+```bash [Bun]
+bun add -D @docmd/core
+bunx docmd dev
 ```
 :::
 
-## Steps
+## Diff and filetree
+
+::: diff title="docmd.config.json"
+```json [Before]
+{ "template": "classic", "theme": { "palette": "default" } }
+```
+```json [After]
+{ "template": "classic", "theme": { "palette": "sky", "appearance": "system" } }
+```
+:::
+
+::: filetree "Project layout"
+- docs/
+  - **index.md** # Entry page
+  - components.md
+- **docmd.config.json** # Template configuration
+:::
+
+## API parameters and inline icons
+
+::: param palette string optional default:"sky"
+Selects the active colour palette for the Classic: Sky template.
+:::
+
+Status indicators render inline ::: icon check-circle color:success /::: alongside prose or inside ::: tag "v0.11.0" color:"primary" /::: badges.
+
+## Steps and accordion
 
 ::: steps
-1. Install `@docmd/core` or run with `npx`.
-2. Author Markdown files inside `docs/`.
-3. Configure `template`, `theme.palette`, and `theme.font` in `docmd.config.json`.
+1. Install `@docmd/core` (and `@docmd/template-classic` if external).
+2. Configure `template: "classic"` and `theme.palette: "sky"` in `docmd.config.json`.
+3. Run `npx @docmd/core dev` to preview live changes.
 :::
 
-## Collapsible
-
-::: collapsible "Expand technical details"
-Collapsible sections keep long configuration examples and troubleshooting steps compact until needed.
+::: accordion "Expand technical notes"
+Collapsible and accordion containers keep secondary details compact without breaking reading flow.
 :::
 
-## Tables & Blockquotes
+## Table and blockquote
 
-> Good documentation disappears into the task so readers reach answers immediately.
+| Option | Type | Value |
+| :--- | :--- | :--- |
+| `template` | `string` | `"classic"` |
+| `theme.palette` | `string` | `"sky"` |
+| `theme.appearance` | `string` | `"system"` |
 
-| Property | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `template` | `string` | `"default"` | Active layout template package or built-in name |
-| `theme.appearance` | `"system" \| "light" \| "dark"` | `"system"` | Initial color scheme preference |
-| `theme.palette` | `string \| object` | `"default"` | Named palette preset or custom color object |
-| `theme.font` | `string` | `"default"` | Typography preset key |
-
+> All template and palette demos share this exact component showcase so you can compare typography, contrast, and spacing directly.

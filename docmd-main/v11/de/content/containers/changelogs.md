@@ -1,88 +1,79 @@
 ---
-title: "Änderungsprotokolle (Changelogs)"
-description: "Erstellen Sie strukturierte, zeitleistenbasierte Versionshistorien und Release-Notes in docmd."
+title: "Changelogs"
+description: "Stelle strukturierte, zeitleistenbasierte Versionshistorien und Release-Protokolle mit automatischen Anker-Permalinks dar."
+type: container
 ---
 
-Der `changelog`-Container bietet ein spezialisiertes Layout zur Dokumentation der Projektentwicklung. Er parst Versions- oder Datumsangaben in vertikale Zeitleisteneinträge.
+Der `changelog`-Container formatiert Versionshistorien als vertikale Zeitleiste mit Versions-Badges, automatischen `#changelog-<slug>`-Permalinks und voller Markdown-Unterstützung in jedem Release-Eintrag.
 
-## Container-Syntax
+## Live-Vorschau
 
-```markdown
-::: changelog # Äußerer Release-Historien-Container Öffner
-::: log [title:"v1.0.0 (TT.MM.JJJJ)"] # Einzelner Versionseintrag Öffner
-Release-Details (Markdown-Überschriften, Stichpunkte, Hinweisfelder)...
-::: /log # Expliziter Log-Eintrag Schließer
+::: changelog
+::: log "v2.0.0 (2026-03-15)"
+**Major-Release**
 
-::: log [title:"v0.9.0 (TT.MM.JJJJ)"] # Zweiter Versionseintrag Öffner
-Release-Notes...
-::: /log
-::: /changelog # Expliziter Changelog Schließer
-```
+Die Build-Pipeline bringt jetzt inkrementelles Caching und typisierte Plugin-Hooks mit.
 
-## Funktionen & Unterstützte Attribute
+- SPA-Router für sofortige Seitenübergänge hinzugefügt.
+- Typisierte `definePlugin()`- und `defineTemplate()`-SDKs eingeführt.
 
-| Parameter / Element | Typ | Beschreibung |
-| :--- | :--- | :--- |
-| **Versions-Beschriftung** | `"String"` \| `title:"..."` | Versionsnummer oder Datum als Badge am linken Rand. |
-| **Sub-Container** | `::: log` ... `::: /log` | Explizite Versionseintrags-Wrapper. Alte `== Datum` Syntax wird unterstützt. |
-| **Schließ-Tags** | `::: /changelog`, `::: /log`, `:::` | Unterstützt benannte Schließ-Tags oder generische `:::`-Schließer. |
-
-
-## Anwendungsbeispiele
-
-```markdown
-::: changelog # Produktions-Release-Historie
-::: log "v2.0.0 (15.03.2026)" # Hauptrelease
-### Große Überholung des Systems
-Die Kern-Engine wurde für isomorphe Ausführung neu architektoniert.
-
-*   **SPA Router** für seitenfreie Navigation implementiert.
-*   **Isomorphe Plugin**-Architektur eingeführt.
-
-::: callout success
-Dieses Release bietet eine 40%ige Verbesserung der anfänglichen Kompilierungsgeschwindigkeit.
+::: callout tip "Build-Tempo"
+Die Kalt-Kompilierungszeit ist in Multi-Projekt-Workspaces um 40 % gesunken.
 :::
 ::: /log
 
-::: log "v1.5.1 (10.12.2025)" # Patch-Update
-### Sicherheitspatch
-*   Sicherheitslücke im internen Parser behoben.
-*   Abhängigkeiten aktualisiert.
-::: /log
-::: /changelog
-```
+::: log "v1.5.1 (2025-12-10)"
+**Sicherheits-Patch**
 
-::: changelog # Produktions-Release-Historie
-::: log "v2.0.0 (15.03.2026)" # Hauptrelease
-### Große Überholung des Systems
-Die Kern-Engine wurde für isomorphe Ausführung neu architektoniert.
-
-*   **SPA Router** für seitenfreie Navigation implementiert.
-*   **Isomorphe Plugin**-Architektur eingeführt.
-
-::: callout success
-Dieses Release bietet eine 40%ige Verbesserung der anfänglichen Kompilierungsgeschwindigkeit.
-:::
+- Bereinigung relativer URLs in Markdown-Attributen gehärtet.
+- Parser-Abhängigkeiten aktualisiert.
 ::: /log
 
-::: log "v1.5.1 (10.12.2025)" # Patch-Update
-### Sicherheitspatch
-*   Sicherheitslücke im internen Parser behoben.
-*   Abhängigkeiten aktualisiert.
+::: log "v1.0.0 (2024-05-01)"
+Erste öffentliche Veröffentlichung.
 ::: /log
 ::: /changelog
 
-::: callout note "Legacy == Eintrags-Marker-Syntax" icon:archive
-Bestehende Dokumentationen mit `==`-Eintragsmarkern werden weiterhin verarbeitet:
+## Syntax
 
 ```markdown
 ::: changelog
-== v1.0.0 (01.05.2024)
-Erstveröffentlichung.
+::: log "v2.0.0 (2026-03-15)"
+Release-Details, Aufzählungen, Codeblöcke oder Callouts.
+::: /log
+
+::: log "v1.5.1 (2025-12-10)"
+Zusammenfassung des Patches.
+::: /log
 ::: /changelog
 ```
-:::
 
-::: callout tip "Historischer Kontext für KI-Agenten" icon:sparkles
-Changelog-Container liefern eine zeitliche Roadmap für KI-Agenten. Die `::: changelog`-Struktur ermöglicht es LLMs, im `llms.txt`-Kontextstrom nachzuvollziehen, wann bestimmte APIs oder Sicherheitsfixes eingeführt wurden.
+## Optionen und Attribute
+
+| Element | Syntax | Beschreibung |
+| :--- | :--- | :--- |
+| Äußerer Container | `::: changelog` ... `::: /changelog` | Umschließt die gesamte Release-Zeitleiste. |
+| Release-Eintrag | `::: log "Version (Datum)"` ... `::: /log` | Rendert ein Zeitleisten-Badge mit automatischem `#changelog-<slug>`-Permalink. |
+| Ältere Trenn-Syntax | `== v1.0.0 (2024-05-01)` | Wird zur Abwärtskompatibilität mit älteren Docs weiterhin unterstützt. |
+
+## Beispiele
+
+### Ältere Trennzeichen-Syntax
+
+```markdown
+::: changelog
+== v1.0.0 (2024-05-01)
+Erste öffentliche Veröffentlichung.
+::: /changelog
+```
+
+## Weiterführend
+
+::: grids
+    ::: grid
+        ::: tile "Release Notes (v0.11.0)" url:"../../release-notes/0-11-0.md" icon:"package-check" description:"Lies die neuesten Release Notes zu docmd." /:::
+    :::
+    ::: grid
+        ::: tile "Steps-Container" url:"./steps.md" icon:"list-ordered" description:"Erstelle nummerierte Schritt-für-Schritt-Anleitungen mit Anker-Permalinks." /:::
+    :::
 :::

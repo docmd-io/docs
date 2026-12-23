@@ -3,8 +3,6 @@ title: Client Runtime & Personalisation
 description: Use the client-side docmd-runtime.js SDK and window.docmd to power live user sessions, interactive code blocks, and dynamic personalisation without page reloads.
 ---
 
-# Client Runtime & Personalisation
-
 docmd includes a lightweight, headless client runtime script, `docmd-runtime.js`, bundled automatically into every layout template (including the default template and custom themes like `summer`).
 
 The runtime exposes the `window.docmd` browser API, allowing you to update variables dynamically based on user authentication, selected environments, or input forms without reloading the page.
@@ -32,7 +30,7 @@ When docmd compiles your pages, any variable marked as dynamic (or prefixed with
 <span data-docmd-var="user.apiKey" class="docmd-var">pk_test_sample</span>
 ```
 
-## Browser JavaScript API: `window.docmd`
+## Browser JavaScript API
 
 The client runtime provides a clean, ergonomic API:
 

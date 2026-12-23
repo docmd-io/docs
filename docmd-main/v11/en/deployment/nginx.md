@@ -1,6 +1,6 @@
 ---
 title: "NGINX Deployment"
-description: "Deploy compiled docmd static documentation to NGINX web servers."
+description: "Self-host compiled docmd static documentation on NGINX using npx @docmd/core deploy --nginx with clean-URL routing, caching headers, and custom 404 handling."
 ---
 
 NGINX provides high-performance static file delivery for docmd compilations.

@@ -1,86 +1,83 @@
 ---
 title: "Projektstruktur"
-description: "Erfahren Sie, wie `@docmd/core` physische Ordner und Markdown-Dateien dynamischen URLs und sauberer Navigation zuordnet."
+description: "Wie docmd Ordner, Markdown-Dateien, statische Assets und Workspaces in saubere URLs und Navigation abbildet."
+type: concept
 ---
 
-Der Compiler nutzt Ihr lokales Dateisystem als Quelle der Wahrheit. Verzeichnisse werden zu Navigationsabschnitten, Markdown-Dateien zu Inhaltsseiten, und Ihre Dateisystemhierarchie übersetzt sich direkt in Web-URLs.
+`docmd` behandelt dein Dateisystem als zentrale Wahrheitsquelle. Ordner werden zu URL-Segmenten, Markdown-Dateien zu sauberen Routen ohne `.html`-Endung, und gemeinsame Assets werden nach einer klaren Kaskade aufgelöst.
 
-## 1. Standard-Projektstruktur
+## Standard-Projektstruktur
 
-Führen Sie `npx @docmd/core init` aus, um ein minimales Workspace-Layout zu erstellen. Diese Struktur hält Quellinhalte von Assets und Produktions-Builds getrennt.
+Der Befehl `npx @docmd/core init` legt eine aufgeräumte Projektstruktur an, die Markdown-Inhalte, statische Assets, Konfiguration und generierte Ausgabe sauber voneinander trennt:
 
-```text
+::: filetree "Standardprojekt"
 my-docs/
-├── docs/  # Quellverzeichnis mit Ihren Markdown (.md)-Seiten
-│   └── index.md  # Die Startseite (wird zu / aufgelöst)
-├── public/  # Root-Assets direkt für die Website-Wurzel (CNAME, robots.txt, funding.json)
-├── assets/  # Statische Web-Assets, die direkt von der Engine geladen werden
-│   ├── css/  # Eigene Stylesheets zur Anpassung des Seitenlayouts
-│   ├── js/  # Eigene Skripte zur Erweiterung browserseitiger Logik
-│   └── images/  # Markenlogos, Icons und Inline-Illustrationen
-├── docmd.config.json  # Zentrale Konfigurationsdatei
-├── package.json  # Node-Abhängigkeitsmanifest und Skripte
-└── site/  # Optimiertes Verzeichnis für Produktions-Build-Ausgabe
-```
-
-::: callout info "Auflösung von Konfigurationsdateien" icon:settings
-`docmd.config.json` (oder `docmd.config.ts`) ist das empfohlene primäre Konfigurationsformat. Das veraltete `docmd.config.js`-Format dient strikt als Fallback, wenn keine `.json`- oder `.ts`-Konfigurationsdateien vorhanden sind.
+  docs/ # Markdown-Quelldateien (Standard für src)
+    index.md # Startseite -> /
+    getting-started.md # Seite -> /getting-started/
+  public/ # Automatisch erkannte statische Root-Dateien (CNAME, robots.txt)
+  assets/ # Web-Assets, die nach site/assets/ gespiegelt werden
+    css/ # Eigene Stylesheets
+    js/ # Eigene Browser-Skripte
+    images/ # Logos, Diagramme und Titelbilder
+  **docmd.config.json** # Zentrale Konfiguration mit $schema-Validierung
+  .docmd/ # Inkrementeller Build-Cache (in .gitignore)
+  site/ # Produktions-Build-Ausgabe (in .gitignore)
+  package.json
 :::
 
-## 2. Verzeichnis- und URL-Zuordnung
+::: callout info "Erkennung der Konfigurationsdatei" icon:settings
+`docmd` sucht in dieser Reihenfolge nach der Konfiguration: `docmd.config.jsonc`, `docmd.config.json`, `docmd.config.ts`, `docmd.config.js`, `docmd.config.mjs` und `config.js`. Nutze `docmd.config.json` oder `docmd.config.ts` für Schema-Validierung und Autovervollständigung im Editor.
+:::
 
-Der Compiler ordnet Dateien innerhalb Ihres Quellordners direkt öffentlichen URLs zu. Es gibt keine nachgestellten `.html`-Dateiendungen oder komplexen Routing-Regeln.
+## Zuordnung von Verzeichnissen und URLs
 
-| Quelldatei | Aufgelöster URL-Pfad | Zweck |
+Jede Markdown-Datei innerhalb von `src` wird zu einer sauberen Verzeichnis-URL kompiliert:
+
+| Quelldatei | Ausgabe-URL | Zweck |
 | :--- | :--- | :--- |
-| `docs/index.md` | `/` | Startseite |
-| `docs/api.md` | `/api` | Haupt-API-Referenz |
-| `docs/guides/setup.md` | `/guides/setup` | Technischer Leitfaden für Unterabschnitte |
-| `docs/getting-started/quick-start.md` | `/getting-started/quick-start` | Mehrebene tiefe Seite |
+| `docs/index.md` | `/` | Startseite im Root |
+| `docs/api.md` | `/api/` | Seite auf oberster Ebene |
+| `docs/guides/setup.md` | `/guides/setup/` | Seite in einem Unterabschnitt |
+| `docs/guides/index.md` | `/guides/` | Übersichtsseite eines Abschnitts |
 
-::: callout tip "Automatische Header-Analyse" icon:info
-Fehlt einer Datei ein expliziter `title` in ihrem YAML-Frontmatter, extrahiert die Engine automatisch den ersten `H1`-Überschriften-Tag (`# Überschrift`). Dieser Titel repräsentiert die Seite in Breadcrumbs und der Suchindexierung.
+Enthält eine Seite kein `title`-Feld im YAML-Frontmatter, liest `docmd` automatisch die erste `H1`-Überschrift aus (gesteuert über `autoTitleFromH1`, standardmäßig aktiviert).
+
+## Struktur eines Multi-Projekt-Workspaces
+
+Um mehrere Dokumentationsprojekte (etwa Kernprodukt, SDKs und Template-Demos) unter einer Domain und in einem einzigen `site/`-Build zu veröffentlichen, legst du eine zentrale `docmd.config.json` oberhalb deiner Projektordner an:
+
+::: filetree "Workspace-Monorepo"
+my-docs-hub/
+  **docmd.config.json** # Zentrale Workspace-Konfiguration und gemeinsame Standards
+  assets/ # Gemeinsame Assets, die von allen Projekten geerbt werden
+    css/
+    images/
+  main-docs/ # Hauptprojekt (prefix: "/")
+    docmd.config.json # Projektspezifische Überschreibungen
+    index.md
+  sdk-docs/ # Zweites Projekt (prefix: "/sdk")
+    docmd.config.json # Projektspezifische Überschreibungen
+    index.md
+  site/ # Eine gemeinsame, gebündelte Ausgabe (/ und /sdk/)
 :::
 
-## 3. Workspace-Monorepo-Struktur
+### Vererbungsregeln im Workspace
 
-Für komplexe Layouts oder große Projekte mit mehreren verschiedenen Produkten (wie einer Kern-Plattform, einem SDK und einem CLI-Tool) unterstützt `docmd` nativ eine **Workspace-Monorepo**-Verzeichnisstruktur. Dies ermöglicht es Ihnen, mehrere unabhängige Dokumentationsseiten aus einem einzigen Root-Repository zu verwalten und gleichzeitig ein einheitliches Branding zu wahren.
+- **Kaskadierende Konfiguration**: Schlüssel auf Root-Ebene wie `template`, `cloud`, `layout.banners` und `plugins` dienen als Standardwerte. Jedes Unterprojekt überschreibt nur das, was abweicht.
+- **Asset-Priorität**: Gemeinsame Dateien im Root-Verzeichnis `assets/` stehen überall zur Verfügung. Bei identischem Pfad hat eine lokale Datei im `assets/`-Ordner des jeweiligen Projekts Vorrang.
+- **Gebündelte Ausgabe**: Ein einziger Lauf von `docmd build` kompiliert alle Projekte in `./site/`, inklusive einheitlichem Projektwechsel und ganz ohne Reverse-Proxy-Routing.
 
-```text
-my-docs-monorepo/
-├── docmd.config.json  # Root-Konfiguration (definiert globale Einstellungen)
-├── assets/  # Geteilte globale Assets (von allen Projekten vererbt)
-│   ├── css/  # Geteilte globale Stylesheets
-│   └── images/  # Geteilte Logos und Icons
-├── package.json  # Root-Abhängigkeitsmanifest
-├── main-site/  # Hauptprojekt-Verzeichnis
-│   ├── docmd.config.json  # Projektspezifische Konfigurations-Overrides
-│   └── docs/  # Inhalt für main-site (wird zu / aufgelöst)
-│       └── index.md
-└── sdk-reference/  # Sekundäres Projekt-Verzeichnis
-    ├── docmd.config.json  # Projektspezifische Konfigurations-Overrides
-    └── docs/  # Inhalt für sdk-reference (wird zu /sdk aufgelöst)
-        └── index.md
-```
-
-### Wichtige Workspace-Verzeichnis-Muster
+## Weiterführend
 
 ::: grids
     ::: grid
-        ::: card "Globale Konfigurationskaskadierung" icon:layers
-        Jede in der Root-`docmd.config.json` definierte Konfiguration (wie `theme` oder `menubar`) dient als Fallback-Standard. Einzelne Projekte überschreiben diese Standards selektiv in ihren lokalen Konfigurationsdateien.
-        :::
+        ::: tile "Workspaces konfigurieren" url:"../configuration/workspaces.md" icon:"layers" description:"Konfiguriere Projektgruppen, versteckte Demos und den Projektumschalter." /:::
     :::
     ::: grid
-        ::: card "Asset-Freigabe & Priorität" icon:folder-tree
-        Gemeinsame Logos, globale benutzerdefinierte Stile und allgemeine Skripte befinden sich im Root-Verzeichnis `assets/`. Projektspezifische Assets überschreiben Root-Assets im Falle von Dateinamenskonflikten.
-        :::
+        ::: tile "Asset-Verwaltung" url:"../theming/assets-management.md" icon:"image" description:"Verwalte Root-Dateien in public/, gespiegelte Assets und statische Pfade." /:::
     :::
     ::: grid
-        ::: card "Ausgabenkonsolidierung" icon:package-check
-        Während des Build-Prozesses (`npx @docmd/core build`) führt die Engine alle Workspace-Projekte in ein einziges konsolidiertes Ausgabeverzeichnis zusammen (z. B. `./site/` und `./site/sdk/`), wodurch komplexe Reverse-Proxy-Setups überflüssig werden.
-        :::
+        ::: tile "Frontmatter" url:"../content/frontmatter.md" icon:"file-text" description:"Steuere Seitentitel, Layouts, Metadaten und Sichtbarkeit." /:::
     :::
 :::
-
-Für vollständige Einrichtungsschritte und erweiterte Kaskadierungsregeln lesen Sie den [Workspace-Konfigurations-Leitfaden](../configuration/workspaces.md).

@@ -1,13 +1,13 @@
 ---
-title: "重定向与 404"
-description: "为静态部署配置基于元数据的重定向以及自定义品牌的 404 错误页面。"
+title: "重定向与 404 页面"
+description: "无需后端服务器，在 docmd.config.json 中配置静态 HTML 重定向与品牌化自定义 404 错误页面。"
 ---
 
-静态托管环境缺少类似 Nginx 规则那样的服务端逻辑来进行动态路由。docmd 会生成原生的 HTML 兜底机制，自动处理重定向与错误状态。
+静态托管环境通常缺乏动态服务端路由引擎（如 Nginx 重写规则）。`docmd` 会自动生成原生 HTML 兜底文件，稳妥处理 URL 重定向与自定义错误页状态。
 
-## 无服务端重定向
+## 无服务器 HTML 重定向
 
-通过在 `redirects` 对象中定义映射，将流量从旧 URL 转发到新目的地。
+在 `redirects` 对象中声明路径映射，即可将旧 URL 流量无缝转发至新文档地址：
 
 ```json "docmd.config.json"
 {
@@ -18,31 +18,31 @@ description: "为静态部署配置基于元数据的重定向以及自定义品
 }
 ```
 
-### 技术实现
+### 技术实现机制
 
-当您定义一条重定向时，引擎会在旧路径创建一个 `index.html` 文件，其中包含一个 `<meta http-equiv="refresh">` 标签。此策略确保：
+声明重定向映射后，编译器会在对应的旧路径下生成一个包含 `<meta http-equiv="refresh">` 标签的 `index.html` 文件：
 
-1.  **无缝重定向**：用户瞬间被转发到新目的地。
-2.  **SEO 保持**：搜索引擎识别该重定向以保持链接权重。
-3.  **分析追踪**：页面浏览量在重定向发生前被记录。
+1. **即时用户跳转**：读者访问旧地址后会立即跳转至新目标路由。
+2. **保留 SEO 权重**：搜索引擎能够识别 meta refresh 跳转意图，延续外链权重与索引权威度。
+3. **保留统计追踪**：客户端统计脚本可在跳转触发前正常记录来访页面浏览量。
 
-## 品牌化 404 页面
+## 自定义品牌化 404 错误页
 
-当用户请求缺失的 URL 时，静态托管会自动加载根目录下的 `404.html` 文件。docmd 默认会生成该文件。它完美继承您站点的主题、侧边栏和 SPA 功能。
+当访客请求不存在的 URL 路径时，静态托管平台会自动返回根目录下的 `404.html`。`docmd` 默认编译一份完整的自定义 `404.html`，继承站点的品牌样式、侧边栏导航和 SPA 运行时。
 
-### 自定义错误内容
+### 自定义 404 错误文案
 
-在配置中个性化 404 错误消息：
+在 `docmd.config.json` 中自定义 404 页面的标题和正文提示：
 
 ```json "docmd.config.json"
 {
   "notFound": {
     "title": "404: Page Not Found",
-    "content": "We couldn't find the page you're looking for. Use the sidebar to find your way back."
+    "content": "We couldn't locate the requested page. Use the sidebar navigation to return to active documentation."
   }
 }
 ```
 
-::: callout tip "本地开发" icon:lightbulb
-开发服务器会自动为缺失的文件提供您的自定义 404 页面。可在本地测试错误体验。
+::: callout tip "在本地测试错误页面" icon:lightbulb
+`docmd` 本地开发服务器在遇到不存在的文件路由时，会自动展示你的自定义 404 页面。
 :::

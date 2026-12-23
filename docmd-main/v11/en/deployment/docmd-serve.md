@@ -11,7 +11,7 @@ For a purely static site, `docmd build` and any static host (NGINX, Caddy, Verce
 npx @docmd/core serve [--host <address>] [--port <number>] [--config <path>]
 ```
 
-## How it differs from `dev`
+## Differences from the development server
 
 | | `docmd dev` | `docmd serve` |
 | :--- | :--- | :--- |

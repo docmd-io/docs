@@ -1,74 +1,71 @@
 ---
 title: "Default Template"
-description: "Complete documentation for the built-in docmd Default template shipped with @docmd/ui."
+description: "Border-free Default UI v2 with palette-tinted melting sidebar, translucent sticky header, unified menubar, and fixed TOC utility dock."
 ---
 
-# Default Template
+Border-free Default UI v2 with palette-tinted melting sidebar, translucent sticky header, unified menubar, and fixed TOC utility dock.
 
-The **Default** template ships built into `@docmd/ui`. Every new docmd project renders with it automatically with zero extra packages to install.
-
-## Quick Setup
+## Quick setup
 
 ```json "docmd.config.json"
 {
   "template": "default",
   "theme": {
-    "appearance": "system",
     "palette": "default",
     "font": "default",
-    "codeHighlight": true
+    "appearance": "system"
   }
 }
 ```
 
-## Template Capabilities
+## Live palettes
 
-| Capability | Value |
-| :--- | :--- |
-| Package | Built into `@docmd/ui` (no extra install) |
-| Config key | `"template": "default"` (or omit `template`) |
-| Built-in palettes | `default`, `indigo`, `emerald`, `amber`, `rose`, `violet`, `slate` |
-| Custom palette object | Supported (`accent`, `accentDark`, `bg`, `bgDark`) |
-| Typography presets | `default`, `editorial`, `mono`, `geometric` |
-| Extra CSS on default | `0` extra requests (`docmd-palettes.css` loads only when non-default palette/font is active) |
-| RTL & i18n | Full logical-property RTL support (`dir="rtl"`) |
-| SPA & Transitions | Scoped SPA swaps + native `@view-transition` cross-document fades |
-
-## Configuration Reference
-
-| Option | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `template` | `string` | `"default"` | Selects the active template |
-| `theme.appearance` | `"system" \| "light" \| "dark"` | `"system"` | Default light/dark mode before user toggle |
-| `theme.palette` | `string \| object` | `"default"` | Named palette or custom hex/OKLCH object |
-| `theme.font` | `string` | `"default"` | Heading/body font preset |
-| `theme.codeHighlight` | `boolean` | `true` | Enables syntax highlighting stylesheets |
-| `theme.toc` | `boolean` | `true` | Shows or hides the right-rail Table of Contents |
-| `theme.customCss` | `string[]` | `[]` | User CSS files loaded after template and palette styles |
-
-## Explore Default Template
+You are currently viewing the **Base** (`default`) ocean blue palette. Select any of the six additional built-in palettes below to preview a live site (toggle light and dark mode in the header at any time):
 
 ::: grids
     ::: grid
-        ::: card title:"Palettes & Fonts" icon:palette
-        Built-in color palettes, custom accent objects, and typography presets.
-
-        ::: button "Palettes & Fonts" /palettes-and-fonts
-        ::: /card
-    ::: /grid
+        ::: tile "Indigo" url:"/templates/default-indigo/" icon:"palette" cta:"Preview Indigo" description:"Soft indigo sidebar tint and crisp indigo accents for developer platforms." /:::
+    :::
     ::: grid
-        ::: card title:"Layout Options" icon:layout-template
-        Configure header, sidebar, menubar, banners, footer, focus mode, and switchers.
-
-        ::: button "Layout Options" /layout-options
-        ::: /card
-    ::: /grid
+        ::: tile "Emerald" url:"/templates/default-emerald/" icon:"palette" cta:"Preview Emerald" description:"Fresh emerald accents for open-source tools and infrastructure." /:::
+    :::
     ::: grid
-        ::: card title:"CSS Variables" icon:sliders
-        Full reference of surface, ink, border, callout, and layout CSS custom properties.
+        ::: tile "Amber" url:"/templates/default-amber/" icon:"palette" cta:"Preview Amber" description:"Warm amber accents for editorial guides and handbooks." /:::
+    :::
+    ::: grid
+        ::: tile "Rose" url:"/templates/default-rose/" icon:"palette" cta:"Preview Rose" description:"Expressive crimson accents for consumer apps and design systems." /:::
+    :::
+    ::: grid
+        ::: tile "Violet" url:"/templates/default-violet/" icon:"palette" cta:"Preview Violet" description:"Vibrant violet accents for AI products and SDKs." /:::
+    :::
+    ::: grid
+        ::: tile "Slate" url:"/templates/default-slate/" icon:"palette" cta:"Preview Slate" description:"Neutral monochrome slate with high contrast for minimal docs." /:::
+    :::
+:::
 
-        ::: button "CSS Variables" /css-variables
-        ::: /card
-    ::: /grid
-::: /grids
+## Template summary
 
+| Property | Value |
+| :--- | :--- |
+| **Package** | `@docmd/ui (built-in)` |
+| **Config key** | `"template": "default"` |
+| **Built-in palettes** | `default`, `indigo`, `emerald`, `amber`, `rose`, `violet`, `slate` |
+| **Typography presets** | `default`, `editorial`, `geometric`, `mono` |
+| **Supported layouts** | `doc`, `reference`, `article`, `landing`, `blank` |
+
+## Explore Default
+
+::: grids
+    ::: grid
+        ::: tile "Palettes & Fonts" url:"/palettes-and-fonts" icon:"palette" description:"Compare colour swatches, custom palette tokens, and typography presets." /:::
+    :::
+    ::: grid
+        ::: tile "Layout Options" url:"/layout-options" icon:"layout-template" description:"Configure header, sidebar, menubar, and page layouts." /:::
+    :::
+    ::: grid
+        ::: tile "CSS Variables" url:"/css-variables" icon:"sliders" description:"Override surface, accent, typography, and image CSS custom properties." /:::
+    :::
+    ::: grid
+        ::: tile "Components" url:"/components" icon:"layout-grid" description:"Inspect callouts, code groups, diffs, filetrees, and tables live." /:::
+    :::
+:::

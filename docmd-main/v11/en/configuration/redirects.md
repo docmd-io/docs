@@ -1,6 +1,6 @@
 ---
 title: "Redirects & 404 Pages"
-description: "Configure static HTML redirects and custom branded 404 error pages in docmd."
+description: "Configure static HTML redirects, Netlify and Vercel redirect rules, and custom branded 404 error pages in docmd.config.json without a backend server."
 ---
 
 Static hosting environments lack dynamic server-side routing engines (such as Nginx rewrite rules). `docmd` generates native HTML failsafes to handle URL redirection and custom error states automatically.

@@ -1,109 +1,93 @@
 ---
 title: "Callouts"
-description: "Heben Sie kritische Warnungen, Pro-Tipps und Hintergrundkontexte durch semantische visuelle Blöcke in docmd hervor."
+description: "Hebe wichtige Warnungen, Tipps und Hintergrundinformationen mit semantischen Hinweisblöcken in docmd hervor."
 ---
 
-Callouts isolieren Informationen, die die sofortige Aufmerksamkeit des Lesers erfordern. `docmd` bietet fünf semantische Callout-Typen, jeweils mit eigenem Styling, Hintergrundakzenten und Iconografie.
+Callouts heben Informationen hervor, die sofortige Aufmerksamkeit erfordern. `docmd` bietet fünf semantische Callout-Typen, jeweils mit eigenem Styling, farblichem Akzent und passendem Icon.
 
 ## Container-Syntax
 
 ```markdown
 # Standard-Callout-Container
-::: callout typ ["Header-Titel"] [icon:Icon-Name] # Container-Öffner
+::: callout type ["Überschrift"] [icon:icon_name] # Öffnendes Container-Tag
 Inhalt mit voller Markdown-Unterstützung, Codeblöcken und Buttons...
-::: # Explizites Schließ-Tag
+::: # Explizites schließendes Tag
 
 # Migrations-Alias (VitePress / Docusaurus)
-::: typ ["Header-Titel"] [icon:Icon-Name]
+::: type ["Überschrift"] [icon:icon_name]
 Inhalt...
-::: /typ
+::: /type
 ```
 
-## Funktionen & Unterstützte Attribute
+## Funktionen & unterstützte Attribute
 
 | Parameter / Eigenschaft | Typ | Beschreibung |
 | :--- | :--- | :--- |
-| **Typ-Variante** | `info` \| `tip` \| `warning` \| `danger` \| `success` | Semantische Absicht für Hintergrundakzente, Rahmenstyling und Iconografie. |
-| **Header-Titel** | `"String"` \| `title:"..."` | Optionaler Header-Titel (2. positionaler Parameter oder `title:"..."`). Überschreibt den Standardtitel. |
-| **Symbolik** | `icon:NAME` | Optional. Überschreibt das Standard-Icon mit einem [Lucide](external:https://lucide.dev/icons)-Symbol. |
-| **Migrations-Aliase** | `::: tip`, `::: warning`, `::: danger`, `::: info`, `::: note`, `::: caution` | Direkt unterstützt für Kompatibilität mit VitePress und Docusaurus. |
-| **Schließ-Tags** | `:::`, `::: /tip`, `:::` | Unterstützt benannte Schließ-Tags oder generische `:::`-Schließer. |
+| **Typ-Variante** | `info` \| `tip` \| `warning` \| `danger` \| `success` | Semantische Bedeutung, die Hintergrundakzent, Rahmenfarbe und Standard-Icon bestimmt. |
+| **Überschrift** | `"String"` \| `title:"..."` | Optionale Kopfzeilen-Beschriftung (2. Positionsparameter oder `title:"..."`). Überschreibt den semantischen Standardtitel. |
+| **Icon** | `icon:NAME` | Optional. Überschreibt das Standard-Icon der Variante mit einem beliebigen [Lucide](external:https://lucide.dev/icons)-Icon. |
+| **Migrations-Aliase** | `::: tip`, `::: warning`, `::: danger`, `::: info`, `::: note`, `::: caution` | Werden direkt von Haus aus für VitePress- und Docusaurus-Kompatibilität unterstützt. |
+| **Schließende Tags** | `:::`, `::: /tip`, `:::` | Unterstützt explizite benannte End-Tags oder das allgemeine `:::`-Ende. |
 
 ::: callout info "Migrationsfreundliche Aliase" icon:info
-Beim Migrieren von VitePress oder Docusaurus funktionieren native Container-Aliase direkt nach der Installation:
+Beim Umstieg von VitePress oder Docusaurus funktionieren deren native Container-Aliase direkt ohne Anpassung:
 - `:::tip`, `:::warning`, `:::danger`, `:::info` (VitePress)
 - `:::note`, `:::caution` (Docusaurus)
 
-Diese Aliase werden identisch mit nativen `docmd`-Callouts gerendert. Leerzeichenlose Syntax wie `:::callout` wird ebenfalls unterstützt.
+Diese Aliase werden identisch zu nativen `docmd`-Callouts gerendert. Auch die Schreibweise ohne Leerzeichen wie `:::callout` wird unterstützt.
 :::
 
 
 ### Unterstützte Callout-Typen
 
-| Typ | Visuelle Absicht |
+| Typ | Visuelle Bedeutung |
 | :--- | :--- |
-| `info` | Kontextueller Hintergrund oder hilfreiche, nicht kritische Informationen. |
-| `tip` | Performance-Shortcuts oder Best Practices. |
-| `warning` | Potenzielle Probleme oder veraltete Funktionen, die beachtet werden sollten. |
-| `danger` | Risiko von Datenverlust, Breaking Changes oder kritischen Ausfällen. |
+| `info` | Kontextueller Hintergrund oder hilfreiche, unkritische Hinweise. |
+| `tip` | Abkürzungen für bessere Performance oder Best Practices. |
+| `warning` | Mögliche Probleme oder veraltete Funktionen, auf die man achten sollte. |
+| `danger` | Risiko von Datenverlust, Breaking Changes oder kritischen Fehlern. |
 | `success` | Bestätigung einer erfolgreichen Konfiguration oder eines erfolgreichen Build-Schritts. |
 
 ## Anwendungsbeispiele
 
-### Grundlegender Callout
+### Einfacher Callout
 
-Ein minimaler Callout ohne expliziten Titel verwendet den Typschlüssel als Header-Beschriftung:
+Ein minimaler Callout ohne expliziten Titel nutzt den Typnamen als Überschrift:
 
 ```markdown
 ::: callout info
-Legacy-Konfigurationsschemata werden weiterhin unterstützt, jedoch nicht mehr empfohlen.
+Ältere Konfigurationsschemas werden weiterhin unterstützt, aber nicht mehr empfohlen.
 :::
 ```
 
 ::: callout info
-Legacy-Konfigurationsschemata werden weiterhin unterstützt, jedoch nicht mehr empfohlen.
+Ältere Konfigurationsschemas werden weiterhin unterstützt, aber nicht mehr empfohlen.
 :::
 
-### Benutzerdefinierter Titel & Icon
+### Eigener Titel & eigenes Icon
 
-Überschreiben Sie die Standardbeschriftung und das Icon mit einem benutzerdefinierten Titel und einem beliebigen Lucide-Iconnamen:
+Überschreibe das Standard-Label und das Icon mit einem eigenen Titel und einem beliebigen Lucide-Icon-Namen:
 
 ```markdown
-::: callout warning title:"Hinweis zu Breaking Changes" icon:alert-triangle
+::: callout warning title:"Hinweis auf Breaking Change" icon:alert-triangle
 Das interne WebSocket-RPC-System ist offiziell veraltet.
 :::
 ```
 
-::: callout warning "Hinweis zu Breaking Changes" icon:alert-triangle
+::: callout warning "Hinweis auf Breaking Change" icon:alert-triangle
 Das interne WebSocket-RPC-System ist offiziell veraltet.
 :::
 
-### Reichhaltige Inhaltskomposition
+### Inline-Code und Links
 
-Callouts unterstützen die vollständige Markdown-Analyse. Betten Sie Codeblöcke und Schaltflächen direkt in Callout-Container ein:
+Halte Callouts leicht erfassbar, indem du Inline-Code und direkte Querverweise statt langer mehrzeiliger Codeblöcke nutzt:
 
-````markdown
-::: callout tip title:"Optimiertes lokales Testen" icon:command
-Verwenden Sie das preserve-Flag, um Build-Dateien während lokaler Entwicklungssitzungen beizubehalten:
-
-```bash
-npx @docmd/core dev --preserve
+```markdown
+::: callout tip title:"Vorherige Builds behalten" icon:terminal
+Übergib `--preserve` an `npx @docmd/core dev --preserve`, um bestehende Ausgabedateien während der lokalen Entwicklung zu erhalten. Alle verfügbaren Flags findest du in der [CLI-Referenz](../../reference/cli-commands.md).
+::: /callout
 ```
 
-::: button title:"CLI-Flag-Referenz" url:"./#cli-commands"
-:::
-````
-
-::: callout tip "Optimiertes lokales Testen" icon:command
-Verwenden Sie das preserve-Flag, um Build-Dateien während lokaler Entwicklungssitzungen beizubehalten:
-
-```bash
-npx @docmd/core dev --preserve
-```
-
-::: button "CLI-Flag-Referenz" ./#cli-commands
-:::
-
-::: callout tip "Priorisierter Kontext für KI" icon:sparkles
-Callout-Container fungieren als **Anker mit hoher Priorität** im kompilierten `llms.txt`-Kontextstrom. Verwenden Sie `::: callout danger` für Breaking Changes, dies signalisiert KI-Modellen, dass die enthaltene Anweisung Standardannahmen überschreibt.
-:::
+::: callout tip title:"Vorherige Builds behalten" icon:terminal
+Übergib `--preserve` an `npx @docmd/core dev --preserve`, um bestehende Ausgabedateien während der lokalen Entwicklung zu erhalten. Alle verfügbaren Flags findest du in der [CLI-Referenz](../../reference/cli-commands.md).
+::: /callout

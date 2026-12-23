@@ -3,7 +3,7 @@ title: "Code Groups"
 description: "Group fenced code blocks into language-agnostic synced tabs that remember reader preferences across pages in docmd."
 ---
 
-The `code-group` container turns standard fenced code blocks into clean tabbed snippets that stay synchronized across the current page and across page navigations via `localStorage`. Unlike package-manager-only widgets, `code-group` matches normalized tab labels so it works for any language, runtime, CLI, or operating system.
+The `code-group` container turns standard fenced code blocks into tabbed snippets that stay synchronised across the current page and across page navigations via `localStorage`. Unlike package-manager-only widgets, `code-group` matches normalised tab labels so it works for any language, runtime, CLI, or operating system.
 
 ## Container Syntax
 
@@ -67,7 +67,7 @@ bunx docmd dev
 ```
 :::
 
-### Multi-Language SDK Tabs (Auto Labels + `title="..."`)
+### Multi-language SDK tabs
 
 ::: code-group group:"sdk"
 ```typescript
@@ -86,7 +86,7 @@ resp, err := http.Get("https://api.example.com/v1/docs")
 ```
 :::
 
-### Independent Block (`no-sync`)
+### Independent non-synced block
 
 This block uses `no-sync`, so switching between `Linux` and `macOS` does not change any other tab group on the page:
 

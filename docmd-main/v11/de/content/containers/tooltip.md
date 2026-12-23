@@ -1,63 +1,63 @@
 ---
-title: Tooltip-Container
-description: Erfahren Sie, wie Sie den ::: tip Tooltip-Container in docmd verwenden, um interaktive Hover-Popups und klickbare Begriffserklärungen anzuzeigen.
+title: "Tooltips"
+description: "Stelle Inline-Tooltips beim Hovern und anklickbare Begriffserklärungen in Markdown mit den Containern ::: tip und ::: tooltip in docmd dar."
 ---
 
-Der Container `::: tip` (auch als `::: tooltip` verfügbar) rendert interaktive Hover-Tooltips und Begriffserklärungen inline im Text oder um Blockelemente.
+Der Container `::: tip` (auch unter `::: tooltip` erreichbar) rendert interaktive Hover-Tooltips und Begriffserklärungen direkt im Fließtext oder rund um Blockelemente.
 
 ## Container-Syntax
 
 ```markdown
 # Inline-Tooltip
-::: tip "Tooltip Hover-Erklärung" [term:"Angezeigter Begriff"] [url:"Ziel-URL"] ::: /tip
+::: tip "Tooltip-Erklärung beim Hovern" [term:"Angezeigter Begriff"] [url:"target_url"] ::: /tip
 
-# Block-Level-Tooltip
-::: tip "Tooltip Hover-Erklärung" [url:"Ziel-URL"]
-Inhalt innerhalb des Tooltip-Containerblocks...
+# Block-Tooltip
+::: tip "Tooltip-Erklärung beim Hovern" [url:"target_url"]
+Inhalt innerhalb des Tooltip-Container-Blocks...
 ::: /tip
 ```
 
-## Funktionen & Unterstützte Attribute
+## Funktionen & unterstützte Attribute
 
 | Parameter / Attribut | Typ | Beschreibung |
 | :--- | :--- | :--- |
-| **Tooltip-Erklärung** | `"String"` | Haupttext, der im schwebenden Hover-Tooltip-Popup angezeigt wird (1. positionaler Parameter oder `text:"..."`). |
-| **Angezeigter Begriff** | `term:"String"` | Text, der im Fließtext gerendert wird. Falls weggelassen, wird standardmäßig der Tooltip-Erklärungstext verwendet. |
-| **Ziel-Link-URL** | `url:URL` | Wandelt das Tooltip-Element in einen interaktiven Hyperlink um. Unterstützt `external:https://...` für neue Tabs. |
-| **Aliase** | `::: tip`, `::: tooltip` | Beide Container-Namen verhalten sich sowohl im Inline- als auch im Block-Modus identisch. |
+| **Tooltip-Erklärung** | `"String"` | Haupttext im schwebenden Hover-Popover (1. Positionsargument oder `text:"..."`). |
+| **Angezeigter Begriff** | `term:"String"` | Text, der im Fließtext erscheint. Fehlt die Angabe, wird standardmäßig die Tooltip-Erklärung angezeigt. |
+| **Ziel-Link-URL** | `url:URL` | Macht den Tooltip-Eintrag zu einem anklickbaren Link. Unterstützt `external:https://...` für neue Tabs. |
+| **Aliase** | `::: tip`, `::: tooltip` | Beide Container-Namen verhalten sich im Inline- und Blockmodus identisch. |
 
 ## Anwendungsbeispiele
 
-### Inline-Begriff-Tooltip
+### Inline-Begriffs-Tooltip
 
-Rendert Inline-Hover-Erklärungen für Fachbegriffe oder Feature-Highlights:
+Zeige kurze Hover-Erklärungen für Fachbegriffe oder besondere Funktionen direkt im Text:
 
 ```markdown
-Docmd bietet ein ::: tip "Keine Erstellungskonfiguration erforderlich" term:"Zero-Config" ::: /tip Design.
+docmd setzt auf ein ::: tip "Keine Build-Konfiguration erforderlich" term:"Zero-Config" ::: /tip-Design.
 ```
 
-Docmd bietet ein ::: tip "Keine Erstellungskonfiguration erforderlich" term:"Zero-Config" ::: /tip Design.
+docmd setzt auf ein ::: tip "Keine Build-Konfiguration erforderlich" term:"Zero-Config" ::: /tip-Design.
 
 ### Tooltip mit Ziel-Link
 
-Fügen Sie `url:` hinzu, um den angezeigten Begriff klickbar zu machen und gleichzeitig eine Hover-Vorschau anzuzeigen:
+Füge `url:` hinzu, damit der angezeigte Begriff anklickbar ist und gleichzeitig beim Hovern eine Vorschau anzeigt:
 
 ```markdown
-Erfahren Sie mehr über die ::: tip "Statische Build-Engine ohne Konfiguration" term:"Docmd-Architektur" url:"external:https://github.com/docmd-io/docmd" ::: /tip in unserem Repository.
+Erfahre mehr über die ::: tip "Statische Build-Engine ohne Konfigurationsaufwand" term:"docmd-Architektur" url:"external:https://github.com/docmd-io/docmd" ::: /tip in unserem Repository.
 ```
 
-Erfahren Sie mehr über die ::: tip "Statische Build-Engine ohne Konfiguration" term:"Docmd-Architektur" url:"external:https://github.com/docmd-io/docmd" ::: /tip in unserem Repository.
+Erfahre mehr über die ::: tip "Statische Build-Engine ohne Konfigurationsaufwand" term:"docmd-Architektur" url:"external:https://github.com/docmd-io/docmd" ::: /tip in unserem Repository.
 
-### Block-Level-Tooltip-Wrapper
+### Block-Tooltip-Wrapper
 
-Umschließen Sie mehrzeiligen Text oder Überschriften mit Block-Tooltips:
+Umschließe mehrzeiligen Text oder Überschriften mit einem Block-Tooltip:
 
 ```markdown
-::: tip "Interaktives Diagramm-Shell"
-Fahren Sie mit der Maus über diesen Block, um die Kontexterklärung des Diagramm-Shells anzuzeigen.
+::: tip "Interaktive Diagramm-Hülle"
+Fahre mit der Maus über diesen Block, um die Kontext-Erklärung anzuzeigen.
 ::: /tip
 ```
 
-::: tip "Interaktives Diagramm-Shell"
-Fahren Sie mit der Maus über diesen Block, um die Kontexterklärung des Diagramm-Shells anzuzeigen.
+::: tip "Interaktive Diagramm-Hülle"
+Fahre mit der Maus über diesen Block, um die Kontext-Erklärung anzuzeigen.
 ::: /tip

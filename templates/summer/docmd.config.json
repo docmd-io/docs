@@ -13,9 +13,12 @@
   "copyCode": true,
   "pageNavigation": true,
   "theme": {
-    "appearance": "light",
+    "appearance": "system",
     "palette": "default",
     "codeHighlight": true
+  },
+  "cloud": {
+    "assistant": false
   },
   "layout": {
     "titleSeparator": "-",
@@ -43,9 +46,8 @@
     "search": {
       "semantic": false
     },
-    "ai": false,
     "seo": {
-      "defaultDescription": "Complete reference for @docmd/template-summer: installation, palettes, layout options, CSS variables, and live showcase."
+      "defaultDescription": "Complete reference for @docmd/template-summer: installation, Terracotta, Lagoon, and Marigold palettes, layout options, CSS variables, and components."
     }
   },
   "navigation": [

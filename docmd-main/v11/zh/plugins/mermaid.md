@@ -1,24 +1,23 @@
 ---
-title: "Mermaid 图表插件"
-description: "Mermaid.js 图表的零配置集成，支持自动主题同步与按需加载 JavaScript 资源。"
+title: "Mermaid 插件"
+description: "通过 @docmd/plugin-mermaid 配置全局 Mermaid 图表主题、按需 ESM 加载以及离线 IIFE 打包。"
+type: plugin
 ---
 
-`@docmd/plugin-mermaid` 插件将 [Mermaid.js](external:https://mermaid.js.org/) 无缝集成到 `docmd` 中。它同时注册了标准 Markdown 代码块解析器（` ```mermaid `）与显式的 `::: mermaid` 容器渲染器，为网页提供具备平移与缩放功能的交互式 SVG 图表。
+::: tag "内置" color:"success" /::: `@docmd/plugin-mermaid` 可将 `::: mermaid` 容器以及标准的 `mermaid` 围栏代码块编译为支持自动浅色/深色主题切换的交互式 SVG 图表。
 
-
-::: callout success "v0.9.3+ 完全离线与隔离环境打包" icon:zap
-自 **v0.9.3** 起，`@docmd/plugin-mermaid` 使用 `esbuild` 将完整运行时本地打包为自包含的经典 IIFE 脚本。图表渲染 100% 离线，完全去除外部 CDN（`jsdelivr.net`）依赖，完美支持隔离环境与直接 `file://` 本地浏览。
+::: callout tip "想查看图表语法与示例？" icon:git-branch
+请参阅 [Mermaid 图表容器](../content/containers/mermaid.md) 页面，了解容器语法、GFM 代码块用法以及可交互的流程图与时序图示例。
 :::
 
-## 插件配置项
+## 快速配置
 
-在 `docmd.config.json` 中配置全局选项：
+Mermaid 已内置并默认自动启用。你可以在 `docmd.config.json` 中配置全站默认值：
 
 ```json "docmd.config.json"
 {
   "plugins": {
     "mermaid": {
-      "enabled": true,
       "theme": "default",
       "darkTheme": "dark",
       "zoom": true
@@ -27,33 +26,28 @@ description: "Mermaid.js 图表的零配置集成，支持自动主题同步与�
 }
 ```
 
-| 选项 | 类型 | 默认值 | 描述 |
+## 选项参考
+
+| 选项 | 类型 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- |
-| `enabled` | `boolean` | `true` | 全局启用或禁用 Mermaid 图表渲染。 |
-| `theme` | `string` | `"default"` | 浅色模式下的默认图表主题（`default`、`forest`、`neutral`）。 |
-| `darkTheme` | `string` | `"dark"` | 深色模式下用于自动切换的主题。 |
-| `zoom` | `boolean` | `true` | 默认启用交互式缩放和平移控件。 |
+| `enabled` | `boolean` | `true` | 全局启用或禁用 Mermaid 图表处理。 |
+| `theme` | `string` | `"default"` | 浅色模式下的 Mermaid 主题（`default`、`neutral`、`forest`、`base`）。 |
+| `darkTheme` | `string` | `"dark"` | 当 `data-theme="dark"` 时自动应用的深色模式主题。 |
+| `zoom` | `boolean` | `true` | 默认启用交互式平移与缩放控制。 |
 
-::: callout tip "禁用插件" icon:slash
-若在 `docmd.config.json` 中将 `@docmd/plugin-mermaid` 禁用或移除，`::: mermaid` 容器渲染与 ` ```mermaid ` 代码块解析均将被彻底关闭，且不会在客户端注入任何 JavaScript 静态资源。
+## 按需分块与离线模式
+
+- **非图表页面零开销**：只有包含至少一个图表的页面才会注入 Mermaid 运行时脚本。
+- **代码分割 ESM 加载**：生产构建会按需加载模块化的 ESM Mermaid 分块。
+- **离线构建（`--offline`）**：使用 `docmd build --offline` 构建时，`@docmd/plugin-mermaid` 会打包一份自包含的本地 IIFE 脚本，确保图表在无网络环境下也能正常渲染。
+
+## 相关内容
+
+::: grids
+    ::: grid
+        ::: tile "Mermaid 图表容器" url:"../content/containers/mermaid.md" icon:"git-branch" description:"容器属性、GFM 代码块回退写法与实时示例。" /:::
+    :::
+    ::: grid
+        ::: tile "CLI 构建参数" url:"../reference/cli-commands.md" icon:"terminal" description:"了解 --offline 离线构建与静态资源打包。" /:::
+    :::
 :::
-
-## 图表编写与使用
-
-`docmd` 支持图表的混合编写模式：
-
-* **[Mermaid 容器指南](../content/containers/mermaid.md)**：探索推荐使用的 `::: mermaid` 容器语法，以实现单图表标题、对齐方式、自定义主题及显式闭合标签。
-* **标准代码块**：使用标准 ` ```mermaid ` 代码块以保持 100% 的 GitHub Markdown (GFM) 兼容性。
-
-### 快速示例
-
-```markdown
-::: mermaid title:"身份验证流程" align:center zoom:true # 容器
-sequenceDiagram
-    autonumber
-    Client->>Server: POST /login
-    Server-->>Client: 200 OK (Token)
-::: /mermaid
-```
-
-如需获取完整的语法参考及高级单图表配置，请参阅 **[Mermaid 容器参考文档](../content/containers/mermaid.md)**。

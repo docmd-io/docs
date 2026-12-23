@@ -1,92 +1,73 @@
 ---
-title: "docmd Docs — Documentación Oficial, Guías y Referencia de API"
-description: "Compilador de documentación open source. Una fuente Markdown, un comando, genera sitio web, búsqueda, contexto IA, protocolos de agentes y formatos de conocimiento. Todo junto."
+title: "Documentación de docmd - Compilador Markdown de código abierto"
+description: "Compilador Markdown de código abierto que genera documentación HTML estática, búsqueda por palabras clave y vectorial sin conexión, llms.txt, paquetes OKF y un servidor MCP local en un solo comando."
+keywords: ["generador de documentacion markdown", "sitio de documentacion estatica", "generador llms.txt", "servidor mcp documentacion", "busqueda offline documentacion", "docmd"]
 titleAppend: false
+type: landing
 ---
 
-::: hero
+![Compilador de documentación docmd](/assets/images/docs/docmd-hero.webp){.size-large .align-centre}
 
 # docmd
 
-Documentación para humanos y máquinas. Un comando compila Markdown en sitio web, índice de búsqueda, contexto IA y formatos de conocimiento, cero configuración.
+`docmd` es un compilador de documentación Markdown de código abierto (MIT) para Node.js 20+. Apúntalo a cualquier carpeta de archivos `.md` con `npx @docmd/core dev` para generar un sitio de documentación HTML estático ultrarrápido (sin entorno React ni Vue en cliente), búsqueda por palabras clave y vectorial sin conexión, `llms.txt`, paquetes Open Knowledge Format (OKF) y un servidor MCP local para tu IDE desde una sola fuente.
 
-::: button "Primeros pasos" ./getting-started/quick-start.md icon:rocket ::: /button ::: button "GitHub" external:https://github.com/docmd-io/docmd color:#24292e icon:github ::: /button
+::: button "Inicio rápido" url:"./getting-started/quick-start.md" icon:"rocket" /::: ::: button "Referencia de API" url:"./api/index.md" icon:"code-2" /::: ::: button "GitHub" url:"https://github.com/docmd-io/docmd" color:"#24292e" icon:"github" /:::
 
-:::
+## Empieza con un solo comando
 
-## Descripción general
+Ejecuta `docmd` en cualquier directorio que contenga archivos Markdown. El compilador detecta tus páginas, construye la barra lateral de navegación e indexa la búsqueda automáticamente.
 
-docmd es un compilador de documentación open source. Toma sus archivos Markdown y genera un stack de documentación completo, sitio web, búsqueda, contexto IA y más, en una sola compilación.
-
-::: tabs
-== tab "npm" icon:box
-```bash
+::: code-group
+```bash [npm]
 npx @docmd/core dev
 ```
-== tab "pnpm" icon:boxes
-```bash
+```bash [pnpm]
 pnpm dlx @docmd/core dev
 ```
-== tab "yarn" icon:scroll
-```bash
+```bash [yarn]
 yarn dlx @docmd/core dev
 ```
-== tab "Bun" icon:zap
-```bash
+```bash [Bun]
 bunx @docmd/core dev
 ```
 :::
 
-Ejecute este único comando. El motor construye su sitio, genera la navegación y habilita la búsqueda automáticamente.
+## Capacidades principales
 
-## Capacidades clave
-
-Todo lo necesario para una documentación sólida viene integrado. Sin necesidad de plugins adicionales para lo esencial.
+Todas las funciones esenciales de documentación vienen integradas de serie. Añade complementos o cambia de motor de ejecución solo cuando tu proyecto lo necesite.
 
 ::: grids
     ::: grid
-        ::: card "Configuración instantánea" icon:rocket
-        Comience de inmediato sin código base repetitivo. El motor detecta archivos automáticamente y estructura la navegación en segundos.
-        :::
+        ::: tile "Sin configuración y motores" url:"./engines/index.md" icon:"rocket" description:"Empieza con un comando con caché incremental en .docmd/, navegación SPA y motores de ejecución en JavaScript, Rust o Python." /:::
     :::
     ::: grid
-        ::: card "Asistente de IA" icon:sparkles
-        Asistente de chat con IA impulsado por RAG integrado. Proporciona respuestas instantáneas y adaptadas al contexto directamente en su sitio de documentación.
-        :::
+        ::: tile "Diseños y blog integrado" url:"./layouts/index.md" icon:"layout-template" description:"Alterna por página entre los diseños doc, article, landing, referencia de API y blank con canales RSS 2.0 automáticos." /:::
     :::
     ::: grid
-        ::: card "Contexto para IA" icon:brain-circuit
-        Genera `llms.txt` y `llms-full.txt` automáticamente. Su documentación se mantiene legible para asistentes de IA.
-        :::
+        ::: tile "Búsqueda sin conexión y semántica" url:"./plugins/search.md" icon:"search" description:"Búsqueda de texto completo en cliente con MiniSearch por defecto, más búsqueda vectorial local Int8 opcional con Arctic-XS y Granite Multilingual." /:::
     :::
     ::: grid
-        ::: card "Servidor MCP nativo" icon:terminal
-        Servidor Model Context Protocol integrado con herramientas nativas. Los agentes de IA consultan y validan su documentación a través de una conexión stdio local: sin red ni servicios remotos.
-        :::
+        ::: tile "Asistente de IA, MCP y OKF" url:"./configuration/cloud.md" icon:"sparkles" description:"Chat RAG fundamentado mediante Cloud Relay o BYOK, además de llms.txt automático, grafos Open Knowledge Format, Agent Skills y MCP local." /:::
     :::
     ::: grid
-        ::: card "Paquetes OKF" icon:database
-        Genera un paquete Open Knowledge Format y un grafo de conceptos tipados para agentes de IA. Lea [más](external:https://cloud.google.com/blog/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing).
-        :::
+        ::: tile "Espacios de trabajo, versiones e i18n" url:"./configuration/workspaces.md" icon:"layers" description:"Compila múltiples repositorios, versiones e idiomas en una sola compilación unificada con recursos compartidos y respaldos seguros." /:::
     :::
     ::: grid
-        ::: card "Búsqueda Local-First" icon:search
-        Búsqueda rápida de texto completo en el cliente impulsada por MiniSearch. Funciona directamente en todas las versiones y entornos locales.
-        :::
-    :::
-    ::: grid
-        ::: card "Vistas previas en vivo" icon:monitor
-        Renderice Markdown al instante en el navegador con la API `docmd.compile`. Impulsa editores en vivo, vistas previas de CMS y documentación integrada.
-        :::
-    :::
-    ::: grid
-        ::: card "Traducción nativa" icon:globe
-        Soporte i18n de primer nivel. Cuenta con enrutamiento prioritario por idioma, índices de búsqueda individuales y cadenas de interfaz traducidas.
-        :::
+        ::: tile "Doctor, seguridad y APIs" url:"./reference/doctor.md" icon:"shield-check" description:"Comprobaciones integradas de seguridad y enlaces con lite-audit junto a SDKs tipados para complementos, plantillas, Node y navegador." /:::
     :::
 :::
 
-::: callout info "Contenedores de contenido enriquecido" icon:info
-Vaya más allá del Markdown estándar. Utilice patrones visuales estructurados como pasos, pestañas, tarjetas, rejillas y llamadas directamente en su texto.
-::: button "Explorar contenedores" ./content/containers/index.md icon:blocks
+## Próximos pasos
+
+::: grids
+    ::: grid
+        ::: tile "Inicio rápido" url:"./getting-started/quick-start.md" icon:"play" description:"Ejecuta tu primera vista previa local y compilación de producción en menos de un minuto." /:::
+    :::
+    ::: grid
+        ::: tile "Explorar contenedores" url:"./content/containers/index.md" icon:"blocks" description:"Usa avisos, grupos de código sincronizados, diferencias, árboles de archivos, parámetros de API e iconos en línea directamente en Markdown." /:::
+    :::
+    ::: grid
+        ::: tile "Explorar plantillas" url:"./theming/templates.md" icon:"palette" description:"Compara las plantillas Default, Classic y Summer con paletas de colores seleccionadas y ajustes tipográficos." /:::
+    :::
 :::

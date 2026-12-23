@@ -1,15 +1,15 @@
 ---
 title: "UI-Strings & SEO-Lokalisierung"
-description: "Passen Sie System-UI-Texte pro Locale an und verstehen Sie automatisierte hreflang-SEO-Meta-Tags in docmd."
+description: "Passe System-UI-Strings pro Sprache an und verstehe die automatischen hreflang-SEO-Meta-Tags in docmd."
 ---
 
-`docmd` wird mit eingebauten Übersetzungen für gängige System-Strings in wichtigen Sprachen ausgeliefert. Bei der Konfiguration einer unterstützten Locale werden Systembeschriftungen, wie Suchplatzhalter, Navigationsschaltflächen und Theme-Modus-Umschalter, automatisch übersetzt.
+`docmd` liefert integrierte Übersetzungen für gängige Systemtexte in allen großen Sprachen mit. Sobald eine unterstützte Sprache konfiguriert wird, werden Systembeschriftungen wie Such-Platzhalter, Navigationsschaltflächen und Theme-Umschalter automatisch übersetzt.
 
-Für nicht unterstützte Sprachen oder benutzerdefinierte Formulierungen fällt das System auf Englisch zurück, ermöglicht jedoch benutzerdefinierte String-Überschreibungen pro Locale.
+Bei nicht unterstützten Sprachen oder individuellen Formulierungen fällt das System auf Englisch zurück und erlaubt eigene String-Überschreibungen pro Sprache.
 
-## Anpassen von UI-Strings
+## UI-Strings anpassen
 
-Definieren Sie benutzerdefinierte Beschriftungen im `translations`-Objekt einer beliebigen Locale-Konfiguration:
+Definiere eigene Beschriftungen im `translations`-Objekt einer beliebigen Sprachkonfiguration:
 
 ```json "docmd.config.json"
 {
@@ -38,30 +38,30 @@ Definieren Sie benutzerdefinierte Beschriftungen im `translations`-Objekt einer 
 }
 ```
 
-Die Auflösung von Übersetzungen folgt einer strikten Prioritätsreihenfolge: **Systemstandards : Plugin-Strings : Konfigurationsüberschreibungen**. Die Benutzerkonfiguration hat immer die höchste Priorität.
+Die Übersetzungsauflösung folgt einer festen Prioritätsreihenfolge: **Systemstandards : Plugin-Strings : Konfigurations-Überschreibungen**. Deine eigene Konfiguration hat immer höchste Priorität.
 
 ## Verfügbare Übersetzungsschlüssel
 
-Der vollständige Satz unterstützter Sprachen und Systemübersetzungsschlüssel ist direkt im Core-Quell-Repository verfügbar:
+Die vollständige Liste unterstützter Sprachen und System-Übersetzungsschlüssel findest du direkt im Core-Quellcode-Repository:
 
-**[Übersetzungsquelle auf GitHub ansehen](external:https://github.com/docmd-io/docmd/tree/main/packages/ui/translations)**
+**[Übersetzungsquellen auf GitHub ansehen](external:https://github.com/docmd-io/docmd/tree/main/packages/ui/translations)**
 
-Die Zeichenfolge `fallbackMessage` unterstützt die Vorlagen-Platzhalter `{active}` und `{default}`, die zur Build-Zeit dynamisch durch aktive Locale-Beschriftungen ersetzt werden.
+Der String `fallbackMessage` unterstützt die Platzhalter `{active}` und `{default}`, die zur Build-Zeit dynamisch durch die aktiven Sprachbezeichnungen ersetzt werden.
 
-## Automatisierte SEO-Meta-Tags (`hreflang`)
+## Automatische hreflang-SEO-Tags
 
-Wenn i18n aktiviert ist, generiert `docmd` automatisch `<link rel="alternate" hreflang="...">`-Tags für jede Seite über alle konfigurierten Locales hinweg. Der Standard-Locale wird das Fallback-Tag `x-default` zugewiesen:
+Wenn i18n aktiviert ist, erzeugt `docmd` automatisch `<link rel="alternate" hreflang="...">`-Tags für jede Seite über alle konfigurierten Sprachen hinweg. Die Standardsprache erhält zusätzlich das Fallback-Tag `x-default`:
 
 ```html
-<!-- Automatisch in HTML-Dokument-Header injiziert -->
+<!-- Automatisch in den HTML-Dokument-Head eingefügt -->
 <link rel="alternate" hreflang="en" href="/">
 <link rel="alternate" hreflang="x-default" href="/">
 <link rel="alternate" hreflang="hi" href="/hi/">
 <link rel="alternate" hreflang="zh" href="/zh/">
 ```
 
-Es ist keine manuelle Konfiguration erforderlich; die Engine injiziert diese Tags automatisch in alle generierten statischen Seiten.
+Eine manuelle Konfiguration ist nicht nötig; die Engine fügt diese Tags automatisch in alle generierten statischen Seiten ein.
 
-::: callout info "Ungestaltete benutzerdefinierte Seiten" icon:info
-Das Übersetzungssystem für UI-Strings gilt für Standard-Themen-Seiten. Für eigenständige benutzerdefinierte HTML-Seiten, die `noStyle: true` verwenden, siehe [Ungestaltete Beispielseiten](../../content/no-style-example.md).
+::: callout info "Eigene HTML-Seiten" icon:info
+Das Übersetzungssystem für UI-Strings gilt für gestaltete Dokumentationsseiten. Für eigene HTML-Seiten mit `layout: blank` verwende [String-Ersetzungs-i18n](../../layouts/blank.md#string-replacement-i18n-for-custom-html).
 :::

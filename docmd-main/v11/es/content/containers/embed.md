@@ -1,43 +1,49 @@
 ---
-title: "Incrustaciones de URL (Embeds)"
-description: "Incruste de forma segura video dinámico, redes sociales y contenido interactivo utilizando el analizador embed-lite en docmd."
+title: "Incrustaciones de URL"
+description: "Incrusta contenido de YouTube, Vimeo, Figma, CodePen, Gists y redes sociales de forma limpia con el analizador integrado embed-lite."
+type: container
 ---
 
-`docmd` incluye de forma nativa el analizador de alto rendimiento **[embed-lite](external:https://github.com/docmd-io/docmd)**. Transforma automáticamente las URLs externas en componentes de interfaz de usuario seguros y de latencia cero.
+El contenedor `embed` transforma URL externas compatibles en incrustaciones responsivas y sin latencia gracias a [`embed-lite`](/embed-lite/). Las URL no reconocidas se muestran de forma segura como un botón de enlace con estilo sin interrumpir la compilación.
 
-## Sintaxis de Contenedor (Container Syntax)
+## Vista previa en vivo
+
+::: embed "https://www.youtube.com/watch?v=0CSyIBHQy9g" /:::
+
+## Sintaxis
+
+`embed` es un contenedor de una sola línea con cierre automático que usa la sintaxis canónica `/:::`:
 
 ```markdown
-::: embed [url:"https://domain.com/recurso"] # Apertura de incrustación de URL
+::: embed "https://www.youtube.com/watch?v=0CSyIBHQy9g" /:::
+::: embed url:"https://www.figma.com/file/..." /:::
 ```
 
-## Características y Atributos Soportados
+## Opciones y atributos
 
-| Parámetro / Propiedad | Tipo | Descripción |
+| Atributo | Tipo | Descripción |
 | :--- | :--- | :--- |
-| **URL del Recurso** | `"String"` \| `url:"..."` | URL absoluta del recurso a incrustar (1er parám posicional o `url:"..."`). |
-| **Redes Soportadas** | Integrado | Detecta YouTube, Vimeo, TikTok, X, Figma, Gists, CodePen, Spotify, etc. |
-| **Botón de Respaldo** | Automático | URLs no reconocidas se renderizan como botones de hipervínculo sin errores. |
+| URL posicional / `url:"..."` | `string` | URL absoluta del recurso multimedia (también se acepta `link:"..."`). |
+| Proveedores compatibles | Integrado | Detecta automáticamente YouTube, Vimeo, TikTok, X, Figma, GitHub Gists, CodePen, Spotify y más a través de `embed-lite`. |
+| Comportamiento de respaldo | Automático | Las URL no reconocidas se renderizan de forma segura como botones de enlace formateados. |
 
+## Ejemplos
 
-## Ejemplos de uso
-
-### Incrustación de video
-
-Pegue cualquier URL de YouTube, Vimeo o TikTok para renderizar un reproductor de medios adaptable:
+### Botón de enlace de respaldo
 
 ```markdown
-::: embed url:"https://www.youtube.com/watch?v=0CSyIBHQy9g"
+::: embed url:"https://docs.docmd.io/content/containers/embed/" /:::
 ```
 
-::: embed "https://www.youtube.com/watch?v=0CSyIBHQy9g"
+::: embed url:"https://docs.docmd.io/content/containers/embed/" /:::
 
-### Comportamiento de respaldo
+## Relacionado
 
-Si el analizador encuentra una URL no compatible, `docmd` recurre de forma elegante a un botón de hipervínculo formateado en lugar de lanzar un error de compilación:
-
-```markdown
-::: embed url:"https://docs.docmd.io/content/containers/embed/"
-```
-
-::: embed "https://docs.docmd.io/content/containers/embed/"
+::: grids
+    ::: grid
+        ::: tile "Biblioteca embed-lite" url:"/embed-lite/" icon:"package" description:"Consulta la lista completa de proveedores compatibles y la API de incrustación personalizada." /:::
+    :::
+    ::: grid
+        ::: tile "Seguridad y aislamiento de iframes" url:"../../configuration/security.md" icon:"shield" description:"Restringe los hosts de iframe permitidos con security.allowedIframeHosts." /:::
+    :::
+:::

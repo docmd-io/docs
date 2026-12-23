@@ -1,18 +1,18 @@
 ---
 title: "Estilos y scripts personalizados"
-description: "Inyecte archivos CSS y JavaScript personalizados en su sitio docmd para ampliar estilos, identidad corporativa y comportamiento del cliente."
+description: "Inyecta archivos CSS y JavaScript personalizados en tu sitio de docmd para ampliar los estilos de diseño, la identidad de marca y el comportamiento en el cliente."
 ---
 
-Aunque los temas de `docmd` ofrecen una estética cuidada por defecto, puede inyectar hojas de estilo y scripts personalizados a través de las opciones `theme.customCss` y `theme.customJs` en `docmd.config.json`.
+Aunque los temas de `docmd` ofrecen valores visuales predeterminados flexibles, puedes inyectar hojas de estilo y scripts interactivos personalizados mediante los arrays `theme.customCss` y `theme.customJs` en `docmd.config.json`.
 
 ## Configuración de estilos y scripts personalizados
 
-Las hojas de estilo y los scripts del cliente se configuran de forma simétrica bajo el bloque `theme`:
+Las hojas de estilo y los scripts del cliente se configuran de forma simétrica dentro del bloque `theme`:
 
 ```json "docmd.config.json"
 {
+  "template": "default",
   "theme": {
-    "name": "default",
     "customCss": [
       "/assets/css/branding.css"
     ],
@@ -24,12 +24,12 @@ Las hojas de estilo y los scripts del cliente se configuran de forma simétrica 
 ```
 
 ::: callout info title:"Compatibilidad con versiones anteriores" icon:history
-En versiones anteriores de docmd, el JavaScript personalizado se configuraba mediante un arreglo de nivel superior `"customJs"` y el CSS mediante `"customCss"`. Ambas claves raíz continúan siendo totalmente compatibles como opciones alternativas, pero anidarlas bajo `"theme"` es el estándar moderno recomendado.
+En versiones anteriores de `docmd`, el JavaScript personalizado se configuraba mediante un array `"customJs"` en el nivel superior y el CSS personalizado mediante `"customCss"`. Ambas claves de nivel superior siguen funcionando como respaldo, aunque anidarlas dentro de `"theme"` es el estándar moderno recomendado.
 :::
 
-## Anulaciones mediante CSS personalizado
+## Sobrescrituras con CSS personalizado
 
-Utilice `theme.customCss` para redefinir variables del tema o agregar reglas de diseño:
+Usa `theme.customCss` para sobrescribir variables predeterminadas del tema o añadir nuevas reglas de diseño:
 
 ```json "docmd.config.json"
 {
@@ -43,13 +43,13 @@ Utilice `theme.customCss` para redefinir variables del tema o agregar reglas de 
 
 ### Pasos de ejecución
 
-1. Guarde su archivo CSS en la carpeta de recursos de su proyecto (por ejemplo, `docs/assets/css/branding.css`).
-2. `docmd` transferirá los recursos al directorio compilado durante la generación e inyectará las etiquetas `<link>` automáticamente en el encabezado.
-3. Las hojas de estilo personalizadas se cargan **después** de los temas, asegurando que sus declaraciones prevalezcan limpiamente sobre los estilos base.
+1. Coloca tu archivo CSS dentro del directorio de recursos del proyecto (por ejemplo, `docs/assets/css/branding.css`).
+2. `docmd` copia los recursos al directorio de salida durante la compilación e inyecta automáticamente las etiquetas `<link>` en la cabecera de cada página.
+3. Los archivos CSS personalizados se cargan **después** de los estilos del tema, garantizando que tus reglas sobrescriban los valores predeterminados sin conflictos.
 
 ## Integración de JavaScript personalizado
 
-Utilice `theme.customJs` para scripts que introduzcan interactividad o integren analíticas de terceros:
+Usa `theme.customJs` para inyectar scripts en el cliente que añadan interactividad o integren analítica de terceros:
 
 ```json "docmd.config.json"
 {
@@ -61,25 +61,25 @@ Utilice `theme.customJs` para scripts que introduzcan interactividad o integren 
 }
 ```
 
-### Compatibilidad con el enrutador SPA
+### Ciclo de vida del enrutador SPA
 
-Los scripts personalizados se cargan al final de la etiqueta `<body>`. Puesto que `docmd` opera como una **Single Page Application (SPA)** durante la navegación del usuario:
+Los scripts personalizados se cargan al final del elemento `<body>`. Como `docmd` funciona como una **Single Page Application (SPA)** durante la navegación del cliente:
 
-* No se producen recargas completas de página al hacer clic en enlaces internos.
-* Los scripts que interactúen con elementos del DOM deben suscribirse a los eventos del ciclo de vida del enrutador SPA.
+* Al hacer clic en enlaces internos no se producen recargas completas de página.
+* Los scripts que inspeccionan elementos del DOM o enlazan manejadores de eventos deben suscribirse a los eventos del ciclo de vida del enrutador SPA.
 
-Consulte [Eventos del lado del cliente](../reference/client-side-events.md) para conocer los detalles de los eventos disponibles.
+Para consultar todas las firmas de eventos y ejemplos de código, revisa la [API de navegador y eventos](../api/browser.md).
 
-## Orden de la cascada
+## Orden de cascada
 
-Las hojas de estilo y los scripts se cargan en un orden predecible de tres etapas para que sus reglas personalizadas siempre tengan prioridad:
+Las hojas de estilo y los scripts se cargan en un orden predecible de tres etapas para que tus reglas personalizadas tengan siempre prioridad:
 
-1. **Núcleo y Tema**: Los estilos base y esquemas de color cargan primero.
-2. **Plantillas y Plugins**: Las plantillas estructurales y los recursos de plugins cargan a continuación.
-3. **CSS y JS Personalizados**: Sus archivos `customCss` y `customJs` cargan al final, garantizando que sus declaraciones anulen los valores predeterminados.
+1. **Núcleo y tema**: primero se cargan los estilos base y las paletas de color.
+2. **Plantillas y plugins**: a continuación se cargan las plantillas estructurales y los recursos de plugins.
+3. **CSS y JS personalizados**: tus archivos `customCss` y `customJs` se cargan al final, asegurando que prevalezcan sobre los valores predeterminados.
 
-Para conocer cómo personalizar estructuras completas, explore [Plantillas](templates.md).
+Para profundizar en las personalizaciones estructurales del diseño, consulta [Plantillas](templates.md).
 
-::: callout tip "Estilos personalizados organizados" icon:lightbulb
-Mantenga sus recursos organizados separando los directorios `/css` y `/js` dentro de `assets/`. Emplear selectores con nombres específicos en `branding.css` evitará colisiones con las reglas predeterminadas de los contenedores de `docmd`.
+::: callout tip "Estilos personalizados bien delimitados" icon:lightbulb
+Mantén tus recursos organizados separando los subdirectorios `/css` y `/js` dentro de `assets/`. Usar nombres de clase específicos en `branding.css` evita conflictos con las reglas de los contenedores internos de `docmd`.
 :::

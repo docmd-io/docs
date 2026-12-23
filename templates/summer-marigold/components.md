@@ -1,16 +1,14 @@
 ---
 title: "Components"
-description: "Live components rendered in Summer: Marigold."
+description: "Live Markdown containers, code groups, diffs, filetrees, API parameters, and tables rendered in Summer: Marigold."
 ---
 
-# Component Showcase
-
-Live preview of Markdown containers, code groups, API parameters, tables, and interactive elements rendered with **Summer: Marigold**.
+Live showcase of `docmd` v0.11 components rendered with **Summer: Marigold** (`template: "summer"`, `theme.palette: "marigold"`). Toggle light and dark mode in the header to compare surface and border contrast.
 
 ## Callouts
 
 ::: callout info "Information"
-Informational callout with inline `code` and a [home link](/).
+Informational callout with inline `code` and a [template overview link](./).
 :::
 
 ::: callout tip "Tip"
@@ -18,51 +16,74 @@ Helpful recommendation highlighted with palette-aware styling.
 :::
 
 ::: callout warning "Warning"
-Important note to check before deploying configuration changes.
+Important notice to verify before deploying configuration changes.
 :::
 
 ::: callout danger "Danger"
-High-priority alert for destructive or irreversible operations.
+High-priority alert for destructive or irreversible actions.
 :::
 
-## Synced Code Group
+## Synced code group
 
 ::: code-group
-```bash "npm"
+```bash [npm]
 npm install -D @docmd/core
 npx docmd dev
 ```
-
-```bash "pnpm"
+```bash [pnpm]
 pnpm add -D @docmd/core
-pnpm docmd dev
+pnpm exec docmd dev
+```
+```bash [Bun]
+bun add -D @docmd/core
+bunx docmd dev
 ```
 :::
 
-## API Parameters
+## Diff and filetree
 
-::: param palette type="string" default="marigold" optional
-Selects the built-in colour palette for the Summer template.
+::: diff title="docmd.config.json"
+```json [Before]
+{ "template": "summer", "theme": { "palette": "default" } }
+```
+```json [After]
+{ "template": "summer", "theme": { "palette": "marigold", "appearance": "system" } }
+```
 :::
 
-## Steps & Accordion
+::: filetree "Project layout"
+- docs/
+  - **index.md** # Entry page
+  - components.md
+- **docmd.config.json** # Template configuration
+:::
+
+## API parameters and inline icons
+
+::: param palette string optional default:"marigold"
+Selects the active colour palette for the Summer: Marigold template.
+:::
+
+Status indicators render inline ::: icon check-circle color:success /::: alongside prose or inside ::: tag "v0.11.0" color:"primary" /::: badges.
+
+## Steps and accordion
 
 ::: steps
-1. Install `@docmd/core` or run with `npx`.
-2. Author Markdown files inside `docs/`.
-3. Set `template: "summer"` and `theme.palette: "marigold"` in `docmd.config.json`.
+1. Install `@docmd/core` (and `@docmd/template-summer` if external).
+2. Configure `template: "summer"` and `theme.palette: "marigold"` in `docmd.config.json`.
+3. Run `npx @docmd/core dev` to preview live changes.
 :::
 
-::: accordion "Expand technical details"
-Accordion and collapsible containers keep long configuration examples compact until needed.
+::: accordion "Expand technical notes"
+Collapsible and accordion containers keep secondary details compact without breaking reading flow.
 :::
 
-## Table & Blockquote
+## Table and blockquote
 
-| Option | Type | Default |
+| Option | Type | Value |
 | :--- | :--- | :--- |
 | `template` | `string` | `"summer"` |
 | `theme.palette` | `string` | `"marigold"` |
 | `theme.appearance` | `string` | `"system"` |
 
-> Palette previews share identical Markdown so you can compare contrast, links, surfaces, and borders directly across light and dark modes.
+> All template and palette demos share this exact component showcase so you can compare typography, contrast, and spacing directly.

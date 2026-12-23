@@ -1,55 +1,64 @@
 ---
-title: "OpenAPI Generation"
-description: "Integrate OpenAPI and Swagger REST schemas into docmd workflows for automated API documentation rendering."
+title: "Building an interactive API reference from an OpenAPI spec"
+description: "Pair layout: reference, ::: openapi, synced code groups, and HTTP method sidebar badges to publish a fast two-column API portal with Mock and Live consoles."
 layout: article
-date: "2026-11-18"
+date: "2026-12-15"
+author:
+  name: "docmd Team"
+  role: "Engineering"
 tags: ["API", "OpenAPI"]
+cover: "/assets/images/blog/openapi-generation.webp"
 backLabel: "Back to Blog"
 ---
 
-Manually maintaining REST API documentation is prone to drift as code endpoints evolve. Automation ensures your documentation remains the single source of truth, updated automatically during build steps.
+Most documentation teams keep narrative guides in one repository and outsource API references to a separate hosted Swagger or Redoc portal, leaving readers jumping between two designs and two search bars. In `docmd`, your OpenAPI 3.x spec compiles into static HTML right alongside your guides with a two-column canvas and an interactive **Mock / Live API Console**.
 
-docmd provides native rendering for OpenAPI / Swagger specifications via `@docmd/plugin-openapi` or automated pre-build Markdown generation.
+## Embedding a full spec or one endpoint per page
 
-## Configuration
+Drop your OpenAPI YAML or JSON file inside `assets/` and render either the entire specification or individual operations on dedicated pages:
 
-Enable OpenAPI rendering in `docmd.config.json`:
+```markdown "docs/api/create-project.md"
+---
+title: "Create Project"
+description: "Register a new documentation project and receive a projectId."
+layout: reference
+---
 
-```json "docmd.config.json"
+::: openapi ../../assets/openapi.yaml POST /v1/projects /:::
+```
+
+Any page containing `::: openapi` automatically activates `layout: reference`, hiding the narrow right Table of Contents rail so parameter schemas sit cleanly on the left while synced `cURL`, `JavaScript`, `Python`, and `Go` request samples stay sticky on the right.
+
+## Adding colour-coded HTTP method badges in the sidebar
+
+Give readers instant visual scanning across your endpoint tree by adding `badge` entries in `navigation.json`:
+
+```json "navigation.json"
 {
-  "plugins": {
-    "openapi": {
-      "spec": "./schemas/openapi.json",
-      "route": "/api/reference"
-    }
-  }
+  "title": "Projects API",
+  "collapsible": true,
+  "children": [
+    { "title": "List Projects", "path": "/api/list-projects", "badge": "GET" },
+    { "title": "Create Project", "path": "/api/create-project", "badge": "POST" },
+    { "title": "Update Project", "path": "/api/update-project", "badge": "PATCH" },
+    { "title": "Delete Project", "path": "/api/delete-project", "badge": "DELETE" }
+  ]
 }
 ```
 
-## Automated Pre-Build Markdown Pipeline
+`GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `WS`, and `SSE` badges receive semantic monospace colour styling across Default, Classic, and Summer templates automatically.
 
-Alternatively, compile schemas to Markdown before running `docmd build`:
+## Mock mode vs Live mode in the API Console
 
-```json "package.json"
-{
-  "scripts": {
-    "docs:generate-api": "npx widdershins --search false openapi.yaml -o docs/api/reference.md",
-    "docs:build": "npm run docs:generate-api && npx @docmd/core build"
-  }
-}
-```
+The sticky right-hand API Console works in two modes:
 
-## Optimising API Layouts
+- **Mock mode**: Synthesises realistic JSON responses straight from your OpenAPI `examples` and `schema` definitions. Readers can test requests even on 100% static sites with zero CORS or authentication setup.
+- **Live mode**: Issues real browser `fetch()` calls with editable server URLs, Bearer tokens, path/query/header parameters, and measured HTTP status and latency readouts.
 
-API references contain wide parameter tables and response payloads. Use `layout: "full"` in page frontmatter to grant maximum horizontal width:
+Because `@docmd/plugin-openapi` injects its stylesheet and console script conditionally, non-API guide pages pay zero extra CSS or JavaScript cost.
 
-```markdown
----
-title: "REST API Reference"
-layout: "full"
----
-```
+## Further reading
 
-::: callout tip "Multi-Language Request Examples" icon:code
-Enhance generated endpoint pages by wrapping multi-language code snippets inside [Tabs Containers](../../content/containers/tabs.md) for cURL, JavaScript, Python, and Go request examples.
-:::
+- [OpenAPI Plugin Reference](../plugins/openapi.md)
+- [API Reference Layout](../layouts/reference.md)
+- [Parameters & Fields Container](../content/containers/param.md)

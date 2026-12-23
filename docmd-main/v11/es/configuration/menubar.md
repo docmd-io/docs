@@ -1,105 +1,87 @@
 ---
-title: "Configuración de la barra de menú"
-description: "Configure la barra de menú de navegación superior, enlaces desplegables, logotipos de marca y menús de utilidades en docmd."
+title: "Barra de menú"
+description: "Configura enlaces de navegación superior, menús desplegables anidados, enlaces solo con icono a la derecha e integración en una cabecera fija unificada."
+type: reference
 ---
 
-La `menubar` (barra de menú) es una barra de navegación superior principal que proporciona contexto global en sus subsitios de documentación. Posiciónela como una barra fija en la parte superior absoluta de la ventana gráfica o en línea por encima del encabezado de la página.
+`layout.menubar` añade navegación superior transversal para secciones como `Docs`, `API`, `Blog`, `Cloud` y enlaces sociales con iconos. En la plantilla Default, activar la barra de menú la fusiona limpiamente dentro de la única cabecera superior fija.
 
 ## Esquema de configuración
-
-Configure los elementos de la barra de menú en el bloque `layout.menubar` de `docmd.config.json`:
 
 ```json "docmd.config.json"
 {
   "layout": {
     "menubar": {
       "enabled": true,
-      "position": "top", 
+      "position": "top",
       "left": [
-        { "type": "title", "text": "Marca", "url": "/", "icon": "home" },
-        { "text": "Documentación", "url": "/docs" },
-        { 
-          "type": "dropdown", 
-          "text": "Ecosistema", 
+        { "text": "Docs", "url": "/" },
+        { "text": "API", "url": "/api/" },
+        { "text": "Blog", "url": "/blog/" },
+        {
+          "type": "dropdown",
+          "text": "Ecosystem",
           "items": [
-            { "text": "GitHub", "url": "https://github.com/docmd-io/docmd" },
-            { "text": "Editor en Vivo", "url": "https://live.docmd.io" }
+            { "text": "Cloud Relay", "url": "https://cloud.docmd.io", "description": "Zero-backend BYOK AI portal", "external": true },
+            { "text": "Live Editor", "url": "https://live.docmd.io", "description": "Browser Markdown studio", "external": true }
           ]
         }
       ],
       "right": [
-        { "text": "Soporte", "url": "/support", "icon": "help-circle" }
+        { "icon": "message-circle", "url": "https://github.com/orgs/docmd-io/discussions", "external": true, "ariaLabel": "Discussions" },
+        { "icon": "github", "url": "https://github.com/docmd-io/docmd", "external": true, "ariaLabel": "GitHub" }
       ]
     }
   }
 }
 ```
 
-### Opciones de configuración
-
-| Propiedad | Tipo | Predeterminado | Descripción |
+| Propiedad | Tipo | Valor por defecto | Descripción |
 | :--- | :--- | :--- | :--- |
-| `enabled` | `Boolean` | `false` | Interruptor principal para la visibilidad de la barra de menú. |
-| `position` | `String` | `'top'` | `'top'` (fijado en la parte superior absoluta de la ventana gráfica) o `'header'` (en línea sobre el título de la página). |
-| `left` | `Array` | `[]` | Elementos de navegación alineados a la izquierda de la barra de menú. |
-| `right` | `Array` | `[]` | Elementos de navegación alineados a la derecha de la barra de menú. |
+| `enabled` | `boolean` | `false` | Activa la barra de menú. |
+| `position` | `"top" \| "header"` | `"top"` | Fija en la parte superior del viewport o en línea sobre la cabecera de página (Classic y Summer). |
+| `left` | `MenubarItem[]` | `[]` | Elementos alineados a la izquierda. |
+| `right` | `MenubarItem[]` | `[]` | Elementos alineados a la derecha (se muestran antes de los controles de búsqueda y tema). |
 
-## Tipos de elementos compatibles
+## Tipos de elementos admitidos
 
-Los arrays `left` y `right` admiten tres tipos de elementos principales:
+Cada elemento en `left` o `right` acepta `text` (alias `title`), `url` (alias `path`), `icon`, `ariaLabel`, `description`, `external` e `items`:
 
-### 1. Enlace estándar
-Renderiza un enlace de texto con icono opcional y comportamiento de nueva pestaña:
-- `text`: Texto de la etiqueta del enlace.
-- `url`: Ruta relativa o URL externa.
-- `icon`: Nombre de icono de Lucide opcional.
-- `external`: Cuando es `true`, se abre en una nueva pestaña del navegador.
+- **Enlace estándar**: proporciona `text` y `url` (además de `icon` y `external: true` opcionales).
+- **Enlace de utilidad solo con icono**: omite `text` y define `icon` y `ariaLabel` (ideal para iconos de GitHub, Discussions, Discord o Live Editor en `right`).
+- **Título de marca**: establece `"type": "title"` para renderizar un enlace de cabecera de marca destacado.
+- **Desplegable anidado**: establece `"type": "dropdown"` con un arreglo `items`; cada subelemento admite una línea opcional `description` debajo de su etiqueta.
 
-### 2. Título de marca
-Establezca `"type": "title"` para renderizar encabezados de marca con estilo (por ejemplo, pesos en negrita con activadores de icono de inicio).
+## Cabecera superior unificada en la plantilla Default
 
-### 3. Menú desplegable anidado
-Establezca `"type": "dropdown"` y proporcione un array `items` para renderizar submenús desplegables emergentes interactivos.
+En la plantilla Default, activar `layout.menubar` fusiona tus enlaces dentro de la única cabecera superior fija en lugar de apilar dos barras:
 
-## Integración del menú de utilidades
+- **Los elementos de la izquierda** se colocan justo después del logotipo y se desplazan horizontalmente con bordes suavizados si superan el ancho disponible.
+- **Los elementos de la derecha** se muestran antes de los controles de búsqueda, cambio de tema y patrocinio, separados por una línea vertical fina.
+- **Menú móvil**: por debajo de `1024px`, todos los enlaces y desplegables de la barra de menú se integran automáticamente en el panel lateral desplegable.
 
-Para posicionar utilidades globales (como la búsqueda de texto completo, el interruptor de tema oscuro/claro y enlaces de patrocinio) en la barra de menú, establezca `optionsMenu.position` en `'menubar'`:
+Las plantillas Classic y Summer renderizan barras independientes con `position: "top"` y `position: "header"`.
 
-```json "docmd.config.json"
-{
-  "layout": {
-    "optionsMenu": {
-      "position": "menubar"
-    }
-  }
-}
-```
+## Ubicación del menú de utilidades y estilos
 
-Las utilidades se alinean en la **región derecha** automáticamente, renderizándose después de cualquier enlace personalizado definido en `right`.
-
-::: callout info title:"Respaldo de reubicación" icon:sparkles
-Si la `menubar` está desactivada mientras `optionsMenu.position` está establecido en `'menubar'`, las utilidades recurren automáticamente a la posición `sidebar-top`.
-:::
-
-## Estilos personalizados
-
-Personalice el estilo de la barra de menú anulando las propiedades personalizadas de CSS en sus hojas de estilo personalizadas. Consulte [CSS y JS personalizados](../theming/custom-css-js.md):
+Para colocar los controles globales de búsqueda y tema dentro de una barra de menú independiente (Classic/Summer), define `layout.optionsMenu.position` como `"menubar"`. Puedes personalizar las variables de la barra de menú mediante CSS propio:
 
 ```css
 :root {
-  --menubar-h: 56px;
+  --menubar-h: 46px;
   --menubar-bg: var(--bg-color);
   --menubar-border: var(--border-color);
   --menubar-text: var(--text-color);
 }
 ```
 
-## Unified Top Header Integration (Default Template)
+## Relacionado
 
-In the Default Template (`v0.11.0+`), enabling `layout.menubar` merges your menubar items directly into the **single sticky top header** instead of stacking a second bar:
-
-- **Left items** appear immediately after your brand logo and project switcher, separated by a crisp `/` divider, with floating nested dropdown menus.
-- **Right items** render cleanly before Search, Theme Switch, and other header options, separated by a subtle vertical rule.
-- **Mobile drawer**: On screens narrower than `1024px`, all menubar links and dropdown groups collapse into the slide-out navigation drawer automatically.
-
-Classic and Summer templates continue to honour standalone `position: "top"` and `position: "header"` bars.
+::: grids
+    ::: grid
+        ::: tile "Zonas de diseño e interfaz" url:"./layout-ui.md" icon:"layout" description:"Configura cabeceras, menús de opciones, barra del TOC y pies de página." /:::
+    :::
+    ::: grid
+        ::: tile "Banner del sitio" url:"./site-banner.md" icon:"megaphone" description:"Añade anuncios superiores descartables encima de la barra de menú." /:::
+    :::
+:::

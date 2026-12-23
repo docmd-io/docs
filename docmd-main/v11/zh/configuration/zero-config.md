@@ -1,86 +1,82 @@
 ---
-title: "零配置架构"
-description: "探索 docmd 的零配置启发式引擎，无需配置即可自动发现文档文件、路由路径并构建站点结构。"
+title: "零配置默认行为"
+description: "无需配置文件即可运行 docmd：自动发现 Markdown 目录、生成侧边栏导航、提取 H1 标题、内置离线搜索以及默认主题设置。"
+type: concept
 ---
 
-`docmd` 拥有智能启发式引擎，旨在自动解析、发现和构建文档结构。开发者无需编写任何初始配置行，即可编译、服务和翻译技术站点。
+无需编写 `docmd.config.json`，`docmd` 就能在任意包含 Markdown 文件的目录中开箱即用。执行 `npx @docmd/core dev` 或 `npx @docmd/core build` 时，它会自动发现你的 `.md` 目录、构建嵌套侧边栏导航、生成离线 MiniSearch 索引、输出 `llms.txt` 与 OKF 知识包，并在 `.docmd/` 中缓存增量构建产物。
 
-## 启发式发现如何工作
+## 自动发现顺序
 
-在没有 `docmd.config.json` 清单的目录中运行时，引擎将初始化 **零配置模式**。它会扫描工作区中的文档内容并应用自动化启发式规则：
+当不存在配置文件时，`docmd` 会按以下启发式规则自动解析项目结构：
 
 ::: steps
-
-1. **源目录发现**: 按优先级顺序扫描候选目录：`docs/`、`src/docs/`、`documentation/`、`content/` 以及 `.`（根目录备用）。
-2. **版本与语言提取**: 自动解析匹配 `v[0-9]+` 的版本文件夹（如 `v1.0`、`v09`）和双字母语言代码（如 `en`、`de`、`zh`）。
-3. **自动化侧边栏路由**: 通过分析文件层级并将带连字符的基文件名转换为可读文本（`getting-started.md` : `Getting Started`），生成干净的导航树。
-4. **静态根资源发现**: 自动检测项目根目录或源文件夹中的 `public/`（或 `static/`），将所有文件和嵌套子目录直接镜像到站点输出根目录（`site/`）。
-
+1. **源目录探测**：依次检查 `docs/`、`src/docs/`、`documentation/`、`content/`，若均不存在则回退至当前目录（`.`）。
+2. **版本与语言探测**：自动识别版本目录（如 `v1`、`v09`）与两位字母语言目录（如 `en`、`de`、`es`、`zh`）。
+3. **侧边栏导航**：根据文件夹层级自动构建嵌套目录树，并将文件名转换为易读标题（如 `getting-started.md` 转为 `Getting Started`）。
+4. **根级静态文件**：自动探测 `public/`（或 `static/`），并将 `CNAME`、`robots.txt` 等根目录文件原样复制到 `site/`。
 :::
 
-如果目标工作区中未找到任何文档内容，`docmd` 会自动初始化全新的入门模板。
+## 推荐目录约定
 
-## 零配置目录约定
+- **短横线命名文件**：使用小写短横线文件名（如 `quick-start.md`），以获得简洁的 URL 和清晰的侧边栏标签。
+- **栏目索引页**：在每个子目录中放置一个 `index.md`，作为该栏目的概览首页。
+- **根级静态资源**：将 `CNAME`、`robots.txt` 或站点验证文件放入 `public/`。
+- **整洁的构建产物**：编译结果输出至 `./site/`，增量缓存写入 `./.docmd/`（两者默认均会被忽略）。
 
-为充分发挥零配置模式的作用，请采用以下目录约定：
+## 默认值速查表
 
-- **显式文件命名**: 使用清晰的连字符或 camelCase 文件名。自动加载器会将其转换为人类可读的侧边栏标签。
-- **目录分组**: 将相关 Markdown 文档分组在子文件夹中，以自动构建可折叠的侧边栏分类。
-- **Index 备用**: 在每个内容文件夹的根目录放置 `index.md` 或 `README.md`，作为其默认落地页。
-- **干净的输出路径**: 使用根目录 `.` 作为源文件夹时，构建的静态资源会输出到 `./site/`，版本控制和编译器会自动忽略该目录。
-- **静态根资源**: 将域名根目录文件（如 `CNAME`、`robots.txt`、`funding.json` 或验证清单）放置在 `public/` 中，以自动将其复制到网站根目录。
+### 顶层默认配置
 
-## 内置默认行为
+| 属性 | 默认值 | 说明 |
+| :--- | :--- | :--- |
+| `template` | `"default"` | 内置 Default UI v2 模板（`@docmd/ui`）。 |
+| `engine` | `"js"` | 纯 Node.js 执行引擎（`@docmd/engine-js`）。 |
+| `minify` | `true` | 压缩生成的 CSS、JS 与 HTML 输出。 |
+| `autoTitleFromH1` | `true` | 当省略 frontmatter `title` 时，提取首个 `# H1` 作为标题。 |
+| `autoNav` | `true` | 当省略 `navigation` 时，自动生成侧边栏导航。 |
+| `copyCode` | `true` | 为围栏代码块添加一键复制按钮。 |
+| `pageNavigation` | `true` | 在文档页面底部渲染上一页/下一页导航链接。 |
+| `static` | 自动（`public/`） | 将 `public/` 复制到站点根目录；设为 `false` 可关闭。 |
 
-`docmd` 站点开箱即用，带有合理的默认值。仅在需要覆盖默认值时才在 `docmd.config.json` 中配置个别属性。
+### 布局、主题与页脚默认配置
 
-::: callout info "选择性禁用默认行为" icon:sliders
-要禁用某项默认行为，可将其键设置为 `false` 或空值。例如，设置 `pageNavigation: false` 会移除底部的上一页/下一页链接。
+| 属性 | 默认值 | 说明 |
+| :--- | :--- | :--- |
+| `theme.palette` | `"default"` | 基础模板配色方案。 |
+| `theme.font` | `"default"` | 默认 UI 字体预设（`default`、`editorial`、`geometric`、`mono`）。 |
+| `theme.appearance` | `"system"` | 跟随读者操作系统的浅色/深色偏好（`system`、`light`、`dark`）。 |
+| `theme.codeHighlight` | `true` | 通过 `lite-hl` 实现构建期语法高亮。 |
+| `layout.spa` | `true` | 无整页刷新的客户端 SPA 路由切换。 |
+| `layout.transitions` | `true` | 页面切换时采用 GPU 合成的 `115ms` 内容淡入淡出过渡。 |
+| `layout.breadcrumbs` | `true` | 在页面标题上方展示上下文面包屑导航。 |
+| `layout.optionsMenu.position` | `"header"` | 在顶部页头放置搜索和主题切换控件。 |
+| `layout.footer.style` | `"minimal"` | 单行页脚，包含版权信息、输出链接（`llms.txt`、`OKF`、`Sitemap`、`RSS`）与品牌标识。 |
+
+### 按需启用特性
+
+以下特性在显式配置前不会向客户端输出任何额外资源：
+
+| 属性 | 默认值 | 指南 |
+| :--- | :--- | :--- |
+| `cloud` | `{ projectId: "", assistant: false }` | [Cloud Relay](./cloud.md) |
+| `cookie` | `null` | [Cookie 同意提示](./cookie-consent.md) |
+| `layout.banners` | `null` | [站点横幅](./site-banner.md) |
+| `layout.menubar` | `null` | [菜单栏](./menubar.md) |
+| `layout.focusMode` / `layout.print` | `false` | [布局与 UI](./layout-ui.md) |
+| `plugins.search.semantic` | `false` | [搜索插件](../plugins/search.md) |
+
+## 使用 init 生成脚手架配置
+
+运行 `npx @docmd/core init`，即可生成一份开箱可编辑的 `docmd.config.json`，已预置 `$schema`、`template`、`theme` 以及顶层 `cloud` 配置块。
+
+## 相关内容
+
+::: grids
+    ::: grid
+        ::: tile "通用配置" url:"./index.md" icon:"settings" description:"查阅 docmd.config.json 与 TypeScript defineConfig 完整参考。" /:::
+    :::
+    ::: grid
+        ::: tile "Cloud Relay" url:"./cloud.md" icon:"cloud" description:"将静态站点连接至 Cloud Relay，启用零后端 AI 助手。" /:::
+    :::
 :::
-
-### 顶层默认值
-
-| 属性 | 默认值 | 描述 |
-| :--- | :--- | :--- |
-| `pageNavigation` | `true` | 在页面底部渲染上一篇/下一篇文章链接。 |
-| `copyCode` | `true` | 为代码块附加复制按钮。 |
-| `autoTitleFromH1` | `true` | 当缺少 frontmatter `title` 时，使用文件中的第一个 `# H1` 标题解析页面标题。 |
-| `static` | `undefined` | 直接复制到站点根目录的静态根资源。默认自动检测 `public/` 文件夹。设置为 `false` 可禁用。 |
-
-### 布局与 UI 默认值
-
-| 属性 | 默认值 | 描述 |
-| :--- | :--- | :--- |
-| `layout.spa` | `true` | 单页应用客户端路由导航。 |
-| `layout.breadcrumbs` | `true` | 页面标头下方的上下文面包屑栏。 |
-| `layout.header.enabled` | `true` | 固定的顶部导航标头栏。 |
-| `layout.sidebar.collapsible` | `true` | 桌面视口上可折叠的侧边栏分类组。 |
-| `layout.sidebar.defaultCollapsed` | `false` | 侧边栏分类默认处于展开状态。 |
-| `layout.optionsMenu.position` | `"header"` | 在标头中定位搜索和主题控件。 |
-| `layout.optionsMenu.components.search` | `true` | 启用内置全文搜索模态框触发器。 |
-| `layout.optionsMenu.components.themeSwitch` | `true` | 启用浅色/深色外观模式切换。 |
-| `layout.optionsMenu.components.sponsor` | `null` | 可选的赞助链接 URL。 |
-
-### 页脚默认值
-
-| 属性 | 默认值 | 描述 |
-| :--- | :--- | :--- |
-| `layout.footer.style` | `"minimal"` | 紧凑的单行页脚栏。 |
-| `layout.footer.copyright` | `` `© ${new Date().getFullYear()}` `` | 动态的当前年份版权字符串。 |
-| `layout.footer.branding` | `true` | 显示 "Built with docmd" 属性归属链接。 |
-
-### 主题与样式默认值
-
-| 属性 | 默认值 | 描述 |
-| :--- | :--- | :--- |
-| `theme.name` | `"default"` | 基础主题 (`default`, `sky`, `ruby`, `retro`)。自定义名称会自动升级为 [模板名称](../theming/templates.md)。 |
-| `theme.appearance` | `"system"` | 遵循系统偏好的默认颜色模式 (`system`, `light`, `dark`)。 |
-| `theme.codeHighlight` | `true` | 在代码块上开启语法高亮。 |
-
-### 可选扩展功能
-
-| 属性 | 默认值 | 描述 |
-| :--- | :--- | :--- |
-| `cookie` | `null` | 可选的 Cookie 同意对话框。参阅 [Cookie 同意](./cookie-consent.md)。 |
-| `layout.banner` | `null` | 可选的站点公告横幅。参阅 [站点横幅](./site-banner.md)。 |
-| `theme.template` | `null` | 可选的自定义站点模板选择。参阅 [模板](../theming/templates.md)。 |

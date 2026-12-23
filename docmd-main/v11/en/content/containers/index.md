@@ -1,84 +1,87 @@
 ---
-title: "Custom Interactive Containers"
-description: "A comprehensive directory of structural UI containers and interactive components in docmd."
+title: "Containers"
+description: "Complete directory of built-in and plugin Markdown containers in docmd, including syntax rules, canonical /::: self-closing, and nesting."
+type: reference
 ---
 
-Standard Markdown excels at basic text formatting, but technical documentation requires structural components to communicate complex logic. `docmd` extends Markdown with a suite of **isomorphic containers** that render into responsive, high-fidelity UI elements.
+`docmd` extends standard Markdown with structured containers for callouts, grids, synced code groups, diffs, filetrees, API parameters, colour palettes, interactive playgrounds, and inline icons. Every container compiles to semantic HTML with zero boilerplate.
 
-::: callout tip "Migrating from Other Documentation Engines?" icon:sparkles
-`docmd` supports syntax aliases from **VitePress** and **Docusaurus** out of the box. Containers like `:::tip`, `:::warning`, `:::note`, `:::details`, and `:::caution` work without modification. Spaceless syntax (e.g. `:::tabs` instead of `::: tabs`) is also supported across all containers.
+![Modular Markdown container blocks illustration](/assets/images/docs/containers-blocks.webp){.size-large .align-centre}
+
+::: callout tip "VitePress and Docusaurus aliases supported" icon:sparkles
+Common admonition aliases (`::: info`, `::: note`, `::: tip`, `::: warning`, `::: caution`, `::: danger`, `::: details`) and spaceless syntax (`:::tabs`) work out of the box without rewriting existing Markdown.
 :::
 
-## Unified Block Syntax Reference
+## Unified block and inline syntax
 
-All containers utilise a consistent, depth-aware block syntax with explicit opening and closing tags, inline comments, and universal key-value attributes:
-
-```markdown
-::: containerType title:"Header Title" icon:rocket # Container header with comment
-::: subContainer title:"Item Title" icon:code-2 # Explicit sub-container item
-This is the primary content area.
-It supports **Markdown**, imagery, and deep component nesting.
-::: /subContainer # Explicit sub-container closer
-::: /containerType # Explicit parent container closer
-```
-
-| Component | Keyword | Primary Use Case |
-| :--- | :--- | :--- |
-| **[Callouts](callouts.md)** | `callout` | Semantic alerts for tips, warnings, and critical notices. |
-| **[Cards](cards.md)** | `card` | Framed structural containers for feature grids and landing layouts. |
-| **[Grids](grids.md)** | `grids` | Auto-adjusting multi-column flexbox groups. |
-| **[Tabs](tabs.md)** | `tabs` | Interactive switchable panes with explicit `::: tab` items and optional cross-page sync. |
-| **[Code Groups](code-group.md)** | `code-group` | Language-agnostic synced code block tabs across any language, package manager, or OS. |
-| **[Diff Viewer](diff.md)** | `diff` | Unified and side-by-side line diffs from inline code blocks or project-confined files. |
-| **[Filetree](filetree.md)** | `filetree` | Visual directory and file trees rendered from indented Markdown lists. |
-| **[Parameters & Fields](param.md)** | `param` | Structured API, CLI, and config parameter definitions with type pills and nested fields. |
-| **[Playground](playground.md)** | `playground` | Interactive live code runner, component preview sandbox, and script sourcing. |
-| **[Steps](steps.md)** | `steps` | Visual numbered timelines with explicit `::: step` items. |
-| **[Collapsibles & Accordions](collapsible.md)** | `collapsible`, `accordion` | Interactive accordion toggles and grouped `::: accordion-group` stacks (with optional `exclusive` mode). |
-| **[Color Blocks](colors.md)** | `color`, `colors` | Auto-contrasted WCAG color palette cards and compact pills with RGB readouts and click-to-copy chips. |
-| **[Preview Tiles](tile.md)** | `tile` | Full-card linked previews with icons or cover banners that stretch cleanly in grids. |
-| **[Blogs & Articles](blogs.md)** | `blogs`, `articles` | Dynamic, filterable, paginated article grids and editorial lists. |
-| **[Buttons](buttons.md)** | `button` | Self-closing, prominent call-to-action navigation links. |
-| **[Tags](tags.md)** | `tag` | Self-closing, coloured badges for version tags or status labels. |
-| **[Icons](icons.md)** | `icon` | Inline and standalone Lucide or Iconify SVG icons matching surrounding text size, with colour and link options. |
-| **[Hero Sections](hero.md)** | `hero` | High-impact landing page headers with split and `::: slide` support. |
-| **[URL Embeds](embed.md)** | `embed` | Zero-latency embeds for video, social, and interactive media via `embed-lite`. |
-| **[Changelogs](changelogs.md)** | `changelog` | Timeline-based version histories with explicit `::: log` items. |
-| **[Mermaid Diagrams](mermaid.md)** | `mermaid` | Flowcharts, sequence diagrams, and architecture maps with per-diagram controls. |
-| **[Nested Containers](nested-containers.md)** | - | Recursive composition patterns for multi-component layouts. |
-
-## Universal Attribute & Key-Value Parsing
-
-All container opening headers support positional parameters, named key-value attributes, and trailing inline comments (`# comment`):
+Block containers open with `::: <name>` and close with `:::` or explicit `::: /<name>`. Single-line self-closing containers (`button`, `tag`, `icon`, `embed`, `blogs`, and single-line `color`, `tile`, `diff`, `playground`, `openapi`) end with canonical `/:::`:
 
 ```markdown
-::: button title:"Documentation" url:"/docs/getting-started" icon:book color:#3b82f6 # Named attributes
-::: card title:"Architecture Overview" icon:cpu # Positional title + icon attribute
-::: callout warning title:"Security Policy" # Positional title + comment
+::: card "Architecture Overview" icon:"cpu" # Block container
+Supports **Markdown**, code blocks, and nested containers.
+::: /card
+
+::: button "Quick Start" url:"/getting-started/quick-start" icon:"rocket" /:::
+::: icon check color:success /:::
 ```
 
-- **Positional Fallback**: Quoted strings (`"My Title"`) automatically map to `title` or `url` depending on container type.
-- **Named Overrides**: `title:"..."`, `url:"..."`, `icon:...`, `color:#...` allow attributes to be specified in any order.
-- **Inline Comments**: `# comment` at the end of a container header line is stripped before parsing.
+## Available containers
 
-## Strategic Benefits of Containers
+| Container | Keyword | Self-closing | Purpose |
+| :--- | :--- | :---: | :--- |
+| **[Callouts](callouts.md)** | `callout` | No | Semantic alerts (`info`, `tip`, `warning`, `danger`) |
+| **[Cards](cards.md)** | `card` | No | Framed content panels for highlights and grids |
+| **[Grids](grids.md)** | `grids`, `grid` | No | Auto-adjusting multi-column layouts |
+| **[Preview Tiles](tile.md)** | `tile` | Optional | Linked showcase cards with icons or cover banners |
+| **[Blogs & Articles](blogs.md)** | `blogs`, `articles` | Yes | Filterable, paginated article grids and lists |
+| **[Tabs](tabs.md)** | `tabs`, `tab` | No | Switchable content panes with cross-page sync |
+| **[Code Groups](code-group.md)** | `code-group` | No | Synced multi-language and package-manager code tabs |
+| **[Diff Viewer](diff.md)** | `diff` | File mode | Unified and split diffs from inline code or project files |
+| **[Filetree](filetree.md)** | `filetree` | No | Visual directory trees with highlights and comments |
+| **[Parameters & Fields](param.md)** | `param`, `field` | No | API, CLI, and config parameter definitions with type pills |
+| **[Colour Blocks](colors.md)** | `colors`, `color` | Single-line | WCAG auto-contrasted palette cards and click-to-copy pills |
+| **[Steps](steps.md)** | `steps`, `step` | No | Numbered workflow timelines with anchor permalinks |
+| **[Collapsible & Accordions](collapsible.md)** | `collapsible`, `accordion-group` | No | Disclosure panels and exclusive accordion stacks |
+| **[Playground](playground.md)** | `playground` | File mode | Interactive JS, HTML, and CSS runner sandbox |
+| **[Mermaid Diagrams](mermaid.md)** | `mermaid` | No | Flowcharts and sequence diagrams with zoom controls |
+| **[Hero Sections](hero.md)** | `hero`, `slide` | No | Landing page split headers and scroll-snap sliders |
+| **[Changelogs](changelogs.md)** | `changelog`, `log` | No | Timeline-based release histories |
+| **[Buttons](buttons.md)** | `button` | Yes | Prominent internal or external navigation links |
+| **[Tags](tags.md)** | `tag` | Yes | Coloured version, status, or linked badges |
+| **[Icons](icons.md)** | `icon` | Yes | Inline and standalone Lucide or Iconify SVG icons |
+| **[Tooltips](tooltip.md)** | `tip`, `tooltip` | Inline | Hoverable term definitions and block wrappers |
+| **[URL Embeds](embed.md)** | `embed` | Yes | Zero-latency video and media embeds via `embed-lite` |
+| **[OpenAPI](../../plugins/openapi.md)** | `openapi` | File mode | Interactive OpenAPI 3.x reference and Try It console |
+| **[Threads](../../plugins/threads.md)** | `threads` | No | Live-server inline review discussions (`docmd serve`) |
 
-Containers facilitate more than visual polish; they provide high-fidelity **Semantic Signals** to the `docmd` compiler and downstream AI agents:
+## Attribute parsing rules
 
-1. **AI Context Mapping**: Marking a block as a `callout warning` explicitly instructs LLMs to prioritise that warning during reasoning and response generation.
-2. **Structural Integrity**: Combining `cards` and `grids` enables the authoring of complex landing pages directly in Markdown without inline HTML bloat.
-3. **Source Maintainability**: Eliminates raw HTML markup, keeping your `.md` files clean, readable, and machine-parsable.
+Container headers accept positional quoted strings, named `key:value` or `key="value"` attributes, and trailing `# comments`:
 
-## Recursive Composition & Explicit Closers
+- **Positional shorthand**: quoted strings map automatically to the primary field (such as `title` or `url`).
+- **Named overrides**: `title:"..."`, `url:"..."`, `icon:"..."`, `color:#...` can appear in any order.
+- **Inline comments**: text after `#` on the opening or closing marker line is stripped before rendering.
 
+## Nesting and explicit closers
+
+When nesting containers inside one another, use explicit named closers (`::: /callout`, `::: /card`) so every block boundary stays unambiguous:
 
 ```markdown
-::: card title:"Architecture Overview" # Parent card
-    ::: callout info title:"Asynchronous I/O" # Inner callout
-    This module utilizes an asynchronous non-blocking I/O pipeline.
-    ::: /callout # Closes inner callout
-    ::: button title:"Explore Core Engine Architecture" url:"/#architecture"
-::: /card # Closes parent card
+::: card "Async Build Pipeline" icon:"cpu"
+    ::: callout info "Incremental cache"
+    Unchanged pages skip recompilation via `.docmd/`.
+    ::: /callout
+    ::: button "Explore Engines" url:"../../engines/index.md" icon:"arrow-right" /:::
+::: /card
 ```
 
-[Master the Nesting Guide](nested-containers.md)
+## Related
+
+::: grids
+    ::: grid
+        ::: tile "Nested Containers" url:"./nested-containers.md" icon:"layers" description:"Composition patterns and nesting guidelines." /:::
+    :::
+    ::: grid
+        ::: tile "MDX Components" url:"../mdx.md" icon:"component" description:"Use JSX syntax for the same underlying container primitives." /:::
+    :::
+:::

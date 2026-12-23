@@ -1,121 +1,90 @@
 ---
 title: "Localisation"
-description: "Serve documentation in multiple languages with locale-first routing, translated navigation, and automatic fallback."
+description: "Serve multi-language documentation with locale-first routing, graceful default-locale fallbacks, auto-compact switchers, and string mode."
+type: guide
 ---
 
-Add multi-language support to your documentation site. docmd serves each locale at its own URL prefix, translates system UI strings, and falls back gracefully when a translation is missing.
+Configure `i18n` in `docmd.config.json` to publish documentation in multiple languages. `docmd` serves the default locale at `/`, prefixes additional locales under `/{id}/`, translates system UI strings, and falls back to the default locale automatically whenever a page has not been translated yet.
 
-## Add languages to your config
+## Minimal configuration
 
 ```json "docmd.config.json"
 {
   "i18n": {
     "default": "en",
+    "position": "sidebar-top",
     "locales": [
       { "id": "en", "label": "English" },
-      { "id": "hi", "label": "हिन्दी" },
+      { "id": "de", "label": "Deutsch" },
+      { "id": "es", "label": "Español" },
       { "id": "zh", "label": "中文" }
     ]
   }
 }
 ```
 
-The `default` locale renders at the site root (`/`). All other locales render at `/{id}/`. You choose the IDs, labels, and which locale is the default - there are no hardcoded assumptions. If you want Hindi as the default, set `default: 'hi'` and Hindi renders at `/` whilst English renders at `/en/`.
+| Property | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `default` | `string` | First locale | Locale ID served at `/`. Non-default locales serve at `/{id}/`. |
+| `locales` | `Locale[]` | Required | Array of locale definitions (`id`, `label`, `dir`, `tag`, `translations`, `banners`, `layout`). |
+| `position` | `string` | `"options-menu"` | Switcher placement: `"options-menu"`, `"sidebar-top"`, or `"sidebar-bottom"`. |
+| `stringMode` | `boolean` | `false` | Translates `layout: blank` custom HTML pages via `data-i18n` attributes and JSON maps. |
+| `inPlace` | `boolean` | `false` | Swaps `data-i18n` strings client-side without URL navigation (for custom SPAs/portals). |
 
-| Key | Type | Description |
-|:----|:-----|:------------|
-| `default` | `string` | Locale ID that renders at `/`. Defaults to the first locale if omitted. |
-| `locales` | `array` | List of locale objects. Each must have an `id`. |
-| `position` | `string` | Where the language switcher appears. `options-menu` (default), `sidebar-top`, or `sidebar-bottom`. |
-| `stringMode` | `boolean` | When `true`, generates locale pages from a single source using `data-i18n` attribute replacement. Default `false`. |
-| `inPlace` | `boolean` | When `true` (with client-side script), swaps strings without URL navigation. For SPAs/dashboards only. Default `false`. |
+### Locale entry fields
 
-Each locale object accepts:
-
-| Key | Type | Default | Description |
-|:----|:-----|:--------|:------------|
-| `id` | `string` | - | Any identifier you choose (e.g. `en`, `hi`, `fr-ca`). Used as the folder name and URL prefix. Required. |
+| Field | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `id` | `string` | Required | Folder name and URL prefix (for example `en`, `de`, `fr-ca`). |
 | `label` | `string` | Same as `id` | Display name shown in the language switcher. |
-| `dir` | `string` | `ltr` | Text direction. Set to `rtl` for Arabic, Hebrew, etc. |
-| `translations` | `object` | `{}` | Custom UI string overrides (see [Custom UI strings](ui-strings.md)). |
+| `dir` | `"ltr" \| "rtl"` | Auto | Text direction (auto-detects `rtl` for `ar`, `he`, `fa`, `ur`, `dv`, `ps`, `yi`). |
+| `tag` | `string \| object` | `undefined` | Optional status badge (for example `"beta"` or `{ "text": "WIP", "color": "amber" }`). |
+| `translations` | `object` | `{}` | Custom UI string overrides (see [UI Strings & SEO](./ui-strings.md)). |
 
-## URL structure
+## URL structure and versioning
 
-The default locale has no URL prefix. Non-default locales are nested under `/{id}/`. When combined with [versioning](../versioning.md), the URL is `/{locale}/{version}/page`.
+When paired with [Versioning](../versioning.md), locale prefixes come first (`/{locale}/{version}/page`):
 
+```text
+/                       # Default locale, current version
+/getting-started/       # Default locale page
+/10/                    # Default locale, older version
+/de/                    # German locale, current version
+/de/10/                 # German locale, older version
 ```
-/  # default locale, current version
-/getting-started  # default locale page
-/05/  # default locale, old version
-/hi/  # non-default locale, current version
-/hi/getting-started  # non-default locale page
-/hi/05/  # non-default locale, old version
-```
 
-The language switcher preserves your current page and version when you switch locales. The version switcher preserves your current locale.
+Switching languages preserves the active page and version automatically.
 
-## Missing locale directories
+## Missing locales and fallbacks
 
-If a locale is declared in `locales` but its source directory does not exist (e.g. no `docs/hi/` folder), docmd automatically **disables** that locale in the language switcher. The locale still appears in the dropdown - with an "N/A" badge and greyed-out styling - but clicking it does nothing.
+If a declared locale directory does not exist on disk, `docmd` keeps it visible in the dropdown with a disabled state so readers never hit a 404. If a specific page is missing in a non-default locale, `docmd` falls back cleanly to the default-locale version with a localised notice.
 
-This prevents 404 errors when you list planned languages before their content is ready.
-
-## Position the language switcher
-
-<img width="500" src="/assets/previews/menu-i18n.webp">
-
-Control where the language switcher appears using the `position` option:
-
-```json "docmd.config.json"
-{
-  "i18n": {
-    "position": "sidebar-top"
-  }
-}
-```
+## Language switcher placement and auto-compact mode
 
 | Position | Behaviour |
-|:---------|:----------|
-| `options-menu` | Compact globe icon alongside theme toggle and search. Default. |
-| `sidebar-top` | Full dropdown with label at the top of the sidebar. |
-| `sidebar-bottom` | Full dropdown with label at the bottom of the sidebar. |
+| :--- | :--- |
+| `options-menu` *(default)* | Compact translate icon (`文A`) alongside Search and Theme controls. |
+| `sidebar-top` | Dropdown at the top of the sidebar beside Version and Project switchers. |
+| `sidebar-bottom` | Dropdown pinned to the bottom of the sidebar. |
 
-## String Mode (noStyle pages only)
+When `sidebar-top` hosts both a version switcher (with a `tag` badge) and a language switcher on the same row, `docmd` automatically compacts the language switcher to its translate icon whenever horizontal space gets tight, expanding the full list on click.
 
-Standard i18n uses separate directories per locale (`docs/en/`, `docs/hi/`), each with its own markdown files. **String Mode** is a simpler alternative designed specifically for [noStyle pages](../../content/no-style-pages.md) - pages that use raw HTML instead of markdown.
+## String mode for blank HTML pages
 
-```json "docmd.config.json"
-  "i18n": {
-    "default": "en",
-    "stringMode": true,
-    "locales": [
-      { "id": "en", "label": "English" },
-      { "id": "zh", "label": "中文" }
-    ]
-  }
-```
+Directory mode (separate `en/`, `de/`, `zh/` Markdown folders) is the default for documentation prose. For bespoke `layout: blank` pages written in raw HTML, enable `"stringMode": true` to translate tagged elements via `data-i18n` attributes and `assets/i18n/{locale}.json` dictionaries.
 
-With `stringMode: true`:
+See [String replacement i18n in Blank Pages](../../layouts/blank.md#string-replacement-i18n-for-custom-html) for full `data-i18n` syntax and client API details.
 
-1. Source files stay in the root `docs/` directory (no locale subdirectories)
-2. The default locale builds at `/` as normal
-3. For each non-default locale, docmd clones the rendered HTML and applies **server-side string replacement** using JSON files from `assets/i18n/{locale}.json`
-4. Output goes to `/{locale}/` - e.g. `/zh/index.html` - with full SEO (hreflang tags, correct `lang` attribute)
-5. If a translation file is missing, the page renders with the default language text
+## Related
 
-For full details on the `data-i18n` attribute syntax and JSON file format, see [noStyle string replacement](../../content/no-style-pages.md#string-replacement-i18n-for-nostyle).
-
-::: callout warning "String Mode does not translate markdown content" icon:info
-String replacement works by finding `data-i18n` attributes in the rendered HTML. Standard markdown content (`## Heading`, paragraphs, lists) renders to plain HTML tags without these attributes - so there is nothing for the replacer to find.
-
-- **Documentation sites** : use directory mode (the default). Each locale has its own markdown files with fully translated prose.
-- **Landing pages, marketing sites, dashboards** : use string mode. These are noStyle pages with custom HTML where you control every tag and can add `data-i18n` attributes.
-
-If your site has both - for example, a noStyle landing page plus documentation - use directory mode for the docs and add `data-i18n` attributes to your noStyle page. String mode will translate the noStyle HTML while directory mode handles the documentation content.
+::: grids
+    ::: grid
+        ::: tile "Translated Content" url:"./translated-content.md" icon:"languages" description:"Folder layout, per-file fallbacks, and translated sidebar navigation." /:::
+    :::
+    ::: grid
+        ::: tile "UI Strings & SEO" url:"./ui-strings.md" icon:"globe" description:"Override built-in UI strings and automatic hreflang tags." /:::
+    :::
+    ::: grid
+        ::: tile "Blank (No-Style) Pages" url:"../../layouts/blank.md" icon:"file-code" description:"Use data-i18n string replacement on custom HTML landing pages." /:::
+    :::
 :::
-
-## Next steps
-
-- [Translated content](translated-content.md) - directory structure, writing translations, navigation
-- [UI strings & SEO](ui-strings.md) - customising system text, hreflang tags
-- [noStyle string replacement](../../content/no-style-pages.md#string-replacement-i18n-for-nostyle) - `data-i18n` attribute syntax and JSON format for noStyle pages

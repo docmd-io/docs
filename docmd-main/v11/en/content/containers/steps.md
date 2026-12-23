@@ -115,8 +115,9 @@ Publish the compiled `site/` directory to S3, Cloudflare Pages, or Vercel.
 ::: /step
 ::: /steps
 
-::: callout tip "Legacy List Syntax" icon:archive
-Existing documentation utilising `1.` ordered lists continues to parse smoothly:
+## Legacy Ordered List Syntax
+
+Existing documentation using numbered `1.` lists inside `::: steps` continues to parse without changes:
 
 ```markdown
 ::: steps
@@ -124,4 +125,3 @@ Existing documentation utilising `1.` ordered lists continues to parse smoothly:
     Define options in `docmd.config.json`.
 ::: /steps
 ```
-:::

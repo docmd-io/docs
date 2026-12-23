@@ -1,59 +1,106 @@
 ---
-title: "自定义字体与品牌"
-description: "如何借助 CSS 变量，让您的文档在外观上贴合企业品牌形象。"
+title: "字体与品牌"
+description: "配置内置配色方案、自定义 theme.palette 色彩令牌、字体排版预设、品牌 Logo 以及 CSS 自定义属性。"
+type: guide
 ---
 
-## 问题
+无需编写一行样式表，直接通过 `docmd.config.json` 中的 `theme.palette`、`theme.font` 和 `logo` 即可定制站点视觉风格；如果需要更深度的个性化定制，也可以覆盖 CSS 自定义属性。
 
-让您的文档平台轻松匹配企业品牌，对于专业形象至关重要。默认的字体栈与配色保证了通用可读性，但未必能反映您品牌的个性。
+## 内置配色方案
 
-## 为什么重要
+每个官方模板都配备了与其视觉风格高度契合的精选配色方案：
 
-文档是品牌的关键触点之一。如果您的产品使用了特定字体（例如 "Outfit"）与鲜明的主色，文档也应体现这些选择。各 Web 资产之间的一致性能建立信任，并提供统一的用户体验。
-
-## 方法
-
-docmd 使用一套 CSS 自定义属性（变量）来定义布局的视觉令牌 (token)。您可以在自定义样式表中直接覆盖这些变量，而无需改动核心引擎。
-
-## 实现
-
-### 1. 创建自定义样式表
-
-在源目录中创建名为 `custom.css` 的文件，覆盖 `:root` 中的变量。
-
-```css
-/* 引入品牌字体 */
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap');
-
-:root {
-  /* 品牌字体 */
-  --font-family-sans: "Outfit", system-ui, -apple-system, sans-serif;
-  
-  /* 品牌配色（浅色模式） */
-  --link-color: #8a2be2;      /* 您的主品牌色 */
-  --link-colour-hover: #7b1fa2;
-  --bg-color: #fcfcfd;        /* 淡淡的背景色调 */
-}
-
-/* 深色模式覆盖 */
-:root[data-theme="dark"] {
-  --bg-color: #0d1117;
-  --link-color: #a855f7;
-}
-```
-
-### 2. 注册样式表
-
-将自定义 CSS 文件加入 `docmd.config.json` 的 `theme.customCss` 数组中。
+| 模板 | 可用的 `theme.palette` 取值 |
+| :--- | :--- |
+| `default` | `default`、`indigo`、`emerald`、`amber`、`rose`、`violet`、`slate`、`none`，或自定义颜色对象 |
+| `classic` | `default`、`sky`、`ruby`、`retro` |
+| `summer` | `default`、`terracotta`、`lagoon`、`marigold` |
 
 ```json "docmd.config.json"
 {
+  "template": "default",
   "theme": {
-    "customCss": ["/custom.css"]
+    "palette": "indigo",
+    "font": "default",
+    "appearance": "system"
   }
 }
 ```
 
-## 取舍
+## 自定义配色对象
 
-引入外部字体（如 Google Fonts）会增加首次页面加载的延迟。为优化性能，建议将字体文件部署在本地。同时使用 `font-display: swap` 来避免在自定义字体加载期间出现"无样式文字闪烁 (FOUT)"。
+在 Default 模板中，可以直接向 `theme.palette` 传入对象，在配置文件里定义浅色与深色模式下的品牌主色和背景色：
+
+```json "docmd.config.json"
+{
+  "template": "default",
+  "theme": {
+    "palette": {
+      "accent": "#0f766e",
+      "accentDark": "#2dd4bf",
+      "bg": "#ffffff",
+      "bgDark": "#090b10"
+    }
+  }
+}
+```
+
+## 字体排版预设
+
+在全部三个官方模板中均可通过 `theme.font` 一键切换正文与标题的字体排版风格：
+
+| 预设 | 风格说明 |
+| :--- | :--- |
+| `"default"` | 清爽的几何无衬线体搭配等宽代码字体 |
+| `"editorial"` | 高对比度杂志衬线标题搭配利落的无衬线正文 |
+| `"geometric"` | 标题与正文通篇采用现代几何无衬线字体 |
+| `"mono"` | 面向极客与工程文档的等宽主导技术排版风格 |
+
+## 品牌 Logo
+
+同时提供浅色与深色两套 Logo 图片，确保品牌字标在两种主题模式下都清晰易读：
+
+```json "docmd.config.json"
+{
+  "logo": {
+    "light": "assets/images/logo-dark.png",
+    "dark": "assets/images/logo-light.png",
+    "alt": "Acme Docs",
+    "href": "/",
+    "height": "28px"
+  }
+}
+```
+
+## 覆盖 CSS 自定义属性
+
+若需更深层次的视觉调整，可以在 `theme.customCss` 中注册样式表并覆盖核心 CSS 变量（注意 CSS 属性名遵循标准 CSS 拼写）：
+
+```css "assets/css/branding.css"
+:root {
+  --accent-color: #0369a1;
+  --link-color: #0369a1;
+  --link-color-hover: #075985;
+  --image-border-radius: 10px;
+  --image-shadow: 0 6px 20px -6px rgba(15, 23, 42, 0.12);
+}
+
+:root[data-theme="dark"] {
+  --accent-color: #38bdf8;
+  --link-color: #38bdf8;
+  --link-color-hover: #7dd3fc;
+}
+```
+
+完整变量列表请参阅各模板专属的 CSS 变量参考文档（[Default](/templates/default/css-variables/)、[Classic](/templates/classic/css-variables/)、[Summer](/templates/summer/css-variables/)）。
+
+## 相关内容
+
+::: grids
+    ::: grid
+        ::: tile "模板总览" url:"./templates.md" icon:"layout-template" description:"对比 Default、Classic 与 Summer 模板并实时预览配色方案。" /:::
+    :::
+    ::: grid
+        ::: tile "自定义 CSS 与 JS" url:"./custom-css-js.md" icon:"file-code" description:"规范地加载自定义样式表与客户端脚本。" /:::
+    :::
+:::

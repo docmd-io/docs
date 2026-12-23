@@ -1,41 +1,65 @@
 ---
 title: "Landing Page Layout"
-description: "Full-width canvas with site header and footer intact for product homepages and showcases."
+description: "Build full-width product homepages and showcase hubs while preserving the site header, search, theme toggle, and footer."
+type: guide
 ---
 
-## Usage
+Use `layout: landing` (aliases `page`, `full`) for full-width product homepages, showcases, and blog index pages. Both the left sidebar and right Table of Contents are hidden by default while your site header, menubar, search, theme toggle, and footer stay intact.
 
-Use `layout: landing` (or alias `layout: page`) when you want a full-width canvas while keeping the site's top header, search, theme toggle, and footer intact. Both the left sidebar and right TOC are hidden by default.
+## Basic landing page
 
-```yaml
+Combine `layout: landing` with `::: hero`, `::: grids`, and `::: tile` containers:
+
+```markdown
 ---
 title: "Welcome to Acme Docs"
+description: "Documentation and SDK guides for Acme."
 layout: landing
 ---
 
-::: hero
-# Build fast with Acme
-Ship reliable APIs in minutes.
-::: button "Get Started" /getting-started/quick-start
+::: hero layout:split glow:true
+# Build reliable APIs
+
+Ship type-safe services with zero boilerplate.
+
+::: button "Quick Start" url:"/getting-started/quick-start" icon:"rocket" /:::
+
+== side
+![Acme architecture](/assets/images/hero-preview.webp)
 :::
 
-::: grids 3
-::: tile "Quick Start" url:"/getting-started/quick-start" icon:"rocket"
-Up and running in 60 seconds.
-:::
-::: tile "API Reference" url:"/layouts/reference" icon:"terminal"
-Explore every REST endpoint.
-:::
-::: tile "Blog" url:"/blog/" icon:"newspaper"
-Engineering deep dives and release notes.
-:::
+::: grids
+    ::: grid
+        ::: tile "Quick Start" url:"/getting-started/quick-start" icon:"rocket" description:"Compile your first docs site in under a minute." /:::
+    :::
+    ::: grid
+        ::: tile "API Reference" url:"/layouts/reference" icon:"terminal" description:"Explore REST endpoints with interactive consoles." /:::
+    :::
+    ::: grid
+        ::: tile "Blog" url:"/blog/" icon:"newspaper" description:"Engineering deep dives and migration guides." /:::
+    :::
 :::
 ```
 
-## Built-in Chrome Controls
+## Default chrome controls
 
-By default, `layout: landing` keeps your site header, search trigger, theme switcher, and full-width footer while hiding page navigation and the floating AI prompt bar. You can override individual controls in frontmatter (`pageNavigation`, `copyWidgets`, `footerActions`).
+`layout: landing` keeps the site header, menubar, search modal, theme switch, and full-width footer while hiding breadcrumbs, previous/next page links, copy widgets, footer Git actions, and the floating AI prompt bar. Override any of these individually in frontmatter (`pageNavigation`, `copyWidgets`, `footerActions`, `sidebar`, `toc`).
 
-## Live Example
+## When to choose landing vs blank
 
-Our own [Blog Index](/blog/) uses `layout: landing` paired with `::: blogs view:grid limit:6 cols:2 filter:true /:::`.
+- Choose **`layout: landing`** when you want full-width Markdown containers that inherit your template's header, navigation, search, and footer.
+- Choose **`layout: blank`** when you are building a bespoke HTML/CSS marketing page with custom navigation or `data-i18n` string replacement.
+
+## Related
+
+::: grids
+    ::: grid
+        ::: tile "Hero Sections" url:"../content/containers/hero.md" icon:"sparkles" description:"Build split and slider hero headers in Markdown." /:::
+    :::
+    ::: grid
+        ::: tile "Preview Tiles" url:"../content/containers/tile.md" icon:"layout-grid" description:"Create linked icon and cover-image showcase cards." /:::
+    :::
+    ::: grid
+        ::: tile "Blank (No-Style)" url:"./blank.md" icon:"file-code" description:"Strip all template chrome for bespoke HTML/CSS pages." /:::
+    :::
+:::

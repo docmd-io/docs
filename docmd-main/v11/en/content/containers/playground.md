@@ -148,7 +148,7 @@ return `Current Year: ${buildYear}`;
 ```
 ::: /playground
 
-### Code-First Initial View (`view:"code"`)
+### Code-first initial view
 
 Configure the playground to open directly in the code editor on page load while keeping the instant "Play" toggle accessible:
 
@@ -184,7 +184,7 @@ return result;
 ```
 ::: /playground
 
-### Active Sourced Script (`src`)
+### Active sourced script
 
 Link directly to an active script in your repository using the `src` attribute:
 

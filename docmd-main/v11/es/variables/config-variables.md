@@ -1,19 +1,17 @@
 ---
-title: Variables de Configuración y Personalizadas
-description: Cómo definir variables en docmd.config.json, cargar archivos externos e interpolar variables en cadenas de configuración y Markdown.
+title: Variables de configuración y personalizadas
+description: Cómo definir variables personalizadas en docmd.config.json, cargar archivos externos de variables e interpolar variables dentro de cadenas de configuración y contenido de la documentación.
 ---
 
-# Variables de Configuración y Personalizadas
+Puedes definir variables personalizadas directamente en `docmd.config.json`, cargarlas desde archivos JSON externos o módulos JavaScript y utilizarlas en toda tu documentación.
 
-Puede definir variables personalizadas directamente en `docmd.config.json`, cargarlas desde archivos JSON externos o módulos de JavaScript, y utilizarlas en toda su documentación.
+## Definir variables en la configuración
 
-## Definición en `docmd.config.json`
-
-Añada un bloque `variables` a su `docmd.config.json`:
+Añade un bloque `variables` a tu `docmd.config.json`:
 
 ```json
 {
-  "title": "Documentación Acme Cloud",
+  "title": "Acme Cloud Docs",
   "variables": {
     "companyName": "Acme Technologies",
     "supportEmail": "support@acme.com",
@@ -26,47 +24,47 @@ Añada un bloque `variables` a su `docmd.config.json`:
 }
 ```
 
-### Acceso en Markdown
+### Acceso desde Markdown
 
-Las propiedades anidadas se leen mediante notación de puntos:
+Se puede acceder a objetos anidados usando notación de puntos estándar:
 
 ````markdown
-Para contactar con soporte técnico, escriba a [\{{ supportEmail }}](mailto:\{{ supportEmail }}).
+Para contactar con nuestro equipo de operaciones, escribe a [\{{ supportEmail }}](mailto:\{{ supportEmail }}).
 
-Envíe sus peticiones a nuestro punto de conexión:
+Todas las peticiones deben dirigirse a nuestro endpoint de producción:
 ```bash
 curl -X GET \{{ cloud.apiEndpoint }}/status \
   -H "X-Region: \{{ cloud.region }}"
 ```
 ````
 
-Al compilar, esto se traduce a:
+Durante la compilación, esto se resuelve directamente en:
 
 ```bash
 curl -X GET https://api.acme.cloud/v2/status \
   -H "X-Region: eu-west-1"
 ```
 
-### Acceso a Variables de Configuración en JavaScript Cliente y Playgrounds
+### Acceso a variables de configuración en JavaScript del cliente y playgrounds
 
-Todas las variables de usuario declaradas en `docmd.config.json` se serializan automáticamente en el motor cliente (`window.__DOCMD_VARIABLES__`), haciéndolas consultables en scripts del navegador, extensiones personalizadas y playgrounds interactivos mediante `window.docmd.var.get()`:
+Todas las variables de usuario declaradas en `docmd.config.json` se serializan automáticamente en el entorno de ejecución del cliente (`window.__DOCMD_VARIABLES__`), por lo que pueden consultarse desde scripts del navegador, herramientas personalizadas y playgrounds interactivos mediante `window.docmd.var.get()`:
 
 ```javascript
 // Consultar variables definidas en docmd.config.json
 const endpoint = window.docmd?.var?.get("cloud.apiEndpoint");
 const region = window.docmd?.var?.get("cloud.region");
-console.log(`Conectando a ${endpoint} en ${region}`);
+console.log(`Connecting to ${endpoint} in ${region}`);
 ```
 
-::: callout tip "Correspondencia 1:1 de Nombres" icon:check-circle
-Las claves de las variables coinciden exactamente con sus nombres en Markdown. Si escribe `{{ cloud.apiEndpoint }}` en Markdown, use `window.docmd.var.get("cloud.apiEndpoint")` en JavaScript. No agregue el prefijo `docmd.` a las variables de usuario.
+::: callout tip "Correspondencia exacta 1:1 de nombres" icon:check-circle
+Las claves de variables coinciden exactamente con sus nombres en Markdown. Si escribes `{{ cloud.apiEndpoint }}` en Markdown, usa `window.docmd.var.get("cloud.apiEndpoint")` en JavaScript. No antepongas el prefijo `docmd.` a las variables de usuario.
 :::
 
-## Uso en Campos de Configuración
+## Usar variables dentro de campos de configuración
 
-docmd ejecuta una fase unificada de registro de variables **antes** de renderizar plantillas, barras de navegación y pies de página.
+`docmd` ejecuta una pasada unificada de registro de variables **antes** de renderizar los diseños del sitio, el pie de página y los banners.
 
-Esto le permite utilizar variables integradas como `\{{ docmd.buildYear }}` o sus propios valores directamente en los campos de configuración:
+Esto significa que puedes referenciar variables integradas (como `\{{ docmd.buildYear }}` o `\{{ docmd.version }}`) así como tus propias variables personalizadas directamente dentro de campos de configuración:
 
 ```json
 {
@@ -80,27 +78,27 @@ Esto le permite utilizar variables integradas como `\{{ docmd.buildYear }}` o su
   "layout": {
     "banners": {
       "top": {
-        "content": "**¡docmd v\{{ docmd.version }} está disponible!** — Región: \{{ env.DEPLOY_REGION || 'global' }}."
+        "content": "**docmd v\{{ docmd.version }} ya está disponible!** - Ejecutando \{{ title }} en la región \{{ env.DEPLOY_REGION || 'global' }}."
       }
     }
   }
 }
 ```
 
-::: callout tip "El Ciclo de Resolución Unificado" icon:refresh-cw
-1. **Registro**: Al iniciar `docmd build`, `VariableRegistry` registra las variables integradas, las variables de entorno y los valores de `variables` del archivo de configuración.
-2. **Interpolación de Configuración**: docmd recorre recursivamente `docmd.config.json` y sustituye los tokens `{{ variable }}`.
-3. **Renderizado de Markdown**: El compilador procesa los documentos Markdown utilizando el mismo registro de variables resuelto.
-4. **Resultado**: El pie de página y las páginas Markdown reflejan siempre los mismos valores exactos sin duplicación manual.
+::: callout tip "El ciclo unificado de resolución" icon:refresh-cw
+1. **Registro**: al iniciar `docmd build`, `VariableRegistry` registra todas las variables integradas (`docmd.buildYear`, `docmd.version`, etc.), las variables de entorno y las `variables` definidas por el usuario en la configuración.
+2. **Interpolación de configuración**: `docmd` recorre de forma recursiva `docmd.config.json` (como `footer.copyright`, `layout.banners`, `title`) y sustituye cualquier token `{{ variable }}`.
+3. **Renderizado de Markdown**: los procesadores de Markdown utilizan las mismas variables registradas para renderizar el contenido de cada página.
+4. **Resultado**: tanto el pie de página como las páginas Markdown reflejan exactamente los mismos valores resueltos sin duplicación manual.
 :::
 
-## Archivos de Variables Externos
+## Archivos externos de variables
 
-En proyectos grandes o con equipos distribuidos, puede apuntar `"variables"` a archivos externos JSON o JavaScript:
+Para proyectos grandes o datos compartidos por el equipo, puedes apuntar `"variables"` a un archivo JSON o módulo JavaScript externo como se muestra en las pestañas siguientes:
 
 ::: tabs
-::: tab "Archivo JSON Externo" icon:file-json
-Apunte `variables` a un archivo JSON en su proyecto:
+::: tab "Archivo JSON externo" icon:file-json
+Apunta `variables` a un archivo JSON dentro de tu proyecto:
 
 ```json
 {
@@ -108,7 +106,7 @@ Apunte `variables` a un archivo JSON en su proyecto:
 }
 ```
 
-Contenido de `./data/variables.json`:
+Donde `./data/variables.json` contiene:
 
 ```json
 {
@@ -123,8 +121,8 @@ Contenido de `./data/variables.json`:
 ```
 ::: /tab
 
-::: tab "Módulo JavaScript Dinámico" icon:file-code
-Apunte `variables` a un módulo JavaScript para calcular valores de forma dinámica:
+::: tab "Módulo JavaScript dinámico" icon:file-code
+Apunta `variables` a un archivo JavaScript para calcular valores de forma dinámica:
 
 ```json
 {
@@ -132,7 +130,7 @@ Apunte `variables` a un módulo JavaScript para calcular valores de forma dinám
 }
 ```
 
-Contenido de `./data/variables.js`:
+Donde `./data/variables.js` exporta un objeto o una función:
 
 ```javascript
 module.exports = {
@@ -144,6 +142,6 @@ module.exports = {
 ::: /tab
 ::: /tabs
 
-::: card "Buenas Prácticas: Fuente Única de Verdad" icon:check-circle
-Usar un módulo JavaScript permite importar números de versión directamente desde su `package.json`, asegurando que la documentación se mantenga siempre alineada con sus entregas de software.
+::: card "Buena práctica: fuente única de verdad" icon:check-circle
+Usar un módulo JavaScript externo te permite importar números de versión directamente desde tu `package.json` o consultar artefactos internos de compilación, asegurando que la documentación nunca quede desactualizada respecto a los lanzamientos de software.
 :::

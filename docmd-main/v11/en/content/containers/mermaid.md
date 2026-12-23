@@ -1,97 +1,66 @@
 ---
 title: "Mermaid Diagrams"
-description: "Render flowcharts, sequence diagrams, and architecture maps using the explicit ::: mermaid container or standard Markdown code blocks."
+description: "Author flowcharts, sequence diagrams, and architecture maps using the ::: mermaid container or standard GFM code fences."
+type: container
 ---
 
-`docmd` provides built-in support for rendering high-fidelity diagrams via **Mermaid**. Authors can choose between per-diagram customisation using the `::: mermaid` container or universal compatibility using standard Markdown code blocks.
+`docmd` renders Mermaid diagrams natively via the built-in `@docmd/plugin-mermaid`. Choose between the `::: mermaid` container for per-diagram titles, alignment, and zoom controls, or standard fenced `mermaid` blocks for universal GitHub Markdown compatibility.
 
+## Live preview
 
-## Overview & Hybrid Architecture
-
-`docmd` supports a hybrid design for diagram rendering:
-
-1. **`::: mermaid` Container Syntax (Recommended for Rich UI)**: Enables per-diagram controls such as custom titles, icons, alignment, zoom toggles, and theme overrides.
-2. **Standard ` ```mermaid ` Code Block Syntax (GFM Fallback)**: Maintains 100% compatibility with GitHub, IDE previewers, and standard Markdown parsers while applying global defaults configured in `docmd.config.json`.
-
-## 1. Container Syntax (`::: mermaid`)
-
-The `::: mermaid` container provides granular control over individual diagram presentations.
-
-### Reference Syntax
-
-```markdown
-::: mermaid title:"Title text" icon:icon_name align:center|left|right zoom:true|false theme:theme_name # optional comment
-graph TD
-    A[Start] --> B[Process]
-::: /mermaid
-```
-
-### Basic Flowchart with Custom Title
-
-```markdown
-::: mermaid title:"Application Lifecycle" icon:refresh-cw align:center # Lifecycle diagram
-graph TD
-    A[Init] --> B[Parse Markdown]
-    B --> C[Inject Assets]
-    C --> D[Render HTML]
-::: /mermaid
-```
-
-### Sequence Diagram with Controls
-
-```markdown
-::: mermaid title:"OAuth2 Token Flow" icon:shield-check align:center zoom:true # Sequence flow
-sequenceDiagram
-    autonumber
-    Client->>AuthServer: POST /token
-    AuthServer-->>Client: 200 OK (Access Token)
-::: /mermaid
-```
-
-::: mermaid title:"OAuth2 Token Flow" icon:shield-check align:center zoom:true # Sequence flow
+::: mermaid title:"OAuth2 Token Flow" icon:shield-check align:center zoom:true
 sequenceDiagram
     autonumber
     Client->>AuthServer: POST /token
     AuthServer-->>Client: 200 OK (Access Token)
 ::: /mermaid
 
-### Key Properties
+## Syntax
 
-| Property | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `title` | `string` | `""` | Optional header title displayed above the diagram. |
-| `icon` | `string` | `""` | Optional icon rendered next to the title (e.g., `icon:git-branch`). |
-| `align` | `string` | `"center"` | Container alignment: `left`, `center`, or `right`. |
-| `zoom` | `boolean` | `true` | Enables interactive pan and zoom controls. |
-| `theme` | `string` | `""` | Per-diagram theme override (`default`, `dark`, `forest`, `neutral`). |
+### Mermaid container
 
-## 2. Standard Code Block Fallback (GFM Compatibility)
+```markdown
+::: mermaid title:"Build Pipeline" icon:"refresh-cw" align:center zoom:true
+graph TD
+    A[Markdown] --> B[Parser]
+    B --> C[Templates]
+    C --> D[Static Site]
+::: /mermaid
+```
 
-For universal compatibility with GitHub Markdown previewers and standard Git platforms, use standard fenced code blocks:
+### Standard fenced code block
+
+Standard GFM fences render identically using your global `plugins.mermaid` defaults and stay portable across GitHub and IDE previewers:
 
 ````markdown
 ```mermaid
 graph LR
-    A[Repository] --> B[Pipeline] --> C[Deployment]
+    A[Source] --> B[docmd build] --> C[site/]
 ```
 ````
 
-Diagrams rendered via code blocks automatically inherit global settings configured under `plugins.mermaid` in `docmd.config.json`.
+## Options and attributes
 
-## Global Plugin Configuration
+| Attribute | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `title` | `string` | `""` | Header title rendered above the diagram. |
+| `icon` | `string` | `""` | Lucide or Iconify icon shown beside the title. |
+| `align` | `"left" \| "center" \| "right"` | `"center"` | Horizontal alignment inside the content column. |
+| `zoom` | `boolean` | `true` | Enables interactive pan and zoom controls. |
+| `download` | `boolean` | `false` | Displays a download button to save the rendered SVG. |
+| `theme` | `string` | Auto | Per-diagram theme override (`default`, `dark`, `forest`, `neutral`). |
 
-Global defaults for fallback code blocks and default container styling are set in your project configuration:
+## Global defaults
 
-```json
-{
-  "plugins": {
-    "mermaid": {
-      "theme": "default",
-      "darkTheme": "dark",
-      "zoom": true
-    }
-  }
-}
-```
+Configure site-wide light/dark Mermaid themes and chunking behaviour under `plugins.mermaid` in `docmd.config.json`. Mermaid scripts load conditionally only on pages that contain a diagram.
 
-For full details on plugin installation and bundle assets, see the [@docmd/plugin-mermaid Reference](../../plugins/mermaid.md).
+## Related
+
+::: grids
+    ::: grid
+        ::: tile "Mermaid Plugin Reference" url:"../../plugins/mermaid.md" icon:"git-branch" description:"Global plugin configuration, ESM chunking, and offline bundle options." /:::
+    :::
+    ::: grid
+        ::: tile "Interactive Playground" url:"./playground.md" icon:"play" description:"Run interactive JS, HTML, and CSS examples inline." /:::
+    :::
+:::

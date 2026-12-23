@@ -1,85 +1,89 @@
 ---
-title: "Markdown Syntax Foundation"
-description: "Master baseline Markdown typography, heading hierarchy, lists, tables, and raw HTML extensions in docmd."
+title: "Markdown Syntax"
+description: "Standard CommonMark and GitHub Flavored Markdown primitives supported natively by docmd, including interactive table lightboxes."
+type: reference
 ---
 
-`docmd` adheres to standard **GitHub Flavored Markdown (GFM)** specifications. This page covers baseline typography and structural primitives used across your documentation.
+`docmd` parses standard CommonMark and GitHub Flavored Markdown (GFM) out of the box. Every formatting primitive compiles to clean, semantic HTML that renders cleanly across all templates and extracts reliably into `llms.txt`.
 
-## Typography Primitives
+## Typography primitives
 
-| Style | Syntax | Rendering Output |
+| Style | Syntax | Rendered |
 | :--- | :--- | :--- |
-| **Bold** | `**text**` | **Strong emphasis** |
-| *Italic* | `*text*` | *Soft emphasis* |
-| ~~Strikethrough~~ | `~~text~~` | ~~Deprecated content~~ |
-| `Inline code` | `` `text` `` | `engine.initialise()` |
+| Bold | `**bold text**` | **bold text** |
+| Italic | `*italic text*` | *italic text* |
+| Strikethrough | `~~deleted~~` | ~~deleted~~ |
+| Inline code | `` `docmd build` `` | `docmd build` |
+| Keyboard key | `<kbd>⌘</kbd> + <kbd>K</kbd>` | <kbd>⌘</kbd> + <kbd>K</kbd> |
 
-## Heading Hierarchy Rules
+## Heading hierarchy
 
-`docmd` derives the main document `<h1>` header automatically from the frontmatter `title` property. Structure section headings starting at `##` (`h2`):
+Frontmatter `title` renders the page `H1`. Start document sections at `##` (`H2`) and nest subsections under `###` (`H3`). Headings `H2` through `H4` populate the right-hand Table of Contents automatically.
 
 ```markdown
-## Level 2 - Major Section
-### Level 3 - Feature Subtopic
-#### Level 4 - Detailed Subsection
+## Major section
+
+### Subsection
+
+#### Supporting detail
 ```
 
-::: callout tip "Heading Structure for Search & AI" icon:sparkles
-Maintain a sequential heading hierarchy without skipping levels (e.g. jumping directly from `##` to `####`). Consistent structure allows AI agents and search indexers to map your content accurately.
-:::
+Keep headings plain and descriptive without embedded code snippets so the Table of Contents remains scannable.
 
 ## Lists
 
-Use bullet lists for scannable summaries and ordered lists for sequential workflows. For multi-step tutorials, use the dedicated [Steps Container](../containers/steps.md):
+Standard unordered and ordered lists support nesting and embedded code blocks:
 
 ```markdown
-*   Unordered feature list
-*   Secondary bullet point
+- First item
+  - Nested detail
+- Second item
 
-1.  Initialise workspace environment
-2.  Execute build command
+1. Run `docmd build`
+2. Verify with `docmd doctor`
 ```
 
 ## Blockquotes
 
-Standard `>` blockquotes highlight external quotes or contextual notices:
+Prefix lines with `>` for quotations or short editorial notes:
 
-```markdown
-> The docmd engine redefines the boundaries between static site generation and dynamic web delivery.
-```
+> Documentation is easiest to maintain when it lives next to the code it describes.
 
-> The docmd engine redefines the boundaries between static site generation and dynamic web delivery.
+For structured notices (`info`, `tip`, `warning`, `danger`), use the [Callouts container](../containers/callouts.md).
 
 ## Tables
 
-Format tabular data using GFM pipe syntax:
+GFM pipe tables support left (`:---`), centre (`:---:`), and right (`---:`) alignment:
 
 ```markdown
-| Parameter | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `name` | `String` | `undefined` | Key identifier. |
-| `active` | `Boolean` | `true` | Enable status toggle. |
+| Engine | Runtime | Default |
+| :--- | :--- | :---: |
+| `js` | Node.js built-ins | Yes |
+| `rust` | NAPI-RS native binary | No |
+| `python` | Python 3.8+ worker | No |
 ```
 
-| Parameter | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `name` | `String` | `undefined` | Key identifier. |
-| `active` | `Boolean` | `true` | Enable status toggle. |
+### Interactive table lightbox
 
-### Interactive Table Lightbox (Expand Modal)
+Wide tables wrap automatically in a horizontally scrollable container and display an expand trigger. Clicking the expand button opens the table in a full-viewport modal so readers can inspect dense matrices without horizontal cramping.
 
-Every table automatically receives a corner-pinned expand button at the top-right border. When clicked, it opens the table in a native `<dialog>` lightbox modal powered by the [Universal Modal API](../../reference/browser-api#universal-modal-api-windowdocmdmodal):
-* **Vertical Sticky Headers**: Header rows stick seamlessly at `top: 0` inside the modal as you scroll through large datasets, with zero margin or navigation collisions.
-* **Full Horizontal Range**: Wide tables (15+ columns) scroll horizontally inside the modal while preserving sticky column alignment.
-* **Non-Obtrusive Pinning**: On the standard page, the expand icon is anchored outside the horizontal scroll container right at the corner border, ensuring it never covers column labels or drifts when scrolling.
-* **Universal Accessibility**: Dismisses cleanly via `Escape`, backdrop light-dismiss, or the close button, returning focus directly to the expand button.
+## Raw HTML integration
 
-## Raw HTML Integration
+Standard HTML blocks render directly inside Markdown by default (`security.html: "allow"`). You can tighten or strip raw HTML site-wide via the [Security configuration](../../configuration/security.md).
 
-`docmd` parses inline HTML directly. Use raw HTML elements when designing bespoke landing components or embedded widgets:
+## Related
 
-```html
-<div style="padding: 2rem; border: 1px solid var(--border-color); border-radius: 12px; text-align: center;">
-  Custom HTML elements render inline directly.
-</div>
-```
+::: grids
+    ::: grid
+        ::: tile "Code Blocks" url:"./code.md" icon:"code" description:"Syntax highlighting, titles, and copy controls." /:::
+    :::
+    ::: grid
+        ::: tile "Images" url:"./images.md" icon:"image" description:"Sizing, alignment, shadows, galleries, and lightbox zoom." /:::
+    :::
+    ::: grid
+        ::: tile "Linking" url:"./linking.md" icon:"link" description:"URL normalisation, section anchors, external:, and raw: prefixes." /:::
+    :::
+    ::: grid
+        ::: tile "Advanced Formatting" url:"./advanced.md" icon:"sparkles" description:"Task lists, element attributes, footnotes, and abbreviations." /:::
+    :::
+:::

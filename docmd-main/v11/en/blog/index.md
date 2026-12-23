@@ -1,6 +1,6 @@
 ---
-title: "Blog"
-description: "Engineering notes, architecture deep dives, and updates from docmd."
+title: "Engineering Blog"
+description: "Engineering guides, migration walkthroughs, and real-world architecture patterns for docmd."
 layout: landing
 pageNavigation: false
 copyWidgets: false
@@ -9,6 +9,6 @@ footerActions: false
 
 # Blog
 
-Engineering notes, architecture deep dives, and updates on documentation tooling, search, and AI workflows.
+Practical engineering walkthroughs, real configuration patterns, and migration stories from the `docmd` team.
 
-::: blogs view:grid limit:6 cols:2 filter:true /:::
+::: blogs view:grid limit:8 cols:2 filter:true /:::

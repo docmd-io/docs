@@ -1,128 +1,63 @@
 ---
 title: "Iconos"
-description: "Integre iconos de Lucide y más de 200.000 iconos vectoriales de Iconify en navegación, botones, etiquetas y contenedores en docmd."
+description: "Resumen del sistema de iconos de docmd: iconos SVG Lucide integrados, contenedores en línea ::: icon, iconos de barra lateral e integración con Iconify."
+type: concept
 ---
 
-`docmd` incluye un sistema de iconos flexible y sin sobrecarga en tiempo de ejecución. La biblioteca de iconos [Lucide](external:https://lucide.dev/) se encuentra disponible de forma nativa sin configuración adicional. Para sistemas de diseño más amplios, el plugin oficial [`@docmd/plugin-iconify`](../plugins/iconify.md) proporciona acceso bajo demanda a más de 200.000 iconos vectoriales procedentes de más de 100 colecciones de código abierto (Material Design, Carbon, Tabler, FontAwesome, Solar, Simple Icons y más).
+`docmd` incluye de forma nativa toda la colección de iconos **Lucide** como SVG en línea sin dependencias, y admite más de 200 000 iconos adicionales mediante `@docmd/plugin-iconify`. Los iconos heredan automáticamente el color actual del texto y no requieren descargar fuentes de iconos externas.
 
-Todos los iconos se insertan directamente como SVG limpios en línea durante la compilación, garantizando cero sobrecarga de JavaScript en el cliente o retrasos por fuentes web.
+## Dónde puedes usar iconos
 
-## Configuración en `docmd.config.json`
+| Ubicación | Ejemplo | Referencia |
+| :--- | :--- | :--- |
+| **Navegación lateral** | `{ "title": "Search", "path": "/plugins/search", "icon": "search" }` | [Navegación](../configuration/navigation.md) |
+| **Barra de menú superior** | `{ "icon": "github", "url": "...", "ariaLabel": "GitHub" }` | [Barra de menú](../configuration/menubar.md) |
+| **Markdown en línea y en bloque** | `::: icon check color:success /:::` | [Contenedor de iconos](../content/containers/icons.md) |
+| **Contenedores y banners** | `::: callout tip "Nota" icon:"sparkles"`, `banners.top.icon` | [Contenedores](../content/containers/index.md) |
+| **Colecciones de Iconify** | `iconify:mdi:rocket-launch`, `iconify:solar:sparkles-bold-duotone` | [Plugin Iconify](../plugins/iconify.md) |
 
-### Iconos en la navegación lateral
+## Iconos Lucide integrados
 
-Asigne nombres de iconos Lucide a los enlaces de navegación en `docmd.config.json`. Utilice el identificador en minúsculas separado por guiones (kebab-case) del icono deseado:
+Usa cualquier nombre de icono en formato kebab-case de [lucide.dev/icons](https://lucide.dev/icons) siempre que se acepte una opción `icon`:
 
-```json "docmd.config.json"
-{
-  "navigation": [
-    { "title": "Inicio", "path": "/", "icon": "home" },
-    { "title": "Configuración", "path": "/setup", "icon": "settings" },
-    { "title": "Despliegue", "path": "/deployment", "icon": "rocket" }
-  ]
-}
+```json "navigation.json"
+[
+  { "title": "Primeros pasos", "path": "/getting-started/quick-start", "icon": "rocket" },
+  { "title": "Referencia de API", "path": "/api/", "icon": "code-2" }
+]
 ```
 
-### Habilitar Iconify (más de 100 colecciones)
+## Iconos en línea en Markdown y banners
 
-Para desbloquear más de 200.000 iconos de Material Design, Carbon, Tabler, Solar y otras colecciones, active el plugin `@docmd/plugin-iconify` en `docmd.config.json`:
+Usa el contenedor autocerrado `::: icon` para incrustar iconos de Lucide o Iconify directamente dentro de frases, celdas de tablas, encabezados o banners del sitio:
+
+```markdown
+Compilación verificada ::: icon check-circle color:success /::: con cero advertencias.
+```
+
+Consulta el [Contenedor de iconos](../content/containers/icons.md) para ver tamaños (de `xs` a `xl`), colores, enlaces y grosores de trazo.
+
+## Colecciones ampliadas de Iconify
+
+Para acceder a Material Design, Tabler, Phosphor, Solar, Heroicons o logotipos de marcas (`simple-icons`), activa `@docmd/plugin-iconify` en `docmd.config.json`:
 
 ```json "docmd.config.json"
 {
   "plugins": {
-    "iconify": {
-      "enabled": true
-    }
+    "iconify": {}
   }
 }
 ```
 
-Instale el paquete del plugin mediante la CLI:
+A continuación, antepón `iconify:<coleccion>:<nombre>` a cualquier nombre de icono (los iconos se guardan automáticamente en caché en `.docmd/cache/icons/`).
 
-```bash
-npx @docmd/core add iconify
-```
+## Relacionado
 
-::: callout tip title:"Instalación automática" icon:sparkles
-Cuando se declara `"iconify": {}` en `docmd.config.json`, `docmd` descargará e instalará automáticamente `@docmd/plugin-iconify` en la siguiente compilación si aún no se encuentra instalado.
+::: grids
+    ::: grid
+        ::: tile "Contenedor de iconos" url:"../content/containers/icons.md" icon:"sparkles" description:"Sintaxis completa y ejemplos en vivo para usar ::: icon en línea y en bloque." /:::
+    :::
+    ::: grid
+        ::: tile "Plugin Iconify" url:"../plugins/iconify.md" icon:"shapes" description:"Instala, guarda en caché y personaliza más de 200 000 iconos de Iconify." /:::
+    :::
 :::
-
-## Iconos en contenedores de interfaz
-
-Utilice la propiedad `icon:` en contenedores como botones, llamadas de atención, tarjetas, pestañas o etiquetas.
-
-### Sintaxis nativa de Lucide
-
-Utilice directamente cualquier identificador en formato kebab-case de Lucide:
-
-```markdown
-::: button "Descargar versión" /download icon:download
-::: tag "Verificado" icon:check-circle color:green
-::: callout info title:"Consejo" icon:lightbulb
-Los iconos de Lucide funcionan de inmediato sin necesidad de configurar plugins adicionales.
-:::
-```
-
-### Sintaxis ampliada de Iconify
-
-Con `@docmd/plugin-iconify` activado, haga referencia a iconos de cualquier colección mediante `iconify:<colección>:<nombre>` o `iconify-<colección>-<nombre>`:
-
-```markdown
-::: button "Repositorio en GitHub" external:https://github.com/docmd-io/docmd icon:iconify:carbon:logo-github
-::: callout icon:iconify:mdi:home title:"Portal de documentación"
-Bienvenido a nuestro portal unificado de documentación para desarrolladores.
-:::
-::: card title:"Arquitectura Cloud" icon:iconify:simple-icons:googlecloud
-Ejecute documentación en contenedores sobre Google Cloud Run y Cloud Storage.
-:::
-::: tag "Seguro" icon:iconify-solar:shield-check-bold color:green
-```
-
-Para consultar todas las opciones de sintaxis, colecciones admitidas y ejemplos en contenedores, revise la **[Referencia del plugin Iconify](../plugins/iconify.md)**.
-
-## Estilos CSS personalizados
-
-* Los iconos nativos de Lucide se renderizan con las clases `.lucide-icon` y `.icon-<nombre>`.
-* Los iconos de Iconify se renderizan con las clases `.iconify-icon` y `.icon-<colección>-<nombre>`.
-
-Ajuste dimensiones, alineación o grosor de trazo en `customCss`:
-
-```css
-/* Estilo general para iconos nativos Lucide */
-.lucide-icon {
-  stroke-width: 1.5px;
-  width: 1.2rem;
-  height: 1.2rem;
-  vertical-align: middle;
-}
-
-/* Estilo general para iconos Iconify */
-.iconify-icon {
-  width: 1.2rem;
-  height: 1.2rem;
-  vertical-align: middle;
-  transition: transform 0.15s ease;
-}
-
-/* Personalizar identificadores concretos */
-.icon-rocket {
-  color: #ff5733;
-}
-
-.icon-carbon-logo-github {
-  color: var(--text-color, #24292f);
-}
-
-.icon-simple-icons-googlecloud {
-  color: #4285f4;
-}
-```
-
-## Directorios y referencias de iconos
-
-* **[Directorio de iconos Lucide](external:https://lucide.dev/icons)**: Explore miles de iconos vectoriales nativos.
-* **[Explorador de colecciones Iconify](external:https://icon-sets.iconify.design/)**: Busque en más de 200.000 iconos vectoriales de más de 100 colecciones de código abierto.
-* **[Documentación del plugin Iconify](../plugins/iconify.md)**: Configuración completa, almacenamiento en caché y ejemplos en contenedores para `@docmd/plugin-iconify`.
-
-::: button "Explorar catálogo de iconos Lucide" external:https://lucide.dev/icons icon:globe
-::: button "Explorar más de 200.000 iconos en Iconify" external:https://icon-sets.iconify.design/ icon:external-link

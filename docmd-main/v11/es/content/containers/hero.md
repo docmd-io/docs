@@ -1,93 +1,92 @@
 ---
-title: "Secciones Destacadas (Hero)"
-description: "Construye encabezados impactantes para páginas de inicio y destacados de marketing en Markdown en docmd."
+title: "Secciones hero"
+description: "Crea encabezados para páginas de inicio con paneles divididos de texto y multimedia, efectos de resplandor ambiental y carruseles deslizables directamente en Markdown."
+type: container
 ---
 
-El contenedor `hero` crea encabezados visualmente atractivos para páginas de destino con soporte para división de medios y carruseles.
+El contenedor `hero` renderiza encabezados a ancho completo para páginas de inicio con diseños divididos de texto y contenido multimedia, resplandor radial de fondo y carruseles de varias diapositivas sin escribir diseños HTML manuales.
 
-## Sintaxis de Contenedor (Container Syntax)
-
-```markdown
-::: hero [layout:split|slider] [glow:true|false] # Apertura del contenedor hero
-::: slide # Apertura de diapositiva individual
-# Motor Isomórfico Central
-Renderiza estáticamente y se ejecuta fluidamente en el cliente.
-::: /slide # Cierre explícito de diapositiva
-
-::: slide # Segunda diapositiva
-# Optimización de Contexto IA
-Análisis estructurado para agentes LLM.
-::: /slide
-::: /hero # Cierre explícito del contenedor hero
-```
-
-## Características y Atributos Soportados
-
-| Parámetro / Propiedad | Tipo | Descripción |
-| :--- | :--- | :--- |
-| **Variante de Diseño** | `layout:split` \| `layout:slider` | `split` divide en áreas de texto y medios; `slider` crea un carrusel. |
-| **Efecto Glow** | `glow:true` \| `glow:false` | Inyecta un resplandor radial sutil detrás de la sección hero. |
-| **Subcontenedores** | `::: slide` ... `::: /slide` | Define diapositivas individuales. Se admite la sintaxis heredada `== slide`. |
-| **Etiquetas de Cierre** | `::: /hero`, `::: /slide`, `:::` | Soporta etiquetas de cierre explícitas o marcadores genéricos `:::`. |
-
-## Ejemplos de Uso (Usage Examples)
-
-### Diseño Dividido (Split Layout)
-
-Utilice el separador `== side` para dividir el contenido en un área de texto principal y un área de medios secundaria:
-
-```markdown
-::: hero layout:split glow:true # Diseño de encabezado dividido
-# docmd
-Motor de ejecución isomórfico. Documentación optimizada para IA.
-
-::: button title:"Guía de Inicio Rápido" url:"../../getting-started/quick-start.md" color:blue
-
-== side
-::: embed url:"https://www.youtube.com/watch?v=0CSyIBHQy9g"
-::: /hero
-```
+## Vista previa en vivo
 
 ::: hero layout:split glow:true
-# docmd
-Motor de ejecución isomórfico. Documentación optimizada para IA.
+<p style="font-size:2rem;font-weight:750;line-height:1.15;margin:0 0 0.5rem;">docmd</p>
 
-::: button "Guía de Inicio Rápido" ../../getting-started/quick-start.md color:blue
+Compilador Markdown isomórfico. Documentación para humanos y agentes de IA.
+
+::: button "Inicio rápido" url:"../../getting-started/quick-start.md" icon:"rocket" /:::
 
 == side
-::: embed "https://www.youtube.com/watch?v=0CSyIBHQy9g"
+::: embed "https://www.youtube.com/watch?v=0CSyIBHQy9g" /:::
 ::: /hero
 
-### Diseño de Deslizador (Slider Layout)
-
-Utilice subcontenedores explícitos `::: slide` para crear un carrusel interactivo de paneles de contenido hero:
+## Sintaxis
 
 ```markdown
-::: hero layout:slider # Contenedor deslizador interactivo
-::: slide # Panel 1
-# Motor Central Isomórfico
-Se renderiza de forma estática y se ejecuta en el cliente sin problemas.
+::: hero layout:slider glow:true
+::: slide
+# Compilaciones estáticas rápidas
+Compila Markdown a HTML estático, búsqueda sin conexión y salidas para IA con un solo comando.
 ::: /slide
 
-::: slide # Panel 2
-# Optimización de Contexto de IA
-Análisis adaptado a la estructura para agentes LLM.
+::: slide
+# Conocimiento listo para IA
+Genera llms.txt, grafos de conceptos OKF y un servidor MCP local de forma automática.
 ::: /slide
 ::: /hero
 ```
+
+## Opciones y atributos
+
+| Atributo | Valores | Valor por defecto | Descripción |
+| :--- | :--- | :--- | :--- |
+| `layout` | `split` \| `slider` | Centrado por defecto | `split` divide texto y multimedia con `== side`; `slider` crea un carrusel con ajuste de desplazamiento. |
+| `glow` | `true` \| `false` | `false` | Añade un sutil resplandor radial con el color de acento detrás del contenedor hero. |
+| `::: slide` | Subcontenedor | - | Envuelve cada diapositiva del carrusel dentro de `layout:slider` (también se admite `== slide` por compatibilidad). |
+| `== side` | Separador | - | Separa el texto principal (izquierda) del contenido multimedia (derecha) dentro de `layout:split`. |
+
+## Ejemplos
+
+### Encabezado con diseño dividido
+
+```markdown
+::: hero layout:split glow:true
+# docmd
+Documentación para humanos y agentes de IA.
+
+::: button "Inicio rápido" url:"../../getting-started/quick-start.md" icon:"rocket" /:::
+
+== side
+::: embed "https://www.youtube.com/watch?v=0CSyIBHQy9g" /:::
+::: /hero
+```
+
+### Carrusel de varias diapositivas
 
 ::: hero layout:slider
 ::: slide
-# Motor Central Isomórfico
-Se renderiza de forma estática y se ejecuta en el cliente sin problemas.
+<p style="font-size:1.75rem;font-weight:750;line-height:1.2;margin:0 0 0.45rem;">Motor principal isomórfico</p>
+
+Compila de forma estática al construir el sitio y se ejecuta en el cliente para vistas previas instantáneas.
 ::: /slide
 
 ::: slide
-# Optimización de Contexto de IA
-Análisis adaptado a la estructura para agentes LLM.
+<p style="font-size:1.75rem;font-weight:750;line-height:1.2;margin:0 0 0.45rem;">Generación de contexto para IA</p>
+
+Emite archivos `llms.txt` estructurados y paquetes Open Knowledge Format en cada compilación.
 ::: /slide
 ::: /hero
 
-::: callout tip "Mejores Prácticas de Diseño Hero" icon:lightbulb
-Utilice `glow:true` en sitios con temas oscuros para obtener un efecto visual superior. Coloque los elementos `::: button` en la sección de texto principal antes de `== side` para garantizar el orden de apilamiento móvil adecuado.
+::: callout tip "Orden de apilamiento en móviles" icon:lightbulb
+Coloca las llamadas a la acción principales (`::: button`) antes de `== side` para que el texto y los botones aparezcan encima de las imágenes o videos en pantallas estrechas.
+:::
+
+## Relacionado
+
+::: grids
+    ::: grid
+        ::: tile "Diseño de página de inicio" url:"../../layouts/landing.md" icon:"layout-dashboard" description:"Combina secciones hero con páginas de inicio de ancho completo." /:::
+    :::
+    ::: grid
+        ::: tile "Mosaicos de vista previa" url:"./tile.md" icon:"layout-grid" description:"Acompaña un encabezado hero con mosaicos de funciones clicables." /:::
+    :::
 :::

@@ -1,54 +1,40 @@
 ---
-title: "Diseño y zonas de la interfaz"
-description: "Configure regiones de diseño de documentación, widgets de encabezado, árboles de barra lateral y parámetros de pie de página en docmd.config.json."
+title: "Zonas de diseño e interfaz"
+description: "Configura cabeceras, formato de títulos, botones de acción de página, barra de utilidades del TOC, atajos de teclado, modo enfoque, menú de opciones y pies de página."
+type: reference
 ---
 
-Una página estándar de `docmd` consta de seis zonas funcionales principales en la interfaz de usuario:
+Cada página de `docmd` se compone de seis zonas de diseño configuradas bajo `layout` en `docmd.config.json`: barra de menú, cabecera, barra lateral, área de contenido, tabla de contenidos (TOC) y pie de página.
 
-1. **Barra de menú**: Barra de navegación superior de ancho completo para enlaces globales entre proyectos.
-2. **Encabezado**: Encabezado secundario persistente que muestra el título de la página, las migas de pan y el menú de opciones.
-3. **Barra lateral**: Árbol de navegación principal para la estructura de contenido del sitio.
-4. **Área de contenido**: Container central de renderizado Markdown con migas de pan automatizadas.
-5. **Tabla de contenidos (TOC)**: Navegación de encabezados a la derecha para artículos activos.
-6. **Pie de página**: Región inferior que muestra avisos de derechos de autor, atribución de marca y columnas de enlaces de pie de página.
+## Cabecera y formato de títulos
 
-## Opciones de diseño de componentes
-
-Configure las zonas de la interfaz en la sección `layout` de su manifiesto `docmd.config.json`.
-
-### La zona de la barra de menú
-
-La barra de menú proporciona navegación global por el sitio, admitiendo logotipos, enlaces y menús desplegables anidados:
-
-- **Ubicación**: Fijada en la parte `top` absoluta de la ventana gráfica o posicionada dentro del `header`.
-- **Documentación**: Consulte la [Configuración de la barra de menú](./menubar.md) para conocer las propiedades completas y opciones de personalización.
-
-### La zona del encabezado de página
-
-El encabezado muestra los títulos de las páginas activas, las migas de pan y los menús de opciones:
-
-- **Interruptor global**: Habilite o deshabilite el encabezado globalmente a través de `layout.header.enabled`. Active o desactive las migas de pan a través de `layout.breadcrumbs`.
-- **Anulación por página**: Agregue `hideTitle: true` al [Frontmatter](../content/frontmatter.md) de un documento para ocultar el título de su encabezado localmente.
-
-### Formato de título y delimitadores
-
-Configure cómo se componen los títulos de los documentos y del sitio en sus plantillas de documentación:
+Controla la visibilidad de la cabecera superior, las migas de pan y los separadores de `<title>` en el navegador:
 
 ```json "docmd.config.json"
 {
   "layout": {
+    "header": { "enabled": true },
+    "breadcrumbs": true,
     "titleSeparator": "-",
     "titleAppend": true
   }
 }
 ```
 
-- `titleSeparator`: El delimitador entre el título de la página y el título del sitio en el `<title>` de la pestaña del navegador y en las vistas previas de tarjetas sociales. El valor predeterminado es un guion medio estándar (`"-"`). El compilador formatea automáticamente los separadores no vacíos con espacios individuales alrededor (`" - "`), por lo que puede proporcionar caracteres simples como `"-"` o `"|"`.
-- `titleAppend`: Determina si el título del sitio se añade a los títulos de las páginas (`true` por defecto). Establezca en `false` para mostrar solo el título de la página. También se puede anular por página en el frontmatter (`titleAppend: false`).
+| Propiedad | Tipo | Valor por defecto | Descripción |
+| :--- | :--- | :--- | :--- |
+| `layout.header.enabled` | `boolean` | `true` | Muestra u oculta la barra superior persistente. |
+| `layout.breadcrumbs` | `boolean` | `true` | Muestra las migas de pan jerárquicas encima del título de página. |
+| `layout.titleSeparator` | `string` | `"-"` | Separador colocado con espacios entre el título de la página y el título del sitio. |
+| `layout.titleAppend` | `boolean` | `true` | Añade el título global del sitio a `<title>` y a las tarjetas sociales. |
+| `layout.spa` | `boolean` | `true` | Activa el enrutamiento SPA en cliente sin recargas completas. |
+| `layout.transitions` | `boolean` | `true` | Activa transiciones suaves de opacidad del contenido entre páginas. |
 
-### Widgets de copia de contexto y de impresión
+Usa `hideTitle: true` o `titleAppend: false` en el frontmatter para personalizar páginas individuales.
 
-Directamente encima del contenido del artículo, `docmd` proporciona utilidades de lectura contextual: copia con un solo clic del código fuente Markdown no procesado, indicaciones de contexto de IA estructuradas (que contienen la URL de la página, título, descripción y prosa) e impresión de páginas:
+## Acciones de página y widgets de copia
+
+Encima de cada artículo en la plantilla Default, unas píldoras de acción compactas se expanden al pasar el cursor para mostrar **Copiar** (Markdown, contexto de IA, URL de página), **Exportar** (`.md`, `.txt`, `.json`, Imprimir/PDF) y **Preguntar a la IA** (enlaces directos de prompt para **ChatGPT**, **Claude**, **Gemini**, **Grok**, **Cursor** y **GitHub Copilot**):
 
 ```json "docmd.config.json"
 {
@@ -56,85 +42,96 @@ Directamente encima del contenido del artículo, `docmd` proporciona utilidades 
     "copyWidgets": {
       "enabled": true,
       "raw": true,
-      "context": true
+      "context": true,
+      "aiShare": true
     },
     "print": false
   }
 }
 ```
 
-- `copyWidgets.enabled`: Establezca en `false` para desactivar la barra de widgets de copia por completo.
-- `copyWidgets.raw`: Establezca en `false` para ocultar el botón "Copiar Markdown".
-- `copyWidgets.context`: Establezca en `false` para ocultar el botón "Copiar contexto".
-- `print`: Deshabilitado (`false`) por defecto. Cuando se habilita (`true`), muestra un botón de impresión en la fila de acciones junto a los widgets de copia (y en la barra de herramientas de Modo de enfoque). El botón de impresión nunca se coloca en el encabezado o la barra de menús.
+- `copyWidgets.enabled`: desactiva toda la fila de acciones cuando es `false`.
+- `copyWidgets.raw` / `context` / `aiShare`: activa o desactiva cada acción del menú de forma individual.
+- `print`: desactivado por defecto; cuando es `true`, añade una acción Imprimir/PDF junto a los widgets de copia y dentro del modo enfoque.
 
-### Modo de Enfoque (Lectura sin distracciones)
+## Barra de utilidades del TOC
 
-El Modo de Enfoque colapsa las barras laterales, los encabezados, la tabla de contenidos y los elementos flotantes, presentando un lienzo limpio optimizado para leer documentación técnica:
+En pantallas de escritorio (`> 1240px`) con la plantilla Default, el panel derecho del TOC ancla una barra inferior de utilidades que incluye:
+
+- **Última actualización**: se despliega en el sitio para mostrar una lista de **Commits recientes** impulsada por `@docmd/plugin-git`.
+- Acciones rápidas **Editar esta página** y **Volver arriba**.
+- **Barra acoplada de prompt de IA**: cuando `cloud.assistant` o `plugins.ai` están activos, el asistente se acopla al final de la columna del TOC y se abre hacia arriba como un panel emergente de chat.
+
+## Atajos de teclado
+
+La navegación por teclado integrada funciona en las plantillas Default, Classic y Summer e ignora automáticamente las pulsaciones mientras escribes en campos de formulario o diálogos abiertos:
+
+| Atajo | Acción |
+| :--- | :--- |
+| <kbd>?</kbd> | Abrir o cerrar el diálogo con la chuleta de atajos de teclado |
+| <kbd>Cmd/Ctrl</kbd>+<kbd>K</kbd> | Abrir el diálogo de búsqueda |
+| <kbd>Cmd/Ctrl</kbd>+<kbd>I</kbd> | Enfocar o abrir el asistente de IA |
+| <kbd>[</kbd> | Plegar o desplegar la barra lateral |
+| <kbd>T</kbd> | Alternar apariencia clara / oscura |
+| <kbd>←</kbd> / <kbd>→</kbd> | Navegar a la página anterior / siguiente |
+| <kbd>G</kbd> y luego <kbd>T</kbd> | Desplazarse al inicio de la página |
+| <kbd>Alt</kbd>+<kbd>F</kbd> | Activar o desactivar el modo enfoque (si está habilitado) |
+| <kbd>Esc</kbd> | Cerrar el diálogo activo, menú o modo enfoque |
+
+## Modo enfoque
+
+El modo enfoque oculta barras laterales, cabeceras, columna del TOC y widgets flotantes para leer sin distracciones:
 
 ```json "docmd.config.json"
 {
   "layout": {
-    "focusMode": false
+    "focusMode": true
   }
 }
 ```
 
-- **Estado predeterminado**: Deshabilitado (`false`) por defecto.
-- **Cuando está habilitado**: Muestra un conmutador de enfoque en el menú de opciones y habilita el atajo <kbd>Alt</kbd>+<kbd>F</kbd>.
-- **Controles en el Modo de Enfoque**: Solo tres controles esenciales aparecen en la esquina superior derecha: Imprimir (si `layout.print` está habilitado), conmutador de tema claro/oscuro y Salir del Modo de Enfoque (<kbd>Esc</kbd> o <kbd>Alt</kbd>+<kbd>F</kbd>).
+Está desactivado (`false`) por defecto. Cuando se activa, aparece un botón en el menú de opciones y <kbd>Alt</kbd>+<kbd>F</kbd> abre el modo enfoque con una barra flotante mínima (Imprimir si está habilitado, cambio de tema y Salir).
 
-::: callout info title:"Compatibilidad con versiones anteriores" icon:sparkles
-Para proyectos existentes, docmd resuelve automáticamente las configuraciones anteriores, como `print`, `focusMode`, `customJs` a nivel raíz y `theme.copyWidgets`, con total compatibilidad hacia atrás.
-:::
+## Menú de opciones
 
-### Menú de opciones (Utilidades)
-
-El `optionsMenu` agrupa utilidades globales como **Búsqueda**, **Conmutador de modo de tema**, **Modo de Enfoque** y **Enlaces de patrocinio**:
+`layout.optionsMenu` ubica los controles globales de utilidad (**Búsqueda**, **Cambio de tema**, **Modo enfoque** y **Patrocinar**):
 
 ```json "docmd.config.json"
 {
   "layout": {
     "optionsMenu": {
-      "position": "header", 
+      "position": "header",
       "components": {
-        "search": true,      
+        "search": true,
         "themeSwitch": true,
-        "focusMode": true,
-        "sponsor": "https://github.com/sponsors/mgks"
+        "focusMode": false,
+        "sponsor": "https://github.com/sponsors/docmd-io"
       }
     }
   }
 }
 ```
 
-::: callout info title:"Respaldo de reubicación automática" icon:sparkles
-Si `optionsMenu` se asigna a un contenedor que está desactivado, el compilador mueve automáticamente el menú de opciones a `sidebar-top` para preservar la accesibilidad.
-:::
+Valores válidos para `position`: `"header"` (por defecto), `"menubar"`, `"sidebar-top"` o `"sidebar-bottom"`. Si la zona de destino está desactivada, las utilidades se reubican automáticamente en `"sidebar-top"`.
 
-### Barra lateral y navegación
+## Pie de página
 
-La barra lateral sirve como la jerarquía de navegación principal:
-
-- **Comportamiento**: Admite colapso en escritorio, transiciones de estado suaves y seguimiento de rutas persistente.
-- **Documentación**: Consulte la [Configuración de navegación](./navigation.md).
-
-### Región del pie de página
-
-`docmd` proporciona diseños de pie de página `minimal` y `complete`:
+Elige entre `minimal` (barra de una sola línea, valor por defecto) y `complete` (directorio en varias columnas):
 
 ```json "docmd.config.json"
 {
   "layout": {
     "footer": {
-      "style": "complete", 
-      "description": "Documentación creada con docmd.",
+      "style": "complete",
+      "description": "Documentation built with docmd.",
+      "copyright": "© 2026 Acme Inc.",
       "branding": true,
+      "outputLinks": true,
       "columns": [
         {
-          "title": "Comunidad",
+          "title": "Community",
           "links": [
-            { "text": "GitHub", "url": "https://github.com/docmd-io/docmd" }
+            { "text": "GitHub", "url": "https://github.com/docmd-io/docmd", "external": true }
           ]
         }
       ]
@@ -143,10 +140,18 @@ La barra lateral sirve como la jerarquía de navegación principal:
 }
 ```
 
-::: callout tip "Directrices de jerarquía visual" icon:lightbulb
-Reserve la barra de menú superior para la navegación entre dominios y use la barra lateral para la estructura detallada de la documentación. Una separación clara mantiene la navegación intuitiva tanto para los usuarios como para los rastreadores web.
+Usa `"outputLinks": false` para ocultar las píldoras automáticas de salidas legibles por máquina en el pie de página (`llms.txt`, `OKF`, `Sitemap`, `RSS`).
+
+## Relacionado
+
+::: grids
+    ::: grid
+        ::: tile "Configuración de la barra de menú" url:"./menubar.md" icon:"panel-top" description:"Configura enlaces a la izquierda, desplegables anidados y utilidades solo con icono a la derecha." /:::
+    :::
+    ::: grid
+        ::: tile "Configuración de navegación" url:"./navigation.md" icon:"list-tree" description:"Organiza grupos de barra lateral, insignias y migas de pan." /:::
+    :::
+    ::: grid
+        ::: tile "Banner del sitio" url:"./site-banner.md" icon:"megaphone" description:"Coloca barras de anuncios y tarjetas de aviso en la barra lateral o en el TOC." /:::
+    :::
 :::
-
-## Atajos de Teclado y Modal `?`
-
-Pulsa `?` fuera de campos de texto para abrir la guía de atajos: `Cmd/Ctrl+K` (Buscar), `Cmd/Ctrl+I` (Asistente IA), `[` (Barra lateral), `T` (Tema claro/oscuro), `←`/`→` (Página anterior/siguiente), `G` luego `T` (Subir arriba) y `Esc` (Cerrar).

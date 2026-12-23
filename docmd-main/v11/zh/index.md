@@ -1,92 +1,73 @@
 ---
-title: "docmd Docs — 官方文档、指南与 API 参考"
-description: "开源文档编译器。一份 Markdown 源文件，一条命令, 同时生成网站、搜索、AI 上下文、Agent 协议和知识格式。"
+title: "docmd 文档 - 开源 Markdown 编译器"
+description: "开源 Markdown 编译器，一条命令即可生成静态 HTML 文档、离线关键词与向量搜索、llms.txt、OKF 知识包以及本地 MCP 服务器。"
+keywords: ["Markdown 文档生成器", "静态文档站点", "llms.txt 生成器", "MCP 服务器文档", "离线文档搜索", "docmd"]
 titleAppend: false
+type: landing
 ---
 
-::: hero
+![docmd 文档编译器](/assets/images/docs/docmd-hero.webp){.size-large .align-centre}
 
 # docmd
 
-为人类和机器构建的文档。一条命令将 Markdown 编译为网站、搜索索引、AI 上下文和知识格式, 零配置。
+`docmd` 是一款面向 Node.js 20+ 的开源（MIT 协议）Markdown 文档编译器。只需在任意包含 `.md` 文件的目录运行 `npx @docmd/core dev`，即可基于同一份源文档一次性生成极速静态 HTML 文档站（零 React 或 Vue 运行时）、离线关键词与向量搜索、`llms.txt`、Open Knowledge Format（OKF）知识包以及本地 IDE MCP 服务器。
 
-::: button "快速开始" ./getting-started/quick-start.md icon:rocket ::: /button ::: button "GitHub" external:https://github.com/docmd-io/docmd color:#24292e icon:github ::: /button
+::: button "快速开始" url:"./getting-started/quick-start.md" icon:"rocket" /::: ::: button "API 参考" url:"./api/index.md" icon:"code-2" /::: ::: button "GitHub" url:"https://github.com/docmd-io/docmd" color:"#24292e" icon:"github" /:::
 
-:::
+## 一条命令即可启动
 
-## 概览
+在任意存放 Markdown 文件的目录中运行 `docmd`，编译器会自动识别页面、构建侧边栏导航并建立搜索索引。
 
-docmd 是一个开源文档编译器。它将你的 Markdown 文件编译为完整的文档体系, 网站、搜索、AI 上下文等, 一次构建，全部生成。
-
-::: tabs
-== tab "npm" icon:box
-```bash
+::: code-group
+```bash [npm]
 npx @docmd/core dev
 ```
-== tab "pnpm" icon:boxes
-```bash
+```bash [pnpm]
 pnpm dlx @docmd/core dev
 ```
-== tab "yarn" icon:scroll
-```bash
+```bash [yarn]
 yarn dlx @docmd/core dev
 ```
-== tab "Bun" icon:zap
-```bash
+```bash [Bun]
 bunx @docmd/core dev
 ```
 :::
 
-运行这一条命令。引擎会自动构建网站、生成导航并启用即时搜索。
+## 核心能力
 
-## 核心功能
-
-所有必要功能均已内置，无需安装额外插件。
+所有必备的文档能力均开箱内置，仅在项目需要时按需启用插件或切换执行引擎。
 
 ::: grids
     ::: grid
-        ::: card "即时启动" icon:rocket
-        无需任何模板代码，立即开始。引擎自动检测文件，几秒内完成导航结构搭建。
-        :::
+        ::: tile "零配置与多执行引擎" url:"./engines/index.md" icon:"rocket" description:"一条命令启动，支持 .docmd/ 增量缓存、SPA 流畅导航，以及 JavaScript、Rust 和 Python 三大执行引擎。" /:::
     :::
     ::: grid
-        ::: card "AI 助手" icon:sparkles
-        内置 RAG 驱动的 AI 对话助手，直接在文档站点提供即时、感知上下文的智能问答。
-        :::
+        ::: tile "多布局与内置博客" url:"./layouts/index.md" icon:"layout-template" description:"支持按页切换文档、文章、落地页、API 参考与空白布局，并自动生成 RSS 2.0 订阅源。" /:::
     :::
     ::: grid
-        ::: card "AI 上下文" icon:brain-circuit
-        自动生成 `llms.txt` 和 `llms-full.txt`，让 AI 助手轻松阅读你的文档。
-        :::
+        ::: tile "离线全文与语义搜索" url:"./plugins/search.md" icon:"search" description:"默认内置客户端 MiniSearch 全文搜索，可选配基于 Arctic-XS 与 Granite Multilingual 的 Int8 本地向量搜索。" /:::
     :::
     ::: grid
-        ::: card "原生 MCP 服务" icon:terminal
-        内置 Model Context Protocol 服务及原生工具。AI 智能体可通过本地 stdio 连接查询与校验文档：无需联网，无需远程服务。
-        :::
+        ::: tile "AI 助手、MCP 与 OKF" url:"./configuration/cloud.md" icon:"sparkles" description:"通过 Cloud Relay 或 BYOK 提供基于文档的 RAG 对话，同时自动生成 llms.txt、OKF 概念图谱、Agent Skills 与本地 MCP。" /:::
     :::
     ::: grid
-        ::: card "OKF 知识包" icon:database
-        自动生成 Open Knowledge Format bundle：面向 AI 智能体的类型化概念图谱。阅读[更多](external:https://cloud.google.com/blog/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing)。
-        :::
+        ::: tile "工作区、多版本与国际化" url:"./configuration/workspaces.md" icon:"layers" description:"将多个仓库、文档版本与多语言站点合并编译为统一产物，共享静态资源并具备优雅回退机制。" /:::
     :::
     ::: grid
-        ::: card "本地优先搜索" icon:search
-        基于 MiniSearch 的客户端全文搜索，开箱即用，支持多版本和多语言。
-        :::
-    :::
-    ::: grid
-        ::: card "实时预览" icon:monitor
-        使用 `docmd.compile` API 在浏览器中即时渲染 Markdown。支持实时编辑器、CMS 预览和应用内文档。
-        :::
-    :::
-    ::: grid
-        ::: card "原生多语言" icon:globe
-        一流的国际化支持，包含按语言路由、独立搜索索引和翻译后的 UI 字符串。
-        :::
+        ::: tile "诊断、安全与开发者 API" url:"./reference/doctor.md" icon:"shield-check" description:"内置 lite-audit 安全审计与链接检查，并提供强类型的插件、模板、Node 与浏览器 SDK。" /:::
     :::
 :::
 
-::: callout info "丰富的内容容器" icon:info
-超越标准 Markdown。在文本中直接使用步骤、标签页、卡片、网格、提示框等结构化视觉组件。
-::: button "探索容器" ./content/containers/index.md icon:blocks
+## 下一步
+
+::: grids
+    ::: grid
+        ::: tile "快速开始" url:"./getting-started/quick-start.md" icon:"play" description:"不到一分钟完成你的首次本地预览与生产构建。" /:::
+    :::
+    ::: grid
+        ::: tile "探索容器组件" url:"./content/containers/index.md" icon:"blocks" description:"直接在 Markdown 中使用提示框、同步代码组、差异视图、文件树、API 参数和行内图标。" /:::
+    :::
+    ::: grid
+        ::: tile "浏览主题模板" url:"./theming/templates.md" icon:"palette" description:"对比 Default、Classic 与 Summer 模板，探索精选调色板与字体排版预设。" /:::
+    :::
 :::

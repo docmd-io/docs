@@ -1,13 +1,12 @@
 ---
 title: "Sicherheit & HTML-Richtlinie"
-description: "Konfigurieren Sie HTML-Sicherheitsrichtlinien, bereinigen Sie Roh-HTML, steuern Sie Iframe-Einbettungen und setzen Sie Sicherheits-Best-Practices in docmd um."
+description: "Konfiguriere HTML-Bereinigung, strikte Link-Prüfungen, erlaubte iframe-Hosts und explizite Freigaben von Umgebungsvariablen in docmd."
+type: reference
 ---
 
-`docmd` bietet ein robustes, mehrschichtiges Sicherheitsmodell zum Schutz statischer Websites vor Cross-Site Scripting (XSS), bösartigen Drittanbieter-Einbettungen und unbeabsichtigter Roh-HTML-Injektion.
+`docmd` setzt ein mehrstufiges Sicherheitsmodell durch, das kompilierte Websites vor Cross-Site Scripting (XSS), unsicheren Einbettungen, geleakten Secrets und ungeprüften Drittanbieter-URLs schützt. Kombiniere diese Konfigurationsregeln mit `docmd doctor` (angetrieben von `lite-audit`), um jeden Build vor dem Deployment zu prüfen.
 
-## Sicherheitsschema-Konfiguration
-
-Sicherheitsregeln können im `docmd.config.json`-Manifest konfiguriert werden:
+## Minimale Konfiguration
 
 ```json "docmd.config.json"
 {
@@ -19,60 +18,46 @@ Sicherheitsregeln können im `docmd.config.json`-Manifest konfiguriert werden:
       "vimeo.com",
       "codesandbox.io",
       "stackblitz.com"
-    ]
+    ],
+    "allowEnv": ["DOCS_VERSION", "SITE_STAGE"]
   }
 }
 ```
 
-::: callout info title:"Abwärtskompatibilität" icon:history
-Frühere Versionen von docmd verwendeten `"htmlPolicy"` innerhalb von `"security"` oder auf Stammebene. Sowohl `"security.htmlPolicy"` als auch das Root-Level `"htmlPolicy"` werden für vollständige Abwärtskompatibilität automatisch auf `"security.html"` abgebildet.
-:::
+## Optionsreferenz
 
-## HTML-Verarbeitungsrichtlinie (`security.html`)
+| Eigenschaft | Typ | Standard | Beschreibung |
+| :--- | :--- | :--- | :--- |
+| `security.html` | `"allow" \| "escape" \| "strip"` | `"allow"` | Steuert den Umgang mit rohen HTML-Blöcken in Markdown (älterer Alias: `htmlPolicy`). |
+| `security.strictLinkSanitizing` | `boolean` | `true` | Blockiert `javascript:`-, `vbscript:`- und unsichere `data:`-URLs in Markdown-Links und Containern. |
+| `security.allowedIframeHosts` | `string[]` | Integrierte Embed-Hosts | Beschränkt die zulässigen iframe-Embed-Origins für `::: embed`. |
+| `security.allowEnv` | `string[]` | `[]` | Explizite Allowlist von Umgebungsvariablen, die über `{{ env.* }}` in Markdown ausgelesen werden dürfen. |
 
-Die Einstellung `security.html` steuert, wie `docmd` rohe HTML-Elemente verarbeitet, die in Markdown-Dateien deklariert sind:
+## Richtlinie zur HTML-Verarbeitung
 
-| Modus | Verhalten | Bester Anwendungsfall |
+| Modus | Verhalten | Empfohlener Einsatz |
 | :--- | :--- | :--- |
-| `"allow"` *(Standard)* | Rendert rohe HTML-Elemente als ausführbare DOM-Knoten. | Autoritative technische Dokumente mit benutzerdefinierten Web-Komponenten oder ungestyltem Roh-HTML (`noStyle: true`). |
-| `"escape"` | Konvertiert alle rohen HTML-Tags in sichere HTML-Entities (`&lt;div&gt;`). Verhindert versehentliche Skriptinjektionen. | Öffentliche Dokumentationsseiten und Open-Source-Repositories, die Pull-Requests von nicht vertrauenswürdigen Mitwirkenden akzeptieren. |
-| `"strip"` | Entfernt rohe HTML-Tags vollständig aus der kompilierten Ausgabe. | Strikte Unternehmensseiten, die reine Markdown-Reinheit ohne rohe Tags erfordern. |
+| `"allow"` *(Standard)* | Rendert rohe HTML-Elemente als DOM-Knoten. | Vertrauenswürdige Repositories mit eigenen Widgets oder `layout: blank`-Seiten. |
+| `"escape"` | Wandelt rohe HTML-Tags in sichere Entities um (`&lt;div&gt;`). | Öffentliche Repositories, die externe Pull Requests annehmen. |
+| `"strip"` | Entfernt rohe HTML-Tags vollständig aus der kompilierten Ausgabe. | Strenge Umgebungen, die reine Markdown-Ausgabe verlangen. |
 
-::: callout warning title:"XSS-Warnung bei html: 'allow'" icon:alert-triangle
-Das Setzen von `html` auf `"allow"` ermöglicht die Ausführung beliebiger Skripte, wenn Markdown-Dateien `<script>`-Tags enthalten. Verwenden Sie `"allow"` nur, wenn die Markdown-Inhalte aus vertrauenswürdigen Quellcode-Repositories stammen.
+::: callout warning "allow nur in vertrauenswürdigen Repositories verwenden" icon:alert-triangle
+Wenn `security.html` auf `"allow"` steht, werden `<script>`-Tags in Markdown-Dateien im Browser der Lesenden ausgeführt. Verwende `"escape"` oder `"strip"`, sobald nicht vertrauenswürdige Mitwirkende Inhalte einreichen können.
 :::
 
-## Mehrzeilige HTML-Blockverarbeitung
+## Isolation externer Links und iframe-Sandboxing
 
-In `docmd` werden rohe HTML-Blöcke verarbeitet, ohne zu brechen, wenn sich Leerzeilen innerhalb von Elementen befinden:
+- **Externe Links**: Jeder `external:`-Link und jede externe Container-Aktion erhält automatisch `target="_blank" rel="noopener noreferrer"`.
+- **Sandboxed Embeds**: `::: embed` rendert `<iframe>`-Widgets über `embed-lite` mit Sandbox-Beschränkungen, die den Zugriff auf das übergeordnete DOM und Top-Level-Navigation-Hijacking verhindern.
+- **Allowlist für Umgebungsvariablen**: Nur Variablen, die explizit in `security.allowEnv` aufgeführt sind (oder mit `DOCMD_VAR_` beginnen), können in Markdown-Seiten interpoliert werden. So werden versehentliche Secret-Leaks aus CI-Runnern verhindert.
 
-```html
-<div class="custom-widget">
-    <h3>Widget-Titel</h3>
+## Weiterführend
 
-    <p>Absatz mit umgebenden Leerzeilen.</p>
-</div>
-```
-
-Wenn `htmlPolicy` auf `"allow"` gesetzt ist, bewahrt `docmd` die äußere Blockhierarchie und verhindert, dass `markdown-it` innere Tags in eingerückte Codeblöcke oder Fließtextabsätze beschädigt.
-
-## Isoliertes externes Verlinken
-
-Alle externen Hyperlinks, die von `docmd`-Containern (`::: tag`, `::: button`, `::: card`) und Markdown-Links (`[Text](https://...)`) generiert werden, werden automatisch bereinigt:
-
-```html
-<a href="https://external-site.com" target="_blank" rel="noopener noreferrer">Externer Link</a>
-```
-
-- `target="_blank"` stellt sicher, dass externe Links in einem separaten Browser-Tab geöffnet werden.
-- `rel="noopener noreferrer"` verhindert, dass die Zielseite die Kontrolle über `window.opener` übernimmt oder auf den Session-Speicher zugreift.
-
-## Einbettungs- & Iframe-Sandboxing
-
-Der `::: embed`-Container basiert auf `embed-lite`, um Video- und Widget-URLs in isolierte `<iframe>`-Wrapper zu verwandeln:
-
-```markdown
-::: embed https://www.youtube.com/watch?v=dQw4w9WgXcQ # vertrauenswürdige Video-Einbettung
-```
-
-Isolierte Iframes beschränken standardmäßig die Navigation auf oberster Ebene, Formularübermittlungen und direkte Manipulationen des übergeordneten DOMs, während die Medienwiedergabe erhalten bleibt.
+::: grids
+    ::: grid
+        ::: tile "Doctor & Sicherheits-Audit" url:"../reference/doctor.md" icon:"shield-check" description:"Führe statische Sicherheits-, CSP- und Link-Audits mit docmd doctor und lite-audit aus." /:::
+    :::
+    ::: grid
+        ::: tile "Umgebungsvariablen" url:"../variables/environment-variables.md" icon:"key-round" description:"Füge Build-Time-CI-Variablen sicher über DOCMD_VAR_* und security.allowEnv ein." /:::
+    :::
+:::

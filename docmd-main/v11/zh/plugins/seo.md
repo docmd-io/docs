@@ -1,25 +1,25 @@
 ---
-title: "SEO 插件"
-description: "通过原生 meta 标签生成优化您的文档，以适应搜索引擎并控制 AI 爬虫的访问。"
+title: "SEO 优化插件"
+description: "全面优化文档站点的搜索引擎收录、社交媒体卡片预览以及 AI 爬虫访问策略。"
 ---
 
-`@docmd/plugin-seo` 插件为您全站的每个页面生成语义化 HTML 元数据与社交媒体预览标签。它确保您的文档可被搜索引擎检索、在社交平台上得到正确呈现，并符合 AI 爬虫策略。
+`@docmd/plugin-seo` 插件为站点中的每个页面自动生成语义化 HTML 元数据与社交媒体预览标签，确保你的文档易于被搜索引擎发现、在社交平台展现规范的分享卡片，并遵循你的 AI 爬虫治理策略。
 
 ## 配置选项
 
-在 `docmd.config.json` 中配置全站 SEO 默认值。页面级 Frontmatter 设置会覆盖全局默认值。
+在 `docmd.config.json` 中配置全站默认 SEO 选项。单页 frontmatter 中的设置可覆盖全局默认值。
 
-| 选项 | 类型 | 默认值 | 技术描述 |
+| 选项 | 类型 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- |
-| `defaultDescription` | `string` | `null` | 缺乏显式 Frontmatter 描述的页面的后备描述。 |
-| `titleSeparator` | `string` | `"-"` | `<title>` 与社交分享卡片中页面标题与站点标题之间的分隔符。单空格会自动填充（`" - "`）。亦可在 `layout.titleSeparator` 中配置。 |
-| `titleAppend` | `boolean` | `true` | 是否将站点标题附加在页面标题后。设为 `false` 则仅输出页面标题。亦可在 `layout.titleAppend` 中配置。 |
-| `breadcrumbs` | `boolean` | `true` | 在所有非根页面自动注入 Schema.org `BreadcrumbList` JSON-LD 结构化数据。 |
-| `organization` | `object` | `null` | 站点主页上注入的 Schema.org `Organization` 结构化数据（name, url, logo, sameAs）。 |
-| `webSite` | `object \| boolean` | `true` | 站点主页上注入的带有 Sitelinks `SearchAction` 的 Schema.org `WebSite` 结构化数据。 |
-| `aiBots` | `boolean` | `true` | 允许 (`true`) 或阻止 (`false`) AI 训练抓取爬虫 (GPTBot, ChatGPT-User, Google-Extended, CCBot)。 |
-| `openGraph` | `object` | `null` | Open Graph 社交媒体元数据 (Facebook, LinkedIn)。 |
-| `twitter` | `object` | `null` | Twitter (X) Card 设置，包括用户名和卡片类型。 |
+| `defaultDescription` | `string` | `null` | 当页面未在 frontmatter 中填写描述时使用的回退描述。 |
+| `titleSeparator` | `string` | `"-"` | `<title>` 与社交卡片中页面标题和站点标题之间的分隔符，两侧会自动补充单个空格（`" - "`）。也可在 `layout.titleSeparator` 中配置。 |
+| `titleAppend` | `boolean` | `true` | 是否在页面标题后附加站点标题。设为 `false` 则仅输出页面标题。也可在 `layout.titleAppend` 中配置。 |
+| `breadcrumbs` | `boolean` | `true` | 为所有非根路径页面自动注入 Schema.org `BreadcrumbList` JSON-LD 结构化数据。 |
+| `organization` | `object` | `null` | 注入站点根目录/首页的 Schema.org `Organization` 结构化数据（`name`、`url`、`logo`、`sameAs`）。 |
+| `webSite` | `object \| boolean` | `true` | 在站点首页输出带有 Sitelinks `SearchAction` 的 Schema.org `WebSite` 结构化数据。 |
+| `aiBots` | `boolean` | `true` | 允许（`true`）或屏蔽（`false`）AI 训练爬虫（GPTBot、ChatGPT-User、Google-Extended、CCBot）。 |
+| `openGraph` | `object` | `null` | Open Graph 社交媒体元数据配置（Facebook、LinkedIn 等）。 |
+| `twitter` | `object` | `null` | Twitter（X）卡片设置，包括账号名与卡片类型。 |
 
 ### 全局 SEO 配置示例
 
@@ -31,7 +31,7 @@ description: "通过原生 meta 标签生成优化您的文档，以适应搜索
   },
   "plugins": {
     "seo": {
-      "defaultDescription": "docmd 平台的完整技术文档。",
+      "defaultDescription": "Comprehensive technical documentation for the docmd platform.",
       "breadcrumbs": true,
       "organization": {
         "name": "docmd",
@@ -54,46 +54,46 @@ description: "通过原生 meta 标签生成优化您的文档，以适应搜索
 
 ## 核心能力
 
-* **自动化 `robots.txt`**: 在输出根目录生成标准 `robots.txt`，包含 Sitemap 位置与 AI 机器人规则。
-* **智能摘要提取**: 若未定义页面描述，则自动提取正文的前 150 个字符。
-* **AI 机器人治理**: 设置 `aiBots: false` 可阻止 AI 训练抓取程序，同时仍允许搜索引擎爬虫索引。
-* **规范 URL 发射**: 注入 `<link rel="canonical">` 元素以防止重复索引问题。在 Frontmatter 中设置 `canonicalUrl: false` 可抑制标签。
-* **社交预览卡片**: 生成具有统一页面标题和分隔符的 Open Graph 与 Twitter Card 标签。
-* **结构化数据 (JSON-LD)**: 注入 `BreadcrumbList`、`Organization` 与 `WebSite`（Sitelinks 搜索框）Schema，并支持 Frontmatter 自定义 `ldJson` 数据载荷。
+* **自动生成 `robots.txt`**：在构建输出根目录生成标准 `robots.txt`，包含站点地图地址和 AI 爬虫规则。
+* **智能摘要提取**：当页面未定义 `description` 时，自动提取正文前 150 个字符作为描述摘要。
+* **AI 爬虫治理**：将 `aiBots` 设为 `false` 可在保留搜索引擎正常收录的同时屏蔽 AI 训练抓取器。
+* **规范 URL 输出**：自动注入 `<link rel="canonical">` 防止重复收录问题；在 frontmatter 中设置 `canonicalUrl: false` 可关闭。
+* **社交分享卡片**：自动生成标题格式和分隔符统一的 Open Graph 与 Twitter 卡片标签。
+* **结构化数据（JSON-LD）**：自动注入 `BreadcrumbList`、`Organization` 和 `WebSite`（Sitelinks SearchAction）Schema，并支持在 frontmatter 中自定义 `ldJson` 数据。
 
-## `robots.txt` 解析顺序
+## `robots.txt` 解析优先级
 
-SEO 插件按自顶向下的优先级顺序评估 `robots.txt`：
+SEO 插件按以下从高到低的顺序处理 `robots.txt`：
 
-1. **站点根目录** (`site/robots.txt`) - 首先检查；若存在，则保留现有内容。
-2. **源码资源文件夹** (`assets/robots.txt`) - 若存在于源码资源目录中，会自动复制到站点输出根目录 (`site/robots.txt`)。
-3. **自动生成默认值** - 若未找到自定义文件，`docmd` 会根据插件配置动态生成 `robots.txt`。
+1. **输出根目录（`site/robots.txt`）**：最先检查；若已存在，则保留原有内容。
+2. **源资源目录（`assets/robots.txt`）**：如果源资源目录中存在该文件，构建时会自动复制到站点输出根目录（`site/robots.txt`）。
+3. **自动生成默认文件**：如果未找到自定义文件，`docmd` 会根据你的插件配置动态生成 `robots.txt`。
 
-推荐的文件组织结构：
+推荐的目录组织方式：
 
 ```text
 my-docs/
 ├── assets/
-│   └── robots.txt  # 在此编写自定义规则
+│   └── robots.txt  # 在此处编写自定义规则
 ├── index.md
 └── docmd.config.json
 ```
 
 ## 页面级 SEO 覆盖
 
-使用 [页面 Frontmatter](../content/frontmatter.md) 为特定文档覆盖全站 SEO 默认设置：
+通过[页面 Frontmatter](../content/frontmatter.md) 为特定文档覆盖全站默认 SEO 配置：
 
 ```yaml
 ---
-title: "高级引擎架构"
-noindex: true # 从搜索引擎索引中隐藏页面
+title: "Advanced Engine Architecture"
+noindex: true # 禁止搜索引擎收录此页面
 seo:
   keywords: ["docmd", "architecture", "engine"]
-  aiBots: true # 允许 AI 抓取程序索引此页面
-  ldJson: true # 注入文章 Schema
+  aiBots: true # 允许 AI 爬虫访问此页面
+  ldJson: true # 注入 Article 结构化数据
 ---
 ```
 
-::: callout tip "基础 URL 配置" icon:link
-在 `docmd.config.json` 中定义 `url` 属性（例如 `https://docs.docmd.io`），以启用有效的绝对规范链接与社交预览图片 URL。
+::: callout tip "配置基础 URL" icon:link
+请在 `docmd.config.json` 中设置 `url` 属性（例如 `https://docs.docmd.io`），以确保生成的规范链接和社交预览图 URL 均为有效的绝对路径。
 :::

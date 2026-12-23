@@ -1,39 +1,40 @@
 ---
 title: "Tabs"
-description: "Organisieren Sie alternative Code-Snippets, Plattform-Anweisungen und mehrsprachige Inhalte in umschaltbare Tabs in docmd."
+description: "Ordne alternative Code-Snippets, plattformspezifische Anleitungen und mehrsprachige Inhalte in umschaltbaren Tabs in docmd an."
 ---
 
-Tabs präsentieren sich gegenseitig ausschließende oder alternative Datensätze (wie die Wahl des Paketmanagers oder Befehle für Betriebssysteme). Sie verdichten technische Anweisungen in saubere, interaktive Tab-Container.
+Tabs stellen sich gegenseitig ausschließende oder alternative Varianten dar (zum Beispiel verschiedene Paketmanager oder Betriebssystembefehle). So bündelst du technische Anleitungen kompakt in aufgeräumten, interaktiven Tab-Containern.
 
 ## Container-Syntax
 
 ```markdown
-::: tabs # Äußerer Tab-Gruppen-Container Öffner
-::: tab [title:"Tab-Beschriftung"] [icon:icon_name] # Einzelnes Tab-Element Öffner
-Inhalt für Tab 1 (Code-Blöcke, Text, Listen)...
-::: /tab # Expliziter Tab-Element-Schließer
+::: tabs # Äußerer Container für die Tab-Gruppe
+::: tab [title:"Tab-Beschriftung"] [icon:icon_name] # Öffnet einen einzelnen Tab
+Inhalt von Tab 1 (Codeblöcke, Text, Listen)...
+::: /tab # Expliziter Abschluss des Tabs
 
-::: tab [title:"Tab-Beschriftung 2"] [icon:icon_name] # Zweites Tab Öffner
-Inhalt für Tab 2...
+::: tab [title:"Tab-Beschriftung 2"] [icon:icon_name] # Öffnet den zweiten Tab
+Inhalt von Tab 2...
 ::: /tab
-::: /tabs # Expliziter Tab-Gruppen-Schließer
+::: /tabs # Expliziter Abschluss der Tab-Gruppe
 ```
 
-## Funktionen & Unterstützte Attribute
+## Funktionen & unterstützte Attribute
 
 | Parameter / Eigenschaft | Typ | Beschreibung |
 | :--- | :--- | :--- |
-| **Tab-Beschriftung** | `"String"` \| `title:"..."` | Text auf der Tab-Auswahlschaltfläche (1. Parameter oder `title:"..."`). |
-| **Iconografie** | `icon:NAME` | Optional. Fügt ein [Lucide](external:https://lucide.dev/icons)-Icon vor der Beschriftung hinzu. |
-| **Sub-Container** | `::: tab` ... `::: /tab` | Explizite Tab-Element-Wrapper. Legacy `== tab` Syntax wird ebenfalls unterstützt. |
-| **Schließ-Tags** | `::: /tabs`, `::: /tab`, `:::` | Unterstützt benannte Schließ-Tags oder generische `:::`-Schließer. |
+| **Tab-Beschriftung** | `"String"` \| `title:"..."` | Text auf der Tab-Schaltfläche (1. Positionsargument oder `title:"..."`). |
+| **Icons** | `icon:NAME` | Optional. Fügt ein [Lucide](external:https://lucide.dev/icons)-Icon vor der Tab-Beschriftung ein. |
+| **Untercontainer** | `::: tab` ... `::: /tab` | Explizite Tab-Wrapper. Die ältere `== tab`-Syntax wird ebenfalls vollständig unterstützt. |
+| **Synchronisation** | `sync` \| `group:"key"` | Optional. Synchronisiert den aktiven Tab über passende Tab-Gruppen hinweg auf der Seite und seitenübergreifend per `localStorage`. |
+| **Schließende Tags** | `::: /tabs`, `::: /tab`, `:::` | Unterstützt explizit benannte schließende Tags oder generische `:::`-Abschlüsse. |
 
 
 ## Anwendungsbeispiele
 
-### Paketmanager-Umschalter
+### Paketmanager-Auswahl
 
-Zeigen Sie Installationsbefehle über mehrere Paketmanager hinweg mit expliziten Sub-Containern an:
+Zeige Installationsbefehle für verschiedene Paketmanager mit expliziten Untercontainern und Inline-Kommentaren:
 
 ````markdown
 ::: tabs # Paketmanager-Optionen
@@ -79,7 +80,7 @@ yarn add @docmd/core
 
 ### Mehrsprachige Code-Snippets
 
-Gruppieren Sie sprachspezifische Implementierungen mithilfe von Tab-Icons und benannten Schließungs-Tags:
+Gruppiere sprachspezifische Beispiele mit Tab-Icons und benannten schließenden Tags:
 
 ````markdown
 ::: tabs
@@ -115,17 +116,32 @@ build('./docmd.config.json');
 ::: /tab
 ::: /tabs
 
-::: callout note "Legacy == tab Syntax" icon:archive
-Bestehende Dokumentationen mit `== tab`-Syntax werden weiterhin nahtlos verarbeitet:
+## Synchronisierte Tabs über Seiten hinweg
+
+Füge `sync` oder `group:"<name>"` hinzu, damit Tab-Auswahlen über alle passenden Tab-Blöcke auf der Seite synchron bleiben und per `localStorage` auch nach SPA-Seitenwechseln ohne unerwünschte Scroll-Sprünge erhalten bleiben:
+
+````markdown
+::: tabs group:"os"
+::: tab "macOS"
+Führe `brew install node` aus
+::: /tab
+::: tab "Linux"
+Führe `sudo apt install nodejs` aus
+::: /tab
+::: /tabs
+````
+
+::: callout tip "Reine Code-Tabs? Probiere ::: code-group" icon:code-2
+Wenn deine Tabs ausschließlich Codeblöcke enthalten, erspart dir [`::: code-group`](./code-group.md) das Umschließen mit `::: tab`-Blöcken und aktiviert standardmäßig die sprachunabhängige Tab-Synchronisation.
+:::
+
+## Ältere Tab-Syntax
+
+Bestehende Dokumentationen mit `== tab`-Trennern innerhalb von `::: tabs` werden weiterhin unverändert geparst:
 
 ```markdown
 ::: tabs
 == tab "JavaScript"
-console.log("Legacy-Syntax");
+console.log("Legacy syntax");
 ::: /tabs
 ```
-:::
-
-## Synchronisierte Tabs
-
-Fügen Sie `sync` oder `group:"<name>"` hinzu, um die Tab-Auswahl auf der Seite und seitenübergreifend per `localStorage` synchron zu halten (z. B. `::: tabs group:"os"`). Für reine Code-Tabs nutzen Sie [`::: code-group`](./code-group.md).

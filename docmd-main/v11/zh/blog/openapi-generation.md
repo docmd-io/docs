@@ -1,55 +1,64 @@
 ---
-title: "OpenAPI 生成"
-description: "将 OpenAPI 和 Swagger REST Schema 集成到 docmd 工作流中，实现自动化 API 文档渲染。"
+title: "基于 OpenAPI 规范构建交互式 API 参考文档"
+description: "结合 layout: reference、::: openapi、同步代码块组与侧边栏 HTTP 方法徽章，发布带有 Mock 与 Live 调试台的高速双栏 API 门户。"
 layout: article
-date: "2026-11-18"
+date: "2026-12-15"
+author:
+  name: "docmd Team"
+  role: "Engineering"
 tags: ["API", "OpenAPI"]
+cover: "/assets/images/blog/openapi-generation.webp"
 backLabel: "返回博客"
 ---
 
-手动维护 REST API 文档随着代码端点的演进极易发生偏差。自动化可确保你的文档保持为唯一的事实来源，在构建步骤中自动更新。
+许多文档团队把说明指南放在一个仓库里，却把 API 参考外包给独立的 Swagger 或 Redoc 托管门户，导致读者不得不在两套视觉风格和两个搜索框之间来回切换。在 `docmd` 中，你的 OpenAPI 3.x 规范可以直接与常规指南一起编译为静态 HTML，自带双栏画布和交互式 **Mock / Live API 调试台**。
 
-docmd 通过 `@docmd/plugin-openapi` 或自动化的构建前 Markdown 生成为 OpenAPI / Swagger 规范提供原生渲染。
+## 嵌入完整规范或按单接口拆分页面
 
-## 配置
+将 OpenAPI YAML 或 JSON 文件放入 `assets/` 目录，即可在页面中渲染整份规范，或为每个接口单独创建专属页面：
 
-在 `docmd.config.json` 中启用 OpenAPI 渲染：
+```markdown "docs/api/create-project.md"
+---
+title: "Create Project"
+description: "Register a new documentation project and receive a projectId."
+layout: reference
+---
 
-```json "docmd.config.json"
+::: openapi ../../assets/openapi.yaml POST /v1/projects /:::
+```
+
+任何包含 `::: openapi` 的页面都会自动启用 `layout: reference`，隐藏右侧窄栏目录，让参数结构清晰展示在左侧，而联动切换的 `cURL`、`JavaScript`、`Python` 和 `Go` 请求示例固定吸顶显示在右侧。
+
+## 在侧边栏添加彩色 HTTP 方法徽章
+
+在 `navigation.json` 中为接口配置 `badge` 字段，让读者能够一眼扫视整个接口树：
+
+```json "navigation.json"
 {
-  "plugins": {
-    "openapi": {
-      "spec": "./schemas/openapi.json",
-      "route": "/api/reference"
-    }
-  }
+  "title": "Projects API",
+  "collapsible": true,
+  "children": [
+    { "title": "List Projects", "path": "/api/list-projects", "badge": "GET" },
+    { "title": "Create Project", "path": "/api/create-project", "badge": "POST" },
+    { "title": "Update Project", "path": "/api/update-project", "badge": "PATCH" },
+    { "title": "Delete Project", "path": "/api/delete-project", "badge": "DELETE" }
+  ]
 }
 ```
 
-## 自动化的构建前 Markdown 管道
+`GET`、`POST`、`PUT`、`PATCH`、`DELETE`、`WS` 和 `SSE` 徽章在 Default、Classic 与 Summer 模板中均会自动应用语义化的等宽字体配色样式。
 
-或者，在运行 `docmd build` 之前将 Schema 编译为 Markdown：
+## API 调试台的 Mock 模式与 Live 模式
 
-```json "package.json"
-{
-  "scripts": {
-    "docs:generate-api": "npx widdershins --search false openapi.yaml -o docs/api/reference.md",
-    "docs:build": "npm run docs:generate-api && npx @docmd/core build"
-  }
-}
-```
+吸顶在右侧的 API 调试台支持两种工作模式：
 
-## 优化 API 布局
+- **Mock 模式**：直接依据你的 OpenAPI `examples` 与 `schema` 定义合成逼真的 JSON 响应。即便站点 100% 纯静态部署、没有任何 CORS 或鉴权配置，读者也能在线试跑请求。
+- **Live 模式**：发起真实的浏览器 `fetch()` 请求，支持自定义服务器地址、Bearer Token、路径/查询/请求头参数，并实时展示 HTTP 状态码和响应耗时。
 
-API 参考包含较宽的参数表格和响应载荷。在页面 frontmatter 中使用 `layout: "full"` 以赋予最大水平宽度：
+由于 `@docmd/plugin-openapi` 会按条件动态注入样式表和调试台脚本，非 API 类型的普通指南页面不会承担任何额外的 CSS 或 JavaScript 开销。
 
-```markdown
----
-title: "REST API 参考"
-layout: "full"
----
-```
+## 延伸阅读
 
-::: callout tip "多语言请求示例" icon:code
-通过将多语言代码片段封装在 [标签页容器](../../content/containers/tabs.md) 中，为 cURL、JavaScript、Python 和 Go 请求示例增强生成的端点页面。
-:::
+- [OpenAPI 插件参考](../plugins/openapi.md)
+- [API 参考布局](../layouts/reference.md)
+- [参数与字段容器](../content/containers/param.md)

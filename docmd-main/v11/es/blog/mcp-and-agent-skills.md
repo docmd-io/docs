@@ -1,57 +1,62 @@
 ---
-title: "MCP y habilidades de agente"
-description: "Configure servidores del Protocolo de Contexto de Modelo (MCP) y habilidades de agentes de IA para espacios de trabajo de docmd."
+title: "Cómo conectar tu documentación a Cursor y Claude con MCP y Agent Skills"
+description: "Combina docmd mcp y docmd skills para que los agentes de código busquen en la documentación en vivo, validen enlaces y escriban Markdown de la v0.11 preciso y sin alucinaciones."
 layout: article
-date: "2026-12-06"
-tags: ["AI", "MCP"]
-backLabel: "Volver al Blog"
+date: "2026-12-18"
+author:
+  name: "Equipo de docmd"
+  role: "Ingeniería"
+tags: ["IA", "MCP", "Skills"]
+cover: "/assets/images/blog/mcp-and-agent-skills.webp"
+backLabel: "Volver al blog"
 ---
 
-La integración de agentes de desarrollo de IA en su flujo de trabajo requiere interfaces estructuradas que permitan a los modelos consultar, leer y validar el contexto de la documentación de manera eficiente. docmd satisface esta necesidad a través de un servidor nativo del **Protocolo de Contexto de Modelo (MCP)** e instrucciones generadas automáticamente de **Habilidades de Agente**.
+Los agentes de programación con IA suelen tropezar con los repositorios de documentación por dos motivos concretos: inventan sintaxis de configuración obsoleta a partir de su entrenamiento y hacen búsquedas ciegas con grep por decenas de archivos Markdown sin entender las rutas ni la navegación. Combinar **`docmd skills`** con **`docmd mcp`** resuelve ambos problemas de forma local y sin servicios externos.
 
-## Configuración del Protocolo de Contexto de Modelo (MCP)
+## Paso 1: Instala Agent Skills acordes a tu versión
 
-El Protocolo de Contexto de Modelo conecta los entornos LLM directamente a las herramientas de su espacio de trabajo local a través de `stdio`.
+Ejecuta `docmd skills install` dentro de tu repositorio para escribir paquetes curados de instrucciones `SKILL.md` directamente en la carpeta de skills de tu agente (`.cursor/skills`, `.claude/skills`, `.agents/skills`, `.github/skills`, `.gemini/skills` o `.windsurf/skills`):
 
-### 1. Integración con Claude Desktop
+```bash
+# Instala el paquete principal para crear sitios
+npx @docmd/core skills install
 
-Agregue lo siguiente a su `claude_desktop_config.json`:
+# O instala juntos los paquetes de creación de sitios, redacción técnica y desarrollo de plugins/plantillas
+npx @docmd/core skills install --all
+```
 
-```json "claude_desktop_config.json"
+Cada vez que actualices `@docmd/core`, ejecuta `npx @docmd/core skills update` para que las instrucciones de tu agente coincidan siempre con el esquema exacto de configuración, la sintaxis de contenedores (`/:::`) y las banderas CLI que tienes instaladas.
+
+## Paso 2: Conecta el servidor MCP local por stdio
+
+Mientras Agent Skills enseña a tu asistente *cómo* funciona `docmd`, el servidor integrado de Model Context Protocol (`docmd mcp`) proporciona a tu IDE herramientas en vivo de lectura y validación sobre tu espacio de trabajo real de documentación.
+
+Añade `docmd` a la configuración MCP de Cursor, Claude Desktop o Windsurf:
+
+```json "mcp.json"
 {
   "mcpServers": {
     "docmd": {
       "command": "npx",
       "args": ["@docmd/core", "mcp"],
-      "cwd": "/path/to/your/docs/project"
+      "cwd": "/path/to/your-docs-repo"
     }
   }
 }
 ```
 
-### 2. Integración con IDE (Cursor / Windsurf)
+Ahora tu asistente puede consultar el índice de búsqueda de tu espacio de trabajo, inspeccionar los árboles de navegación, leer páginas específicas conservando el frontmatter y validar enlaces rotos antes de confirmar cambios.
 
-En el panel de configuración de MCP de su editor, agregue un nuevo servidor utilizando el transporte `stdio`:
+## Qué cambia en el día a día al documentar
 
-* **Comando**: `npx @docmd/core mcp`
-* **Transporte**: `stdio`
+Con ambas piezas conectadas:
 
-## Herramientas MCP disponibles
+- Pedir *"Añade una página nueva de endpoint de API con diseño reference y una insignia POST"* genera un `docmd.config.json`, un `navigation.json` y una sintaxis canónica `/:::` válidos a la primera.
+- Pedir *"Comprueba si se rompió algún enlace interno después de renombrar esta sección"* ejecuta una validación estructurada directamente sobre el grafo de tu espacio de trabajo en lugar de barridos frágiles con expresiones regulares.
+- Todo se ejecuta localmente por stdio sin exponer nada a la red.
 
-Una vez conectados, los agentes pueden utilizar los siguientes controladores de herramientas:
+## Lecturas adicionales
 
-1. `search_docs(query)`: Realiza búsquedas de texto completo en los archivos del espacio de trabajo. Respeta `config.exclude` — los archivos excluidos nunca se devuelven.
-2. `list_docs(subdir?)`: Enumera las rutas relativas de los archivos Markdown, opcionalmente delimitadas a un idioma o versión. Respeta `config.exclude`.
-3. `read_doc(route)`: Lee el contenido Markdown sin procesar para una ruta de archivo aislada.
-4. `get_config()`: Inspecciona las opciones resueltas de `docmd.config.json` con los valores secretos redactados.
-5. `validate_docs()`: Analiza los destinos de enlaces internos e informa de anclas rotas. Respeta `config.exclude`.
-6. `get_llms_context()`: Obtiene la carga útil de contexto consolidada `llms-full.txt`.
-
-## Aprovechamiento de las habilidades de agente (`SKILL.md`)
-
-Ejecutar `docmd init` genera un archivo `SKILL.md` en la raíz de su repositorio. Este documento sirve como manual de instrucciones para los agentes de IA que operan en su código base.
-
-::: callout tip "Flujo de trabajo de agente recomendado" icon:bot
-1. **Inicializar contexto**: Inste a los agentes a inspeccionar `SKILL.md` al comienzo de una sesión para aprender sobre avisos personalizados, marcado OpenAPI y estructuras de archivos.
-2. **Validar ediciones**: Instruya a los agentes para que ejecuten `validate_docs` o `npx @docmd/core validate` después de editar archivos Markdown para evitar regresiones de enlaces rotos.
-:::
+- [Referencia de Agent Skills](../reference/skills.md)
+- [Referencia del servidor MCP](../reference/mcp-server.md)
+- [Doctor y auditoría de seguridad](../reference/doctor.md)

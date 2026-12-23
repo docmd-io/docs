@@ -1,51 +1,50 @@
 ---
 title: "Palettes & Fonts"
-description: "Curated Summer-exclusive atmospheres, custom accent colours, and font presets declared by @docmd/template-summer."
+description: "Explore built-in colour palettes and typography presets for the Summer template."
 ---
 
-# Summer Palettes & Fonts
+Set `theme.palette` and `theme.font` in `docmd.config.json` to style the **Summer** template. Palette CSS loads conditionally only when a non-default palette or font is active.
 
-`@docmd/template-summer` ships its own lightweight `summer-palettes.css` declared via `PluginDescriptor.paletteCss`. Rather than copying the Default template's accent swaps, Summer offers four curated warm atmospheres that tune background warmth, surface tints, subtle borders, and dark-mode undertones together.
+## Built-in palettes
 
-## Built-in Palettes
+| Palette | Character | Config value |
+| :--- | :--- | :--- |
+| **Sunset (Base)** | Signature warm solar-orange accent on bright sunlit surfaces. | `"palette": "default"` |
+| **Terracotta** | Earthy Mediterranean terracotta clay and warm sand surfaces. | `"palette": "terracotta"` |
+| **Lagoon** | Coastal turquoise lagoon accents on crisp airy white. | `"palette": "lagoon"` |
+| **Marigold** | Golden marigold warmth with deep espresso ink contrast. | `"palette": "marigold"` |
 
-| Palette | Light Accent | Dark Accent | Atmosphere | Live Preview |
-| :--- | :--- | :--- | :--- | :--- |
-| `default` | `#fe551b` | `#ff8a5c` | Sunlit citrus on crisp white | *(Active)* |
-| `terracotta` | `#c2410c` | `#fb923c` | Mediterranean clay & warm linen | [Preview →](../summer-terracotta/) |
-| `lagoon` | `#0f766e` | `#2dd4bf` | Coastal turquoise & sea-glass mist | [Preview →](../summer-lagoon/) |
-| `marigold` | `#b45309` | `#fbbf24` | Golden hour honey & sunlit cream | [Preview →](../summer-marigold/) |
+::: grids
+    ::: grid
+        ::: tile "Sunset (Base)" url:"/templates/summer/" icon:"palette" badge:"Default" cta:"Current" description:"Signature warm solar-orange accent on bright sunlit surfaces." /:::
+    :::
+    ::: grid
+        ::: tile "Terracotta" url:"/templates/summer-terracotta/" icon:"palette" cta:"Preview Terracotta" description:"Earthy Mediterranean terracotta clay and warm sand surfaces." /:::
+    :::
+    ::: grid
+        ::: tile "Lagoon" url:"/templates/summer-lagoon/" icon:"palette" cta:"Preview Lagoon" description:"Coastal turquoise lagoon accents on crisp airy white." /:::
+    :::
+    ::: grid
+        ::: tile "Marigold" url:"/templates/summer-marigold/" icon:"palette" cta:"Preview Marigold" description:"Golden marigold warmth with deep espresso ink contrast." /:::
+    :::
+:::
+
+## Typography presets
+
+| Preset | Description |
+| :--- | :--- |
+| `default` | Balanced technical sans-serif headings and body prose |
+| `editorial` | Editorial serif headings paired with clean sans body text |
+| `geometric` | Geometric sans-serif styling across headings and UI chrome |
+| `mono` | Monospace-forward technical documentation typography |
 
 ```json "docmd.config.json"
 {
   "template": "summer",
   "theme": {
     "palette": "terracotta",
-    "font": "geometric",
+    "font": "editorial",
     "appearance": "system"
   }
 }
 ```
-
-## Custom Accent Object
-
-```json "docmd.config.json"
-{
-  "template": "summer",
-  "theme": {
-    "palette": {
-      "accent": "#c2410c",
-      "accentDark": "#fb923c"
-    }
-  }
-}
-```
-
-## Typography Presets
-
-| Preset | Heading / Body Effect |
-| :--- | :--- |
-| `default` | `Inter` + system UI sans |
-| `editorial` | Serif headings (`Georgia`, `Iowan Old Style`, `Palatino`) |
-| `mono` | Monospace headings (`--summer-font-mono`) |
-| `geometric` | `Inter` + `Plus Jakarta Sans` body stack |

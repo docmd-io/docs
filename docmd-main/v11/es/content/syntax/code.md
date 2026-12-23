@@ -1,64 +1,74 @@
 ---
 title: "Bloques de código y resaltado"
-description: "Documente implementaciones técnicas con resaltado de sintaxis de alto rendimiento, títulos de bloques de código y controles de copia en docmd."
+description: "Renderiza bloques de código con resaltado de sintaxis, títulos de archivo, claridad de líneas y botones de copia en un clic mediante lite-hl."
+type: reference
 ---
 
-`docmd` utiliza el motor rápido `lite-hl` para el resaltado de sintaxis nativo. Especifique el identificador de idioma en cada bloque cercado para aplicar las reglas léxicas adecuadas.
+`docmd` resalta los bloques de código en tiempo de compilación con `lite-hl`, sin necesidad de JavaScript en el cliente para colorear la sintaxis. Las páginas que no contienen bloques de código omiten automáticamente la carga de hojas de estilo de resaltado.
 
 ## Resaltado de sintaxis
 
-Declare el identificador de idioma después del delimitador cercado de apertura:
+Añade un identificador de lenguaje inmediatamente después de las tres comillas invertidas de apertura:
 
 ````markdown
 ```typescript
-async function build(config: string): Promise<void> {
-  await initialise(config);
+async function build(configPath: string): Promise<void> {
+  await compileSite(configPath);
 }
 ```
 ````
 
 ```typescript
-async function build(config: string): Promise<void> {
-  await initialise(config);
+async function build(configPath: string): Promise<void> {
+  await compileSite(configPath);
 }
 ```
 
-## Títulos de bloques de código
+Especifica siempre una etiqueta de lenguaje explícita en lugar de dejar bloques sin etiquetar para que tanto `lite-hl` como `llms.txt` analicen los fragmentos con precisión.
 
-Proporcione una cadena de nombre de archivo entre comillas dobles después de la etiqueta de idioma para renderizar una barra de título con estilo sobre el contenedor de código:
+## Títulos en bloques de código
+
+Añade un nombre de archivo entre comillas dobles después del identificador de lenguaje para mostrar una barra de título encima del bloque:
 
 ````markdown
 ```json "docmd.config.json"
 {
-  "title": "Mi Documentación",
-  "src": "docs/"
+  "title": "My Documentation",
+  "src": "docs"
 }
 ```
 ````
 
 ```json "docmd.config.json"
 {
-  "title": "Mi Documentación",
-  "src": "docs/"
+  "title": "My Documentation",
+  "src": "docs"
 }
 ```
 
-## Idiomas compatibles
+## Lenguajes compatibles
 
-`docmd` admite lenguajes de programación y formatos de datos populares de forma nativa:
+`lite-hl` admite de serie los lenguajes más habituales de programación, web, shell y datos:
 
-- **Programación:** `javascript`, `typescript`, `python`, `rust`, `go`, `ruby`, `csharp`, `c`, `cpp`
-- **Lenguajes web:** `html`, `css`, `markdown`
-- **Datos y Shell:** `json`, `yaml`, `bash`, `powershell`, `dockerfile`, `toml`
-- **Diagramas y registros:** `mermaid`, `changelog`
+- **Programación**: `javascript`, `typescript`, `python`, `rust`, `go`, `ruby`, `csharp`, `c`, `cpp`, `java`, `php`, `swift`, `kotlin`
+- **Web y marcado**: `html`, `css`, `scss`, `xml`, `markdown`, `jsx`, `tsx`
+- **Datos y shell**: `json`, `jsonc`, `yaml`, `toml`, `bash`, `sh`, `powershell`, `dockerfile`, `sql`, `graphql`, `diff`
+- **Diagramas y especificaciones**: `mermaid`, `openapi`
 
-## Estrategia de contexto de IA
+## Botones de copia y temas de resaltado
 
-Al escribir fragmentos de código para lectores humanos y agentes de IA:
+Los botones de copia están activados por defecto (`copyCode: true` o `layout.copyCode: true`). Puedes desactivar el resaltado de sintaxis de forma global con `theme.codeHighlight: false` en `docmd.config.json`.
 
-1. **Etiquetas de idioma explícitas**: Utilice identificadores de idioma explícitos (`typescript`, `bash`, `json`) en lugar de depender de la detección automática para garantizar una tokenización precisa para `llms.txt`.
-2. **Comentarios en línea explicativos**: Utilice comentarios en línea para explicar decisiones arquitectónicas y lógica no obvia.
+## Relacionado
 
-::: callout tip "Utilidades de copia con un solo clic" icon:copy
-Habilite `theme.copyCode: true` en `docmd.config.json` para mostrar botones interactivos de copia al portapapeles en los encabezados de los bloques de código.
+::: grids
+    ::: grid
+        ::: tile "Grupos de código" url:"../containers/code-group.md" icon:"folder-code" description:"Crea pestañas de código sincronizadas para varios lenguajes y gestores de paquetes." /:::
+    :::
+    ::: grid
+        ::: tile "Visor de diferencias" url:"../containers/diff.md" icon:"git-compare" description:"Muestra diferencias unificadas o en paralelo desde bloques en línea o archivos." /:::
+    :::
+    ::: grid
+        ::: tile "Entorno interactivo" url:"../containers/playground.md" icon:"play" description:"Convierte fragmentos JS, HTML y CSS en entornos ejecutables en vivo." /:::
+    :::
 :::

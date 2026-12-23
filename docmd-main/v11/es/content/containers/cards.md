@@ -1,83 +1,75 @@
 ---
 title: "Tarjetas (Cards)"
-description: "Organice la información en contenedores marcados y visualmente distintos para rejillas de características y páginas de inicio en docmd."
+description: "Organiza la información en contenedores enmarcados y visualmente diferenciados para cuadrículas de funciones y páginas de inicio en docmd."
 ---
 
-Las tarjetas encapsulan contenido relacionado en un marco bordeado y distinto con un encabezado opcional, proporcionando una jerarquía visual clara en todas sus páginas de documentación.
+Las tarjetas encapsulan contenido relacionado dentro de un marco con borde y una cabecera opcional, aportando una jerarquía visual clara a tus páginas de documentación.
 
-## Sintaxis de Contenedor (Container Syntax)
+## Sintaxis del contenedor
 
 ```markdown
-::: card [title:"Título de encabezado"] [icon:nombre_icono] # Apertura de tarjeta
-Bloque de contenido que admite Markdown, código, botones y avisos...
+::: card [title:"Título de cabecera"] [icon:icon_name] # Apertura del contenedor de tarjeta
+Bloque de contenido compatible con Markdown, fragmentos de código, botones y avisos...
 ::: /card # Etiqueta de cierre explícita
 ```
 
-## Características y Atributos Soportados
+## Funciones y atributos admitidos
 
-| Parámetro / Propiedad | Tipo | Descripción |
+| Parámetro / propiedad | Tipo | Descripción |
 | :--- | :--- | :--- |
-| **Título** | `"String"` \| `title:"..."` | Título de encabezado opcional (1er parámetro posicional o `title:"..."`). |
-| **Iconografía** | `icon:NOMBRE` | Opcional. Agrega un icono de [Lucide](external:https://lucide.dev/icons) junto al título. |
-| **Contenido Markdown** | Texto libre | Admite cualquier elemento Markdown, listas, código, botones y contenedores anidados. |
+| **Título** | `"String"` \| `title:"..."` | Título de cabecera opcional mostrado en la parte superior del marco de la tarjeta (primer parámetro posicional o `title:"..."`). |
+| **Iconografía** | `icon:NAME` | Opcional. Inserta un icono [Lucide](external:https://lucide.dev/icons) junto al texto del título de cabecera. |
+| **Contenido Markdown** | Texto libre | Admite cualquier elemento Markdown, bloques de código, listas, botones y contenedores anidados. |
 
 
 ## Ejemplos de uso
 
-### Tarjeta de característica destacada
+### Tarjeta destacada de función
 
-Utilice una tarjeta para enmarcar una sola capacidad técnica con un título e icono explícitos:
+Usa una tarjeta para enmarcar una capacidad técnica concreta con un título y un icono explícitos:
 
 ```markdown
 ::: card title:"Generación asíncrona" icon:zap
-El motor principal utiliza una canalización de E/S no bloqueante, compilando miles de páginas en milisegundos.
+El motor principal utiliza un pipeline de E/S no bloqueante que compila miles de páginas en milisegundos.
 ::: /card
 ```
 
 ::: card "Generación asíncrona" icon:zap
-El motor principal utiliza una canalización de E/S no bloqueante, compilando miles de páginas en milisegundos.
+El motor principal utiliza un pipeline de E/S no bloqueante que compila miles de páginas en milisegundos.
 :::
 
-### Composición de contenido enriquecido
+### Tarjeta con botón de acción
 
-Las tarjetas aceptan cualquier contenido Markdown, incluidos fragmentos de código y contenedores de botones:
+Las tarjetas combinan texto, código en línea, listas y botones de acción en un panel autocontenido de llamada a la acción:
 
-````markdown
-::: card title:"Localización instantánea"
-Prepare su documentación para una audiencia global utilizando el soporte i18n integrado.
+```markdown
+::: card title:"Localización" icon:languages
+Compila árboles de documentación traducidos desde un único `docmd.config.json` con cambio automático de idioma y búsqueda adaptada por idioma.
 
-```bash
-npx @docmd/core build
+::: button "Guía de localización" ../../configuration/localisation/index.md /:::
+::: /card
 ```
 
-::: button title:"Guía de estrategia de localización" url:"../localisation/translated-content.md"
-:::
-````
+::: card title:"Localización" icon:languages
+Compila árboles de documentación traducidos desde un único `docmd.config.json` con cambio automático de idioma y búsqueda adaptada por idioma.
 
-::: card "Localización instantánea"
-Prepare su documentación para una audiencia global utilizando el soporte i18n integrado.
+::: button "Guía de localización" ../../configuration/localisation/index.md /:::
+::: /card
 
-```bash
-npx @docmd/core build
-```
+### Diseño en varias columnas
 
-::: button "Guía de estrategia de localización" ../localisation/translated-content.md
-:::
-
-### Diseño de múltiples columnas
-
-Envuelva múltiples tarjetas dentro de un contenedor `grids` para un diseño de múltiples columnas adaptable:
+Envuelve varias tarjetas dentro de un contenedor `grids` para lograr un diseño adaptable en varias columnas:
 
 ```markdown
 ::: grids
     ::: grid
-        ::: card title:"Nodo principal"
-        Opciones de configuración para instancias maestras.
+        ::: card title:"Nodo primario"
+        Opciones de configuración para instancias principales.
         ::: /card
     ::: /grid
     ::: grid
         ::: card title:"Nodo secundario"
-        Opciones de configuración para instancias de réplica.
+        Opciones de configuración para instancias réplica.
         ::: /card
     ::: /grid
 ::: /grids
@@ -85,17 +77,13 @@ Envuelva múltiples tarjetas dentro de un contenedor `grids` para un diseño de 
 
 ::: grids
     ::: grid
-        ::: card "Nodo principal"
-        Opciones de configuración para instancias maestras.
-        :::
-    :::
+        ::: card "Nodo primario"
+        Opciones de configuración para instancias principales.
+        ::: /card
+    ::: /grid
     ::: grid
         ::: card "Nodo secundario"
-        Opciones de configuración para instancias de réplica.
-        :::
-    :::
-:::
-
-::: callout tip "Agrupación semántica para IA" icon:lightbulb
-En el flujo de contexto `llms.txt`, el contenido envuelto en una `card` se analiza como un **Grupo de temas cohesivo**. El uso de tarjetas para segmentar conceptos evita la filtración de contexto en secciones no relacionadas.
-:::
+        Opciones de configuración para instancias réplica.
+        ::: /card
+    ::: /grid
+::: /grids

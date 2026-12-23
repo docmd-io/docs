@@ -48,7 +48,7 @@ The complete set of supported languages and system translation keys is available
 
 The `fallbackMessage` string supports `{active}` and `{default}` template placeholders, which are substituted dynamically at build time with active locale labels.
 
-## Automated SEO Meta Tags (`hreflang`)
+## Automated hreflang SEO tags
 
 When i18n is enabled, `docmd` automatically generates `<link rel="alternate" hreflang="...">` tags for every page across all configured locales. The default locale is assigned the `x-default` fallback tag:
 
@@ -62,6 +62,6 @@ When i18n is enabled, `docmd` automatically generates `<link rel="alternate" hre
 
 No manual configuration is required; the engine injects these tags into all generated static pages automatically.
 
-::: callout info "Un-styled Custom Pages" icon:info
-The UI strings translation system applies to standard themed pages. For standalone custom HTML pages using `noStyle: true`, refer to [No-Style Example Pages](../../content/no-style-example.md).
+::: callout info "Custom HTML pages" icon:info
+The UI strings translation system applies to themed documentation pages. For bespoke HTML pages using `layout: blank`, use [string replacement i18n](../../layouts/blank.md#string-replacement-i18n-for-custom-html).
 :::

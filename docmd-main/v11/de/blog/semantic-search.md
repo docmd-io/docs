@@ -1,53 +1,66 @@
 ---
-title: "Semantische Suche Integration"
-description: "Konfigurieren und deployen Sie clientseitige hybride semantische Suche in docmd mit lokalen Vektor-Embeddings."
+title: "Mehrsprachige Offline-Vektorsuche auf GitHub Pages ausliefern"
+description: "Kombiniere MiniSearch-Stichwortsuche mit kompakten q8-ONNX-Embedding-Modellen (Arctic-XS 22 MB und Granite Multilingual 93 MB) und CI-Caching ganz ohne Netzwerklasten."
 layout: article
-date: "2026-11-26"
-tags: ["Search", "Engineering"]
-backLabel: "Zurueck zum Blog"
+date: "2026-12-20"
+author:
+  name: "docmd Team"
+  role: "Engineering"
+tags: ["Suche", "Performance"]
+cover: "/assets/images/blog/semantic-search.webp"
+backLabel: "Zurück zum Blog"
 ---
 
-Traditionelle Volltextsuche verlässt sich auf exakte Keyword-Treffer. Wenn ein Benutzer nach "Authentifizierung" sucht, die Seite jedoch nur Begriffe wie "OAuth2" oder "Login" verwendet, schlagen Standard-Suchmaschinen fehl.
+Die Stichwortsuche glänzt immer dann, wenn Lesende den genauen Flag- oder Funktionsnamen bereits kennen. Sie stößt aber an Grenzen, wenn jemand *„wie verhindere ich, dass Crawler Entwurfsseiten indexieren“* eingibt, während deine Dokumentation dieses Feature `noindex` und `aiBots` nennt. Die Offline-Vektorsuche schließt diese Vokabularlücke ohne Algolia, gehostete Vektordatenbanken oder laufende API-Kosten.
 
-docmd bietet clientseitige **Hybride Semantische Suche**, angetrieben von `@docmd/plugin-search`. Sie führt lokale Hugging Face ONNX-Modell-Pipelines im Browser aus und kombiniert BM25-Schlüsselworthäufigkeit mit Vektor-Kosinus-Ähnlichkeit für natürliches Sprachverständnis ohne externe API-Aufrufe.
+## Zwischen den beiden kuratierten Modellen wählen
 
-## Konfiguration
+`docmd-search@0.2.1` konzentriert die Embedding-Auswahl auf zwei moderne `q8`-quantisierte ONNX-Modelle, die gezielt für statische CI-Runner dimensioniert sind:
 
-Aktivieren Sie die semantische Suche in `docmd.config.json`:
+| Modell-ID | Größe | Sprachen | Optimal für |
+| :--- | :---: | :--- | :--- |
+| `Snowflake/snowflake-arctic-embed-xs` | ~22 MB | Englisch | Englische technische Docs und schnelle GitHub-Actions-Builds |
+| `onnx-community/granite-embedding-97m-multilingual-r2-ONNX` | ~93 MB | 200+ Sprachen & Code | Mehrsprachige Workspaces (`en`, `de`, `es`, `zh`, `ja`) |
+
+Aktiviere die semantische Suche in `docmd.config.json`:
 
 ```json "docmd.config.json"
 {
   "plugins": {
     "search": {
       "semantic": true,
-      "showConfidence": true
+      "model": "Snowflake/snowflake-arctic-embed-xs"
     }
   }
 }
 ```
 
-## Embedding-Modell-Profile
+Wenn du domänenspezifische Fachbegriffe oder ein eigenes regionales Sprachmodell nutzt, übergib einfach eine beliebige Hugging-Face-ONNX-Repository-ID (`org/model-name`) oder einen lokalen Ordnerpfad (`./models/custom-embedder`) direkt an `model`. Die Ausgabedimensionen werden zur Build-Zeit automatisch erkannt.
 
-| Modell-ID | Dimensionen | Größe | Sprachen | Primärer Anwendungsfall |
-| :--- | :---: | :---: | :--- | :--- |
-| `Xenova/all-MiniLM-L6-v2` | 384 | ~90 MB | Nur Englisch | Hochpräzise englische Dokumentation. |
-| `Xenova/LaBSE` | 768 | ~470 MB | 100+ Sprachen | Umfassende mehrsprachige Unterstützung. |
-| `Xenova/paraphrase-multilingual-MiniLM-L12-v2` | 384 | ~220 MB | 50+ Sprachen | Empfohlene Balance für internationale Websites. |
+## Wiederholte Modell-Downloads in der CI vermeiden
 
-## Vektoren in CI/CD vorgenerieren
+Die häufigste Stolperfalle bei Build-Time-Embedding-Modellen ist das erneute Herunterladen der Gewichte bei jedem Pull Request. `docmd` löst das auf zwei Ebenen:
 
-Generieren Sie Vektorindex-Häppchen vorab in den Build-Schritten, um die Browser-Ausführung zu beschleunigen:
+1. **Lokales Laden ohne Netzwerkzugriff**: Sobald ein Modell in `~/.docmd-search/models` liegt, prüft `docmd-search` zuerst lokale Dateien und lädt sie ohne eine einzige HTTP-Anfrage an Hugging Face (~108 ms Warm-Load bei Arctic-XS).
+2. **Inkrementelles Index-Caching**: Chunk-Embeddings und Seiten-Fingerabdrücke bleiben in `.docmd/` erhalten, sodass beim Bearbeiten einer einzelnen Markdown-Seite nur genau diese Seite neu eingebettet wird.
 
-```bash
-# Semantische Such-Vektor-Chunks bauen
-npx docmd-search --build
+Cache beide Verzeichnisse in `.github/workflows/docs.yml`:
 
-# Statische Website kompilieren
-npx @docmd/core build
+```yaml ".github/workflows/docs.yml"
+- uses: actions/cache@v4
+  with:
+    path: |
+      .docmd
+      ~/.docmd-search/models
+    key: docmd-search-${{ runner.os }}-${{ hashFiles('**/docmd.config.*') }}
+    restore-keys: |
+      docmd-search-${{ runner.os }}-
 ```
 
-Dies gibt statische Vecto-JSON-Chunks nach `.docmd-search/` aus.
+Wenn beide Caches warm sind, laufen semantische Builds in GitHub Actions fast genauso schnell wie reine Stichwort-Builds, während die ausgelieferte Website zu 100 % statisch bleibt.
 
-::: callout tip "Vektor-Chunks cachen" icon:zap
-Übergeben Sie `.docmd-search/` an die Versionskontrolle oder cachen Sie es in CI/CD-Workflows. `docmd-search` führt inkrementelle Re-Indexierungen durch und schließt nachfolgende Builds in unter 300 ms ab.
-:::
+## Weiterführend
+
+- [Referenz zum Search-Plugin](../plugins/search.md)
+- [Dokumentation der Bibliothek docmd-search](/search/)
+- [Deployment per GitHub Action](../deployment/github-action.md)

@@ -1,86 +1,83 @@
 ---
 title: "Project Structure"
-description: "Learn how `@docmd/core` maps physical folders and Markdown files to dynamic URLs and clean navigation."
+description: "How docmd maps folders, Markdown files, static assets, and workspaces into clean URLs and navigation."
+type: concept
 ---
 
-The compiler uses your local filesystem as the ground truth. Directories become navigation sections, Markdown files become content pages, and your filesystem hierarchy translates directly into web URLs.
+`docmd` treats your filesystem as the source of truth. Folders become URL segments, Markdown files become clean routes without `.html` extensions, and shared assets resolve in a predictable cascade.
 
-## 1. Standard Project Scaffold
+## Standard project layout
 
-Run `npx @docmd/core init` to establish a minimal workspace layout. This structure keeps source content separated from assets and production builds.
+Running `npx @docmd/core init` creates a clean project layout separating Markdown content, static assets, configuration, and generated output:
 
-```text
+::: filetree "Standard project"
 my-docs/
-├── docs/  # Source directory containing your Markdown (.md) pages
-│   └── index.md  # The landing page (resolves to /)
-├── public/  # Root static assets copied to site root (CNAME, robots.txt, funding.json)
-├── assets/  # Static web assets loaded directly by the engine
-│   ├── css/  # Custom stylesheets for customising page layout
-│   ├── js/  # Custom scripts to extend browser-side logic
-│   └── images/  # Brand logos, icons, and inline illustrations
-├── docmd.config.json  # Central configuration schema
-├── package.json  # Node dependency manifest and scripts
-└── site/  # Optimised production build output directory
-```
-
-::: callout info "Configuration File Resolution" icon:settings
-`docmd.config.json` (or `docmd.config.ts`) is the recommended, primary configuration format. The legacy `docmd.config.js` format acts strictly as a fallback when `.json` or `.ts` configuration files are missing.
+  docs/ # Source Markdown pages (default src)
+    index.md # Landing page -> /
+    getting-started.md # Page -> /getting-started/
+  public/ # Auto-detected static root files (CNAME, robots.txt)
+  assets/ # Web assets mirrored to site/assets/
+    css/ # Custom stylesheets
+    js/ # Custom browser scripts
+    images/ # Logos, diagrams, and covers
+  **docmd.config.json** # Central configuration with $schema validation
+  .docmd/ # Incremental build cache (gitignored)
+  site/ # Production build output (gitignored)
+  package.json
 :::
 
-## 2. Directory and URL Mapping
+::: callout info "Configuration file discovery" icon:settings
+`docmd` looks for configuration in this order: `docmd.config.jsonc`, `docmd.config.json`, `docmd.config.ts`, `docmd.config.js`, `docmd.config.mjs`, and `config.js`. Use `docmd.config.json` or `docmd.config.ts` for schema validation and editor autocomplete.
+:::
 
-The compiler maps files within your source folder directly to public URLs. There are no trailing `.html` extensions or complex routing rules.
+## Directory and URL mapping
 
-| Source File | Resolved URL Path | Purpose |
+Every Markdown file inside `src` compiles to a directory-style clean URL:
+
+| Source file | Output URL | Purpose |
 | :--- | :--- | :--- |
-| `docs/index.md` | `/` | Home Landing Page |
-| `docs/api.md` | `/api` | Main API Reference |
-| `docs/guides/setup.md` | `/guides/setup` | Sub-section Technical Guide |
-| `docs/getting-started/quick-start.md` | `/getting-started/quick-start` | Multi-level deep page |
+| `docs/index.md` | `/` | Root home page |
+| `docs/api.md` | `/api/` | Top-level page |
+| `docs/guides/setup.md` | `/guides/setup/` | Nested section page |
+| `docs/guides/index.md` | `/guides/` | Section index page |
 
-::: callout tip "Automatic Header Parsing" icon:info
-If a file lacks an explicit `title` in its YAML frontmatter, the engine automatically extracts the first `H1` heading tag (`# Heading`). This title represents the page in breadcrumbs and search indexing.
+If a page omits `title` in its YAML frontmatter, `docmd` extracts the first `H1` heading automatically (controlled by `autoTitleFromH1`, enabled by default).
+
+## Multi-project workspace layout
+
+To publish multiple documentation projects (such as a core product, SDKs, and template demos) under one domain and one `site/` build, place a root `docmd.config.json` above your project directories:
+
+::: filetree "Workspace monorepo"
+my-docs-hub/
+  **docmd.config.json** # Root workspace config and shared defaults
+  assets/ # Shared assets inherited by all projects
+    css/
+    images/
+  main-docs/ # Root project (prefix: "/")
+    docmd.config.json # Project-level overrides
+    index.md
+  sdk-docs/ # Secondary project (prefix: "/sdk")
+    docmd.config.json # Project-level overrides
+    index.md
+  site/ # Single consolidated output (/ and /sdk/)
 :::
 
-## 3. Workspace Monorepo Structure
+### Workspace inheritance rules
 
-For complex layouts or large projects with multiple distinct products (such as a core platform, an SDK, and a CLI tool), `docmd` natively supports a **Workspace Monorepo** directory structure. This allows you to manage multiple independent documentation sites from a single root repository while maintaining unified branding.
+- **Cascading configuration**: Root keys such as `template`, `cloud`, `layout.banners`, and `plugins` act as defaults. Each sub-project overrides only what it needs.
+- **Asset priority**: Shared files in root `assets/` are available everywhere. A project's local `assets/` file with the same path wins on collision.
+- **Consolidated output**: One `docmd build` compiles all projects into `./site/` with unified navigation switching and no reverse-proxy routing.
 
-```text
-my-docs-monorepo/
-├── docmd.config.json  # Root configuration (defines global settings)
-├── assets/  # Shared global assets (inherited by all projects)
-│   ├── css/  # Shared global stylesheets
-│   └── images/  # Shared logos and icons
-├── package.json  # Root dependency manifest
-├── main-site/  # Root project directory
-│   ├── docmd.config.json  # Project-specific config overrides
-│   └── docs/  # Content for main-site (resolves to /)
-│       └── index.md
-└── sdk-reference/  # Secondary project directory
-    ├── docmd.config.json  # Project-specific config overrides
-    └── docs/  # Content for sdk-reference (resolves to /sdk)
-        └── index.md
-```
-
-### Key Workspace Directory Patterns
+## Related
 
 ::: grids
     ::: grid
-        ::: card "Global Configuration Cascading" icon:layers
-        Any configuration defined in the root `docmd.config.json` (such as `theme` or `menubar`) acts as a fallback default. Individual projects selectively override these defaults in their local config files.
-        :::
+        ::: tile "Workspaces Configuration" url:"../configuration/workspaces.md" icon:"layers" description:"Configure project groups, hidden demos, and the project switcher." /:::
     :::
     ::: grid
-        ::: card "Asset Sharing & Priority" icon:folder-tree
-        Shared logos, global custom styles, and common scripts sit in the root `assets/` directory. Project-specific assets override root assets in the event of filename collisions.
-        :::
+        ::: tile "Assets Management" url:"../theming/assets-management.md" icon:"image" description:"Manage public/ root files, mirrored assets, and static paths." /:::
     :::
     ::: grid
-        ::: card "Output Consolidation" icon:package-check
-        During the build process (`npx @docmd/core build`), the engine merges all workspace projects into a single consolidated output directory (e.g. `./site/` and `./site/sdk/`), removing the need for complex reverse proxy setups.
-        :::
+        ::: tile "Frontmatter" url:"../content/frontmatter.md" icon:"file-text" description:"Control page titles, layouts, metadata, and visibility." /:::
     :::
 :::
-
-For complete setup steps and advanced cascading rules, refer to the [Workspaces Configuration Guide](../configuration/workspaces.md).

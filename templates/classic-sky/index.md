@@ -1,51 +1,33 @@
 ---
 title: "Classic: Sky"
-description: "Cool blue accents, soft slate sidebar, and sky-tinted code surfaces."
+description: "Crisp sky-blue highlights with cool slate surfaces."
 ---
 
-# Classic: Sky
+Crisp sky-blue highlights with cool slate surfaces.
 
-Cool blue accents, soft slate sidebar, and sky-tinted code surfaces.
+## Switch palette
+
+::: tag "Base" url:"/templates/classic/" /::: ::: tag "Sky" color:"primary" icon:"check" /::: ::: tag "Ruby" url:"/templates/classic-ruby/" /::: ::: tag "Retro" url:"/templates/classic-retro/" /:::
+
+## Configuration
 
 ```json "docmd.config.json"
 {
   "template": "classic",
   "theme": {
-    "palette": "sky"
+    "palette": "sky",
+    "appearance": "system"
   }
 }
 ```
 
-## Switch Classic Palette
+## Palette swatches
 
-::: grids
-    ::: grid
-        ::: card title:"Classic Default" icon:layout-template
-        Standard neutral Classic layout.
+::: colors compact
+#0284c7 "Sky Light"
+#38bdf8 "Sky Dark"
+:::
 
-        ::: button "Open Classic" ../classic/
-        ::: /card
-    ::: /grid
-    ::: grid
-        ::: card title:"Classic: Sky" icon:cloud
-        Cool blue accents and slate sidebar.
+## Next steps
 
-        ::: button "Open Sky" ../classic-sky/
-        ::: /card
-    ::: /grid
-    ::: grid
-        ::: card title:"Classic: Ruby" icon:gem
-        Serif headings and crimson accents.
-
-        ::: button "Open Ruby" ../classic-ruby/
-        ::: /card
-    ::: /grid
-    ::: grid
-        ::: card title:"Classic: Retro" icon:terminal
-        Amber light / phosphor green dark.
-
-        ::: button "Open Retro" ../classic-retro/
-        ::: /card
-    ::: /grid
-::: /grids
-
+::: button "Open Component Showcase" url:"/components" icon:"layout-grid" /::: ::: button "Back to Classic Template" url:"/templates/classic/" icon:"arrow-left" /:::

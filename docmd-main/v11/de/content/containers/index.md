@@ -1,88 +1,87 @@
 ---
-title: "Benutzerdefinierte Interaktive Container"
-description: "Ein umfassendes Verzeichnis struktureller UI-Container und interaktiver Komponenten in docmd."
+title: "Container"
+description: "Vollständige Übersicht aller integrierten und per Plugin bereitgestellten Markdown-Container in docmd, inklusive Syntaxregeln, kanonischem /:::-Abschluss und Verschachtelung."
+type: reference
 ---
 
-Standard-Markdown eignet sich hervorragend für grundlegende Textformatierung, aber technische Dokumentation benötigt strukturelle Komponenten. `docmd` erweitert Markdown um eine Reihe **isomorpher Container**.
+`docmd` erweitert Standard-Markdown um strukturierte Container für Callouts, Raster, synchronisierte Code-Gruppen, Diffs, Dateibäume, API-Parameter, Farbpaletten, interaktive Playgrounds und Inline-Icons. Jeder Container wird ohne Boilerplate in semantisches HTML kompiliert.
 
-::: callout tip "Migration von anderen Dokumentations-Engines?" icon:sparkles
-`docmd` unterstützt Syntax-Aliase von **VitePress** und **Docusaurus** direkt ab Werk. Container wie `:::tip`, `:::warning`, `:::note`, `:::details` und `:::caution` funktionieren ohne Anpassung.
+![Illustration modularer Markdown-Container-Blöcke](/assets/images/docs/containers-blocks.webp){.size-large .align-centre}
+
+::: callout tip "Aliase aus VitePress und Docusaurus werden unterstützt" icon:sparkles
+Gängige Hinweis-Aliase (`::: info`, `::: note`, `::: tip`, `::: warning`, `::: caution`, `::: danger`, `::: details`) sowie die Schreibweise ohne Leerzeichen (`:::tabs`) funktionieren sofort, ohne dass bestehendes Markdown umgeschrieben werden muss.
 :::
 
-## Einheitliche Block-Syntax-Referenz
+## Einheitliche Block- und Inline-Syntax
 
-Alle Container nutzen eine einheitliche, tiefenbewusste Block-Syntax mit expliziten Öffnungs- und Schließungs-Tags, Inline-Kommentaren und universellen Key-Value-Attributen:
-
-```markdown
-::: containerTyp title:"Header-Titel" icon:rocket # Container-Header mit Kommentar
-::: subContainer title:"Eintrags-Titel" icon:code-2 # Expliziter Sub-Container
-Dies ist der Hauptinhaltsbereich.
-Er unterstützt **Markdown**, Bilder und verschachtelte Komponenten.
-::: /subContainer # Expliziter Sub-Container Schließer
-::: /containerTyp # Expliziter übergeordneter Schließer
-```
-
-| Komponente | Schlüsselwort | Primärer Anwendungsfall |
-| :--- | :--- | :--- |
-| **[Callouts](callouts.md)** | `callout` | Semantische Hinweise für Tipps, Warnungen und kritische Hinweise. |
-| **[Cards](cards.md)** | `card` | Gerahmte Struktur-Container für Funktionsraster und Landing-Layouts. |
-| **[Grids](grids.md)** | `grids` | Sich automatisch anpassende mehrspaltige Flexbox-Gruppen. |
-| **[Tabs](tabs.md)** | `tabs` | Interaktive umschaltbare Bereiche mit expliziten `::: tab`-Elementen. |
-| **[Playground](playground.md)** | `playground` | Interaktiver Live-Code-Runner, Komponentenvorschau und Skripteinbindung. |
-| **[Steps](steps.md)** | `steps` | Visuelle nummerierte Zeitleisten mit expliziten `::: step`-Elementen. |
-| **[Collapsibles](collapsible.md)** | `collapsible` | Interaktive Akkordeon-Schalter für FAQs und detaillierte Daten. |
-| **[Buttons](buttons.md)** | `button` | Selbstschließende Handlungsaufforderungs-Links. |
-| **[Tags](tags.md)** | `tag` | Selbstschließende, farbige Badges für Versionstags oder Statusbeschriftungen. |
-| **[Icons](icons.md)** | `icon` | Inline- und eigenständige Lucide- oder Iconify-SVG-Icons in Textgröße mit Farb- und Link-Optionen. |
-| **[Hero Sections](hero.md)** | `hero` | Landing-Page-Header mit Geteilt- und `::: slide`-Unterstützung. |
-| **[URL Embeds](embed.md)** | `embed` | Einbettungen für Videos, soziale Netzwerke und interaktive Medien über `embed-lite`. |
-| **[Changelogs](changelogs.md)** | `changelog` | Zeitleistenbasierte Versionshistorien mit expliziten `::: log`-Elementen. |
-| **[Mermaid Diagramme](mermaid.md)** | `mermaid` | Flussdiagramme, Sequenzdiagramme und Architekturkarten mit Steuerung pro Diagramm. |
-| **[Verschachtelte Container](nested-containers.md)** | - | Rekursive Muster für komplexe Komponenten-Layouts. |
-
-## Universelles Attribut- & Key-Value-Parsing
-
-Alle Container-Header unterstützen Positionsparameter, benannte Key-Value-Attribute und nachfolgende Inline-Kommentare (`# Kommentar`):
+Block-Container beginnen mit `::: <name>` und enden mit `:::` oder explizit mit `::: /<name>`. Einzeilige, selbstschließende Container (`button`, `tag`, `icon`, `embed`, `blogs` sowie einzeilige Varianten von `color`, `tile`, `diff`, `playground` und `openapi`) enden mit dem kanonischen `/:::`:
 
 ```markdown
-::: button title:"Dokumentation" url:"/docs/getting-started" icon:book color:#3b82f6 # Benannte Attribute
-::: card title:"Architektur-Übersicht" icon:cpu # Titel & Icon
-::: callout warning title:"Sicherheitspolitik" # Titel & Kommentar
+::: card "Architekturübersicht" icon:"cpu" # Block-Container
+Unterstützt **Markdown**, Codeblöcke und verschachtelte Container.
+::: /card
+
+::: button "Schnellstart" url:"/getting-started/quick-start" icon:"rocket" /:::
+::: icon check color:success /:::
 ```
 
-- **Positions-Fallback**: Anführungszeichen-Strings (`"Mein Titel"`) werden je nach Container-Typ automatisch `title` oder `url` zugeordnet.
-- **Benannte Overrides**: `title:"..."`, `url:"..."`, `icon:...`, `color:#...` erlauben die Angabe von Attributen in beliebiger Reihenfolge.
-- **Inline-Kommentare**: `# Kommentar` am Ende der Header-Zeile wird vor dem Parsing entfernt.
+## Verfügbare Container
 
-## Strategische Vorteile von Containern
+| Container | Schlüsselwort | Selbstschließend | Zweck |
+| :--- | :--- | :---: | :--- |
+| **[Callouts](callouts.md)** | `callout` | Nein | Semantische Hinweise (`info`, `tip`, `warning`, `danger`) |
+| **[Karten](cards.md)** | `card` | Nein | Eingerahmte Inhaltsboxen für Highlights und Raster |
+| **[Raster](grids.md)** | `grids`, `grid` | Nein | Automatisch angepasste mehrspaltige Layouts |
+| **[Vorschau-Kacheln](tile.md)** | `tile` | Optional | Verlinkte Showcase-Karten mit Icons oder Titelbildern |
+| **[Blogs & Artikel](blogs.md)** | `blogs`, `articles` | Ja | Filterbare, paginierte Artikelraster und -listen |
+| **[Tabs](tabs.md)** | `tabs`, `tab` | Nein | Umschaltbare Inhaltsbereiche mit seitenübergreifender Synchronisation |
+| **[Code-Gruppen](code-group.md)** | `code-group` | Nein | Synchronisierte Code-Tabs für mehrere Sprachen und Paketmanager |
+| **[Diff-Ansicht](diff.md)** | `diff` | Dateimodus | Einheitliche und geteilte Diffs aus Inline-Code oder Projektdateien |
+| **[Dateibaum](filetree.md)** | `filetree` | Nein | Visuelle Verzeichnisbäume mit Hervorhebungen und Kommentaren |
+| **[Parameter & Felder](param.md)** | `param`, `field` | Nein | API-, CLI- und Konfigurationsparameter mit Typ-Pills |
+| **[Farbblöcke](colors.md)** | `colors`, `color` | Einzeilig | Palettenkarten mit automatischem WCAG-Kontrast und Klick-zum-Kopieren-Pills |
+| **[Schritte](steps.md)** | `steps`, `step` | Nein | Nummerierte Ablauf-Timelines mit Anker-Permalinks |
+| **[Klappbare Abschnitte & Akkordeons](collapsible.md)** | `collapsible`, `accordion-group` | Nein | Aufklappbare Bereiche und exklusive Akkordeon-Gruppen |
+| **[Playground](playground.md)** | `playground` | Dateimodus | Interaktive Sandbox für JS, HTML und CSS |
+| **[Mermaid-Diagramme](mermaid.md)** | `mermaid` | Nein | Fluss- und Sequenzdiagramme mit Zoom-Steuerung |
+| **[Hero-Bereiche](hero.md)** | `hero`, `slide` | Nein | Geteilte Landingpage-Header und Scroll-Snap-Slider |
+| **[Changelogs](changelogs.md)** | `changelog`, `log` | Nein | Zeitlich gegliederte Release-Verläufe |
+| **[Buttons](buttons.md)** | `button` | Ja | Auffällige interne oder externe Navigationslinks |
+| **[Tags](tags.md)** | `tag` | Ja | Farbige Versions-, Status- oder verlinkte Badges |
+| **[Icons](icons.md)** | `icon` | Ja | Inline- und freistehende SVG-Icons aus Lucide oder Iconify |
+| **[Tooltips](tooltip.md)** | `tip`, `tooltip` | Inline | Begriffserklärungen beim Hovern und Block-Wrapper |
+| **[URL-Einbettungen](embed.md)** | `embed` | Ja | Verzögerungsfreie Video- und Medieneinbettungen über `embed-lite` |
+| **[OpenAPI](../../plugins/openapi.md)** | `openapi` | Dateimodus | Interaktive OpenAPI-3.x-Referenz mit Try-It-Konsole |
+| **[Threads](../../plugins/threads.md)** | `threads` | Nein | Inline-Review-Diskussionen auf dem Live-Server (`docmd serve`) |
 
-Container bieten mehr als nur visuellen Feinschliff; sie liefern hochpräzise **semantische Signale** an den `docmd`-Compiler und nachgelagerte KI-Agenten:
+## Regeln für das Parsen von Attributen
 
-1. **KI-Kontext-Zuordnung**: Die Kennzeichnung eines Blocks als `callout warning` weist LLMs explizit an, diese Warnung beim Schlussfolgern zu priorisieren.
-2. **Strukturelle Integrität**: Die Kombination von `cards` und `grids` ermöglicht das Verfassen komplexer Landing-Pages direkt in Markdown ohne HTML-Bloat.
-3. **Quellcode-Wartbarkeit**: Hält `.md`-Dateien sauber, lesbar und maschinell analysierbar.
+Container-Kopfzeilen akzeptieren positionale Strings in Anführungszeichen, benannte `key:value`- oder `key="value"`-Attribute sowie abschließende `# comments`:
 
-## Rekursive Verschachtelung & Explizite Schließer
+- **Positionale Kurzform**: Zeichenketten in Anführungszeichen werden automatisch dem Hauptfeld zugeordnet (etwa `title` oder `url`).
+- **Benannte Angaben**: `title:"..."`, `url:"..."`, `icon:"..."`, `color:#...` können in beliebiger Reihenfolge stehen.
+- **Inline-Kommentare**: Text nach `#` in der öffnenden oder schließenden Marker-Zeile wird vor dem Rendern entfernt.
 
+## Verschachtelung und explizite Abschlüsse
+
+Wenn du Container ineinander verschachtelst, verwende explizit benannte schließende Tags (`::: /callout`, `::: /card`), damit jede Blockgrenze eindeutig bleibt:
 
 ```markdown
-::: card title:"Architektur-Übersicht" # Übergeordnete Karte
-    ::: callout info title:"Asynchrones I/O" # Innere Callout
-    Dieses Modul nutzt eine asynchrone, nicht-blockierende I/O-Pipeline.
-    ::: /callout # Schließt innere Callout
-    ::: button title:"Kern-Engine erkunden" url:"/#architecture"
-::: /card # Schließt übergeordnete Karte
+::: card "Asynchrone Build-Pipeline" icon:"cpu"
+    ::: callout info "Inkrementeller Cache"
+    Unveränderte Seiten überspringen die Neukompilierung über `.docmd/`.
+    ::: /callout
+    ::: button "Engines entdecken" url:"../../engines/index.md" icon:"arrow-right" /:::
+::: /card
 ```
 
-[Leitfaden für verschachtelte Container lesen](nested-containers.md)
+## Weiterführend
 
-## Neue Container in v0.11.0
-
-| Komponente | Schlüsselwort | Einsatzbereich |
-| :--- | :--- | :--- |
-| **[Code-Gruppen](code-group.md)** | `code-group` | Sprachunabhängige synchronisierte Code-Tabs für beliebige Sprachen und Tools. |
-| **[Diff-Viewer](diff.md)** | `diff` | Interaktive Unified- und Split-Diffs aus Inline-Blöcken oder Projektdateien. |
-| **[Dateibaum](filetree.md)** | `filetree` | Visuelle Verzeichnis- und Projektbäume aus eingerückten Listen. |
-| **[Parameter & Felder](param.md)** | `param`, `field`, `response-field` | Strukturierte API-, CLI- und Konfigurations-Parameter mit Verschachtelung. |
-| **[Farbblöcke](colors.md)** | `color`, `colors` | Farbkarten und kompakte Pills mit WCAG-Kontrast, RGB-Anzeige und Klick-zum-Kopieren. |
-| **[Vorschaukacheln](tile.md)** | `tile` | Klickbare Karten mit Icons oder 16:9-Bildern und ausgewogenen Grid-Höhen. |
+::: grids
+    ::: grid
+        ::: tile "Verschachtelte Container" url:"./nested-containers.md" icon:"layers" description:"Kompositionsmuster und Empfehlungen für Verschachtelungen." /:::
+    :::
+    ::: grid
+        ::: tile "MDX-Komponenten" url:"../mdx.md" icon:"component" description:"Nutze JSX-Syntax für dieselben zugrundeliegenden Container-Bausteine." /:::
+    :::
+:::

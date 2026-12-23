@@ -1,94 +1,92 @@
 ---
 title: "Hero Sections"
-description: "Build high-impact landing page headers and marketing highlights in Markdown in docmd."
+description: "Build landing page headers with split media panels, ambient glow effects, and scroll-snap sliders directly in Markdown."
+type: container
 ---
 
-The `hero` container creates visually striking landing page headers. It handles split media layouts, background glow effects, and interactive carousels without requiring raw HTML markup.
+The `hero` container renders full-bleed landing page headers with split text-and-media layouts, radial background glow, and multi-slide carousels without writing raw HTML layouts.
 
-## Container Syntax
-
-```markdown
-::: hero [layout:split|slider] [glow:true|false] # Hero container opener
-::: slide # Individual carousel slide opener
-# Isomorphic Core Engine
-Renders statically and runs client-side without full page reloads.
-::: /slide # Explicit slide closer
-
-::: slide # Second slide opener
-# AI Context Optimisation
-Structure-aware parsing for LLM agents.
-::: /slide
-::: /hero # Explicit hero closer
-```
-
-## Features & Supported Attributes
-
-| Parameter / Property | Type | Description |
-| :--- | :--- | :--- |
-| **Layout Variant** | `layout:split` \| `layout:slider` | `split` divides into hero text and media areas; `slider` creates a scroll-snap carousel. |
-| **Glow Effect** | `glow:true` \| `glow:false` | Injects a subtle radial gradient glow behind the hero section. |
-| **Sub-Containers** | `::: slide` ... `::: /slide` | Defines individual slides inside a slider layout. Legacy `== slide` is also supported. |
-| **Closing Tags** | `::: /hero`, `::: /slide`, `:::` | Supports explicit named closing tags or generic `:::` closers. |
-
-
-## Usage Examples
-
-### Split Layout
-
-Use the `== side` separator to divide content into a primary hero text area and a secondary media area:
-
-```markdown
-::: hero layout:split glow:true # Split header layout
-# docmd
-Isomorphic execution engine. AI-optimised documentation.
-
-::: button title:"Quickstart Guide" url:"../../getting-started/quick-start.md" color:blue
-
-== side
-::: embed url:"https://www.youtube.com/watch?v=0CSyIBHQy9g"
-::: /hero
-```
+## Live preview
 
 ::: hero layout:split glow:true
-# docmd
-Isomorphic execution engine. AI-optimised documentation.
+<p style="font-size:2rem;font-weight:750;line-height:1.15;margin:0 0 0.5rem;">docmd</p>
 
-::: button "Quickstart Guide" ../../getting-started/quick-start.md color:blue
+Isomorphic Markdown compiler. Documentation for humans and AI agents.
+
+::: button "Quick Start" url:"../../getting-started/quick-start.md" icon:"rocket" /:::
 
 == side
-::: embed "https://www.youtube.com/watch?v=0CSyIBHQy9g"
+::: embed "https://www.youtube.com/watch?v=0CSyIBHQy9g" /:::
 ::: /hero
 
-### Slider Layout
-
-Use explicit `::: slide` sub-containers to build an interactive carousel of hero content panels:
+## Syntax
 
 ```markdown
-::: hero layout:slider # Interactive slider container
-::: slide # Panel 1
-# Isomorphic Core Engine
-Renders statically and runs client-side without full page reloads.
+::: hero layout:slider glow:true
+::: slide
+# Fast Static Builds
+Compile Markdown into static HTML, offline search, and AI outputs in one command.
 ::: /slide
 
-::: slide # Panel 2
-# AI Context Optimisation
-Structure-aware parsing for LLM agents.
+::: slide
+# AI-Ready Knowledge
+Generate llms.txt, OKF concept graphs, and a local MCP server automatically.
 ::: /slide
 ::: /hero
 ```
+
+## Options and attributes
+
+| Attribute | Values | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `layout` | `split` \| `slider` | Default centred | `split` divides text and media via `== side`; `slider` creates a scroll-snap carousel. |
+| `glow` | `true` \| `false` | `false` | Adds a subtle radial accent glow behind the hero container. |
+| `::: slide` | Sub-container | - | Wraps each carousel slide inside `layout:slider` (legacy `== slide` also supported). |
+| `== side` | Separator | - | Splits primary text (left) from media (right) inside `layout:split`. |
+
+## Examples
+
+### Split header layout
+
+```markdown
+::: hero layout:split glow:true
+# docmd
+Documentation for humans and AI agents.
+
+::: button "Quick Start" url:"../../getting-started/quick-start.md" icon:"rocket" /:::
+
+== side
+::: embed "https://www.youtube.com/watch?v=0CSyIBHQy9g" /:::
+::: /hero
+```
+
+### Multi-slide carousel
 
 ::: hero layout:slider
 ::: slide
-# Isomorphic Core Engine
-Renders statically and executes client-side smoothly.
+<p style="font-size:1.75rem;font-weight:750;line-height:1.2;margin:0 0 0.45rem;">Isomorphic Core Engine</p>
+
+Compiles statically at build time and runs client-side for instant live previews.
 ::: /slide
 
 ::: slide
-# AI Context Optimisation
-Structure-aware parsing for LLM agents.
+<p style="font-size:1.75rem;font-weight:750;line-height:1.2;margin:0 0 0.45rem;">AI Context Generation</p>
+
+Emits structured `llms.txt` and Open Knowledge Format bundles alongside every build.
 ::: /slide
 ::: /hero
 
-::: callout tip "Hero Design Best Practices" icon:lightbulb
-Use `glow:true` on dark-themed sites for a premium visual effect. Place `::: button` elements in the primary text section before `== side` to guarantee proper mobile stacking order.
+::: callout tip "Mobile stacking order" icon:lightbulb
+Place primary calls to action (`::: button`) before `== side` so text and buttons appear above images or videos on narrow viewports.
+:::
+
+## Related
+
+::: grids
+    ::: grid
+        ::: tile "Landing Page Layout" url:"../../layouts/landing.md" icon:"layout-dashboard" description:"Pair hero sections with full-width landing pages." /:::
+    :::
+    ::: grid
+        ::: tile "Preview Tiles" url:"./tile.md" icon:"layout-grid" description:"Follow a hero header with clickable feature tiles." /:::
+    :::
 :::

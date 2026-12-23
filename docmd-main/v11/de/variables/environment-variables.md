@@ -1,71 +1,77 @@
 ---
-title: Referenz für Umgebungsvariablen
-description: Umgebungsvariablen aus CI/CD-Pipelines über env.* und DOCMD_VAR_* in docmd-Dokumentation einbinden.
+title: "Umgebungsvariablen"
+description: Wie du CI/CD- und System-Umgebungsvariablen sicher über security.allowEnv, env.* und DOCMD_VAR_* in docmd-Dokumentation und -Konfiguration einbindest.
 ---
 
-# Referenz für Umgebungsvariablen
+Binde CI/CD- und Build-Zeit-Umgebungsvariablen sicher in deine Markdown-Inhalte und Konfigurationsstrings ein. Um das versehentliche Veröffentlichen von Geheimnissen zu verhindern, gibt `docmd` nur Variablen mit dem Präfix `DOCMD_VAR_` oder explizit über `security.allowEnv` freigegebene Variablen weiter.
 
-docmd ermöglicht es Ihnen, System-Umgebungsvariablen direkt in Dokumentationsinhalte und Konfigurationen einzuspeisen — ideal für die nahtlose Integration in CI/CD-Pipelines (z. B. GitHub Actions, GitLab CI, Vercel oder Netlify).
+## Freigegebene Umgebungsvariablen nutzen
 
-## Zugriff auf Umgebungsvariablen über `env.*`
+Deklariere erlaubte Umgebungsvariablen in `docmd.config.json` unter `security.allowEnv` und greife anschließend über das Präfix `env.` darauf zu:
 
-Jede während des Builds verfügbare System-Umgebungsvariable kann mit dem Präfix `env.` angesprochen werden:
+```json "docmd.config.json"
+{
+  "security": {
+    "allowEnv": ["ENVIRONMENT", "GITHUB_RUN_ID", "GITHUB_REF_NAME"]
+  }
+}
+```
 
 ```markdown
-Bereitgestellt in Umgebung: **\{{ env.ENVIRONMENT || 'development' }}**.
+Deployt in der Infrastruktur-Umgebung: **\{{ env.ENVIRONMENT || 'development' }}**.
 Build-ID: `\{{ env.GITHUB_RUN_ID || 'local' }}`
 Branch: `\{{ env.GITHUB_REF_NAME || 'main' }}`
 ```
 
-### Fallback-Werte angeben
+### Fallback-Werte
 
-Da Umgebungsvariablen lokal oft nicht gesetzt sind, empfiehlt sich immer ein aussagekräftiger Fallback mit `||`:
+In der lokalen Entwicklung sind nicht immer alle Umgebungsvariablen gesetzt. Gib deshalb immer einen sinnvollen Fallback mit `||` an:
 
 ```markdown
-Staging-Endpunkt:
+Verbinde dich mit unserem Staging-Gateway:
 `\{{ env.STAGING_GATEWAY_URL || "https://sandbox.gateway.io" }}`
 ```
 
-## Zero-Prefix-Promotion über `DOCMD_VAR_*`
+## Automatische Hochstufung ohne Präfix
 
-Um das `env.`-Präfix in Markdown-Dateien zu vermeiden, werden alle mit `DOCMD_VAR_` beginnenden Umgebungsvariablen automatisch auf die oberste Ebene befördert:
+Wenn du in Markdown-Dokumenten nicht jedes Mal `env.` voranstellen möchtest, wird jede Umgebungsvariable mit dem Präfix `DOCMD_VAR_` automatisch auf die oberste Ebene hochgestuft:
 
 ```bash
-# In Ihrer Pipeline oder .env:
+# In deiner CI/CD-Pipeline oder .env:
 export DOCMD_VAR_API_HOST="https://api.production.internal"
 export DOCMD_VAR_RELEASE_CHANNEL="beta"
 ```
 
-In Ihren Markdown-Dokumenten:
+In deinen Markdown-Dokumenten:
 
 ```markdown
-Unser Server-Endpunkt: `\{{ API_HOST }}`.
+Unser Server-Endpunkt lautet `\{{ API_HOST }}`.
 Aktueller Release-Kanal: **\{{ RELEASE_CHANNEL }}**.
 ```
 
-::: callout info "Duale Zugriffssyntax" icon:layers
-Beide Variablen können weiterhin auch über ihren vollen Namen angesprochen werden (`\{{ DOCMD_VAR_API_HOST }}`).
+::: callout info "Doppelte Zugriffssyntax" icon:layers
+Beide Variablen lassen sich weiterhin auch über ihren vollständigen Namen (`\{{ DOCMD_VAR_API_HOST }}`) ansprechen.
 :::
 
-::: callout warning "Vertrauliche Zugangsdaten & Geheimnisse" icon:shield-alert
-Veröffentlichen Sie niemals private API-Schlüssel oder Datenbank-Passwörter über Build-Variablen! Alles, was zur Build-Zeit aufgelöst wird, landet im statischen Quelltext der Website. Für vertrauliche Werte nutzen Sie die Client-Laufzeit (`window.docmd.var.set`).
+::: callout warning "Sensible Zugangsdaten & private Geheimnisse" icon:shield-alert
+Gib niemals private API-Schlüssel oder Datenbank-Zugangsdaten über Build-Zeit-Variablen weiter! Alles, was während `docmd build` aufgelöst wird, landet im statischen HTML und ist für jeden sichtbar, der den Seitenquelltext inspiziert. Für private benutzerbezogene Zugangsdaten nutze die Client-Runtime-Personalisierung (`window.docmd.var.set`).
 :::
 
-## CI/CD-Pipeline-Integration
+## Integration in CI/CD-Pipelines
 
-So binden Sie dynamische Metadaten in Ihren automatisierten Deployment-Ablauf ein:
+Mit diesen Schritten schleust du dynamische Build-Metadaten in deine Dokumentations-Pipeline ein:
 
 ::: steps
 ::: step "Pipeline-Umgebungsvariablen deklarieren" icon:settings
-Konfigurieren Sie Ihre Pipeline so, dass Umgebungsvariablen exportiert werden (z. B. mit `DOCMD_VAR_`-Präfix).
+Konfiguriere deine Deployment-Pipeline so, dass sie die gewünschten Umgebungsvariablen exportiert. Eigene Variablen kannst du für den direkten Zugriff auf Top-Level-Ebene mit `DOCMD_VAR_` versehen.
 :::
 
 ::: step "Compiler ausführen" icon:terminal
-Führen Sie `docmd build` aus. Der Compiler liest `process.env` automatisch aus.
+Starte `docmd build`. Der Compiler liest automatisch `process.env` aus und registriert alle zulässigen Variablen.
 :::
 
-::: step "Kompilierte Dokumentation bereitstellen" icon:cloud
-Das Ausgabeverzeichnis enthält fertiges statisches HTML mit allen aufgelösten Werten.
+::: step "Kompilierte Artefakte deployen" icon:cloud
+Das Ausgabeverzeichnis enthält statisches HTML, in das alle Umgebungsvariablen bereits fest eingebacken sind.
 :::
 ::: /steps
 
@@ -89,7 +95,7 @@ jobs:
         with:
           node-version: 22
 
-      - name: Dokumentation bauen
+      - name: Build Documentation
         run: npx @docmd/core build
         env:
           DOCMD_VAR_DEPLOYED_AT: ${{ github.event.head_commit.timestamp }}

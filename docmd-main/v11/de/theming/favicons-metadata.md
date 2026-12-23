@@ -1,26 +1,26 @@
 ---
-title: "Anpassen von Favicons & Metadaten"
-description: "Konfigurieren Sie Website-Favicons, OpenGraph-Karten und Twitter-Metadaten in docmd für Social Sharing und Suchmaschinen."
+title: "Favicons & Metadaten"
+description: "Konfiguriere Website-Favicons, OpenGraph-Karten und Twitter-Metadaten in docmd für Social-Sharing und Suchmaschinen."
 ---
 
-Benutzerdefinierte Favicons und OpenGraph-Metadaten stellen sicher, dass Ihre Dokumentation professionell aussieht, wenn sie in Browser-Tabs als Lesezeichen gespeichert oder über soziale Netzwerke und Kommunikationskanäle geteilt wird.
+Eigene Favicons und OpenGraph-Metadaten sorgen dafür, dass deine Dokumentation in Browser-Tabs, Lesezeichen, sozialen Netzwerken und Messengern professionell dargestellt wird.
 
-## Favicon-Konfiguration
+## Favicon konfigurieren
 
-Platzieren Sie Ihre Favicon-Datei (z. B. `favicon.svg` oder `favicon.ico`) in Ihrem `assets/`-Verzeichnis und konfigurieren Sie die Eigenschaft `favicon` in `docmd.config.json`:
+Lege deine Favicon-Datei (z. B. `favicon.svg` oder `favicon.ico`) in deinem `assets/`-Verzeichnis ab und setze die Eigenschaft `favicon` in `docmd.config.json`:
 
 ```json "docmd.config.json"
 {
-  "title": "Dokumentations-Kern",
+  "title": "Documentation Core",
   "favicon": "/assets/favicon.svg"
 }
 ```
 
-`docmd` verwaltet die Pfadauflösung und Cache-Busting-Header während der Kompilierung automatisch.
+`docmd` übernimmt Pfadauflösung und Cache-Busting beim Kompilieren automatisch.
 
 ## Globale SEO- & Social-Metadaten
 
-Konfigurieren Sie das integrierte [SEO-Plugin](../plugins/seo.md) in `docmd.config.json`, um website-weite Meta-Tags und Social-Card-Vorschauen zu generieren:
+Konfiguriere das integrierte [SEO-Plugin](../plugins/seo.md) in `docmd.config.json`, um websiteweite Meta-Tags und Social-Card-Vorschauen zu erzeugen:
 
 ```json "docmd.config.json"
 {
@@ -40,20 +40,20 @@ Konfigurieren Sie das integrierte [SEO-Plugin](../plugins/seo.md) in `docmd.conf
 }
 ```
 
-## Metadaten-Überschreibungen auf Seitenebene
+## Seitenbezogene Metadaten-Überschreibungen
 
-Überschreiben Sie website-weite SEO-Standards für bestimmte Seiten mithilfe der Eigenschaft `seo` im [Seiten-Frontmatter](../content/frontmatter.md):
+Überschreibe globale SEO-Standards für einzelne Seiten über die Eigenschaft `seo` im [Seiten-Frontmatter](../content/frontmatter.md):
 
 ```yaml
 ---
-title: "Ankündigung des Haupt-Releases"
-description: "Übersicht über neue Funktionen in docmd."
+title: "Ankündigung eines Major-Releases"
+description: "Überblick über die neuen Funktionen in docmd."
 seo:
   image: "/assets/v09-banner.png"
   keywords: ["release", "v09", "dokumentation", "performance"]
 ---
 ```
 
-::: callout tip "Favicons mit mehreren Auflösungen" icon:lightbulb
-Die Konfigurationseinstellung `favicon` auf oberster Ebene deckt primäre Browseranforderungen ab. Für Favicon-Sets mit mehreren Auflösungen (wie Apple Touch Icons oder Android-Web-Manifeste) injizieren Sie zusätzliche `<link>`-Header über benutzerdefinierte Plugins oder Template-Head-Slots.
+::: callout tip "Favicons in mehreren Auflösungen" icon:lightbulb
+Die Top-Level-Option `favicon` deckt die wichtigsten Browser-Anforderungen ab. Für mehrstufige Favicon-Sets (wie Apple Touch Icons oder Android-Web-Manifeste) kannst du zusätzliche `<link>`-Tags über eigene Plugins oder Head-Slots im Template einfügen.
 :::

@@ -1,71 +1,73 @@
 ---
-title: "Deployment-Übersicht"
-description: "Stellen Sie von docmd generierte statische Dokumentation auf Zero-Config-Vorlagen, selbstgehosteten Webservern, Docker oder Cloud-Plattformen bereit."
+title: "Deployment"
+description: "Veröffentliche mit docmd erzeugte statische Dokumentationen über Zero-Config-Templates, selbstgehostete Webserver, Docker oder Cloud-Plattformen."
 ---
 
-`docmd` kompiliert statische Dokumentations-Websites in in sich geschlossene Ausgabeverzeichnisse (Standard: `site/`), die keine serverseitigen Laufzeitumgebungen erfordern.
+docmd kompiliert statische Dokumentations-Websites in eigenständige Ausgabeverzeichnisse (Standard: `site/`), die keinerlei serverseitige Laufzeitumgebung benötigen.
+
+![Illustration der Deployment-Pipeline für statische Websites](/assets/images/docs/deployment-pipeline.webp){.size-large .align-centre}
 
 ```bash
 npx @docmd/core build
 ```
 
-## Auswahl einer Bereitstellungsmethode
+## Die passende Deployment-Methode wählen
 
-Wählen Sie ein Bereitstellungsmuster basierend auf den Infrastrukturanforderungen:
+Wähle das Deployment-Muster entsprechend deiner Infrastruktur:
 
-| Strategie | Primärer Anwendungsfall | Zielort |
+| Strategie | Hauptanwendungsfall | Zielplattform |
 | :--- | :--- | :--- |
-| **[Starter-Template](./starter-template)** | Schnelle Erstellung neuer Repositories mit vorkonfigurierten GitHub Actions. | GitHub Pages |
-| **[GitHub Action](./github-action)** | Automatisierte CI/CD-Integration für bestehende Quell-Repositories. | GitHub Pages / Eigene CI |
-| **[Deployer CLI-Tool](./deployer)** | Automatisierte Generierung von Serverkonfigurationen und Containerdateien. | Docker, NGINX, Caddy, Vercel, Netlify |
+| **[Starter-Template](./starter-template)** | Schnelles Anlegen neuer Repositories mit vorkonfigurierten GitHub Actions. | GitHub Pages |
+| **[GitHub Action](./github-action)** | Automatisierte CI/CD-Integration für bestehende Quellcode-Repositories. | GitHub Pages / eigene CI |
+| **[Deployer-CLI-Tool](./deployer)** | Automatische Erzeugung von Server-Konfigurationen und Container-Dateien. | Docker, NGINX, Caddy, Vercel, Netlify |
 
 ## Starter-Template
 
-Der schnellste Weg für eigenständige Dokumentationsprojekte. Klonen Sie das offizielle Template-Repository, das eine Standard-`docmd.config.json`, Beispielseiten und einen vorkonfigurierten GitHub Actions-Workflow für automatisierte Bereitstellungen beim Push enthält.
+Der schnellste Weg für eigenständige Dokumentationsprojekte. Klone das offizielle Template-Repository mit einer Standard-`docmd.config.json`, Beispielseiten und einem vorkonfigurierten GitHub-Actions-Workflow für automatische Deployments bei jedem Push.
 
-: [Starter-Template-Leitfaden](./starter-template)
+::: button "Anleitung zum Starter-Template" ./starter-template /:::
 
 ## GitHub Action
 
-Die GitHub Action `docmd-io/deploy` kompiliert Ihre Dokumentation und stellt den Ausgabeverzeichnispfad für nachgelagerte Veröffentlichungsschritte bereit. Verwenden Sie dies, um docmd in bestehende CI/CD-Pipelines zu integrieren, ohne Projektdateistrukturen zu ändern.
+Die GitHub Action `docmd-io/deploy` kompiliert deine Dokumentation und stellt den Pfad des Ausgabeverzeichnisses für nachgelagerte Deployment-Schritte bereit. Ideal, um docmd in bestehende CI/CD-Pipelines einzubinden, ohne die Projektstruktur umbauen zu müssen.
 
-: [GitHub Action-Leitfaden](./github-action)
+: [Anleitung zur GitHub Action](./github-action)
 
 ## Deployer-Tool
 
-Der Befehl `deploy` parst Ihre Konfiguration `docmd.config.json` und generiert produktionsbereite Konfigurationsdateien, die auf Ihre Projekteinstellungen, SPA-Routing-Präferenzen und Asset-Verzeichnisse zugeschnitten sind:
+Der Befehl `deploy` liest deine `docmd.config.json` aus und erzeugt produktionsreife Konfigurationsdateien passend zu deinen Projekteinstellungen, SPA-Routing-Optionen und Asset-Verzeichnissen:
 
 ```bash
 # Selbstgehostete Infrastruktur
 npx @docmd/core deploy --docker          # Multi-Stage-Dockerfile + .dockerignore
-npx @docmd/core deploy --nginx           # Produktions-NGINX-Konfiguration
+npx @docmd/core deploy --nginx           # Produktionsreife NGINX-Konfiguration
 npx @docmd/core deploy --caddy           # Caddyfile mit automatischem HTTPS
 
 # Cloud- & Serverless-Plattformen
-npx @docmd/core deploy --github-pages    # GitHub Actions-Workflow
+npx @docmd/core deploy --github-pages    # GitHub-Actions-Workflow
 npx @docmd/core deploy --vercel          # vercel.json-Konfiguration
 npx @docmd/core deploy --netlify         # netlify.toml-Konfiguration
 ```
 
-: [Deployer CLI-Referenz](./deployer)
+: [Deployer-CLI-Referenz](./deployer)
 
 ## Unterstützte Hosting-Plattformen
 
 * **[Docker-Image](./docker)**: Offizielles Multi-Architektur-Image für containerisierte Umgebungen.
 * **[NGINX](./nginx)**: Selbstgehostete Reverse-Proxy-Konfiguration.
 * **[Caddy](./caddy)**: Selbstgehosteter Webserver mit automatischer TLS-Zertifikatsverwaltung.
-* **[Vercel](./vercel)**: Cloud-Bereitstellungskonfiguration mit Optimierung statischer Assets.
+* **[Vercel](./vercel)**: Cloud-Deployment-Konfiguration mit Optimierung statischer Assets.
 * **[Netlify](./netlify)**: Git-gestütztes Continuous Deployment.
-* **[Cloudflare Pages](./cloudflare-pages)**: Edge-natives statisches Site-Hosting mit integrierter CI/CD.
-* **[Firebase Hosting](./firebase)**: Google-CDN-Bereitstellung mit GitHub Actions-Integration.
+* **[Cloudflare Pages](./cloudflare-pages)**: Edge-natives Hosting für statische Websites mit integriertem CI/CD.
+* **[Firebase Hosting](./firebase)**: Google-CDN-Deployment mit GitHub-Actions-Integration.
 
-## Produktions-Checkliste
+## Checkliste für den Produktivbetrieb
 
-1. **Kanonische Site-URL**: Geben Sie `url` in `docmd.config.json` an, um genaue kanonische Tags, Open-Graph-URLs und Sitemap-Einträge zu generieren.
-2. **Pfad-Weiterleitungen**: Bewahren Sie alte URL-Pfade während der Migration unter Verwendung der `redirects`-Konfiguration auf.
-3. **Analytics-Integration**: Aktivieren Sie das `analytics`-Plugin, um Besucherverkehr und Suchmetriken zu verfolgen.
-4. **KI-Kontextdateien**: Aktivieren Sie das `llms`-Plugin, um maschinenlesbare `llms.txt`- und `llms-full.txt`-Dateien auszugeben.
+1. **Kanonische Website-URL**: Gib `url` in `docmd.config.json` an, damit korrekte Canonical-Tags, OpenGraph-URLs und Sitemap-Einträge erzeugt werden.
+2. **Pfad-Weiterleitungen**: Erhalte ältere URL-Pfade bei Migrationen über die Konfiguration `redirects`.
+3. **Analytics-Integration**: Aktiviere das Plugin `analytics`, um Besucherzahlen und Suchmetriken auszuwerten.
+4. **KI-Kontextdateien**: Aktiviere das Plugin `llms`, um maschinenlesbare Dateien `llms.txt` und `llms-full.txt` auszugeben.
 
-::: callout tip "Benutzerdefinierte 404-Seiten" icon:info
-`docmd` kompiliert eine eigenständige `404.html`-Seite im Ausgabestamm Ihrer Website. Die meisten statischen Hosts liefern diese Datei automatisch für nicht zugeordnete Routen aus.
+::: callout tip "Eigene 404-Seiten" icon:info
+docmd kompiliert eine eigenständige `404.html` direkt in das Ausgabeverzeichnis deiner Website. Die meisten statischen Hoster liefern diese Datei bei unbekannten Routen automatisch aus.
 :::

@@ -1,18 +1,18 @@
 ---
-title: "Eigene Styles & Skripte"
-description: "Injizieren Sie benutzerdefinierte CSS- und JavaScript-Dateien in Ihre docmd-Website, um Layoutstile, Markenidentität und Client-Verhalten zu erweitern."
+title: "Eigenes CSS & JS"
+description: "Binde eigene CSS- und JavaScript-Dateien in deine docmd-Website ein, um Layout-Stile, Markenauftritt und Client-Verhalten zu erweitern."
 ---
 
-Während `docmd`-Themes flexible visuelle Standards bieten, können Sie benutzerdefinierte Stylesheets und interaktive Skripte über die Array-Optionen `theme.customCss` und `theme.customJs` in `docmd.config.json` injizieren.
+Während `docmd`-Themes bereits flexible visuelle Standards bieten, kannst du über die Array-Optionen `theme.customCss` und `theme.customJs` in `docmd.config.json` eigene Stylesheets und interaktive Skripte einbinden.
 
-## Konfiguration für eigene Styles & Skripte
+## Konfiguration für eigenes CSS & JS
 
-Eigene Stylesheets und clientseitige Skripte werden symmetrisch unter dem `theme`-Block konfiguriert:
+Eigene Stylesheets und clientseitige Skripte werden symmetrisch im `theme`-Block konfiguriert:
 
 ```json "docmd.config.json"
 {
+  "template": "default",
   "theme": {
-    "name": "default",
     "customCss": [
       "/assets/css/branding.css"
     ],
@@ -24,12 +24,12 @@ Eigene Stylesheets und clientseitige Skripte werden symmetrisch unter dem `theme
 ```
 
 ::: callout info title:"Abwärtskompatibilität" icon:history
-In früheren Versionen von docmd wurde benutzerdefiniertes JavaScript über ein Top-Level-Array `"customJs"` und eigenes CSS über `"customCss"` konfiguriert. Beide Top-Level-Schlüssel werden weiterhin vollständig als Fallbacks unterstützt, die Verschachtelung unter `"theme"` ist jedoch der empfohlene moderne Standard.
+In früheren Versionen von docmd wurden eigenes JavaScript über ein Top-Level-Array `"customJs"` und eigenes CSS über `"customCss"` konfiguriert. Beide Top-Level-Schlüssel werden weiterhin als Fallback unterstützt, die Verschachtelung unter `"theme"` ist jedoch der empfohlene moderne Standard.
 :::
 
-## Benutzerdefinierte CSS-Überschreibungen
+## Eigene CSS-Überschreibungen
 
-Verwenden Sie `theme.customCss`, um Standard-Theme-Variablen zu überschreiben oder neue Layoutregeln einzuführen:
+Verwende `theme.customCss`, um Standard-Theme-Variablen zu überschreiben oder eigene Layout-Regeln hinzuzufügen:
 
 ```json "docmd.config.json"
 {
@@ -41,15 +41,15 @@ Verwenden Sie `theme.customCss`, um Standard-Theme-Variablen zu überschreiben o
 }
 ```
 
-### Ausführungsschritte
+### Ablauf
 
-1. Platzieren Sie Ihre CSS-Datei im Assets-Verzeichnis Ihres Projekts (z. B. `docs/assets/css/branding.css`).
-2. `docmd` kopiert Assets während des Builds in das kompilierte Ausgabeverzeichnis und fügt `<link>`-Tags automatisch in die Seitenheader ein.
-3. Benutzerdefinierte CSS-Dateien werden **nach** den Theme-Stilen geladen, um sicherzustellen, dass Ihre benutzerdefinierten Regeln die Standard-Theme-Deklarationen sauber überschreiben.
+1. Lege deine CSS-Datei im Assets-Verzeichnis deines Projekts ab (z. B. `docs/assets/css/branding.css`).
+2. `docmd` kopiert Assets beim Build in das Ausgabeverzeichnis und fügt die `<link>`-Tags automatisch in den `<head>`-Bereich der Seiten ein.
+3. Eigene CSS-Dateien werden **nach** den Theme-Styles geladen, sodass deine Regeln die Standardwerte sauber überschreiben.
 
 ## Integration von eigenem JavaScript
 
-Verwenden Sie `theme.customJs` für Skripte, die interaktive Funktionen hinzufügen oder Analytics von Drittanbietern integrieren:
+Verwende `theme.customJs`, um Client-Skripte für zusätzliche Interaktivität oder Drittanbieter-Analytics einzubinden:
 
 ```json "docmd.config.json"
 {
@@ -61,25 +61,25 @@ Verwenden Sie `theme.customJs` für Skripte, die interaktive Funktionen hinzufü
 }
 ```
 
-### Bewusstsein für den SPA-Router-Lebenszyklus
+### Lebenszyklus des SPA-Routers beachten
 
-Benutzerdefinierte Skripte werden am Ende des `<body>`-Elements geladen. Da `docmd` während der Client-Navigation als **Single Page Application (SPA)** arbeitet:
+Eigene Skripte werden am Ende des `<body>`-Elements geladen. Da `docmd` bei der Navigation im Client als **Single Page Application (SPA)** arbeitet, gilt:
 
-* Vollständige Seitenneuladevorgänge finden beim Klicken auf interne Links nicht statt.
-* Skripte, die DOM-Elemente untersuchen oder Event-Listener an diese anhängen, sollten SPA-Router-Lebenszyklus-Ereignisse abonnieren.
+* Beim Klick auf interne Links erfolgt kein vollständiges Neuladen der Seite.
+* Skripte, die DOM-Elemente auslesen oder Event-Listener registrieren, sollten sich an die Lebenszyklus-Events des SPA-Routers hängen.
 
-Vollständige Ereignissignaturen und Codebeispiele finden Sie unter [Clientseitige Ereignisse](../reference/client-side-events.md).
+Vollständige Event-Signaturen und Code-Beispiele findest du in der [Browser- & Events-API](../api/browser.md).
 
-## Kaskaden-Reihenfolge
+## Ladereihenfolge (Kaskade)
 
-Stylesheets und Skripte werden in einer vorhersehbaren dreistufigen Reihenfolge geladen, sodass Ihre benutzerdefinierten Regeln immer Vorrang haben:
+Stylesheets und Skripte werden in einer klar definierten dreistufigen Reihenfolge geladen, damit deine eigenen Regeln immer Vorrang haben:
 
-1. **Kern und Theme**: Basisstile und Farbpaletten laden zuerst.
-2. **Templates und Plugins**: Strukturelle Layout-Templates und Plugin-Assets laden als Nächstes.
-3. **Benutzerdefiniertes CSS und JS**: Ihre `customCss`- und `customJs`-Dateien laden zuletzt, sodass Ihre Deklarationen die Standardwerte sicher überschreiben.
+1. **Core und Theme**: Basisstile und Farbpaletten werden zuerst geladen.
+2. **Templates und Plugins**: Strukturelle Layout-Templates und Plugin-Assets folgen danach.
+3. **Eigenes CSS und JS**: Deine `customCss`- und `customJs`-Dateien werden zuletzt geladen und überschreiben damit zuverlässig die Standards.
 
-Um mehr über strukturelle Layout-Überschreibungen zu erfahren, erkunden Sie [Templates](templates.md).
+Mehr zu strukturellen Layout-Anpassungen findest du unter [Templates](templates.md).
 
-::: callout tip "Bereichsbezogene benutzerdefinierte Stile" icon:lightbulb
-Bewahren Sie eine saubere Asset-Organisation durch die Trennung von `/css`- und `/js`-Unterverzeichnissen unter `assets/` wahren. Die Verwendung expliziter Klassennamen in `branding.css` verhindert Stilkonflikte mit den Kern-`docmd`-Containerregeln.
+::: callout tip "Abgegrenzte eigene Stile" icon:lightbulb
+Halte deine Assets sauber organisiert, indem du Unterordner wie `/css` und `/js` unter `assets/` trennst. Klare, spezifische Klassennamen in `branding.css` verhindern Stilkonflikte mit den Kern-Container-Regeln von `docmd`.
 :::

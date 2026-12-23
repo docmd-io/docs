@@ -5,16 +5,16 @@
     "icon": "home"
   },
   {
-    "title": "快速开始",
+    "title": "快速入门",
     "icon": "rocket",
     "collapsible": false,
     "children": [
       {
-        "title": "快速上手",
+        "title": "快速开始",
         "path": "/getting-started/quick-start"
       },
       {
-        "title": "安装",
+        "title": "安装指南",
         "path": "/getting-started/installation"
       },
       {
@@ -28,12 +28,12 @@
     ]
   },
   {
-    "title": "内容编写",
+    "title": "编写内容",
     "icon": "pencil-line",
     "collapsible": false,
     "children": [
       {
-        "title": "Frontmatter 元数据",
+        "title": "Frontmatter",
         "path": "/content/frontmatter"
       },
       {
@@ -53,7 +53,7 @@
         "path": "/content/syntax/linking"
       },
       {
-        "title": "高级格式",
+        "title": "高级排版",
         "path": "/content/syntax/advanced"
       },
       {
@@ -63,16 +63,15 @@
     ]
   },
   {
-    "title": "布局",
+    "title": "页面布局",
     "path": "/layouts/",
     "icon": "layout-template",
-    "badge": "New",
+    "badge": "新增",
     "collapsible": true,
     "children": [
       {
-        "title": "API 参考",
-        "path": "/layouts/reference",
-        "badge": "GET"
+        "title": "参考布局",
+        "path": "/layouts/reference"
       },
       {
         "title": "文章与博客",
@@ -83,13 +82,13 @@
         "path": "/layouts/landing"
       },
       {
-        "title": "空白页 (无样式)",
+        "title": "空白（无样式）",
         "path": "/layouts/blank"
       }
     ]
   },
   {
-    "title": "内置容器",
+    "title": "容器组件",
     "path": "/content/containers/",
     "icon": "blocks",
     "collapsible": true,
@@ -111,9 +110,9 @@
         "path": "/content/containers/tile"
       },
       {
-        "title": "博客与文章",
+        "title": "博客与文章列表",
         "path": "/content/containers/blogs",
-        "badge": "New"
+        "badge": "新增"
       },
       {
         "title": "选项卡",
@@ -124,7 +123,7 @@
         "path": "/content/containers/code-group"
       },
       {
-        "title": "差异对比",
+        "title": "差异对比器",
         "path": "/content/containers/diff"
       },
       {
@@ -136,7 +135,7 @@
         "path": "/content/containers/param"
       },
       {
-        "title": "色块调色板",
+        "title": "色块展示",
         "path": "/content/containers/colors"
       },
       {
@@ -144,11 +143,11 @@
         "path": "/content/containers/steps"
       },
       {
-        "title": "折叠面板",
+        "title": "折叠与手风琴",
         "path": "/content/containers/collapsible"
       },
       {
-        "title": "交互演练场",
+        "title": "在线演练场",
         "path": "/content/containers/playground"
       },
       {
@@ -156,7 +155,7 @@
         "path": "/content/containers/mermaid"
       },
       {
-        "title": "首屏 Hero",
+        "title": "首屏区块",
         "path": "/content/containers/hero"
       },
       {
@@ -174,10 +173,10 @@
       {
         "title": "图标",
         "path": "/content/containers/icons",
-        "tag": "新"
+        "badge": "新增"
       },
       {
-        "title": "提示文字",
+        "title": "文字提示",
         "path": "/content/containers/tooltip"
       },
       {
@@ -191,14 +190,19 @@
     ]
   },
   {
-    "title": "配置指南",
-    "path": "/configuration/overview",
+    "title": "站点配置",
+    "path": "/configuration/",
     "icon": "settings",
     "collapsible": true,
     "children": [
       {
         "title": "零配置模式",
         "path": "/configuration/zero-config"
+      },
+      {
+        "title": "Cloud Relay",
+        "path": "/configuration/cloud",
+        "badge": "新增"
       },
       {
         "title": "布局与界面",
@@ -213,35 +217,35 @@
         "path": "/configuration/site-banner"
       },
       {
-        "title": "侧边导航",
+        "title": "导航菜单",
         "path": "/configuration/navigation"
       },
       {
-        "title": "多语言国际化",
-        "path": "/configuration/localisation"
+        "title": "本地化",
+        "path": "/configuration/localisation/"
       },
       {
-        "title": "翻译内容",
+        "title": "多语言内容",
         "path": "/configuration/localisation/translated-content"
       },
       {
-        "title": "界面文本与 SEO",
+        "title": "界面文案与 SEO",
         "path": "/configuration/localisation/ui-strings"
       },
       {
-        "title": "多版本管理",
+        "title": "版本管理",
         "path": "/configuration/versioning"
       },
       {
-        "title": "多项目工作区",
+        "title": "多工作区",
         "path": "/configuration/workspaces"
       },
       {
-        "title": "路由重定向",
+        "title": "重定向",
         "path": "/configuration/redirects"
       },
       {
-        "title": "Cookie 同意",
+        "title": "Cookie 同意提示",
         "path": "/configuration/cookie-consent"
       },
       {
@@ -251,7 +255,8 @@
     ]
   },
   {
-    "title": "主题与外观",
+    "title": "外观与主题",
+    "path": "/theming/",
     "icon": "palette",
     "collapsible": true,
     "children": [
@@ -260,7 +265,7 @@
         "path": "/theming/templates"
       },
       {
-        "title": "亮色与暗色模式",
+        "title": "浅色与深色模式",
         "path": "/theming/light-dark-mode"
       },
       {
@@ -268,11 +273,11 @@
         "path": "/theming/fonts-branding"
       },
       {
-        "title": "自定义 CSS/JS",
+        "title": "自定义 CSS 与 JS",
         "path": "/theming/custom-css-js"
       },
       {
-        "title": "图标系统",
+        "title": "图标",
         "path": "/theming/icons"
       },
       {
@@ -280,19 +285,40 @@
         "path": "/theming/assets-management"
       },
       {
-        "title": "图标与元信息",
+        "title": "Favicon 与元数据",
         "path": "/theming/favicons-metadata"
       }
     ]
   },
   {
+    "title": "构建引擎",
+    "path": "/engines/",
+    "icon": "cpu",
+    "badge": "新增",
+    "collapsible": true,
+    "children": [
+      {
+        "title": "JavaScript 引擎",
+        "path": "/engines/js"
+      },
+      {
+        "title": "Rust 引擎",
+        "path": "/engines/rust"
+      },
+      {
+        "title": "Python 引擎",
+        "path": "/engines/python"
+      }
+    ]
+  },
+  {
     "title": "插件生态",
-    "path": "/plugins/usage",
+    "path": "/plugins/",
     "icon": "puzzle",
     "collapsible": true,
     "children": [
       {
-        "title": "全文搜索",
+        "title": "站内搜索",
         "path": "/plugins/search"
       },
       {
@@ -300,12 +326,11 @@
         "path": "/plugins/ai"
       },
       {
-        "title": "OpenAPI 文档",
-        "path": "/plugins/openapi",
-        "badge": "POST"
+        "title": "OpenAPI",
+        "path": "/plugins/openapi"
       },
       {
-        "title": "交互演练场",
+        "title": "在线演练场",
         "path": "/plugins/playground"
       },
       {
@@ -313,11 +338,11 @@
         "path": "/plugins/mermaid"
       },
       {
-        "title": "数学公式 (KaTeX)",
+        "title": "数学公式（KaTeX）",
         "path": "/plugins/math"
       },
       {
-        "title": "评论与审阅",
+        "title": "讨论串（Threads）",
         "path": "/plugins/threads"
       },
       {
@@ -325,7 +350,7 @@
         "path": "/plugins/git"
       },
       {
-        "title": "LLMs 输出",
+        "title": "LLMs",
         "path": "/plugins/llms"
       },
       {
@@ -333,7 +358,7 @@
         "path": "/plugins/okf"
       },
       {
-        "title": "Iconify 图标",
+        "title": "Iconify",
         "path": "/plugins/iconify"
       },
       {
@@ -345,7 +370,7 @@
         "path": "/plugins/sitemap"
       },
       {
-        "title": "统计分析",
+        "title": "数据分析",
         "path": "/plugins/analytics"
       },
       {
@@ -356,7 +381,7 @@
   },
   {
     "title": "变量与运行时",
-    "path": "/variables/overview",
+    "path": "/variables/",
     "icon": "braces",
     "collapsible": true,
     "children": [
@@ -379,43 +404,18 @@
     ]
   },
   {
-    "title": "博客",
-    "path": "/blog/",
-    "icon": "newspaper",
-    "badge": "New"
-  },
-  {
     "title": "迁移指南",
-    "path": "/migration/overview",
-    "icon": "arrow-right-left",
-    "collapsible": true,
-    "children": [
-      {
-        "title": "Docusaurus",
-        "path": "/migration/docusaurus"
-      },
-      {
-        "title": "MkDocs",
-        "path": "/migration/mkdocs"
-      },
-      {
-        "title": "VitePress",
-        "path": "/migration/vitepress"
-      },
-      {
-        "title": "Astro Starlight",
-        "path": "/migration/starlight"
-      }
-    ]
+    "path": "/migration/",
+    "icon": "arrow-right-left"
   },
   {
-    "title": "部署发布",
-    "path": "/deployment",
+    "title": "部署上线",
+    "path": "/deployment/",
     "icon": "upload-cloud",
     "collapsible": true,
     "children": [
       {
-        "title": "自动部署器",
+        "title": "Deployer 部署工具",
         "path": "/deployment/deployer"
       },
       {
@@ -455,14 +455,15 @@
         "path": "/deployment/firebase"
       },
       {
-        "title": "快速模板",
+        "title": "启动模板",
         "path": "/deployment/starter-template"
       }
     ]
   },
   {
     "title": "参考手册",
-    "icon": "code-2",
+    "path": "/reference/",
+    "icon": "terminal",
     "collapsible": true,
     "children": [
       {
@@ -470,99 +471,67 @@
         "path": "/reference/cli-commands"
       },
       {
-        "title": "构建 API",
-        "path": "/reference/build-api"
+        "title": "Doctor 与安全审计",
+        "path": "/reference/doctor",
+        "badge": "新增"
+      },
+      {
+        "title": "Agent Skills",
+        "path": "/reference/skills",
+        "badge": "新增"
       },
       {
         "title": "MCP 服务器",
         "path": "/reference/mcp-server"
       },
       {
-        "title": "浏览器 API",
-        "path": "/reference/browser-api"
-      },
-      {
-        "title": "客户端事件",
-        "path": "/reference/client-side-events"
-      },
-      {
-        "title": "在线编辑器",
+        "title": "实时编辑器",
         "path": "/reference/live-api"
       }
     ]
   },
   {
-    "title": "二次开发",
-    "icon": "hammer",
+    "title": "API",
+    "path": "/api/",
+    "icon": "code-2",
     "collapsible": true,
     "children": [
       {
-        "title": "开发自定义模板",
-        "path": "/development/building-templates"
+        "title": "构建与工作区 API",
+        "path": "/api/build"
       },
       {
-        "title": "开发插件",
-        "path": "/development/building-plugins"
+        "title": "插件 SDK",
+        "path": "/api/plugins"
       },
       {
-        "title": "插件示例",
-        "path": "/development/plugin-examples"
+        "title": "模板 SDK",
+        "path": "/api/templates"
       },
       {
-        "title": "Node API 参考",
-        "path": "/development/node-api-reference"
+        "title": "Node 与运行时工具",
+        "path": "/api/node"
       },
       {
-        "title": "引擎架构概览",
-        "path": "/development/engines/overview"
+        "title": "浏览器与事件 API",
+        "path": "/api/browser"
       },
       {
-        "title": "JavaScript 引擎",
-        "path": "/development/engines/js"
-      },
-      {
-        "title": "Rust 引擎",
-        "path": "/development/engines/rust"
-      },
-      {
-        "title": "本地开发配置",
-        "path": "/development/setup"
+        "title": "贡献与本地开发",
+        "path": "/api/contributing"
       }
     ]
   },
   {
-    "title": "发布说明",
+    "title": "版本说明",
+    "path": "/release-notes/",
     "icon": "package-check",
     "collapsible": true,
     "children": [
       {
-        "title": "v0.11.0 - 全新默认 UI、布局与安全加固",
+        "title": "v0.11.0 - 默认界面 v2、页面布局、博客与增量构建",
         "path": "/release-notes/0-11-0"
       }
     ]
-  },
-  {
-    "title": "参与贡献",
-    "path": "https://github.com/docmd-io/docmd?tab=contributing-ov-file",
-    "icon": "git-pull-request",
-    "external": true
-  },
-  {
-    "title": "Agent Skills",
-    "path": "https://github.com/docmd-io/docmd-skills",
-    "icon": "bot",
-    "external": true
-  },
-  {
-    "title": "GitHub",
-    "path": "https://github.com/docmd-io/docmd",
-    "icon": "github",
-    "external": true
-  },
-  {
-    "title": "社区讨论",
-    "path": "https://github.com/orgs/docmd-io/discussions",
-    "icon": "message-circle",
-    "external": true
   }
 ]

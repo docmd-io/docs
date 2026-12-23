@@ -1,6 +1,6 @@
 ---
-title: "博客"
-description: "来自 docmd 的架构实践、工程笔记与产品更新。"
+title: "工程博客"
+description: "来自 docmd 团队的工程实践指南、迁移教程与真实架构模式分享。"
 layout: landing
 pageNavigation: false
 copyWidgets: false
@@ -9,6 +9,6 @@ footerActions: false
 
 # 博客
 
-关于文档编译、全文检索、AI 知识格式与工程架构的深度文章与更新动态。
+来自 `docmd` 团队的实战工程指南、真实配置模式与迁移经验分享。
 
-::: blogs view:grid limit:6 cols:2 filter:true /:::
+::: blogs view:grid limit:8 cols:2 filter:true /:::

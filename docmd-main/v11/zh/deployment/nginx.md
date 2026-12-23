@@ -1,23 +1,25 @@
 ---
-title: "NGINX"
-description: "使用生产就绪的 NGINX 配置部署 docmd。"
+title: "NGINX 部署"
+description: "使用 npx @docmd/core deploy --nginx 在 NGINX 上自托管编译后的 docmd 静态文档，支持整洁 URL 路由、缓存头与自定义 404 页面。"
 ---
 
-NGINX 是最可靠的 Web 服务器之一。由于 docmd 的输出完全是静态的，NGINX 可以以接近零延迟的方式提供这些内容。
+NGINX 可以为 `docmd` 编译生成的静态站点提供高性能的文件分发能力。
 
-## 生成 nginx.conf
+## 生成配置文件
+
+一键生成适配当前项目设置的 `nginx.conf`：
 
 ```bash
 npx @docmd/core deploy --nginx
 ```
 
-这会生成一份针对您的项目个性化定制的 `nginx.conf`：
+生成的配置包含以下内容：
 
-- **`server_name`** 会被设置为从您的 `url` 配置中提取的主机名。如果未设置，则回退为 `localhost`。
-- **SPA 回退** (`try_files ... /index.html`) 仅在您的配置中 `layout.spa` 为 `true` 时才会包含。
-- **安全头**、GZIP 压缩以及不可变的资源缓存默认开启。
+* **`server_name`**：自动提取自 `docmd.config.json` 中的 `url` 字段（默认为 `localhost`）。
+* **SPA 回退路由**：当 `layout.spa: true` 时按需包含 `try_files $uri $uri/ /index.html;`。
+* **安全与压缩**：开启 GZIP 压缩并配置安全响应头（`X-Content-Type-Options`、`X-Frame-Options`）。
 
-### 生成内容示例
+## 配置文件结构
 
 ```nginx "nginx.conf"
 server {
@@ -26,12 +28,12 @@ server {
     root /usr/share/nginx/html;
     index index.html;
 
-    # 安全
+    # Security Headers
     server_tokens off;
     add_header X-Content-Type-Options "nosniff" always;
     add_header X-Frame-Options "SAMEORIGIN" always;
 
-    # GZIP 压缩
+    # GZIP Compression
     gzip on;
     gzip_vary on;
     gzip_min_length 256;
@@ -39,15 +41,15 @@ server {
                text/xml application/xml application/xml+rss text/javascript
                image/svg+xml;
 
-    # SPA 路由回退（仅在 layout.spa 为 true 时）
+    # SPA Routing Fallback (conditional on layout.spa)
     location / {
         try_files $uri $uri/ /index.html;
     }
 
-    # 自定义 404
+    # Custom 404 Handler
     error_page 404 /404.html;
 
-    # 缓存静态资源（6 个月，immutable）
+    # Static Asset Caching (6 months, immutable)
     location ~* \.(?:ico|css|js|gif|jpe?g|png|webp|avif|woff2?|eot|ttf|otf|svg)$ {
         expires 6M;
         access_log off;
@@ -58,11 +60,11 @@ server {
 
 ## 部署步骤
 
-1. 构建您的站点：`npx @docmd/core build`
-2. 将输出目录中的内容上传到服务器 Web 根目录（例如 `/var/www/html/` 或 `/usr/share/nginx/html/`）。
-3. 将生成的 `nginx.conf` 放入服务器的配置目录（例如 `/etc/nginx/conf.d/default.conf`）。
-4. 重启 NGINX：`sudo systemctl restart nginx`
+1. 编译站点：`npx @docmd/core build`
+2. 将编译产物（`site/`）上传至服务器的 Web 根目录（例如 `/var/www/html/` 或 `/usr/share/nginx/html/`）。
+3. 将 `nginx.conf` 复制到 `/etc/nginx/conf.d/default.conf`。
+4. 重载 NGINX 配置：`sudo systemctl reload nginx`
 
-### 重新生成
-
-修改了站点 URL，或关闭了 SPA 模式？只需再次运行 `npx @docmd/core deploy --nginx`。配置文件会自动重新生成，以匹配您当前的 `docmd.config.json`。
+::: callout tip "重新生成配置" icon:refresh-cw
+修改 `docmd.config.json` 中的 `url` 或 `layout.spa` 后，请重新运行 `npx @docmd/core deploy --nginx --force` 以同步最新的配置变更。
+:::

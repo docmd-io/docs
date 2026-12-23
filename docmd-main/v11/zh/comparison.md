@@ -1,179 +1,58 @@
 ---
-title: "横向对比"
-description: "docmd 与 Docusaurus、VitePress、MkDocs、Starlight 及 Mintlify 的详细对比：真实数据，真实功能。"
+title: "框架对比"
+description: "从运行时体积、构建速度、离线搜索与 AI 就绪度等维度，将 docmd v0.11 与 Docusaurus、VitePress、MkDocs Material、Astro Starlight 和 Mintlify 进行全面对比。"
+type: reference
 ---
 
-以下是 `docmd` 与同类工具的对比，测量数据取自基于相同硬件构建的 50 页文档站点。
+`docmd` 是一款开源（MIT）的 Markdown 文档编译器，直接输出纯静态 HTML、CSS 和 gzip 后约 9 KB 的原生 JavaScript，不打包 React、Vue 或任何前端 SPA 运行时。在 112 页规模的站点上，`docmd` v0.11 的冷构建耗时不到 1 秒，并依托 `.docmd/` 缓存实现毫秒级增量重建。本对比速查表将 `docmd` 与 Docusaurus、VitePress、MkDocs Material、Astro Starlight 及 Mintlify 并列对照，助你为代码库选出最合适的工具。
 
-## 3 秒开始编写，而不是 30 分钟
+## 架构与运行时开销
 
-::: tabs
-== tab "docmd" icon:rocket
-```bash
-npx @docmd/core dev
-```
-完成。你的文档已实时就绪。无需配置文件，无需项目初始化，无依赖臃肿。
+与依赖 React 或 Vue 客户端水合的文档工具不同，`docmd` 输出预渲染静态 HTML，并辅以轻量级渐进增强（SPA 路由切换、快捷键与按需懒加载搜索）。
 
-== tab "Docusaurus" icon:box
-```bash
-npx create-docusaurus@latest my-site classic
-cd my-site
-npm install
-npm start
-```
-四个命令，生成的项目在 `node_modules` 中占用约 250 MB，且在渲染任何有用内容前需要修改配置文件。
-
-== tab "VitePress" icon:zap
-```bash
-npx vitepress init
-```
-提示回答 5 个交互式问题，生成配置文件，然后执行 `vitepress dev`。干净，但仍需要项目脚手架。
-
-== tab "MkDocs" icon:terminal
-```bash
-pip install mkdocs-material
-mkdocs new my-site && cd my-site
-mkdocs serve
-```
-Python 生态依赖。在渲染第一页前需要 `pip`、虚拟环境和 `mkdocs.yml`。
-:::
-
-## 载荷差距真实存在
-
-读者不应下载数兆字节的 JavaScript 框架包来阅读技术文本。以下是 50 页站点上的实际浏览器网络载荷：
-
-| 生成器 | 初始加载总量 | JS 载荷 | CSS 载荷 |
-| :--- | :---: | :---: | :---: |
-| **docmd** | **~18 KB** | **~12 KB** | **~6 KB** |
-| MkDocs Material | ~40 KB | ~25 KB | ~15 KB |
-| VitePress | ~50 KB | ~35 KB | ~15 KB |
-| Mintlify | ~120 KB | ~80 KB | ~40 KB |
-| Docusaurus | ~250 KB | ~200 KB | ~50 KB |
-
-::: callout tip "为什么载荷大小很重要" icon:lightbulb
-在中端移动处理器上，每 100 KB 的 JavaScript 会消耗约 50ms 的解析和执行时间。`docmd` 的 12 KB JavaScript 体积即使在受限的移动连接上也能确保即时页面渲染。Docusaurus 为相同内容传输了 16 倍的 JavaScript。
-:::
-
-## 构建性能
-
-在 M1 MacBook Air 上针对 50 页站点的冷构建和热重构基准测试：
-
-| 生成器 | 冷构建 | 热重构 (Dev) |
-| :--- | :---: | :---: |
-| **docmd** | **~1.2s** | **~80ms** |
-| VitePress | ~2.5s | ~150ms |
-| MkDocs Material | ~3.0s | ~500ms |
-| Docusaurus | ~15s | ~2s |
-
-`docmd` 的重构即时发生，在窗口焦点切换之前就更新了浏览器。
-
-## 优雅处理缺失翻译的 i18n
-
-当用户切换到特定页面缺少翻译的语言时，大多数文档生成器都会报错。`docmd` 在构建时自动将回退解析为默认语言。
-
-| 功能 | docmd | VitePress | Docusaurus | Starlight |
-| :--- | :---: | :---: | :---: | :---: |
-| 单页回退至默认语言 | ::: icon check color:success /::: | ::: icon x color:danger /::: (404) | ::: icon x color:danger /::: (404) | ::: icon check color:success /::: |
-| 本地化“未翻译”提示 | ::: icon check color:success /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon check color:success /::: |
-| 切换器中自动隐藏缺失语言 | ::: icon check color:success /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: |
-| 即时页面存在性检查（无网络） | ::: icon check color:success /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: |
-| 版本控制 + i18n 组合 | ::: icon check color:success /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: |
-| 零配置（无需自定义 React/Vue） | ::: icon check color:success /::: | 部分 | ::: icon x color:danger /::: | ::: icon check color:success /::: |
-
-::: callout warning "VitePress 和 Docusaurus 中的 404 错误" icon:info
-如果读者切换到特定页面尚未翻译的语言，VitePress 和 Docusaurus 会触发 **404 错误**。防止这种情况需要自定义服务器重定向或自定义框架组件。`docmd` 在构建时处理缺失的翻译：未翻译的页面会平滑回退并带有本地化通知提示框。
-:::
-
-## 多项目工作区支持
-
-在单个域名下维护多个产品（例如平台核心、SDK 和 CLI 工具）的团队需要独立的导航、不同的配置和单独的发布周期。
-
-| 功能 | docmd | Docusaurus | VitePress | MkDocs | Starlight |
+| 指标 | docmd v0.11 | VitePress | MkDocs Material | Astro Starlight | Docusaurus |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| 原生工作区支持 | ::: icon check color:success /::: | 插件 | ::: icon x color:danger /::: | 插件 | ::: icon x color:danger /::: |
-| 每个项目单行配置 | ::: icon check color:success /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: |
-| 每个项目独立版本控制 | ::: icon check color:success /::: | ::: icon check color:success /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: |
-| 每个项目独立 i18n | ::: icon check color:success /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: |
-| 跨项目共享资源 | ::: icon check color:success /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: |
-| 单个 `site/` 输出（无需代理） | ::: icon check color:success /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: |
-| 零配置检测 | ::: icon check color:success /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: |
+| **运行环境** | Node.js 20+（可选 Rust / Python 引擎） | Node.js + Vite + Vue | Python + pip | Node.js + Astro | Node.js + React + Webpack |
+| **零配置启动** | `npx @docmd/core dev` | 需初始化脚手架 | 需配置 `mkdocs.yml` | 需初始化脚手架 | 需初始化脚手架 |
+| **客户端 JS 策略** | 原生 JS，按需懒加载搜索与 Mermaid | Vue SPA 水合 | 原生 JS | Islands（默认零 JS） | 完整 React SPA 水合 |
+| **增量构建缓存** | 内置（`.docmd/`） | Vite 缓存 | 插件支持 | Astro 缓存 | Webpack 缓存 |
 
-::: callout info "原生工作区配置" icon:info
-```json "docmd.config.json"
-{
-  "workspace": {
-    "projects": [
-      { "prefix": "/", "src": "main-docs", "title": "Docs" },
-      { "prefix": "/sdk", "src": "sdk-docs", "title": "SDK" }
-    ]
-  }
-}
-```
-工作区中的每个项目文件夹都保留其自己的 `docmd.config.json` 用于项目级覆盖。运行 `npx @docmd/core build` 可编译统一、整合的发布目录，无需反向代理或多阶段 CI 管道。
-:::
+## 内置能力对比矩阵
 
-Docusaurus 需要具有重复配置文件的高复杂度多实例插件设置。MkDocs 依赖 `mkdocs-monorepo-plugin`。VitePress、Starlight 和 Mintlify 不提供原生工作区支持。
-
-## 原生 AI 助手与 BYOK 架构
-
-不同于依赖昂贵专有 SaaS 插件或第三方云端组件的传统文档工具，`docmd` 在开源引擎中直接内置了 RAG 驱动的交互式 AI 助手（`@docmd/plugin-ai`）。
-
-| AI 与知识库能力 | docmd | Docusaurus | VitePress | MkDocs Material | Mintlify |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **交互式 AI 小部件** | ::: icon check color:success /::: (内置) | ::: icon x color:danger /::: (第三方) | ::: icon x color:danger /::: (第三方) | ::: icon x color:danger /::: | ::: icon check color:success /::: (云端) |
-| **BYOK (自带 API 密钥)** | ::: icon check color:success /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: |
-| **本地模型支持 (Ollama / LocalAI)** | ::: icon check color:success /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: |
-| **零配置云中继** | ::: icon check color:success /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon check color:success /::: (仅限 SaaS) |
-| **域名来源安全防护** | ::: icon check color:success /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: |
-| **Open Knowledge Format (OKF)** | ::: icon check color:success /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: |
-| **原生 MCP 服务 (`docmd mcp`)** | ::: icon check color:success /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon check color:success /::: |
-| **上下文文件 (`llms.txt`)** | ::: icon check color:success /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon check color:success /::: |
-
-::: callout tip title:"为什么 BYOK 对文档团队至关重要" icon:shield
-云端文档 SaaS 供应商会将团队绑定在按查询付费的订阅模式和专有 AI 模型上。`docmd` 通过 **BYOK (自带 API 密钥)** 赋予团队完全的自由度：可连接 OpenAI、Anthropic、Gemini、DeepSeek、Groq 或本地私有化部署的 Ollama 模型，同时保持对 API 预算与数据隐私的绝对掌控。
-:::
-
-## 综合功能矩阵
-
-| 功能 | docmd | Docusaurus | VitePress | MkDocs Material | Starlight | Mintlify |
+| 能力 | docmd | Docusaurus | VitePress | MkDocs Material | Starlight | Mintlify |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **零配置启动** | ::: icon check color:success /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: |
-| **需要配置文件** | 无 | `docusaurus.config.js` | `config.mts` | `mkdocs.yml` | `astro.config.mjs` | `mint.json` |
-| **工作区 Monorepo** | ::: icon check color:success /::: | 插件 | ::: icon x color:danger /::: | 插件 | ::: icon x color:danger /::: | ::: icon x color:danger /::: |
-| **SPA 导航** | ::: icon check color:success /::: | ::: icon check color:success /::: | ::: icon check color:success /::: | ::: icon x color:danger /::: | ::: icon check color:success /::: | ::: icon check color:success /::: |
-| **原生版本控制** | ::: icon check color:success /::: | ::: icon check color:success /::: | ::: icon x color:danger /::: | 插件 | ::: icon x color:danger /::: | ::: icon check color:success /::: |
-| **原生 i18n** | ::: icon check color:success /::: | ::: icon check color:success /::: | 手动 | 插件 | ::: icon check color:success /::: | ::: icon check color:success /::: |
-| **内置搜索** | ::: icon check color:success /::: | ::: icon x color:danger /::: (Algolia) | ::: icon check color:success /::: | ::: icon check color:success /::: | ::: icon check color:success /::: | 云端 |
-| **交互式 AI 助手** | ::: icon check color:success /::: (BYOK) | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon check color:success /::: (云端) |
-| **BYOK (自带 API 密钥)** | ::: icon check color:success /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: |
-| **llms.txt 支持** | ::: icon check color:success /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon check color:success /::: |
-| **OKF 包 (知识库)** | ::: icon check color:success /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: |
-| **原生 MCP 服务** | ::: icon check color:success /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon check color:success /::: |
-| **Agent Skills** | ::: icon check color:success /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: |
-| **Docker 镜像** | ::: icon check color:success /::: | ::: icon x color:danger /::: | ::: icon check color:success /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | N/A |
-| **行内讨论** | ::: icon check color:success /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: |
-| **PWA 支持** | ::: icon check color:success /::: | 社区 | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: |
-| **自托管** | ::: icon check color:success /::: | ::: icon check color:success /::: | ::: icon check color:success /::: | ::: icon check color:success /::: | ::: icon check color:success /::: | ::: icon x color:danger /::: |
-| **部署配置生成器** | ::: icon check color:success /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | N/A |
+| **离线关键词搜索** | 内置 | 插件 / Algolia | 内置 | 内置 | Pagefind | 托管服务 |
+| **离线语义向量搜索** | 内置（按需开启） | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | ::: icon x color:danger /::: | 托管服务 |
+| **AI 产物（`llms.txt`、OKF、MCP）** | 内置 | 插件支持 | 插件支持 | 插件支持 | 插件支持 | 部分支持 |
+| **内置 AI 助手（BYOK / Cloud）** | 内置（按需开启） | 第三方集成 | 第三方集成 | 第三方集成 | 第三方集成 | 托管（付费） |
+| **多项目工作区** | 内置 | 插件支持 | ::: icon x color:danger /::: | 插件支持 | ::: icon x color:danger /::: | 托管服务 |
+| **多版本 + 多语言与优雅回退** | 内置 | 内置（缺页报 404） | 部分支持（缺页报 404） | 外部工具（`mike`） | 内置 i18n（无多版本） | 托管服务 |
+| **OpenAPI 渲染器 + 在线调试台** | 内置 | 插件支持 | 插件支持 | 插件支持 | 插件支持 | 内置 |
+| **内置博客与 RSS 2.0 订阅源** | 内置 | 内置 | 需自行开发 | 内置（Insiders） | 插件支持 | 需自行开发 |
+| **静态安全与链接审计（`doctor`）** | 内置（`lite-audit`） | 仅检查断链 | 仅检查断链 | 严格模式 | 仅检查断链 | 托管服务 |
+| **可自托管开源协议（MIT）** | ::: icon check color:success /::: | ::: icon check color:success /::: | ::: icon check color:success /::: | ::: icon check color:success /::: | ::: icon check color:success /::: | 专有闭源 |
 
-## 配置开销
+## 何时选择 docmd
 
-为具有版本控制、i18n、搜索和 sitemap 生成的站点所需的配置行数：
+在以下场景中，`docmd` 是最契合的选择：
 
-| 生成器 | 配置行数 | 所需文件 |
-| :--- | :---: | :---: |
-| **docmd** | **~15 行** | 1 (`docmd.config.json`) |
-| MkDocs Material | ~50 行 | 1 + 插件 |
-| VitePress | ~80 行 | 1 + 主题目录 |
-| Docusaurus | ~120 行 | 3+ 配置文件 |
+- **同一编译器兼顾人类阅读与 AI 消费**：从单个 Markdown 目录同时生成 HTML 文档、离线搜索、`llms.txt`、OKF 概念图谱、Agent Skills 和本地 MCP 服务器。
+- **告别前端框架维护成本**：维护技术文档无需反复升级 React、Vue 或打包工具链。
+- **多项目工作区 + 多版本 + 多语言**：将多个仓库或程序库整合进同一次 `site/` 构建，并自动回退至默认语言。
+- **自托管掌控权与可选 BYOK AI**：静态 HTML 可随处部署，按需接入 Cloud Relay 或自托管 AI，绝不绑定高价托管套餐。
 
-## 自动化质量保证
+如果你的文档页面需要重度嵌入来自主产品代码库的复杂有状态 React、Vue 或 Svelte 应用组件，则更适合选用基于前端框架的生成器（如 Docusaurus、VitePress 或 Starlight）。
 
-`docmd` 随附全面的集成测试套件，在 **85 个断言** 中验证 **25 个不同场景**:, 孤立和组合地覆盖每个核心功能和插件。每个版本在发布前必须通过所有 85 个断言和 13 个内部安全检查。
+## 相关内容
 
-::: callout tip title:"在本地运行测试套件" icon:lightbulb
-```bash
-git clone https://github.com/docmd-io/docmd.git
-cd docmd && node scripts/brute-test.js
-```
+::: grids
+    ::: grid
+        ::: tile "迁移指南" url:"./migration/index.md" icon:"arrow-right-left" description:"一条 CLI 命令从 Docusaurus、MkDocs、VitePress、Starlight 等 20 种工具平滑迁移。" /:::
+    :::
+    ::: grid
+        ::: tile "从 Docusaurus 迁移实战" url:"./blog/migrating-from-docusaurus.md" icon:"newspaper" description:"分步演示如何将生产级 Docusaurus 站点迁移至 docmd。" /:::
+    :::
+    ::: grid
+        ::: tile "发行说明（v0.11.0）" url:"./release-notes/0-11-0.md" icon:"package-check" description:"查看 v0.11 实测构建速度与体积优化数据。" /:::
+    :::
 :::

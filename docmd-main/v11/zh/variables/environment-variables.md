@@ -1,75 +1,81 @@
 ---
-title: 环境变量参考手册
-description: 了解如何在 CI/CD 自动化流水线中使用 env.* 与 DOCMD_VAR_* 向 docmd 文档中注入构建环境变量。
+title: "环境变量"
+description: "了解如何通过 security.allowEnv、env.* 与 DOCMD_VAR_* 模式，将 CI/CD 和系统环境变量安全传入 docmd 文档与配置。"
 ---
 
-# 环境变量参考手册
+你可以将 CI/CD 和构建期环境变量安全地注入 Markdown 正文与配置字符串中。为防止意外泄露敏感凭据，`docmd` 仅暴露以 `DOCMD_VAR_` 为前缀的环境变量，或在 `security.allowEnv` 中显式列入白名单的变量。
 
-docmd 支持将系统环境变量直接注入到文档与配置中，非常适合与 GitHub Actions、GitLab CI、Vercel 或 Netlify 等持续集成/持续部署 (CI/CD) 流水线协同工作。
+## 访问白名单环境变量
 
-## 通过 `env.*` 读取环境变量
+在 `docmd.config.json` 的 `security.allowEnv` 中声明允许访问的环境变量，随后通过 `env.` 前缀读取：
 
-任何在构建过程中由宿主系统导出的环境变量，均可使用 `env.` 前缀进行读取：
+```json "docmd.config.json"
+{
+  "security": {
+    "allowEnv": ["ENVIRONMENT", "GITHUB_RUN_ID", "GITHUB_REF_NAME"]
+  }
+}
+```
 
 ```markdown
 当前部署环境：**\{{ env.ENVIRONMENT || 'development' }}**。
 构建 ID：`\{{ env.GITHUB_RUN_ID || 'local' }}`
-分支名称：`\{{ env.GITHUB_REF_NAME || 'main' }}`
+分支：`\{{ env.GITHUB_REF_NAME || 'main' }}`
 ```
 
-### 指定默认回退值
+### 默认回退值
 
-本地开发时部分环境变量可能并不存在，建议始终使用 `||` 提供默认值：
+本地开发时可能未设置某些环境变量，建议始终配合 `||` 提供合理的回退默认值：
 
 ```markdown
-演练环境接入地址：
+连接预发布网关：
 `\{{ env.STAGING_GATEWAY_URL || "https://sandbox.gateway.io" }}`
 ```
 
-## `DOCMD_VAR_*` 自动免前缀提升
+## 零前缀自动提升
 
-为避免在 Markdown 正文中重复书写 `env.` 前缀，所有以 `DOCMD_VAR_` 为前缀的环境变量在构建时均会自动提升为顶级变量：
+为了在 Markdown 文档中省去 `env.` 前缀，任何以 `DOCMD_VAR_` 开头的环境变量都会自动提升为顶层变量：
 
 ```bash
-# 在 CI/CD 流水线或本地 .env 中导出：
+# 在 CI/CD 流水线或 .env 文件中：
 export DOCMD_VAR_API_HOST="https://api.production.internal"
 export DOCMD_VAR_RELEASE_CHANNEL="beta"
 ```
 
-在 Markdown 文档中直接使用：
+在 Markdown 文档中即可直接引用：
 
 ```markdown
-后端 API 地址：`\{{ API_HOST }}`。
-当前发布通道：**\{{ RELEASE_CHANNEL }}**。
+服务接口地址：`\{{ API_HOST }}`。
+当前发布渠道：**\{{ RELEASE_CHANNEL }}**。
 ```
 
-::: callout info "双重访问支持" icon:layers
-提升后的变量仍然可以通过全名 `\{{ DOCMD_VAR_API_HOST }}` 进行正常访问。
+::: callout info "双重访问语法" icon:layers
+这些变量同时也支持使用完整名称引用（例如 `\{{ DOCMD_VAR_API_HOST }}`）。
 :::
 
-::: callout warning "安全警示：请勿泄露敏感私钥" icon:shield-alert
-严禁通过构建期变量暴露数据库密码或私有密钥！在 `docmd build` 期间解析的所有内容都会被写入公开的 HTML 静态文件中。如需个人专属的访问凭证，请使用客户端动态个性化机制 (`window.docmd.var.set`)。
+::: callout warning "敏感凭据与私有密钥警告" icon:shield-alert
+切勿通过构建期变量暴露私有 API 密钥或数据库凭据！在 `docmd build` 期间解析的所有内容都会被编译进静态 HTML，任何查看网页源码的人都能直接看到。如果涉及按用户区分的私密凭据，请使用客户端运行时个性化（`window.docmd.var.set`）。
 :::
 
-## CI/CD 自动化流水线集成
+## CI/CD 流水线集成
 
-遵循以下标准流程，为自动化构建注入动态元数据：
+按照以下步骤将动态构建元数据传入文档构建流水线：
 
 ::: steps
-::: step "配置流水线环境变量" icon:settings
-在 CI 配置文件中导出变量（推荐使用 `DOCMD_VAR_` 前缀）。
+::: step "声明流水线环境变量" icon:settings
+在部署流水线中导出所需环境变量。为自定义变量加上 `DOCMD_VAR_` 前缀即可直接作为顶层变量访问。
 :::
 
-::: step "执行文档构建" icon:terminal
-运行 `docmd build`。编译器自动检测并解析 `process.env` 中的所有变量。
+::: step "执行编译构建" icon:terminal
+运行 `docmd build`。编译器会自动读取 `process.env` 并注册所有允许访问的变量。
 :::
 
-::: step "发布生成站点" icon:cloud
-生成的纯静态 HTML 产物已自动替换好全部变量，可直接部署至任意 CDN。
+::: step "部署静态产物" icon:cloud
+输出目录中的静态 HTML 已完整内联所有构建期环境变量，可直接部署。
 :::
 ::: /steps
 
-### 流水线示例
+### 流水线配置示例
 
 ::: tabs
 ::: tab "GitHub Actions" icon:github
@@ -89,7 +95,7 @@ jobs:
         with:
           node-version: 22
 
-      - name: 构建文档
+      - name: Build Documentation
         run: npx @docmd/core build
         env:
           DOCMD_VAR_DEPLOYED_AT: ${{ github.event.head_commit.timestamp }}

@@ -1,84 +1,79 @@
 ---
-title: "Registro de Cambios (Changelogs)"
-description: "Genera historiales de versiones basados en líneas de tiempo y notas de lanzamiento en docmd."
+title: "Historiales de cambios (Changelogs)"
+description: "Renderiza historiales de versiones estructurados en línea temporal y registros de lanzamientos con enlaces permanentes automáticos."
+type: container
 ---
 
-El contenedor `changelog` proporciona un diseño especializado para documentar la evolución del proyecto. Transforma encabezados de versión o fecha en entradas de línea de tiempo vertical.
+El contenedor `changelog` da formato a los historiales de versiones como una línea temporal vertical con insignias de versión, enlaces permanentes automáticos `#changelog-<slug>` y soporte completo de Markdown dentro de cada lanzamiento.
 
-## Sintaxis de Contenedor (Container Syntax)
+## Vista previa en vivo
 
-```markdown
-::: changelog # Apertura del contenedor exterior de historial
-::: log [title:"v1.0.0 (AAAA-MM-DD)"] # Apertura de entrada de versión individual
-Detalles del lanzamiento (encabezados Markdown, viñetas, avisos)...
-::: /log # Cierre explícito de la entrada de log
+::: changelog
+::: log "v2.0.0 (2026-03-15)"
+**Lanzamiento principal**
 
-::: log [title:"v0.9.0 (AAAA-MM-DD)"] # Segunda versión
-Notas de lanzamiento...
-::: /log
-::: /changelog # Cierre explícito del historial
-```
+El pipeline de compilación ahora incluye caché incremental y hooks de plugins tipados.
 
-## Características y Atributos Soportados
+- Se añadió enrutador SPA para transiciones instantáneas entre páginas.
+- Se incorporaron los SDK tipados `definePlugin()` y `defineTemplate()`.
 
-| Parámetro / Elemento | Tipo | Descripción |
-| :--- | :--- | :--- |
-| **Etiqueta de Versión** | `"String"` \| `title:"..."` | Número de versión o fecha mostrada como una insignia en el margen izquierdo. |
-| **Subcontenedores** | `::: log` ... `::: /log` | Envoltorios de versión explícitos. La sintaxis heredada `== Versión` es totalmente compatible. |
-| **Etiquetas de Cierre** | `::: /changelog`, `::: /log`, `:::` | Soporta etiquetas de cierre explícitas o marcadores genéricos `:::`. |
-
-
-## Ejemplos de Uso
-
-```markdown
-::: changelog # Historial de producción
-::: log "v2.0.0 (2026-03-15)" # Versión principal
-### Reestructuración Principal del Sistema
-El motor central ha sido rediseñado para ejecución isomórfica.
-::: /log
-
-::: log "v1.5.1 (2025-12-10)" # Parche
-### Parche de Seguridad
-*   Se corrigió vulnerabilidad en el analizador interno.
-::: /log
-::: /changelog
-```
-
-::: changelog # Historial de producción
-::: log "v2.0.0 (2026-03-15)" # Versión principal
-### Reestructuración Principal del Sistema
-El motor central ha sido rediseñado para ejecución isomórfica.
-
-*   Se implementó el **Enrutador SPA** para una navegación de páginas sin recarga.
-*   Se introdujo la arquitectura de **Plugins Isomórficos**.
-
-::: callout success
-Este lanzamiento ofrece una mejora del 40% en la velocidad de compilación inicial.
+::: callout tip "Velocidad de compilación"
+El tiempo de compilación en frío se redujo un 40 % en espacios de trabajo multiproyecto.
 :::
 ::: /log
 
-::: log "v1.5.1 (2025-12-10)" # Parche
-### Parche de Seguridad
-*   Se corrigió vulnerabilidad en el analizador interno.
-*   Se actualizaron las dependencias.
+::: log "v1.5.1 (2025-12-10)"
+**Parche de seguridad**
+
+- Se reforzó el saneamiento de URLs relativas en atributos Markdown.
+- Se actualizaron las dependencias del parser.
 ::: /log
 
 ::: log "v1.0.0 (2024-05-01)"
-Lanzamiento público inicial.
+Primer lanzamiento público.
 ::: /log
 ::: /changelog
 
-::: callout note "Sintaxis Heredada de Marcador == Entrada" icon:archive
-La documentación existente que utiliza marcadores de entrada `==` continúa procesándose sin problemas:
+## Sintaxis
+
+```markdown
+::: changelog
+::: log "v2.0.0 (2026-03-15)"
+Detalles del lanzamiento, listas con viñetas, bloques de código o avisos.
+::: /log
+
+::: log "v1.5.1 (2025-12-10)"
+Resumen del parche.
+::: /log
+::: /changelog
+```
+
+## Opciones y atributos
+
+| Elemento | Sintaxis | Descripción |
+| :--- | :--- | :--- |
+| Contenedor exterior | `::: changelog` ... `::: /changelog` | Envuelve la línea temporal completa de lanzamientos. |
+| Entrada de lanzamiento | `::: log "Versión (Fecha)"` ... `::: /log` | Renderiza una insignia en la línea temporal con un enlace permanente automático `#changelog-<slug>`. |
+| Marcador heredado | `== v1.0.0 (2024-05-01)` | Compatible hacia atrás con documentación más antigua. |
+
+## Ejemplos
+
+### Sintaxis de separador heredada
 
 ```markdown
 ::: changelog
 == v1.0.0 (2024-05-01)
-Lanzamiento público inicial.
+Primer lanzamiento público.
 ::: /changelog
 ```
-:::
 
-::: callout tip "Contexto Histórico para Agentes de IA" icon:sparkles
-Los contenedores de registro de cambios proporcionan una hoja de ruta temporal para agentes de IA. La estructura `::: changelog` permite que los LLM analicen cuándo se introdujeron API específicas o correcciones de seguridad en el flujo de contexto `llms.txt`.
+## Relacionado
+
+::: grids
+    ::: grid
+        ::: tile "Notas de la versión (v0.11.0)" url:"../../release-notes/0-11-0.md" icon:"package-check" description:"Consulta las últimas notas de la versión de docmd." /:::
+    :::
+    ::: grid
+        ::: tile "Contenedor de pasos" url:"./steps.md" icon:"list-ordered" description:"Crea guías secuenciales numeradas con enlaces permanentes de ancla." /:::
+    :::
 :::

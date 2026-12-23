@@ -1,13 +1,12 @@
 ---
 title: "Security & HTML Policy"
-description: "Configure HTML security policies, sanitise raw HTML, control iframe embeds, and implement security best practices in docmd."
+description: "Configure HTML sanitisation, strict link checks, allowed iframe hosts, and opt-in environment variable exposure in docmd."
+type: reference
 ---
 
-`docmd` provides a multi-layered security model to protect static sites against Cross-Site Scripting (XSS), malicious third-party embeds, and unintended raw HTML injection.
+`docmd` enforces a multi-layered security model protecting compiled sites against Cross-Site Scripting (XSS), unsafe embeds, secret leakage, and unverified third-party URLs. Pair these config controls with `docmd doctor` (powered by `lite-audit`) to audit every build before deployment.
 
-## Security Configuration Schema
-
-Security rules can be configured in your `docmd.config.json` manifest:
+## Minimal configuration
 
 ```json "docmd.config.json"
 {
@@ -19,60 +18,46 @@ Security rules can be configured in your `docmd.config.json` manifest:
       "vimeo.com",
       "codesandbox.io",
       "stackblitz.com"
-    ]
+    ],
+    "allowEnv": ["DOCS_VERSION", "SITE_STAGE"]
   }
 }
 ```
 
-::: callout info title:"Backwards Compatibility" icon:history
-Earlier docmd releases configured HTML processing policies using `"htmlPolicy"` inside `"security"` or at the root level. Both `"security.htmlPolicy"` and root `"htmlPolicy"` continue to be automatically mapped to `"security.html"` for full backward compatibility.
-:::
+## Options reference
 
-## HTML Processing Policy (`security.html`)
+| Property | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `security.html` | `"allow" \| "escape" \| "strip"` | `"allow"` | Controls how raw HTML blocks inside Markdown are handled (legacy alias `htmlPolicy`). |
+| `security.strictLinkSanitizing` | `boolean` | `true` | Blocks `javascript:`, `vbscript:`, and unsafe `data:` URLs in Markdown links and containers. |
+| `security.allowedIframeHosts` | `string[]` | Built-in embed hosts | Restricts iframe embed origins permitted by `::: embed`. |
+| `security.allowEnv` | `string[]` | `[]` | Explicit allowlist of environment variable names readable via `{{ env.* }}` in Markdown. |
 
-The `security.html` setting controls how `docmd` processes raw HTML elements declared inside Markdown files:
+## HTML processing policy
 
-| Mode | Behaviour | Best Use Case |
+| Mode | Behaviour | Recommended use |
 | :--- | :--- | :--- |
-| `"allow"` *(Default)* | Renders raw HTML elements as executable DOM nodes. | Authoritative technical docs incorporating custom web components or unstyled raw HTML (`noStyle: true`). |
-| `"escape"` | Converts all raw HTML tags into safe HTML entities (`&lt;div&gt;`). Prevents accidental script injection. | Public documentation sites and open open-source repositories accepting pull requests from untrusted contributors. |
-| `"strip"` | Completely strips raw HTML tags from the compiled output. | Strict corporate sites requiring plain text markdown purity without raw tags. |
+| `"allow"` *(default)* | Renders raw HTML elements as DOM nodes. | Trusted repositories authoring custom widgets or `layout: blank` pages. |
+| `"escape"` | Converts raw HTML tags into safe entities (`&lt;div&gt;`). | Public repositories accepting external pull requests. |
+| `"strip"` | Removes raw HTML tags from compiled output completely. | Strict environments requiring pure Markdown output. |
 
-::: callout warning title:"XSS Caution with html: 'allow'" icon:alert-triangle
-Setting `html` to `"allow"` enables arbitrary script execution if Markdown files contain `<script>` tags. Use `"allow"` only when Markdown content originates from trusted source code repositories.
+::: callout warning "Use allow only on trusted repositories" icon:alert-triangle
+When `security.html` is `"allow"`, `<script>` tags inside Markdown files execute in readers' browsers. Use `"escape"` or `"strip"` whenever untrusted contributors submit content.
 :::
 
-## Multi-Line HTML Block Handling
+## External link isolation and iframe sandboxing
 
-In `docmd`, raw HTML blocks are processed without breaking when blank lines exist inside elements:
+- **External links**: Every `external:` link and external container action emits `target="_blank" rel="noopener noreferrer"` automatically.
+- **Sandboxed embeds**: `::: embed` renders `<iframe>` widgets via `embed-lite` with sandbox restrictions preventing parent DOM access and top-level navigation hijacking.
+- **Environment variable allowlist**: Only variables explicitly listed in `security.allowEnv` (or prefixed with `DOCMD_VAR_`) can interpolate into Markdown pages, preventing accidental secret leakage from CI runners.
 
-```html
-<div class="custom-widget">
-    <h3>Widget Title</h3>
+## Related
 
-    <p>Paragraph with blank lines surrounding it.</p>
-</div>
-```
-
-When `htmlPolicy` is set to `"allow"`, `docmd` preserves the outer block hierarchy and prevents `markdown-it` from corrupting inner tags into indented code blocks or plain text paragraphs.
-
-## External Link Isolation
-
-All external hyper-references generated by `docmd` containers (`::: tag`, `::: button`, `::: card`) and Markdown links (`[text](https://...)`) are sanitised automatically:
-
-```html
-<a href="https://external-site.com" target="_blank" rel="noopener noreferrer">External Link</a>
-```
-
-- `target="_blank"` ensures external links open in a separate browser tab.
-- `rel="noopener noreferrer"` prevents the destination page from obtaining `window.opener` control or accessing session storage.
-
-## Embed & Iframe Sandboxing
-
-The `::: embed` container relies on `embed-lite` to transform video and widget URLs into sandboxed `<iframe>` wrappers:
-
-```markdown
-::: embed https://www.youtube.com/watch?v=dQw4w9WgXcQ # trusted video embed
-```
-
-Sandboxed iframes restrict top-level navigation, form submissions, and direct parent DOM manipulation by default while preserving media playback capability.
+::: grids
+    ::: grid
+        ::: tile "Doctor & Security Audit" url:"../reference/doctor.md" icon:"shield-check" description:"Run static security, CSP, and link audits with docmd doctor and lite-audit." /:::
+    :::
+    ::: grid
+        ::: tile "Environment Variables" url:"../variables/environment-variables.md" icon:"key-round" description:"Safely inject build-time CI variables via DOCMD_VAR_* and security.allowEnv." /:::
+    :::
+:::

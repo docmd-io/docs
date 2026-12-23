@@ -1,74 +1,106 @@
 ---
 title: "Frontmatter-Referenz"
-description: "Konfigurieren Sie Metadaten auf Seitenebene, Suchindizierung, Layout-Überschreibungen und Komponentiensteuerungen in docmd."
+description: "Konfiguriere seitenbezogene Metadaten, Layouts, Blog-Felder, Indexierung und SEO-Überschreibungen über YAML-Frontmatter."
+type: reference
 ---
 
-Frontmatter ermöglicht Konfigurationsüberschreibungen auf Seitenebene. Deklarieren Sie YAML-Metadaten ganz oben in Ihren Markdown-Dateien zwischen Dreifach-Bindestrich-Trennzeichen (`---`).
+Lege seitenbezogene Überschreibungen per YAML-Frontmatter zwischen drei Bindestrichen (`---`) am Anfang jeder Markdown- oder MDX-Datei fest. Jeder Schlüssel ist optional; fehlt das Frontmatter, greift `docmd` auf deine globale `docmd.config.json` und die erste `H1`-Überschrift der Seite zurück.
 
-## Kernmetadaten-Eigenschaften
+## Kern-Metadaten
 
-| Schlüssel | Typ | Beschreibung |
-| :--- | :--- | :--- |
-| `title` | `String` | **Empfohlen.** Setzt das HTML-`<title>`-Tag und den primären Seiten-Header. |
-| `description` | `String` | Setzt die Meta-Beschreibung für SEO, Suchmaschinen, `llms.txt` und OKF-Manifeste. |
-| `keywords` | `Array \| String` | Suchschlüsselwörter für `<meta name="keywords">`, die auch als Tags für OKF-Bundles extrahiert werden. |
-| `tags` | `Array \| String` | Konzept-Tags für Open Knowledge Format (`/okf/`)-Manifeste und Wissensgraphen. |
+| Schlüssel | Typ | Standard | Beschreibung |
+| :--- | :--- | :--- | :--- |
+| `title` | `string` | Erste `H1` | Setzt HTML-`<title>`, Breadcrumbs, Sucheintrag und Seitenüberschrift. |
+| `description` | `string` | `seo.defaultDescription` | Meta-Beschreibung für Suchmaschinen, Social Cards, `llms.txt` und OKF-Manifeste. |
+| `keywords` | `string[] \| string` | `[]` | Wird in `<meta name="keywords">` eingefügt und als OKF-Konzept-Tags extrahiert. |
+| `tags` | `string[] \| string` | `[]` | Tags für OKF-Wissensgraphen und interaktive `::: blogs`-Filter. |
+| `type` | `string` | `"concept"` | Explizite OKF-Konzeptklassifikation (zum Beispiel `guide`, `reference`, `plugin`, `api`). |
 
-::: callout tip "Best Practices für Metadaten" icon:sparkles
-Die Bereitstellung eines expliziten `title` und einer `description` im Frontmatter stellt sicher, dass Suchmaschinen und KI-Kontextgeneratoren Ihre Dokumentation genau indizieren.
+::: callout tip "Metadaten für Suche und KI" icon:sparkles
+Setze auf jeder Seite explizite Werte für `title` und `description`. Sowohl die clientseitige Suche als auch `llms.txt`- und OKF-Manifeste nutzen sie für präzises Ranking und klare Zusammenfassungen.
 :::
 
-## Steuerung von Indizierung & Sichtbarkeit
+## Layout- und Ansichtssteuerung
 
-| Schlüssel | Typ | Beschreibung |
-| :--- | :--- | :--- |
-| `noindex` | `Boolean` | Bei `true` wird die Seite aus Suchindizes, Sitemaps und KI-Bundles ausgeschlossen. |
-| `okf` | `Boolean` | Auf `false` setzen, um das Dokument ausschließlich von OKF-Bundles (`/okf/`) auszuschließen. |
-| `llms` | `Boolean` | Auf `false` setzen, um das Dokument aus kompilierten KI-Kontextdateien (`llms.txt`) auszuschließen. |
-| `type` | `String` | Explizite Konzepttyp-Klassifizierung für OKF-Bundles (z. B. `guide`, `api`, `concept`). |
-| `hideTitle` | `Boolean` | Bei `true` wird der Haupttitel im Seiten-Headerbereich ausgeblendet. |
-| `bodyClass` | `String` | Fügt dem übergeordneten `<body>`-Element benutzerdefinierte CSS-Klassen hinzu. |
+| Schlüssel | Typ | Standard | Beschreibung |
+| :--- | :--- | :--- | :--- |
+| `layout` | `string` | `"doc"` | Seiten-Shell: `"doc"`, `"article"` (Aliase `"blog"`, `"post"`), `"landing"` (Aliase `"page"`, `"full"`), `"reference"` (Aliase `"api"`, `"api-reference"`) oder `"blank"` (Aliase `"raw"`, `"none"`, `"no-style"`). |
+| `template` | `string` | Globales `template` | Überschreibt das aktive Template (`default`, `classic`, `summer` oder eigenes Paket) für diese Seite. |
+| `sidebar` | `boolean` | Layout-Standard | Blendet die linke Navigationsleiste explizit ein oder aus. |
+| `toc` | `boolean \| "hidden"` | Layout-Standard | Blendet das rechte Inhaltsverzeichnis ein oder aus. |
+| `pageNavigation` | `boolean` | Globales `pageNavigation` | Blendet die Links zur vorherigen/nächsten Seite ein oder aus (Alias `prevNext`). |
+| `copyWidgets` | `boolean` | Globales `copyWidgets` | Blendet die Aktionsleiste für „Markdown kopieren / KI fragen“ ein oder aus (Alias `pageActions`). |
+| `footerActions` | `boolean` | `true` | Blendet Git-Verlauf und „Diese Seite bearbeiten“ ein oder aus (Alias `git`). |
+| `hideTitle` | `boolean` | `false` | Unterdrückt die automatische Ausgabe des `H1`-Titels aus dem Frontmatter. |
+| `titleSeparator` | `string` | Globales `titleSeparator` | Eigenes Trennzeichen zwischen Seitentitel und Website-Titel (zum Beispiel `"-"`, `"\|"`). |
+| `titleAppend` | `boolean` | `true` | Setze `false`, um den globalen Website-Titel aus `<title>` und Social Cards wegzulassen. |
+| `headingIds` | `"nested" \| "github"` | `"nested"` | Überschreibt `markdown.headingIds` für die Erzeugung von Anker-IDs auf dieser Seite. |
+| `bodyClass` | `string` | `""` | Hängt eigene CSS-Klassen an das `<body>`-Element an. |
+| `noStyle` | `boolean` | `false` | Älterer Alias für `layout: blank`. Kombiniere ihn mit `components:`, um einzelne Shell-Bestandteile gezielt wieder zu aktivieren. |
 
-## Layout- & Viewport-Konfiguration
+## Artikel- und Blog-Felder
 
-| Schlüssel | Typ | Beschreibung |
-| :--- | :--- | :--- |
-| `layout` | `String` | Auf `"full"` setzen, um die Inhaltsbreite zu erweitern und das Inhaltsverzeichnis (TOC) zu deaktivieren. |
-| `toc` | `Boolean` | Auf `false` setzen, um die rechtsseitige Inhaltsverzeichnis-Sidebar zu deaktivieren. |
-| `noStyle` | `Boolean` | Deaktiviert standardmäßige UI-Elemente (Sidebar, Header, Footer) für benutzerdefinierte HTML-Seiten. |
-| `titleSeparator` | `String` | Benutzerdefiniertes Trennzeichen für den Titel dieser Seite (z. B. `"-"`, `"|"`). Leerzeichen werden automatisch ergänzt. |
-| `titleAppend` | `Boolean` | Auf `false` setzen, um zu verhindern, dass der globale Site-Titel an das HTML-`<title>` und Social Cards angehängt wird. |
-| `headingIds` | `String` | Überschriften-Anker-ID-Stil pro Seite: `"github"` (flache GitHub-kompatible Slug-IDs) oder `"nested"` (kontextuelle hierarchische IDs). Überschreibt die globale `markdown.headingIds`-Konfiguration. |
+Wird bei `layout: article` genutzt (oder für jede Markdown-Datei unter `/blog/` oder `/articles/`):
 
-### Feingranulare Komponentiensteuerung (`noStyle`)
+| Schlüssel | Typ | Standard | Beschreibung |
+| :--- | :--- | :--- | :--- |
+| `date` | `string` | `undefined` | ISO-Veröffentlichungsdatum (`"2026-12-23"`) für chronologische Sortierung und RSS-`<pubDate>`. |
+| `author` | `string \| object` | `undefined` | Name des Autors oder `{ name, role, avatar }`. |
+| `authorRole` | `string` | `undefined` | Kurzform für die Rolle, wenn `author` ein einfacher Text ist. |
+| `authorAvatar` | `string` | `undefined` | Kurzform für die Avatar-URL, wenn `author` ein einfacher Text ist. |
+| `cover` | `string` | `undefined` | URL des Hero-Titelbilds (Alias `image`), wird auch auf `::: blogs`-Karten angezeigt. |
+| `excerpt` | `string` | Erster Absatz | Eigene Kurzfassung für `::: blogs`-Übersichten und RSS-Feeds. |
+| `readingTime` | `number` | Automatisch berechnet | Explizite Lesezeit in Minuten. |
+| `featured` | `boolean` | `false` | Markiert den Beitrag für `::: blogs featured:true /:::`. |
+| `draft` | `boolean` | `false` | Schließt den Beitrag aus `::: blogs`-Listen und RSS-Feeds aus. |
+| `listed` | `boolean` | `true` | Setze `false`, damit die URL erreichbar bleibt, aber nicht in Übersichten erscheint. |
+| `backUrl` / `backLabel` | `string` | `"/blog"` / `"Back to Blog"` | Passt den Zurück-Link im Artikelkopf und in der Seitenleiste an. |
+| `articleList` | `boolean` | `blog.articleList` | Blendet die linke Liste aktueller Beiträge ein oder aus. |
+| `share` | `boolean` | `blog.share` | Blendet die fixierte Leiste zum Teilen in sozialen Netzwerken ein oder aus. |
 
-Wenn `noStyle: true` aktiv ist, geben Sie einzelne zu erhaltende UI-Komponenten an:
+## Indexierung, SEO und Plugin-Überschreibungen
+
+| Schlüssel | Typ | Standard | Beschreibung |
+| :--- | :--- | :--- | :--- |
+| `noindex` | `boolean` | `false` | Schließt die Seite von Suchindex, `sitemap.xml`, `llms.txt` und OKF-Bundles aus. |
+| `llms` | `boolean` | `true` | Setze `false`, um die Seite ausschließlich aus `llms.txt` und `llms-full.txt` auszuschließen. |
+| `okf` | `boolean` | `true` | Setze `false`, um die Seite ausschließlich aus `/okf/`-Bundles auszuschließen. |
+| `aiBots` | `boolean` | `seo.aiBots` | Setze `false`, um `noindex`-Direktiven für KI-Crawler auszugeben. |
+| `image` | `string` | `seo.openGraph.defaultImage` | Vorschaubild-URL für OpenGraph und Twitter. |
+| `canonicalUrl` | `string \| false` | Automatisch generiert | Eigene kanonische URL oder `false`, um das Canonical-Tag zu unterdrücken. |
+| `ldJson` | `object \| array` | `undefined` | Benutzerdefiniertes Schema.org-JSON-LD im `<head>`. |
+| `seo` | `object` | `{}` | Seitenbezogene Überschreibungen für `@docmd/plugin-seo`. |
+
+## Komponenten gezielt auf Blank-Seiten aktivieren
+
+Wenn du `layout: blank` (oder `noStyle: true`) verwendest, kannst du einzelne Shell-Komponenten über `components` wieder hinzuschalten:
 
 ```yaml
 ---
-noStyle: true
+title: "Eigene Landingpage"
+layout: blank
 components:
-  meta: true      # Injiziert SEO-Metadaten
-  favicon: true   # Injiziert Site-Favicon
-  css: true       # Injiziert docmd-main.css
-  theme: true     # Injiziert themenspezifisches Styling
-  highlight: true # Injiziert Syntaxhervorhebung
-  scripts: true   # Injiziert die SPA-Router-Logik
-  sidebar: true   # Injiziert die Navigations-Sidebar
-  footer: true    # Injiziert den Site-Footer
+  meta: true
+  favicon: true
+  css: true
+  theme: true
+  menubar: true
+  scripts: true
 ---
 ```
 
-## Plugin- & SEO-Überschreibungen
+Sieh dir [Leere Seiten (Blank / No-Style)](../layouts/blank.md) an, um die vollständige Komponenten-Matrix und den `data-i18n`-Ersetzungsmodus kennenzulernen.
 
-| Schlüssel | Typ | Beschreibung |
-| :--- | :--- | :--- |
-| `image` | `String` | URL für Vorschaukarten beim Teilen in sozialen Netzwerken (`og:image`). |
-| `aiBots` | `Boolean` | Auf `false` setzen, um zu verhindern, dass KI-Crawler die Seite auslesen. |
-| `canonicalUrl` | `String \| Boolean` | Benutzerdefinierte kanonische URL für die SEO-Indizierung oder `false`, um das kanonische Tag zu unterdrücken. |
-| `ldJson` | `Object \| Array` | Benutzerdefinierte Schema.org JSON-LD strukturierte Daten, injiziert in den Seiten-`<head>`. |
-| `seo` | `Object` | Verschachtelte SEO-Überschreibungen (`titleSeparator`, `titleAppend`, `breadcrumbs`, `ldJson` usw.). |
+## Weiterführend
 
-### API-Referenzmodus (`layout: reference`)
-
-Setzen Sie `layout: reference` (oder `layout: api`) im Frontmatter, um die schmale rechte TOC-Leiste auszublenden und die Seite in ein breites zweispaltiges API-Referenzlayout für Default, Classic und Summer zu öffnen. Seiten mit `::: openapi` aktivieren diesen Modus automatisch.
+::: grids
+    ::: grid
+        ::: tile "Layouts-Übersicht" url:"../layouts/index.md" icon:"layout-template" description:"Entdecke die Layouts doc, article, landing, API-Referenz und blank." /:::
+    :::
+    ::: grid
+        ::: tile "Artikel & Blog" url:"../layouts/article.md" icon:"newspaper" description:"Konfiguriere globale Blog-Standards, RSS-2.0-Feeds und Artikel-Metadaten." /:::
+    :::
+    ::: grid
+        ::: tile "SEO-Plugin" url:"../plugins/seo.md" icon:"search-check" description:"Konfiguriere seitenweite OpenGraph-Karten, JSON-LD und Regeln für KI-Bots." /:::
+    :::
+:::

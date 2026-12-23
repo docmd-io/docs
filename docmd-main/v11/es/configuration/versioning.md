@@ -1,61 +1,68 @@
 ---
-title: "Motor de control de versiones"
-description: "Sirva documentación de múltiples versiones con cambio de versión fluido, preservación de rutas URL fijas y salidas de compilación aisladas en docmd."
+title: "Versionado"
+description: "Publica varias versiones de documentación a la vez con cambio inteligente de rutas, insignias de estado y anulaciones de banners o diseño por versión."
+type: guide
 ---
 
-`docmd` cuenta con un motor de control de versiones nativo que le permite administrar y servir múltiples versiones de lanzamientos simultáneamente. El compilador gestiona automáticamente el enrutamiento de URL, los menús de selección de versiones y la preservación del estado de navegación fija.
+Configura `versions` en `docmd.config.json` para publicar varias versiones de tu documentación desde una sola compilación. La versión activa se compila en la raíz del sitio (`/`), las versiones anteriores o preliminares se compilan en `/{id}/` y, al cambiar de versión, los lectores permanecen en la misma ruta de página siempre que exista.
 
 ## Organización de directorios
 
-Organice la documentación en directorios fuente versionados. La convención estándar mantiene la versión activa actual en `docs/` y los lanzamientos heredados o de vista previa en directorios con el prefijo `docs-`:
+::: filetree "Documentación versionada"
+my-project/
+  docs/ # Versión activa (current)
+  docs-v1/ # Versión anterior
+  **docmd.config.json**
+:::
 
-```text
-mi-proyecto/
-├── docs/           # Lanzamiento activo actual (Principal)
-├── docs-v1/        # Lanzamiento heredado
-├── docmd.config.json
-```
-
-## Esquema de configuración
-
-<img width="500" src="/assets/previews/menu-versioning.webp">
-
-Configure las versiones en el bloque `versions` de `docmd.config.json`:
+## Configuración mínima
 
 ```json "docmd.config.json"
 {
   "versions": {
-    "current": "v2",           
-    "position": "sidebar-top", 
+    "current": "v2",
+    "position": "sidebar-top",
     "all": [
-      { "id": "v2", "dir": "docs",    "label": "v2.x (Última)" },
-      { "id": "v1", "dir": "docs-v1", "label": "v1.x" }
+      { "id": "v2", "dir": "docs", "label": "v2.0", "tag": "latest" },
+      { "id": "v1", "dir": "docs-v1", "label": "v1.x", "tag": { "text": "LTS", "color": "amber" } }
     ]
   }
 }
 ```
 
-## Características principales del motor
+## Referencia de opciones
 
-### 1. Ruta SEO raíz (Versión activa)
-La versión `current` se compila directamente en la raíz de su sitio (por ejemplo, `ejemplo.com/`). Esto garantiza que el tráfico de búsqueda orgánica y los enlaces externos lleguen a su documentación más reciente.
+| Propiedad | Tipo | Valor por defecto | Descripción |
+| :--- | :--- | :--- | :--- |
+| `versions.current` | `string` | `id` de la primera entrada | Versión compilada en `/` para el enrutamiento SEO canónico. |
+| `versions.position` | `string` | `"sidebar-top"` | Ubicación del selector (`"sidebar-top"`, `"sidebar-bottom"` o `"header"` en Summer/Classic). |
+| `versions.all` | `Version[]` | Obligatorio | Lista ordenada de definiciones de versión (alias `list`). |
 
-### 2. Subdirectorios de versión aislados
-Los lanzamientos que no son actuales se compilan en subcarpetas dedicadas nombradas según su `id`:
-- `v2` (Lanzamiento activo) : `ejemplo.com/`
-- `v1` (Lanzamiento heredado) : `ejemplo.com/v1/`
+### Campos de cada versión
 
-### 3. Preservación de ruta fija
-Cuando los lectores cambian entre versiones usando el selector desplegable, `docmd` conserva las ubicaciones de rutas relativas. Si un usuario está leyendo `ejemplo.com/getting-started` y cambia a **v1**, es redirigido automáticamente a `ejemplo.com/v1/getting-started` (si existe el documento de destino).
+| Campo | Tipo | Valor por defecto | Descripción |
+| :--- | :--- | :--- | :--- |
+| `id` | `string` | Obligatorio | Identificador corto apto para URL (por ejemplo, `v2`, `11`, `beta`). |
+| `dir` | `string` | `"docs-<id>"` | Ruta de la carpeta fuente de esta versión. |
+| `label` | `string` | Igual que `id` | Etiqueta visible mostrada en el desplegable del selector. |
+| `tag` | `string \| object` | `undefined` | Insignia de estado (`"beta"`, `"LTS"` o `{ "text": "beta", "color": "blue" }`; alias `badge`). |
+| `navigation` | `NavItem[]` | `navigation.json` local | Sobrescritura opcional de la barra lateral para esa versión. |
+| `banners` / `layout` | `object` | Valores raíz | Banner de aviso opcional por versión (como una alerta de versión antigua) o sobrescritura de diseño. |
 
-### 4. Aislamiento de recursos estáticos
-Cada versión hereda los recursos compartidos del directorio global `assets/`. El compilador aísla los recursos compilados durante la compilación para evitar conflictos de estilos o scripts entre versiones.
+## Comportamientos clave
 
-### 5. Barras laterales de navegación específicas por versión
-Cada versión puede mantener un manifiesto `navigation.json` independiente. Consulte la [Configuración de navegación](./navigation.md) para conocer los detalles de la resolución en cascada.
+- **Ruta raíz para SEO**: la versión `current` se sirve en `/`, mientras que las versiones no actuales se sirven en `/{id}/`.
+- **Cambio de versión preservando la ruta**: cambiar de `/getting-started/` en `v2` a `v1` navega directamente a `/v1/getting-started/` si esa página existe.
+- **Selectores compactos automáticos**: cuando un desplegable de versiones con insignia `tag` comparte fila con el selector de idioma en `sidebar-top`, el selector de idioma se compacta automáticamente a su icono de traducción cuando falta ancho horizontal.
+- **Banners por versión**: añade `banners.top` a las versiones antiguas para avisar a los lectores de que consultan documentación archivada y enlazar directamente a `/`.
 
-## Directrices para el control de versiones
+## Relacionado
 
-1. **ID amigables con URL**: Utilice identificadores alfanuméricos concisos como `v1`, `v2` o `beta`.
-2. **Jerarquías de archivos consistentes**: Mantenga estructuras de directorio paralelas entre versiones para maximizar la precisión del cambio de ruta fija.
-3. **Archivo de configuración único**: No cree manifiestos de configuración separados para cada versión; `docmd` procesa todas las versiones en una sola pasada de compilación unificada.
+::: grids
+    ::: grid
+        ::: tile "Localización" url:"./localisation/index.md" icon:"languages" description:"Combina versionado con enrutamiento multiidioma (/{locale}/{version}/)." /:::
+    :::
+    ::: grid
+        ::: tile "Banner del sitio" url:"./site-banner.md" icon:"megaphone" description:"Muestra avisos de versión desactualizada en lanzamientos archivados." /:::
+    :::
+:::

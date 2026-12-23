@@ -1,9 +1,11 @@
 ---
-title: "部署概览"
-description: "选择如何部署您的 docmd 文档站点, 从零配置模板到自托管服务器和云平台。"
+title: "部署指南"
+description: "将 docmd 生成的静态文档部署到零配置模板、自托管 Web 服务器、Docker 容器或各大云平台。"
 ---
 
-docmd 会构建一个完全静态的站点。输出是一个自包含的文件夹（默认：`site/`），可以托管在任何地方, 无需服务器端运行时。
+`docmd` 会将静态文档站点编译为自包含的输出目录（默认为 `site/`），无需任何服务端运行时即可直接托管。
+
+![静态站点部署流水线示意图](/assets/images/docs/deployment-pipeline.webp){.size-large .align-centre}
 
 ```bash
 npx @docmd/core build
@@ -11,63 +13,61 @@ npx @docmd/core build
 
 ## 选择部署方式
 
-根据您的实际情况，主要有三条路径：
+可根据你的基础设施需求选择合适的部署方案：
 
-| 方式 | 适用场景 |
-|:--|:--|
-| [入门模板 (Starter Template)](./starter-template) | 从零开始一个新项目 |
-| [GitHub Action](./github-action) | 为已有仓库添加自动化部署 |
-| [Deployer](./deployer) | 生成服务器配置（Docker、Nginx、Caddy、Vercel、Netlify） |
+| 方案 | 主要适用场景 | 目标托管平台 |
+| :--- | :--- | :--- |
+| **[入门模板](./starter-template)** | 快速创建预置了 GitHub Actions 的全新文档仓库。 | GitHub Pages |
+| **[GitHub Action](./github-action)** | 为现有代码仓库集成自动化 CI/CD 文档构建与发布。 | GitHub Pages / 自定义 CI |
+| **[部署配置生成器 CLI](./deployer)** | 自动生成生产级服务器配置文件与容器构建文件。 | Docker、NGINX、Caddy、Vercel、Netlify |
 
-## 入门模板 (Starter Template)
+## 入门模板
 
-最快的入门方式。克隆官方模板仓库, 它包含一份 `docmd.config.json`、一个示例页面，以及一个预配置的 GitHub Actions 工作流，每次推送时都会部署到 GitHub Pages。
+适合独立文档项目的最快启动路径。克隆官方模板仓库即可获得默认 `docmd.config.json`、示例页面以及预置的 GitHub Actions 工作流，每次推送代码自动完成部署。
 
-: [入门模板 (Starter Template)](./starter-template)
+::: button "入门模板指南" ./starter-template /:::
 
 ## GitHub Action
 
-`docmd-io/deploy` Action 会构建您的站点并输出编译后的路径，可直接上传到 GitHub Pages 或任何其他目标。借助它，您可以在不改变项目结构的前提下，为已有仓库添加 docmd 部署。
+`docmd-io/deploy` GitHub Action 负责编译文档并将输出目录暴露给后续发布步骤。适合在不改动现有项目目录结构的前提下，将 `docmd` 接入已有的 CI/CD 流水线。
 
-: [GitHub Action](./github-action)
+: [GitHub Action 指南](./github-action)
 
-## Deployer
+## 部署配置生成器 CLI
 
-`deploy` 命令会读取您的 `docmd.config.json`，并生成针对您项目定制的、各平台专属的配置文件。没有任何通用模板, 每个文件都反映了您真实的输出目录、站点 URL 和 SPA 设置。
+`deploy` 命令会读取你的 `docmd.config.json` 配置，并根据项目设置、SPA 路由选项以及资源目录自动生成可直接用于生产的配置文件：
 
 ```bash
-# 自托管
-npx @docmd/core deploy --docker          # Dockerfile + .dockerignore
-npx @docmd/core deploy --nginx           # 生产级 nginx.conf
-npx @docmd/core deploy --caddy           # 生产级 Caddyfile
+# 自托管基础设施
+npx @docmd/core deploy --docker          # 多阶段 Dockerfile + .dockerignore
+npx @docmd/core deploy --nginx           # 生产级 NGINX 配置
+npx @docmd/core deploy --caddy           # 支持自动 HTTPS 的 Caddyfile
 
-# 云平台 / CI
+# 云平台与无服务器托管
 npx @docmd/core deploy --github-pages    # GitHub Actions 工作流
-npx @docmd/core deploy --vercel          # vercel.json
-npx @docmd/core deploy --netlify         # netlify.toml
+npx @docmd/core deploy --vercel          # vercel.json 配置文件
+npx @docmd/core deploy --netlify         # netlify.toml 配置文件
 ```
 
-: [Deployer 参考](./deployer)
+: [部署配置生成器 CLI 参考](./deployer)
 
-## 云平台
+## 支持的托管平台
 
-无需运行自有服务器的托管式托管：
+* **[Docker 镜像](./docker)**：适用于容器化环境的官方多架构镜像。
+* **[NGINX](./nginx)**：高性能自托管反向代理与静态文件服务器配置。
+* **[Caddy](./caddy)**：内置自动 TLS 证书管理的自托管 Web 服务器。
+* **[Vercel](./vercel)**：自带静态资源优化的云端部署配置。
+* **[Netlify](./netlify)**：基于 Git 的持续集成与部署平台。
+* **[Cloudflare Pages](./cloudflare-pages)**：内置 CI/CD 的全球边缘静态站点托管。
+* **[Firebase Hosting](./firebase)**：集成 GitHub Actions 的 Google CDN 部署方案。
 
-- [Docker 镜像 (Docker Image)](./docker): 用于容器化部署的官方多架构镜像
-- [NGINX](./nginx): 使用生成配置的自托管
-- [Caddy](./caddy): 自动启用 HTTPS 的自托管
-- [Vercel](./vercel): 零配置云部署
-- [Netlify](./netlify): 基于 Git 的持续部署
-- [Cloudflare Pages](./cloudflare-pages): 内置 CI/CD 的边缘原生托管
-- [Firebase Hosting](./firebase): 集成 GitHub Actions 的 Google CDN
+## 生产上线检查清单
 
-## 上线前检查清单
+1. **规范站点 URL**：在 `docmd.config.json` 中设置 `url`，以生成准确的 canonical 标签、OpenGraph 链接和站点地图条目。
+2. **路径重定向**：在站点迁移期间通过 `redirects` 配置保留历史 URL 路径。
+3. **数据分析集成**：启用 `analytics` 插件追踪访问流量与站内搜索指标。
+4. **AI 上下文文件**：启用 `llms` 插件自动输出机器可读的 `llms.txt` 与 `llms-full.txt` 文件。
 
-1. **站点 URL**: 在 `docmd.config.json` 中设置 `url`。它将驱动规范标签、站点地图、社交预览以及生成的部署文件。
-2. **重定向**: 正在从其他工具迁移？使用 `redirects` 配置来保留 SEO 排名。
-3. **分析**: 启用 `analytics` 插件以追踪用户参与度和搜索查询。
-4. **AI 上下文**: 启用 `llms` 插件以生成供 AI Agent 摄取的 `llms.txt`。
-
-::: callout tip "自定义 404 页面"
-docmd 会在输出目录中写入 `404.html`。大多数静态托管服务会自动将其用于缺失路由。
+::: callout tip "自定义 404 页面" icon:info
+`docmd` 会在输出目录根路径下生成独立的 `404.html` 页面，大多数静态托管平台都会在访问未匹配路由时自动展示该文件。
 :::

@@ -1,81 +1,85 @@
 ---
-title: "Pasos (Steps)"
-description: "Convierte listas ordenadas y pasos numerados en líneas de tiempo visuales y tutoriales en docmd."
+title: "Pasos"
+description: "Convierte pasos numerados y listas ordenadas en líneas de tiempo visuales y tutoriales claros en docmd."
 ---
 
-El contenedor `steps` transforma instrucciones secuenciales en líneas de tiempo verticales numeradas con enlaces permanentes.
+El contenedor `steps` transforma instrucciones secuenciales en líneas de tiempo verticales numeradas con enlaces permanentes al pasar el cursor. Está pensado para tutoriales técnicos y guías paso a paso.
 
-## Sintaxis de Contenedor (Container Syntax)
+## Sintaxis del contenedor
 
 ```markdown
-::: steps # Apertura del contenedor de línea de tiempo secuencial
-::: step [title:"Encabezado del Paso"] # Apertura del paso individual
-Contenido del paso 1 (texto markdown, código, avisos, imágenes)...
+::: steps # Apertura de la línea de tiempo secuencial
+::: step [title:"Encabezado del paso"] # Apertura de un paso individual
+Contenido del paso 1 (texto Markdown, bloques de código, avisos, imágenes)...
 ::: /step # Cierre explícito del paso
 
-::: step [title:"Encabezado del Paso 2"] # Segundo paso
+::: step [title:"Encabezado del paso 2"] # Apertura del segundo paso
 Contenido del paso 2...
 ::: /step
 ::: /steps # Cierre explícito de la línea de tiempo
 ```
 
-## Características y Atributos Soportados
+## Funciones y atributos compatibles
 
 | Parámetro / Elemento | Tipo | Descripción |
 | :--- | :--- | :--- |
-| **Título del Paso** | `"String"` \| `title:"..."` | Texto de encabezado en la parte superior del nodo (1er parám posicional o `title:"..."`). |
-| **Nodos de Tiempo** | Automático | Cada bloque `::: step` incrementa automáticamente el índice del paso (1, 2, 3...). |
-| **Subcontenedores** | `::: step` ... `::: /step` | Envoltorios de pasos explícitos. La sintaxis de lista ordenada (`1.`, `2.`) es compatible. |
-| **Etiquetas de Cierre** | `::: /steps`, `::: /step`, `:::` | Soporta etiquetas de cierre explícitas o marcadores genéricos `:::`. |
+| **Título del paso** | `"String"` \| `title:"..."` | Texto de encabezado que se muestra en la parte superior de cada nodo (primer argumento posicional o `title:"..."`). |
+| **Nodos de línea de tiempo** | Automático | Cada bloque `::: step` incrementa automáticamente el índice del paso (1, 2, 3...). |
+| **Subcontenedores** | `::: step` ... `::: /step` | Envoltorios explícitos de cada paso. También se admite la sintaxis clásica de lista ordenada (`1.`, `2.`). |
+| **Etiquetas de cierre** | `::: /steps`, `::: /step`, `:::` | Admite etiquetas de cierre explícitas con nombre o cierres genéricos `:::`. |
 
 
-## Ejemplos de Uso
+## Ejemplos de uso
+
+### Secuencia básica de flujo de trabajo
+
+Una secuencia sencilla para tareas de incorporación de desarrolladores usando contenedores explícitos `::: step`:
 
 ```markdown
-::: steps # Secuencia de inicio
-::: step "Inicializar Proyecto" # Paso 1
-Ejecuta `npx @docmd/core init` para crear tu estructura.
+::: steps # Flujo de incorporación
+::: step "Inicializar proyecto" # Paso 1
+Ejecuta `npx @docmd/core init` para generar la estructura de directorios.
 ::: /step
 
-::: step "Escribir Contenido" # Paso 2
-Escribe documentación usando archivos Markdown estándar.
+::: step "Redactar contenido" # Paso 2
+Escribe la documentación usando archivos Markdown estándar.
 ::: /step
 
-::: step "Compilar y Desplegar" # Paso 3
-Ejecuta `npx @docmd/core build` para compilar la salida de producción.
+::: step "Compilar y desplegar" # Paso 3
+Ejecuta `npx @docmd/core build` para compilar la salida estática de producción.
 ::: /step
 ::: /steps
 ```
 
-::: steps # Secuencia de inicio
-::: step "Inicializar Proyecto" # Paso 1
-Ejecuta `npx @docmd/core init` para crear tu estructura.
+::: steps # Flujo de incorporación
+::: step "Inicializar proyecto" # Paso 1
+Ejecuta `npx @docmd/core init` para generar la estructura de directorios.
 ::: /step
 
-::: step "Escribir Contenido" # Paso 2
-Escribe documentación usando archivos Markdown estándar.
+::: step "Redactar contenido" # Paso 2
+Escribe la documentación usando archivos Markdown estándar.
 ::: /step
 
-::: step "Compilar y Desplegar" # Paso 3
-Ejecuta `npx @docmd/core build` para compilar la salida de producción.
+::: step "Compilar y desplegar" # Paso 3
+Ejecuta `npx @docmd/core build` para compilar la salida estática de producción.
 ::: /step
 ::: /steps
 
-### Pasos con Contenido Enriquecido Integrado
+### Pasos con contenido enriquecido incrustado
 
-Los pasos admiten bloques de código, avisos de llamada (callouts) y contenedores anidados:
+Los pasos admiten bloques de código, avisos y contenedores anidados:
 
 ````markdown
-::: steps # Guía de despliegue compleja
-::: step "Configurar Entorno"
-Define opciones de proyecto en `docmd.config.json`.
+::: steps # Guía avanzada de despliegue
+::: step "Configurar el entorno"
+Define las opciones del proyecto en `docmd.config.json`.
 
-::: callout info title:"Pista IDE"
-Usa `defineConfig` para habilitar el autocompletado de IDE para las claves de esquema.
+::: callout info title:"Consejo para IDE"
+Usa `defineConfig` para activar el autocompletado del IDE en las claves del esquema de configuración.
 :::
 ::: /step
 
-::: step "Generar Compilación de Producción"
+::: step "Generar la compilación de producción"
 Ejecuta el comando de compilación para generar un sitio estático optimizado.
 
 ```bash
@@ -83,22 +87,22 @@ npx @docmd/core build
 ```
 ::: /step
 
-::: step "Desplegar en Infraestructura"
-Publica el directorio `site/` compilado en S3, Cloudflare Pages o Vercel.
+::: step "Desplegar en infraestructura"
+Publica el directorio compilado `site/` en S3, Cloudflare Pages o Vercel.
 ::: /step
 ::: /steps
 ````
 
-::: steps # Guía de despliegue compleja
-::: step "Configurar Entorno"
-Define opciones de proyecto en `docmd.config.json`.
+::: steps # Guía avanzada de despliegue
+::: step "Configurar el entorno"
+Define las opciones del proyecto en `docmd.config.json`.
 
-::: callout info "Pista IDE"
-Usa `defineConfig` para habilitar el autocompletado de IDE para las claves de esquema.
+::: callout info "Consejo para IDE"
+Usa `defineConfig` para activar el autocompletado del IDE en las claves del esquema de configuración.
 :::
 ::: /step
 
-::: step "Generar Compilación de Producción"
+::: step "Generar la compilación de producción"
 Ejecuta el comando de compilación para generar un sitio estático optimizado.
 
 ```bash
@@ -106,18 +110,18 @@ npx @docmd/core build
 ```
 ::: /step
 
-::: step "Desplegar en Infraestructura"
-Publica el directorio `site/` compilado en S3, Cloudflare Pages o Vercel.
+::: step "Desplegar en infraestructura"
+Publica el directorio compilado `site/` en S3, Cloudflare Pages o Vercel.
 ::: /step
 ::: /steps
 
-::: callout note "Sintaxis de Lista Heredada" icon:archive
-La documentación existente que utiliza listas ordenadas con `1.` continúa analizándose sin problemas:
+## Sintaxis clásica de lista ordenada
+
+La documentación existente que utiliza listas numeradas `1.` dentro de `::: steps` sigue analizándose sin cambios:
 
 ```markdown
 ::: steps
-1.  **Configurar Entorno**
-    Define opciones en `docmd.config.json`.
+1.  **Configurar el entorno**
+    Define las opciones en `docmd.config.json`.
 ::: /steps
 ```
-:::

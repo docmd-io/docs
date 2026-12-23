@@ -1,15 +1,13 @@
 ---
-title: "Navigationskonfiguration"
-description: "Strukturieren Sie die Sidebar-Navigation, organisieren Sie Kategorien und konfigurieren Sie Icons für Leser und Suchmaschinen in docmd."
+title: "Navigation"
+description: "Strukturiere die Seitenleisten-Navigation, ordne Kategorien und konfiguriere Icons für Lesende und Suchmaschinen in docmd."
 ---
 
-`docmd` bietet explizite Kontrolle über die Navigationshierarchie Ihrer Website. Eine strukturierte Sidebar erstellt eine logische Lesereihenfolge und optimiert sowohl die Single-Page-Application-Benutzererfahrung (SPA) als auch die Indizierbarkeit für Suchmaschinen.
+`docmd` gibt dir volle Kontrolle über die Navigationshierarchie deiner Website. Eine klar strukturierte Seitenleiste schafft eine logische Lesereihenfolge und verbessert sowohl die Single-Page-Application-(SPA-)Bedienung als auch die Indexierbarkeit durch Suchmaschinen.
 
-## Das Navigations-Schema
+## Das Navigationsschema
 
-Das `navigation`-Array in `docmd.config.json` steuert die Sidebar. Jedes Objekt stellt einen direkten Seiten-Link oder eine verschachtelte Kategoriegruppe dar:
-
-<img width="260" src="/assets/previews/navigation-hierarchy.webp">
+Das `navigation`-Array in `docmd.config.json` steuert die Seitenleiste. Jedes Objekt steht für einen direkten Seitenlink oder eine verschachtelte Kategoriegruppe:
 
 ```json "docmd.config.json"
 {
@@ -22,25 +20,25 @@ Das `navigation`-Array in `docmd.config.json` steuert die Sidebar. Jedes Objekt 
 
 ## Unterstützte Link-Eigenschaften
 
-Jedes Element im Navigations-Array unterstützt die folgenden Eigenschaften:
+Jeder Eintrag im `navigation`-Array unterstützt folgende Eigenschaften:
 
 | Eigenschaft | Typ | Erforderlich | Beschreibung |
 | :--- | :--- | :--- | :--- |
-| `title` | `String` | Ja | In der Sidebar angezeigte Menübeschriftung. |
+| `title` | `String` | Ja | Menübeschriftung in der Seitenleiste. |
 | `path` | `String` | Nein | Ziel-URL-Route. Relative lokale Pfade müssen mit einem führenden Schrägstrich (`/`) beginnen. |
-| `icon` | `String` | Nein | Name eines beliebigen [Lucide-Icons](external:https://lucide.dev/icons) im Kebab-Case-Format (z. B. `git-branch`). |
-| `children` | `Array` | Nein | Array verschachtelter Navigationselemente, die ein Untermenü definieren. |
-| `collapsible`| `Boolean`| Nein | Bei `true` wird das Auf- und Einklappen von Kategoriegruppen aktiviert. |
-| `external` | `Boolean`| Nein | Bei `true` wird der Ziel-Link in einem neuen Browser-Tab geöffnet. |
-| `badge` | `String \| Object` | No | Pill badge or HTTP method tag rendered on the right edge (alias: `tag`). |
+| `icon` | `String` | Nein | Name eines beliebigen [Lucide-Icons](external:https://lucide.dev/icons) in kebab-case (z. B. `git-branch`). |
+| `children` | `Array` | Nein | Array verschachtelter Navigationseinträge für ein Untermenü. |
+| `collapsible`| `Boolean`| Nein | Ermöglicht bei `true` das Auf- und Zuklappen von Kategoriegruppen. |
+| `external` | `Boolean`| Nein | Öffnet bei `true` das Linkziel in einem neuen Browser-Tab. |
+| `badge` | `String \| Object` | Nein | Pill-Badge oder HTTP-Methoden-Tag am rechten Rand (Alias: `tag`). |
 
-## Organisieren von Navigationsgruppen
+## Navigationsgruppen organisieren
 
-Strukturieren Sie Ihre Sidebar mithilfe von zwei primären Gruppierungsmustern:
+Strukturiere deine Seitenleiste mit zwei bewährten Gruppierungsmustern:
 
-### Interaktive Kategorie-Header (Landingpage + untergeordnete Elemente)
+### Interaktive Kategorie-Header (Übersichtsseite + Untereinträge)
 
-Geben Sie neben `children` einen `path` für einen Kategorieabschnitt an. Ein Klick auf den Header navigiert zur Landingpage und schaltet untergeordnete Elemente um:
+Gib neben `children` auch einen `path` für einen Kategoriebereich an. Ein Klick auf den Header öffnet die Übersichtsseite und klappt die Untereinträge auf oder zu:
 
 ```json "docmd.config.json"
 {
@@ -53,9 +51,9 @@ Geben Sie neben `children` einen `path` für einen Kategorieabschnitt an. Ein Kl
 }
 ```
 
-### Statische Kategorie-Beschriftungen (nur Gruppen-Header)
+### Statische Kategorie-Überschriften (Nur Gruppentitel)
 
-Lassen Sie die Eigenschaft `path` weg. Der Kategorie-Header fungiert als nicht klickbarer Titel, der verwandte Links gruppiert:
+Lasse die Eigenschaft `path` weg. Die Kategorie-Überschrift dient dann als nicht klickbarer Titel zur Gruppierung zusammengehöriger Links:
 
 ```json "docmd.config.json"
 {
@@ -68,17 +66,15 @@ Lassen Sie die Eigenschaft `path` weg. Der Kategorie-Header fungiert als nicht k
 }
 ```
 
-## Kontextuelle Brotkrumen
+## Kontextuelle Breadcrumbs
 
-Die Engine löst dynamisch kontextuelle Brotkrumen für jede Seite auf und rendert sie über dem Hauptseiten-Header:
+Die Engine ermittelt kontextuelle Breadcrumbs für jede Seite dynamisch und zeigt sie oberhalb des Haupt-Seitenheaders an:
 
-<img width="500" src="/assets/previews/navigation-breadcrumb.webp">
+- **Automatische Pfadverfolgung**: Die Engine verfolgt die aktive Route durch den Navigationsbaum, um die Breadcrumb-Segmente aufzubauen.
+- **Indikator für die aktive Seite**: Das aktuelle Dokument wird als nicht verlinktes letztes Element angezeigt.
+- **Responsives Layout**: Breadcrumbs passen sich automatisch an schmale mobile Bildschirme an.
 
-- **Automatische Pfadverfolgung**: Die Engine verfolgt die aktive Route durch den Navigationsbaum, um Brotkrumensegmente aufzubauen.
-- **Aktiv-Seiten-Indikator**: Das aktuelle Dokument wird als unverlinktes altes Element angezeigt.
-- **Responsives Layout**: Brotkrumen passen sich dynamisch an kleine mobile Viewports an.
-
-Um Brotkrumen global zu deaktivieren, aktualisieren Sie `layout.breadcrumbs`:
+Um Breadcrumbs global zu deaktivieren, passe `layout.breadcrumbs` an:
 
 ```json "docmd.config.json"
 {
@@ -90,36 +86,36 @@ Um Brotkrumen global zu deaktivieren, aktualisieren Sie `layout.breadcrumbs`:
 
 ## Kaskadierende Navigationsauflösung
 
-`docmd` verwendet ein kaskadierendes Auflösungssystem nach dem Prinzip „nächste Datei gewinnt". Dies ermöglicht es versionierten oder lokalisierten Unterordnern, dedizierte Sidebars zu definieren, ohne globale Optionen zu duplizieren:
+`docmd` nutzt ein kaskadierendes „Nächstgelegene Datei gewinnt“-Prinzip. So können versionierte oder lokalisierte Unterordner eigene Seitenleisten definieren, ohne globale Einstellungen zu duplizieren:
 
 ```text
 my-project/
-├── docmd.config.json         [Level 3: Globale Konfiguration] - Standard-Fallback
+├── docmd.config.json         [Ebene 3: Globale Config] - Standard-Fallback
 ├── docs-v1.0/ 
-│   ├── navigation.json       [Level 2: Versions-Navigation] - Überschreibt Global
+│   ├── navigation.json       [Ebene 2: Versions-Navigation] - Überschreibt Global
 │   └── zh/
-│       └── navigation.json   [Level 1: Sprach-Navigation] - Höchste Priorität
+│       └── navigation.json   [Ebene 1: Sprach-Navigation] - Höchste Priorität
 ```
 
-1. **Level 1 (Sprachspezifisch)**: `navigation.json` in einem Locale-Ordner überschreibt die Navigation für diese Sprache und Version.
-2. **Level 2 (Versionsspezifisch)**: `navigation.json` in einem Versionsordner überschreibt die globale Navigation für dieses spezifische Release.
-3. **Level 3 (Globale Basis)**: Das `navigation`-Array in `docmd.config.json` dient als Basis-Fallback.
+1. **Ebene 1 (Sprachspezifisch)**: Eine `navigation.json` in einem Sprachordner überschreibt die Navigation für diese Sprache und Version.
+2. **Ebene 2 (Versionsspezifisch)**: Eine `navigation.json` in einem Versionsordner überschreibt die globale Navigation für genau dieses Release.
+3. **Ebene 3 (Globale Basis)**: Das `navigation`-Array in `docmd.config.json` dient als Basis-Fallback.
 
-### Ausfallsicherheit bei defekten Links
+### Ausfallsicherung gegen defekte Links
 
-Während der Fallback-Auflösung von Level 2 oder 3 prüft die Engine, ob die Zieldateien auf der Festplatte existieren. Nicht vorhandene Pfade werden automatisch aus der gerenderten Sidebar herausgefiltert.
+Bei der Fallback-Auflösung auf Ebene 2 oder 3 prüft die Engine, ob die Ziel-Dateien tatsächlich existieren. Nicht vorhandene Pfade werden automatisch aus der gerenderten Seitenleiste herausgefiltert.
 
 ## Integration des Icon-Systems
 
-`docmd` bettet das vollständige **Lucide-Icon**-Set nativ ein. Übergeben Sie einen beliebigen offiziellen Lucide-Iconnamen im Kebab-Case-Format (z. B. `settings`, `folder-open`, `book-marked`), um ein Icon anzuwenden.
+`docmd` bindet den vollständigen **Lucide-Icon**-Satz nativ ein. Gib einfach einen offiziellen Lucide-Icon-Namen in kebab-case an (z. B. `settings`, `folder-open`, `book-marked`).
 
-::: callout tip "Optimieren von Sidebar-Beschriftungen für KI-Engines" icon:sparkles
-Halten Sie Sidebar-Titel klar und prägnant. Ein strukturierter Navigationsbaum hilft KI-Agenten, Ihre Dokumentationsstruktur über den kompilierten `llms.txt`-Endpunkt effizient zu parsen.
+::: callout tip "Seitenleisten-Titel für KI-Engines optimieren" icon:sparkles
+Halte Seitenleisten-Titel klar und prägnant. Ein sauber strukturierter Navigationsbaum hilft KI-Agenten, deine Dokumentationsstruktur über den generierten `llms.txt`-Endpunkt effizient zu erfassen.
 :::
 
-## Navigation Badges & HTTP Method Tags
+## Navigations-Badges & HTTP-Methoden-Tags
 
-Attach a `badge` (or `tag`) to any item in `navigation.json` to highlight new pages, beta features, or API HTTP methods across Default, Classic, and Summer templates:
+Hänge ein `badge` (oder `tag`) an jeden beliebigen Eintrag in `navigation.json`, um neue Seiten, Beta-Funktionen oder HTTP-Methoden in den Templates Default, Classic und Summer hervorzuheben:
 
 ```json "navigation.json"
 [
@@ -131,5 +127,5 @@ Attach a `badge` (or `tag`) to any item in `navigation.json` to highlight new pa
 ]
 ```
 
-- **Automatic HTTP Method Styling**: `GET` (green), `POST` (blue), `PUT`/`PATCH` (amber), `DELETE` (red), and `WS`/`SSE` (purple) render as monospace method tags automatically.
-- **Preset & Custom Colors**: Pass `{ "text": "Beta", "color": "purple" }` using `accent`, `green`, `blue`, `amber`, `red`, `purple`, `gray`, or any `#hex` color.
+- **Automatisches Styling für HTTP-Methoden**: `GET` (grün), `POST` (blau), `PUT`/`PATCH` (amber), `DELETE` (rot) und `WS`/`SSE` (violett) werden automatisch als Monospace-Methoden-Tags gerendert.
+- **Vordefinierte & eigene Farben**: Übergib `{ "text": "Beta", "color": "purple" }` mit `accent`, `green`, `blue`, `amber`, `red`, `purple`, `gray` oder einer beliebigen `#hex`-Farbe.

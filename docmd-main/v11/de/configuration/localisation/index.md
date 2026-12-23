@@ -1,121 +1,90 @@
 ---
 title: "Lokalisierung"
-description: "Liefern Sie Dokumentation in mehreren Sprachen mit Locale-first-Routing, übersetzter Navigation und automatischem Fallback."
+description: "Stelle mehrsprachige Dokumentation mit Locale-First-Routing, eleganten Default-Locale-Fallbacks, Auto-Compact-Umschaltern und String-Modus bereit."
+type: guide
 ---
 
-Fügen Sie Ihrer Dokumentations-Site Mehrsprachenunterstützung hinzu. docmd liefert jede Locale unter ihrem eigenen URL-Präfix aus, übersetzt System-UI-Strings und fällt elegant zurück, wenn eine Übersetzung fehlt.
+Konfiguriere `i18n` in `docmd.config.json`, um Dokumentation in mehreren Sprachen zu veröffentlichen. `docmd` liefert die Standardsprache unter `/` aus, stellt weiteren Sprachen `/{id}/` voran, übersetzt System-UI-Texte und greift automatisch auf die Standardsprache zurück, sobald eine Seite noch nicht übersetzt wurde.
 
-## Sprachen zur Konfiguration hinzufügen
+## Minimale Konfiguration
 
 ```json "docmd.config.json"
 {
   "i18n": {
     "default": "en",
+    "position": "sidebar-top",
     "locales": [
       { "id": "en", "label": "English" },
-      { "id": "hi", "label": "हिन्दी" },
+      { "id": "de", "label": "Deutsch" },
+      { "id": "es", "label": "Español" },
       { "id": "zh", "label": "中文" }
     ]
   }
 }
 ```
 
-Die `default`-Locale wird im Stammverzeichnis der Site (`/`) gerendert. Alle anderen Locales werden unter `/{id}/` gerendert. Sie wählen die IDs, Labels und welche Locale die Standard-Locale ist, es gibt keine hartcodierten Annahmen. Wenn Sie Hindi als Standard wünschen, setzen Sie `default: 'hi'`; Hindi wird unter `/` gerendert, während Englisch unter `/en/` gerendert wird.
+| Eigenschaft | Typ | Standard | Beschreibung |
+| :--- | :--- | :--- | :--- |
+| `default` | `string` | Erste Sprache | Sprach-ID, die unter `/` ausgeliefert wird. Alle weiteren Sprachen laufen unter `/{id}/`. |
+| `locales` | `Locale[]` | Erforderlich | Array von Sprachdefinitionen (`id`, `label`, `dir`, `tag`, `translations`, `banners`, `layout`). |
+| `position` | `string` | `"options-menu"` | Platzierung des Umschalters: `"options-menu"`, `"sidebar-top"` oder `"sidebar-bottom"`. |
+| `stringMode` | `boolean` | `false` | Übersetzt eigene HTML-Seiten mit `layout: blank` über `data-i18n`-Attribute und JSON-Maps. |
+| `inPlace` | `boolean` | `false` | Tauscht `data-i18n`-Strings clientseitig ohne URL-Navigation aus (für eigene SPAs/Portale). |
 
-| Schlüssel | Typ | Beschreibung |
-|:----|:-----|:------------|
-| `default` | `string` | Locale-ID, die unter `/` gerendert wird. Standardmäßig die erste Locale, wenn weggelassen. |
-| `locales` | `array` | Liste der Locale-Objekte. Jedes muss eine `id` haben. |
-| `position` | `string` | Wo der Sprachumschalter erscheint. `options-menu` (Standard), `sidebar-top` oder `sidebar-bottom`. |
-| `stringMode` | `boolean` | Bei `true` werden Locale-Seiten aus einer einzelnen Quelle mittels `data-i18n`-Attribut-Ersetzung generiert. Standard `false`. |
-| `inPlace` | `boolean` | Bei `true` (mit clientseitigem Skript) werden Strings ohne URL-Navigation ausgetauscht. Nur für SPAs/Dashboards. Standard `false`. |
+### Felder eines Spracheintrags
 
-Jedes Locale-Objekt akzeptiert:
+| Feld | Typ | Standard | Beschreibung |
+| :--- | :--- | :--- | :--- |
+| `id` | `string` | Erforderlich | Ordnername und URL-Präfix (zum Beispiel `en`, `de`, `fr-ca`). |
+| `label` | `string` | Wie `id` | Anzeigename im Sprachumschalter. |
+| `dir` | `"ltr" \| "rtl"` | Automatisch | Schreibrichtung (erkennt automatisch `rtl` für `ar`, `he`, `fa`, `ur`, `dv`, `ps`, `yi`). |
+| `tag` | `string \| object` | `undefined` | Optionales Status-Badge (zum Beispiel `"beta"` oder `{ "text": "WIP", "color": "amber" }`). |
+| `translations` | `object` | `{}` | Eigene Überschreibungen für UI-Texte (siehe [UI-Strings & SEO](./ui-strings.md)). |
 
-| Schlüssel | Typ | Standard | Beschreibung |
-|:----|:-----|:--------|:------------|
-| `id` | `string` | - | Eine von Ihnen gewählte Kennung (z. B. `en`, `hi`, `fr-ca`). Wird als Ordnername und URL-Präfix verwendet. Erforderlich. |
-| `label` | `string` | Gleich wie `id` | Anzeigename im Sprachumschalter. |
-| `dir` | `string` | `ltr` | Textrichtung. Für Arabisch, Hebräisch usw. auf `rtl` setzen. |
-| `translations` | `object` | `{}` | Eigene UI-String-Überschreibungen (siehe [Eigene UI-Strings](ui-strings.md)). |
+## URL-Struktur und Versionierung
 
-## URL-Struktur
+In Kombination mit [Versionierung](../versioning.md) steht das Sprachpräfix an erster Stelle (`/{locale}/{version}/page`):
 
-Die Standard-Locale hat kein URL-Präfix. Nicht-Standard-Locales sind unter `/{id}/` verschachtelt. In Kombination mit [Versionierung](../versioning.md) ist die URL `/{locale}/{version}/page`.
-
-```
-/  # Standard-Locale, aktuelle Version
-/getting-started  # Standard-Locale-Seite
-/05/  # Standard-Locale, alte Version
-/hi/  # Nicht-Standard-Locale, aktuelle Version
-/hi/getting-started  # Nicht-Standard-Locale-Seite
-/hi/05/  # Nicht-Standard-Locale, alte Version
+```text
+/                       # Standardsprache, aktuelle Version
+/getting-started/       # Seite in der Standardsprache
+/10/                    # Standardsprache, ältere Version
+/de/                    # Deutsche Sprache, aktuelle Version
+/de/10/                 # Deutsche Sprache, ältere Version
 ```
 
-Der Sprachumschalter erhält Ihre aktuelle Seite und Version beim Wechsel der Locale. Der Versionsumschalter erhält Ihre aktuelle Locale.
+Beim Sprachwechsel bleiben die aktive Seite und Version automatisch erhalten.
 
-## Fehlende Locale-Verzeichnisse
+## Fehlende Sprachen und Fallbacks
 
-Wenn eine Locale in `locales` deklariert ist, ihr Quellverzeichnis jedoch nicht existiert (z. B. kein `docs/hi/`-Ordner), deaktiviert docmd diese Locale im Sprachumschalter **automatisch**. Die Locale erscheint weiterhin im Dropdown, mit einem „N/A"-Badge und ausgegrautem Styling, aber ein Klick darauf hat keine Wirkung.
+Existiert ein deklarierter Sprachordner noch nicht auf der Festplatte, zeigt `docmd` ihn im Dropdown als deaktiviert an, damit Lesende nie auf einer 404-Seite landen. Fehlt eine einzelne Seite in einer nicht standardmäßigen Sprache, liefert `docmd` sauber die Version der Standardsprache samt lokalisiertem Hinweis aus.
 
-Dies verhindert 404-Fehler, wenn Sie geplante Sprachen auflisten, bevor deren Inhalte bereit sind.
-
-## Sprachumschalter positionieren
-
-<img width="500" src="/assets/previews/menu-i18n.webp">
-
-Steuern Sie mit der `position`-Option, wo der Sprachumschalter erscheint:
-
-```json "docmd.config.json"
-{
-  "i18n": {
-    "position": "sidebar-top"
-  }
-}
-```
+## Platzierung des Sprachumschalters und Auto-Compact-Modus
 
 | Position | Verhalten |
-|:---------|:----------|
-| `options-menu` | Kompaktes Globus-Symbol neben Theme-Toggle und Suche. Standard. |
-| `sidebar-top` | Vollständiges Dropdown mit Beschriftung am oberen Rand der Sidebar. |
-| `sidebar-bottom` | Vollständiges Dropdown mit Beschriftung am unteren Rand der Sidebar. |
+| :--- | :--- |
+| `options-menu` *(Standard)* | Kompaktes Übersetzungs-Icon (`文A`) neben Suche und Theme-Umschalter. |
+| `sidebar-top` | Dropdown oben in der Seitenleiste neben Versions- und Projektumschaltern. |
+| `sidebar-bottom` | Dropdown am unteren Rand der Seitenleiste verankert. |
 
-## String-Modus (nur für noStyle-Seiten)
+Wenn `sidebar-top` sowohl einen Versionsumschalter (mit `tag`-Badge) als auch einen Sprachumschalter in derselben Zeile enthält, verkleinert `docmd` den Sprachumschalter bei knapper Breite automatisch auf das Übersetzungs-Icon und klappt beim Klick die volle Liste aus.
 
-Standard-i18n verwendet separate Verzeichnisse pro Locale (`docs/en/`, `docs/hi/`), jedes mit eigenen Markdown-Dateien. Der **String-Modus** ist eine einfachere Alternative, die speziell für [noStyle-Seiten](../../content/no-style-pages.md) entwickelt wurde, Seiten, die rohes HTML statt Markdown verwenden.
+## String-Modus für Blank-HTML-Seiten
 
-```json "docmd.config.json"
-  "i18n": {
-    "default": "en",
-    "stringMode": true,
-    "locales": [
-      { "id": "en", "label": "English" },
-      { "id": "zh", "label": "中文" }
-    ]
-  }
-```
+Der Verzeichnismodus (getrennte Markdown-Ordner `en/`, `de/`, `zh/`) ist der Standard für Dokumentationstexte. Für maßgeschneiderte `layout: blank`-Seiten aus rohem HTML aktivierst du `"stringMode": true`, um markierte Elemente über `data-i18n`-Attribute und `assets/i18n/{locale}.json`-Wörterbücher zu übersetzen.
 
-Mit `stringMode: true`:
+Siehe [String-Ersetzungs-i18n auf Blank-Seiten](../../layouts/blank.md#string-replacement-i18n-for-custom-html) für die vollständige `data-i18n`-Syntax und Details zur Client-API.
 
-1. Quell-Dateien bleiben im Root-Verzeichnis `docs/` (keine Locale-Unterverzeichnisse)
-2. Die Standard-Locale wird wie gewohnt unter `/` gebaut
-3. Für jede Nicht-Standard-Locale klont docmd das gerenderte HTML und wendet **serverseitige String-Ersetzung** mittels JSON-Dateien aus `assets/i18n/{locale}.json` an
-4. Die Ausgabe erfolgt unter `/{locale}/`, z. B. `/zh/index.html`, mit vollständigem SEO (hreflang-Tags, korrektes `lang`-Attribut)
-5. Fehlt eine Übersetzungsdatei, wird die Seite mit dem Standard-Sprachentext gerendert
+## Weiterführend
 
-Vollständige Details zur `data-i18n`-Attributsyntax und zum JSON-Dateiformat finden Sie unter [noStyle-String-Ersetzung](../../content/no-style-pages.md#string-replacement-i18n-for-nostyle).
-
-::: callout warning "String-Modus übersetzt keine Markdown-Inhalte" icon:info
-Die String-Ersetzung funktioniert, indem sie `data-i18n`-Attribute im gerenderten HTML sucht. Standard-Markdown-Inhalte (`## Heading`, Absätze, Listen) werden zu reinen HTML-Tags ohne diese Attribute gerendert, daher gibt es für die Ersetzung nichts zu finden.
-
-- **Dokumentations-Sites** : Verzeichnismodus verwenden (Standard). Jede Locale hat eigene Markdown-Dateien mit vollständig übersetzter Prosa.
-- **Landingpages, Marketing-Sites, Dashboards** : String-Modus verwenden. Dies sind noStyle-Seiten mit eigenem HTML, bei denen Sie jedes Tag kontrollieren und `data-i18n`-Attribute hinzufügen können.
-
-Wenn Ihre Site beides enthält, z. B. eine noStyle-Landingpage plus Dokumentation, verwenden Sie den Verzeichnismodus für die Dokumentation und fügen Sie `data-i18n`-Attribute zu Ihrer noStyle-Seite hinzu. Der String-Modus übersetzt das noStyle-HTML, während der Verzeichnismodus die Dokumentationsinhalte übernimmt.
+::: grids
+    ::: grid
+        ::: tile "Übersetzte Inhalte" url:"./translated-content.md" icon:"languages" description:"Ordnerstruktur, dateibasierte Fallbacks und übersetzte Seitenleisten-Navigation." /:::
+    :::
+    ::: grid
+        ::: tile "UI-Strings & SEO" url:"./ui-strings.md" icon:"globe" description:"Integrierte UI-Strings überschreiben und automatische hreflang-Tags nutzen." /:::
+    :::
+    ::: grid
+        ::: tile "Blank-Seiten (No-Style)" url:"../../layouts/blank.md" icon:"file-code" description:"Nutze data-i18n-String-Ersetzung auf eigenen HTML-Landingpages." /:::
+    :::
 :::
-
-## Nächste Schritte
-
-- [Übersetzte Inhalte](translated-content.md): Verzeichnisstruktur, Übersetzungen verfassen, Navigation
-- [UI-Strings & SEO](ui-strings.md): Systemtexte anpassen, hreflang-Tags
-- [noStyle-String-Ersetzung](../../content/no-style-pages.md#string-replacement-i18n-for-nostyle): `data-i18n`-Attributsyntax und JSON-Format für noStyle-Seiten

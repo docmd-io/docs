@@ -1,80 +1,93 @@
 ---
 title: "Schnellstart"
-description: "In unter einer Minute von einem leeren Verzeichnis zu einer laufenden Dokumentationsseite."
+description: "Erstelle in unter einer Minute aus einem beliebigen Ordner mit Markdown-Dateien eine statische Dokumentations-Website per npx @docmd/core dev, ganz ohne Konfiguration."
+keywords: ["dokumentation aus markdown erstellen", "schnellstart", "zero-config docs", "docmd cli"]
+type: guide
 ---
 
-Führen Sie `docmd` in jedem Verzeichnis aus, das Markdown-Dateien enthält. Keine Konfigurationsdatei, kein Setup-Overhead oder Framework-Erfahrung erforderlich.
+Um jeden beliebigen Ordner mit Markdown-Dateien (`.md`) in eine interaktive Dokumentations-Website mit Suche, Dark Mode und Seitenleisten-Navigation zu verwandeln, führe einfach `npx @docmd/core dev` unter Node.js 20+ aus. Es sind weder Konfigurationsdateien noch React-Setup oder Bundler-Boilerplate nötig; mit `npx @docmd/core build` kompilierst du statisches HTML nach `site/`, direkt einsatzbereit für GitHub Pages, Cloudflare Pages, Netlify, Vercel oder jeden anderen statischen Hoster.
 
-::: steps
+## Zero-Config-Vorschau starten
 
-### 1. Entwicklungsserver starten
+Starte den Entwicklungsserver in einem Verzeichnis mit `.md`-Dateien:
 
-::: tabs
-== tab "npm" icon:box
-```bash
+::: code-group
+```bash [npm]
 npx @docmd/core dev
 ```
-== tab "pnpm" icon:boxes
-```bash
+```bash [pnpm]
 pnpm dlx @docmd/core dev
 ```
-== tab "yarn" icon:scroll
-```bash
+```bash [yarn]
 yarn dlx @docmd/core dev
 ```
-== tab "Bun" icon:zap
-```bash
+```bash [Bun]
 bunx @docmd/core dev
 ```
 :::
 
-Dies öffnet `http://127.0.0.1:3000`. Ihre Dokumentation ist jetzt live.
+Deine Website öffnet sich unter `http://127.0.0.1:3000`. Ist Port `3000` bereits belegt, weicht `docmd` automatisch auf den nächsten freien Port aus. Mit `--no-open` verhinderst du das automatische Öffnen eines Browser-Tabs.
 
-<img width="500" src="/assets/previews/terminal-npx-dev.webp">
+Im Zero-Config-Modus erledigt `docmd` diese Grundlagen automatisch:
 
-::: callout tip "Automatische Port-Umschaltung" icon:info
-Wenn Port `3000` derzeit belegt ist, erkennt `docmd` dies automatisch und bindet sich an den nächsten verfügbaren Port (z. B. `3001`). Übergeben Sie `--no-open`, um den Entwicklungsserver ohne automatisches Öffnen Ihres Standardbrowsers zu starten.
-:::
+- **Quellverzeichnis**: durchsucht `docs/`, `src/docs/`, `documentation/`, `content/` oder `.md`-Dateien im Projektstamm
+- **Seitenleisten-Navigation**: baut anhand deiner Ordnerhierarchie einen verschachtelten Navigationsbaum
+- **Seitentitel**: liest `title` aus dem YAML-Frontmatter oder nutzt die erste `H1`-Überschrift als Fallback
+- **Suchindex**: erstellt einen Offline-MiniSearch-Index für alle Seiten
+- **Inkrementeller Cache**: speichert den Build-Zustand in `.docmd/` für blitzschnelle Rebuilds beim Speichern
 
-### 2. Automatische Funktionsauflösung
+## Ein konfiguriertes Projekt anlegen
 
-Die Engine konfiguriert alle wesentlichen Funktionen automatisch:
+Um einen Starter-Ordner `docs/`, eine `.gitignore` und eine typisierte `docmd.config.json` (inklusive `$schema`, `template`, `theme` und `cloud`) zu erzeugen, führe `init` aus:
 
-1. **Verzeichniserkennung**: Sucht nach `docs/`, `src/docs/`, `documentation/`, `content/` oder allen `.md`-Dateien im Projekt-Root.
-2. **Navigationsstrukturierung**: Erstellt einen verschachtelten Sidebar-Navigationsbaum direkt aus Ihrer Verzeichnishierarchie.
-3. **Titelauflösung**: Extrahiert Seitentitel automatisch aus dem ersten `H1`-Überschriften-Tag.
-4. **Suchindexierung**: Erstellt sofort einen clientseitigen Volltext-Suchindex.
-5. **Smartes Caching**: Löst bei Dateispeicherung automatisch Rebuilds in unter 200 ms aus.
-
-Keine `docmd.config.json` erforderlich. Fügen Sie später eine hinzu, um Layouts, Plugins oder Versionierungseinstellungen anzupassen.
-
-### 3. Für Produktion bauen
-
-Kompilieren Sie Ihre Markdown-Dateien in eine optimierte, statische Produktions-Website.
-
-::: tabs
-== tab "npm" icon:box
-```bash
-npx @docmd/core build
+::: code-group
+```bash [npm]
+npx @docmd/core init
 ```
-== tab "pnpm" icon:boxes
-```bash
-pnpm dlx @docmd/core build
+```bash [pnpm]
+pnpm dlx @docmd/core init
 ```
-== tab "yarn" icon:scroll
-```bash
-yarn dlx @docmd/core build
+```bash [yarn]
+yarn dlx @docmd/core init
 ```
-== tab "Bun" icon:zap
-```bash
-bunx @docmd/core build
+```bash [Bun]
+bunx @docmd/core init
 ```
 :::
 
-Der Compiler gibt eine statische Website nach `./site/` aus. Hosten Sie diese statische Ausgabe überall, z. B. auf GitHub Pages, Vercel, Netlify oder jedem statischen HTTP-Host.
+Übergib `-y`, um alle Standardwerte ohne interaktive Rückfragen zu übernehmen, oder `--force`, um ein bestehendes Grundgerüst zu überschreiben.
 
+## Für die Produktion bauen und prüfen
+
+Kompiliere dein Markdown in eine statische Website unter `./site/` und führe anschließend `doctor` aus, um Links, Konfiguration und statische Sicherheits-Header zu überprüfen:
+
+::: code-group
+```bash [npm]
+npx @docmd/core build && npx @docmd/core doctor
+```
+```bash [pnpm]
+pnpm dlx @docmd/core build && pnpm dlx @docmd/core doctor
+```
+```bash [yarn]
+yarn dlx @docmd/core build && yarn dlx @docmd/core doctor
+```
+```bash [Bun]
+bunx @docmd/core build && bunx @docmd/core doctor
+```
 :::
 
-::: callout info "Nächste Schritte" icon:compass
-Bereit, Ihr Projekt zu konfigurieren? Erfahren Sie im [Projektstruktur-Leitfaden](./project-structure.md), wie Sie Ihr Repository strukturieren, oder erkunden Sie lokale Installationsoptionen unter [Installation](./installation.md).
+Veröffentliche `./site/` auf GitHub Pages, Cloudflare Pages, Vercel, Netlify oder einem beliebigen statischen Dateiserver.
+
+## Weiterführend
+
+::: grids
+    ::: grid
+        ::: tile "Installation" url:"./installation.md" icon:"download" description:"Installiere docmd lokal, global, per Docker oder direkt im Browser." /:::
+    :::
+    ::: grid
+        ::: tile "Projektstruktur" url:"./project-structure.md" icon:"folder-tree" description:"Erfahre, wie Ordner und Dateien in saubere URLs abgebildet werden." /:::
+    :::
+    ::: grid
+        ::: tile "Konfigurationsübersicht" url:"../configuration/index.md" icon:"settings" description:"Passe Templates, Navigation, Plugins und Cloud Relay an." /:::
+    :::
 :::

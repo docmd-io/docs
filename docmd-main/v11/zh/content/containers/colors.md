@@ -1,82 +1,94 @@
 ---
-title: "色块 (Colors)"
-description: "在 docmd 中以卡片网格或紧凑胶囊形式展示设计系统调色板、品牌令牌并支持一键复制色值。"
+title: "色彩块"
+description: "以网格卡片或紧凑胶囊布局展示设计系统调色板、品牌色彩 Token 及点击即可复制的色卡。"
+type: container
 ---
 
-`color` / `colors` 容器用于渲染交互式调色板卡片和紧凑色块胶囊，适用于设计系统、品牌规范和主题令牌文档。每张色块都会自动计算 WCAG 相对亮度以保证悬停提示清晰可读，自动换算十六进制色值的 RGB 数值，并支持点击一键复制到剪贴板。
+`colors` 和 `color` 容器可为设计系统和主题文档渲染交互式色板卡片与紧凑胶囊标签。每个色块都会自动计算 WCAG 相对亮度以确保文字对比度清晰可读，为十六进制颜色显示 RGB 数值，并支持点击一键复制原始色值。
 
-## 容器语法
+## 实时预览
+
+::: colors
+#0369a1 "海洋主色" "主要链接与强调色"
+#0d9488 "青绿点缀" "高亮与正向状态"
+#6366f1 "靛蓝强调" "交互式控件"
+#0f172a "深岩灰" "主标题文字颜色"
+#f8fafc "浅色画布" "柔和的页面背景表面"
+:::
+
+## 语法
 
 ### 标准色板网格
 
 ```markdown
 ::: colors
-#0369a1 "Ocean Primary" "主链接与聚焦轮廓"
-#0d9488 "Teal Accent" "成功状态提示"
-#6366f1 "Indigo Accent" "交互控件强调色"
-#f8fafc "Light Surface" "默认浅色画布"
+#0369a1 "海洋主色" "主要链接与焦点环"
+#0d9488 "青绿点缀" "成功状态指示"
+#6366f1 "靛蓝强调" "交互式控件"
+#f8fafc "浅色画布" "默认页面背景"
 :::
 ```
 
-### 紧凑胶囊条 (`compact`)
+### 紧凑胶囊条
 
-添加 `compact` 即可渲染轻巧的横向色块胶囊，适合行内令牌速查：
+添加 `compact` 即可渲染为横向排列的行内色彩胶囊：
 
 ```markdown
 ::: colors compact
-#0ea5e9 "Sky"
-#10b981 "Emerald"
-#f59e0b "Amber"
-#ef4444 "Rose"
+#0ea5e9 "天蓝"
+#10b981 "翠绿"
+#f59e0b "琥珀"
+#ef4444 "玫红"
 :::
 ```
 
-### 单行色块
+### 单行色彩块
 
 ```markdown
-::: color #0369a1 "Ocean Primary" "品牌主色" /:::
+::: color #0369a1 "海洋主色" "品牌强调色" /:::
 ```
 
-## 选项与条目语法
+## 选项与属性
 
-| 选项 / 字段 | 必填 | 说明 |
+| 字段 | 必填 | 说明 |
 | :--- | :---: | :--- |
-| `::: colors` / `::: color` | 是 | 开启多行或单行色块容器（兼容 `swatch` / `swatches` 别名）。 |
-| `compact` | 否 | 切换为紧凑横向色块胶囊布局。 |
-| 颜色值（首个参数） | 是 | 经过安全校验的 CSS 颜色：`#hex`（3/4/6/8 位）、`rgb()`、`rgba()`、`hsl()`、`hsla()`、`oklch()`、`oklab()`。 |
-| `"名称"`（引号内） | 否 | 人类可读的令牌名称（默认显示大写色值）。 |
-| `"说明"`（第二个引号） | 否 | 卡片模式下显示在色值下方的用途说明。 |
+| `::: colors` / `::: color` | 是 | 开启多行或单行色彩块（同时支持 `swatches` 和 `swatch` 别名）。 |
+| `compact` | 否 | 以横向紧凑胶囊替代完整卡片进行渲染。 |
+| 颜色值（第 1 个参数） | 是 | 合法的 CSS 颜色：`#hex`（3、4、6 或 8 位）、`rgb()`、`rgba()`、`hsl()`、`hsla()`、`oklch()` 或 `oklab()`。 |
+| `"Label"` | 否 | 可读的 Token 名称（默认显示大写的颜色值）。 |
+| `"Note"` | 否 | 可选的用途说明，显示在卡片布局的色值下方。 |
 
-## 实时示例
-
-### 色板卡片（点击任意卡片复制）
-
-::: colors
-#0369a1 "Ocean Primary" "主链接与强调色"
-#0d9488 "Teal Accent" "高亮与成功状态"
-#6366f1 "Indigo Accent" "交互控件"
-#0f172a "Slate Dark" "标题文字主色"
-#f8fafc "Light Surface" "柔和浅色表面"
-:::
+## 示例
 
 ### 紧凑胶囊布局
 
 ::: colors compact
-#0ea5e9 "Sky"
-#10b981 "Emerald"
-#f59e0b "Amber"
-#ef4444 "Rose"
-#8b5cf6 "Violet"
+#0ea5e9 "天蓝"
+#10b981 "翠绿"
+#f59e0b "琥珀"
+#ef4444 "玫红"
+#8b5cf6 "紫罗兰"
 :::
 
 ### 单行声明
 
-::: color #0369a1 "Ocean Primary" "docmd 默认主色调" /:::
+::: color #0369a1 "海洋主色" "docmd 默认强调色" /:::
 
-### 现代 CSS 色彩空间 (`rgb` / `hsl` / `oklch`)
+### 现代 CSS 色彩空间
 
 ::: colors
-rgb(14, 165, 233) "RGB Sky" "经典 sRGB 通道语法"
-hsl(160, 84%, 39%) "HSL Emerald" "色相、饱和度、亮度"
-oklch(0.62 0.21 259) "OKLCH Cobalt" "感知均匀的现代色域"
+rgb(14, 165, 233) "RGB 天蓝" "经典 sRGB 通道语法"
+hsl(160, 84%, 39%) "HSL 翠绿" "色相、饱和度与明度"
+oklch(0.62 0.21 259) "OKLCH 钴蓝" "感知均匀色域"
+:::
+
+## 相关文档
+
+::: grids
+    ::: grid
+        ::: tile "字体与品牌定制" url:"../../theming/fonts-branding.md" icon:"palette" description:"配置自定义调色板颜色与字体排版预设。" /:::
+    :::
+    ::: grid
+        ::: tile "模板概览" url:"../../theming/templates.md" icon:"layout-template" description:"预览 Default、Classic 与 Summer 模板中的内置调色板。" /:::
+    :::
 :::

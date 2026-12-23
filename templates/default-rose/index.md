@@ -1,78 +1,33 @@
 ---
 title: "Default: Rose"
-description: "Soft rose sidebar tint and expressive crimson accents for consumer apps and design systems."
+description: "Expressive crimson accents for consumer apps and design systems."
 ---
 
-# Default: Rose
+Expressive crimson accents for consumer apps and design systems.
 
-Soft rose sidebar tint and expressive crimson accents for consumer apps and design systems.
+## Switch palette
+
+::: tag "Base" url:"/templates/default/" /::: ::: tag "Indigo" url:"/templates/default-indigo/" /::: ::: tag "Emerald" url:"/templates/default-emerald/" /::: ::: tag "Amber" url:"/templates/default-amber/" /::: ::: tag "Rose" color:"primary" icon:"check" /::: ::: tag "Violet" url:"/templates/default-violet/" /::: ::: tag "Slate" url:"/templates/default-slate/" /:::
+
+## Configuration
 
 ```json "docmd.config.json"
 {
   "template": "default",
   "theme": {
-    "palette": "rose"
+    "palette": "rose",
+    "appearance": "system"
   }
 }
 ```
 
-## Palette Swatches
+## Palette swatches
 
 ::: colors compact
-::: color "Rose Light" #be123c
-::: color "Rose Dark" #fb7185
-::: /colors
+#e11d48 "Rose Light"
+#fb7185 "Rose Dark"
+:::
 
-## Switch Default Palette
+## Next steps
 
-::: grids
-    ::: grid
-        ::: card title:"Default Default" icon:layout-template
-        Standard Default palette.
-
-        [Open Default](../default/){.docmd-button}
-        ::: /card
-    ::: /grid
-    ::: grid
-        ::: card title:"Default: Indigo" icon:sparkles
-        Soft indigo sidebar tint and crisp indigo accents for developer platforms and APIs.
-
-        [Open Indigo](../default-indigo/){.docmd-button}
-        ::: /card
-    ::: /grid
-    ::: grid
-        ::: card title:"Default: Emerald" icon:leaf
-        Soft emerald sidebar tint and fresh green accents for open-source tools and infrastructure.
-
-        [Open Emerald](../default-emerald/){.docmd-button}
-        ::: /card
-    ::: /grid
-    ::: grid
-        ::: card title:"Default: Amber" icon:sun
-        Warm amber sidebar tint and golden accents for editorial guides and creative tools.
-
-        [Open Amber](../default-amber/){.docmd-button}
-        ::: /card
-    ::: /grid
-    ::: grid
-        ::: card title:"Default: Rose" icon:heart
-        Soft rose sidebar tint and expressive crimson accents for consumer apps and design systems.
-
-        [Open Rose](../default-rose/){.docmd-button}
-        ::: /card
-    ::: /grid
-    ::: grid
-        ::: card title:"Default: Violet" icon:wand-2
-        Soft violet sidebar tint and vibrant purple accents for AI products and SDKs.
-
-        [Open Violet](../default-violet/){.docmd-button}
-        ::: /card
-    ::: /grid
-    ::: grid
-        ::: card title:"Default: Slate" icon:layers
-        Neutral monochrome slate palette with crisp contrast for minimal documentation.
-
-        [Open Slate](../default-slate/){.docmd-button}
-        ::: /card
-    ::: /grid
-::: /grids
+::: button "Open Component Showcase" url:"/components" icon:"layout-grid" /::: ::: button "Back to Default Template" url:"/templates/default/" icon:"arrow-left" /:::

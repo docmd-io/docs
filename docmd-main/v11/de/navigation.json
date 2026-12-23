@@ -1,6 +1,6 @@
 [
   {
-    "title": "Uebersicht",
+    "title": "Übersicht",
     "path": "/",
     "icon": "home"
   },
@@ -41,7 +41,7 @@
         "path": "/content/syntax/"
       },
       {
-        "title": "Codebloecke",
+        "title": "Codeblöcke",
         "path": "/content/syntax/code"
       },
       {
@@ -66,13 +66,12 @@
     "title": "Layouts",
     "path": "/layouts/",
     "icon": "layout-template",
-    "badge": "New",
+    "badge": "Neu",
     "collapsible": true,
     "children": [
       {
-        "title": "API-Referenz",
-        "path": "/layouts/reference",
-        "badge": "GET"
+        "title": "Referenz-Layout",
+        "path": "/layouts/reference"
       },
       {
         "title": "Artikel & Blog",
@@ -83,7 +82,7 @@
         "path": "/layouts/landing"
       },
       {
-        "title": "Leere Seiten (No-Style)",
+        "title": "Leer (No-Style)",
         "path": "/layouts/blank"
       }
     ]
@@ -103,7 +102,7 @@
         "path": "/content/containers/cards"
       },
       {
-        "title": "Raster (Grids)",
+        "title": "Grids",
         "path": "/content/containers/grids"
       },
       {
@@ -113,7 +112,7 @@
       {
         "title": "Blogs & Artikel",
         "path": "/content/containers/blogs",
-        "badge": "New"
+        "badge": "Neu"
       },
       {
         "title": "Tabs",
@@ -136,7 +135,7 @@
         "path": "/content/containers/param"
       },
       {
-        "title": "Farbbloecke",
+        "title": "Farbblöcke",
         "path": "/content/containers/colors"
       },
       {
@@ -144,7 +143,7 @@
         "path": "/content/containers/steps"
       },
       {
-        "title": "Klappbereiche & Akkordeons",
+        "title": "Aufklappbare Blöcke & Akkordeons",
         "path": "/content/containers/collapsible"
       },
       {
@@ -164,7 +163,7 @@
         "path": "/content/containers/changelogs"
       },
       {
-        "title": "Schaltflaechen",
+        "title": "Buttons",
         "path": "/content/containers/buttons"
       },
       {
@@ -174,7 +173,7 @@
       {
         "title": "Icons",
         "path": "/content/containers/icons",
-        "tag": "Neu"
+        "badge": "Neu"
       },
       {
         "title": "Tooltips",
@@ -192,7 +191,7 @@
   },
   {
     "title": "Konfiguration",
-    "path": "/configuration/overview",
+    "path": "/configuration/",
     "icon": "settings",
     "collapsible": true,
     "children": [
@@ -201,15 +200,20 @@
         "path": "/configuration/zero-config"
       },
       {
+        "title": "Cloud Relay",
+        "path": "/configuration/cloud",
+        "badge": "Neu"
+      },
+      {
         "title": "Layout & UI",
         "path": "/configuration/layout-ui"
       },
       {
-        "title": "Menueleiste",
+        "title": "Menüleiste",
         "path": "/configuration/menubar"
       },
       {
-        "title": "Seitenbanner",
+        "title": "Website-Banner",
         "path": "/configuration/site-banner"
       },
       {
@@ -218,10 +222,10 @@
       },
       {
         "title": "Lokalisierung",
-        "path": "/configuration/localisation"
+        "path": "/configuration/localisation/"
       },
       {
-        "title": "Uebersetzte Inhalte",
+        "title": "Übersetzte Inhalte",
         "path": "/configuration/localisation/translated-content"
       },
       {
@@ -241,7 +245,7 @@
         "path": "/configuration/redirects"
       },
       {
-        "title": "Cookie-Hinweis",
+        "title": "Cookie-Einwilligung",
         "path": "/configuration/cookie-consent"
       },
       {
@@ -251,7 +255,8 @@
     ]
   },
   {
-    "title": "Theming",
+    "title": "Erscheinungsbild",
+    "path": "/theming/",
     "icon": "palette",
     "collapsible": true,
     "children": [
@@ -260,7 +265,7 @@
         "path": "/theming/templates"
       },
       {
-        "title": "Hell- & Dunkelmodus",
+        "title": "Heller & dunkler Modus",
         "path": "/theming/light-dark-mode"
       },
       {
@@ -280,14 +285,35 @@
         "path": "/theming/assets-management"
       },
       {
-        "title": "Favicons & Meta",
+        "title": "Favicons & Metadaten",
         "path": "/theming/favicons-metadata"
       }
     ]
   },
   {
+    "title": "Engines",
+    "path": "/engines/",
+    "icon": "cpu",
+    "badge": "Neu",
+    "collapsible": true,
+    "children": [
+      {
+        "title": "JavaScript-Engine",
+        "path": "/engines/js"
+      },
+      {
+        "title": "Rust-Engine",
+        "path": "/engines/rust"
+      },
+      {
+        "title": "Python-Engine",
+        "path": "/engines/python"
+      }
+    ]
+  },
+  {
     "title": "Plugins",
-    "path": "/plugins/usage",
+    "path": "/plugins/",
     "icon": "puzzle",
     "collapsible": true,
     "children": [
@@ -301,8 +327,7 @@
       },
       {
         "title": "OpenAPI",
-        "path": "/plugins/openapi",
-        "badge": "POST"
+        "path": "/plugins/openapi"
       },
       {
         "title": "Playground",
@@ -333,7 +358,7 @@
         "path": "/plugins/okf"
       },
       {
-        "title": "Iconify (Icons)",
+        "title": "Iconify",
         "path": "/plugins/iconify"
       },
       {
@@ -349,14 +374,14 @@
         "path": "/plugins/analytics"
       },
       {
-        "title": "PWA-Unterstuetzung",
+        "title": "PWA-Unterstützung",
         "path": "/plugins/pwa"
       }
     ]
   },
   {
-    "title": "Variablen & Laufzeit",
-    "path": "/variables/overview",
+    "title": "Variablen & Runtime",
+    "path": "/variables/",
     "icon": "braces",
     "collapsible": true,
     "children": [
@@ -365,7 +390,7 @@
         "path": "/variables/built-in-variables"
       },
       {
-        "title": "Konfigurationsvariablen",
+        "title": "Konfigurations- & eigene Variablen",
         "path": "/variables/config-variables"
       },
       {
@@ -373,44 +398,19 @@
         "path": "/variables/environment-variables"
       },
       {
-        "title": "Client-Laufzeit",
+        "title": "Client-Runtime",
         "path": "/variables/runtime-personalisation"
       }
     ]
   },
   {
-    "title": "Blog",
-    "path": "/blog/",
-    "icon": "newspaper",
-    "badge": "New"
-  },
-  {
     "title": "Migration",
-    "path": "/migration/overview",
-    "icon": "arrow-right-left",
-    "collapsible": true,
-    "children": [
-      {
-        "title": "Docusaurus",
-        "path": "/migration/docusaurus"
-      },
-      {
-        "title": "MkDocs",
-        "path": "/migration/mkdocs"
-      },
-      {
-        "title": "VitePress",
-        "path": "/migration/vitepress"
-      },
-      {
-        "title": "Astro Starlight",
-        "path": "/migration/starlight"
-      }
-    ]
+    "path": "/migration/",
+    "icon": "arrow-right-left"
   },
   {
     "title": "Deployment",
-    "path": "/deployment",
+    "path": "/deployment/",
     "icon": "upload-cloud",
     "collapsible": true,
     "children": [
@@ -455,14 +455,15 @@
         "path": "/deployment/firebase"
       },
       {
-        "title": "Starter-Vorlage",
+        "title": "Starter-Template",
         "path": "/deployment/starter-template"
       }
     ]
   },
   {
     "title": "Referenz",
-    "icon": "code-2",
+    "path": "/reference/",
+    "icon": "terminal",
     "collapsible": true,
     "children": [
       {
@@ -470,20 +471,18 @@
         "path": "/reference/cli-commands"
       },
       {
-        "title": "Build-API",
-        "path": "/reference/build-api"
+        "title": "Doctor & Sicherheits-Audit",
+        "path": "/reference/doctor",
+        "badge": "Neu"
+      },
+      {
+        "title": "Agent-Skills",
+        "path": "/reference/skills",
+        "badge": "Neu"
       },
       {
         "title": "MCP-Server",
         "path": "/reference/mcp-server"
-      },
-      {
-        "title": "Browser-API",
-        "path": "/reference/browser-api"
-      },
-      {
-        "title": "Client-Events",
-        "path": "/reference/client-side-events"
       },
       {
         "title": "Live-Editor",
@@ -492,77 +491,47 @@
     ]
   },
   {
-    "title": "Entwicklung",
-    "icon": "hammer",
+    "title": "API",
+    "path": "/api/",
+    "icon": "code-2",
     "collapsible": true,
     "children": [
       {
-        "title": "Templates erstellen",
-        "path": "/development/building-templates"
+        "title": "Build- & Workspace-API",
+        "path": "/api/build"
       },
       {
-        "title": "Plugins erstellen",
-        "path": "/development/building-plugins"
+        "title": "Plugin-SDK",
+        "path": "/api/plugins"
       },
       {
-        "title": "Plugin-Beispiele",
-        "path": "/development/plugin-examples"
+        "title": "Template-SDK",
+        "path": "/api/templates"
       },
       {
-        "title": "Node-API-Referenz",
-        "path": "/development/node-api-reference"
+        "title": "Node- & Runtime-Utilities",
+        "path": "/api/node"
       },
       {
-        "title": "Engines-Uebersicht",
-        "path": "/development/engines/overview"
+        "title": "Browser- & Events-API",
+        "path": "/api/browser"
       },
       {
-        "title": "JavaScript-Engine",
-        "path": "/development/engines/js"
-      },
-      {
-        "title": "Rust-Engine",
-        "path": "/development/engines/rust"
-      },
-      {
-        "title": "Einrichtung",
-        "path": "/development/setup"
+        "title": "Mitwirken & Setup",
+        "path": "/api/contributing"
       }
     ]
   },
   {
-    "title": "Versionshinweise",
+    "title": "Release Notes",
+    "path": "/release-notes/",
     "icon": "package-check",
     "collapsible": true,
     "children": [
       {
-        "title": "v0.11.0 - Modernes UI, Layouts & Sicherheit",
+        "title": "v0.11.0 - Default UI v2, Layouts, Blog & Inkrementelle Builds",
         "path": "/release-notes/0-11-0"
       }
     ]
-  },
-  {
-    "title": "Mitwirken",
-    "path": "https://github.com/docmd-io/docmd?tab=contributing-ov-file",
-    "icon": "git-pull-request",
-    "external": true
-  },
-  {
-    "title": "Agent Skills",
-    "path": "https://github.com/docmd-io/docmd-skills",
-    "icon": "bot",
-    "external": true
-  },
-  {
-    "title": "GitHub",
-    "path": "https://github.com/docmd-io/docmd",
-    "icon": "github",
-    "external": true
-  },
-  {
-    "title": "Diskussionen",
-    "path": "https://github.com/orgs/docmd-io/discussions",
-    "icon": "message-circle",
-    "external": true
   }
 ]

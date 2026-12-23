@@ -1,133 +1,113 @@
 ---
-title: "Plantillas y temas"
-description: "Configure plantillas de diseño y esquemas de color CSS integrados en docmd. Combine estructuras HTML, parciales EJS y paletas visuales."
+title: "Plantillas"
+description: "Cómo funcionan las plantillas de docmd, su orden de prioridad de resolución, los slots de diseño y los enlaces a la documentación oficial de cada plantilla."
 ---
 
-En `docmd`, las **Plantillas** definen la estructura HTML fundamental, la disposición de la interfaz, los parciales EJS y las ranuras (slots) de componentes para su documentación.
+En `docmd`, las **Plantillas** controlan la arquitectura HTML del diseño (cabecera, barra lateral, TOC, pie de página, navegación y slots) como paquetes independientes. Cada plantilla declara sus propias paletas, preajustes tipográficos y tokens CSS a través de su descriptor de plugin.
 
-::: callout info "Estructuras de diseño frente a esquemas de color" icon:info
-* **Plantillas**: Controlan la arquitectura estructural en HTML (encabezado, barra lateral, tabla de contenidos, pie de página, anuncios, parciales EJS).
-* **Esquemas de color**: Aportan temas visuales mediante CSS (`default`, `sky`, `ruby`, `retro`) que se superponen directamente sobre las plantillas.
-:::
+![Ilustración de la arquitectura de plantillas](/assets/images/docs/templates-showcase.webp){.size-large .align-centre}
 
-Una **plantilla** es un paquete npm que declara `capabilities: ['template']` y distribuye archivos de diseño `.ejs` y paquetes de recursos personalizados. El solucionador de `@docmd/ui` utiliza una cadena de prioridades con retroceso ordenado, asegurando que cualquier ranura no especificada recurra sin fisuras al diseño por defecto.
+## Plantillas oficiales
 
-## Guía de inicio rápido
+Cada plantilla oficial cuenta con su propio proyecto de documentación dedicado dentro del grupo **Templates** en el selector de proyectos:
 
-### 1. Instalar un paquete de plantilla
+::: grids
+    ::: grid
+        ::: card title:"Plantilla Default" icon:sparkles
+        Integrada en `@docmd/ui`. Diseño moderno con paletas seleccionadas, preajustes tipográficos y sin paquetes adicionales.
+
+        ::: button "Abrir documentación de Default" /templates/default/ /:::
+        ::: /card
+    ::: /grid
+    ::: grid
+        ::: card title:"Plantilla Classic" icon:layout-template
+        Empaquetada como `@docmd/template-classic`. Conserva el diseño con barra lateral anterior a 0.11.0 con las paletas Sky, Ruby y Retro.
+
+        ::: button "Abrir documentación de Classic" /templates/classic/ /:::
+        ::: /card
+    ::: /grid
+    ::: grid
+        ::: card title:"Plantilla Summer" icon:sun
+        Empaquetada como `@docmd/template-summer`. Diseño luminoso con barra superior, búsqueda centrada y cuatro atmósferas cálidas (`default`, `terracotta`, `lagoon`, `marigold`).
+
+        ::: button "Abrir documentación de Summer" /templates/summer/ /:::
+        ::: /card
+    ::: /grid
+::: /grids
+
+## Seleccionar una plantilla
+
+Define la clave de nivel superior `template` en `docmd.config.json`. La plantilla `default` funciona directamente; instala plantillas externas con `docmd add`:
 
 ```bash
-npx @docmd/core add summer
+npx @docmd/core add template-classic
+# o
+npx @docmd/core add template-summer
 ```
-
-### 2. Habilitar la plantilla en la configuración
-
-Defina `theme.name` en `docmd.config.json`. `docmd` detecta automáticamente si el nombre corresponde a un esquema de color integrado (`default`, `sky`, `ruby`, `retro`) o a un paquete estructural de plantilla (`summer`, etc.):
 
 ```json "docmd.config.json"
 {
+  "template": "default",
   "theme": {
-    "name": "summer"
+    "appearance": "system",
+    "palette": "default",
+    "font": "default"
   }
 }
 ```
 
-Cada página se procesará a partir de ese momento con la estructura de `summer`. Las ranuras no especificadas recurrirán automáticamente a los parciales estándar de `@docmd/ui`.
+### Sobrescrituras por página y por sección
 
-## Esquemas de color integrados (Plantilla por defecto)
-
-La plantilla predeterminada incluye cuatro paletas de color CSS seleccionadas que pueden activarse asignando `theme.name`:
-
-| Esquema de color | Recomendado para | Estética visual |
-| :--- | :--- | :--- |
-| `default` | Documentación minimalista | Paleta neutra, limpia y ligera |
-| `sky` | Documentación de producto | Estándar corporativo moderno de alto contraste |
-| `ruby` | Identidad de marca | Tipografías con serifa en títulos y acentos vivos |
-| `retro` | Herramientas para desarrolladores | Tipografía monoespaciada con tonos verdes fósforo |
-
-::: callout info title:"Superposición de esquemas de color en plantillas externas" icon:info
-Para aplicar un esquema de color CSS específico (`sky`, `ruby`, `retro`) sobre una plantilla estructural personalizada, defina `theme.template` junto a `theme.name`:
-```json "docmd.config.json"
-{
-  "theme": {
-    "name": "sky",
-    "template": "summer"
-  }
-}
-```
-Esto genera la estructura de **summer** vestida con la paleta de color de **sky**.
-:::
-
-### 3. Anulaciones de plantilla por página
-
-Cambie de plantilla para páginas individuales utilizando el frontmatter:
+Sobrescribe la plantilla para patrones glob de URL concretos mediante `templates` en la configuración, o página por página en el frontmatter:
 
 ```markdown
 ---
-title: "Historial de versiones"
-template: "template-changelog"
+title: "Historial de lanzamientos"
+template: "classic"
 ---
-
-# Historial de versiones
 ```
 
-## Cadena de prioridades de resolución
+## Cadena de prioridad de resolución
 
-Al compilar cada página, `docmd` evalúa las rutas de plantillas en este orden descendente:
-
-| Prioridad | Origen | Ejemplo de sintaxis |
+| Prioridad | Origen | Ejemplo |
 | :--- | :--- | :--- |
-| **1** | `frontmatter.template` | `template: "template-changelog"` |
-| **2** | `config.templates[patrón]` | `"blog/*": "template-blog"` |
-| **3** | `config.theme.template` *(Explícito)* | `"template": "summer"` |
-| **4** | `config.theme.name` *(Autopromovido)* | `"name": "summer"` |
-| **5** | Retirada por defecto | Plantillas `.ejs` incluidas en `@docmd/ui` |
+| **1** | `frontmatter.template` | `template: "summer"` |
+| **2** | `config.templates[glob]` | `"blog/*": "template-blog"` |
+| **3** | `config.template` | `"template": "classic"` |
+| **4** | `config.theme.template` *(alias heredado)* | `"theme": { "template": "summer" }` |
+| **5** | Respaldo integrado | Plantilla Default incluida en `@docmd/ui` |
 
-Los nombres `default`, `sky`, `ruby` y `retro` están reservados para los temas de color CSS. Cualquier otro valor en `theme.name` se interpreta como el nombre de un paquete de plantilla.
+## Slots de diseño compatibles
 
-## Ranuras de diseño admitidas
+Las plantillas pueden sobrescribir cualquiera de los 12 slots de interfaz de diseño mientras heredan el resto de `@docmd/ui`:
 
-Las plantillas pueden anular cualquiera de las 12 ranuras de interfaz:
-
-| Ranura | Parcial por defecto | Propósito técnico |
+| Slot | Ruta parcial por defecto | Propósito |
 | :--- | :--- | :--- |
-| `layout` | `templates/layout.ejs` | Estructura principal del documento HTML |
-| `404` | `templates/404.ejs` | Página de error no encontrado |
-| `toc` | `templates/toc.ejs` | Tabla de contenidos de navegación derecha |
-| `navigation` | `templates/navigation.ejs` | Árbol de navegación lateral principal |
-| `footer` | `templates/partials/footer.ejs` | Pie de página del sitio |
-| `menubar` | `templates/partials/menubar.ejs` | Barra superior de navegación |
-| `options-menu` | `templates/partials/options-menu.ejs` | Menú de controles de búsqueda, tema y perfil |
-| `project-switcher` | `templates/partials/project-switcher.ejs` | Conmutador multiproyecto para monorrepositorios |
-| `version-dropdown` | `templates/partials/version-dropdown.ejs` | Selector desplegable de versiones |
-| `language-switcher` | `templates/partials/language-switcher.ejs` | Selector desplegable de idioma |
-| `banner` | `templates/partials/banner.ejs` | Barra global de anuncios del sitio |
-| `cookie-consent` | `templates/partials/cookie-consent.ejs` | Modal de consentimiento de cookies |
+| `layout` | `templates/layout.ejs` | Estructura HTML principal del documento |
+| `404` | `templates/404.ejs` | Página de error No encontrado |
+| `toc` | `templates/toc.ejs` | Barra lateral de tabla de contenidos |
+| `navigation` | `templates/navigation.ejs` | Árbol principal de navegación lateral |
+| `footer` | `templates/partials/footer.ejs` | Parcial del pie de página del sitio |
+| `menubar` | `templates/partials/menubar.ejs` | Barra de menú superior de navegación |
+| `options-menu` | `templates/partials/options-menu.ejs` | Menú de búsqueda, tema y acciones |
+| `project-switcher` | `templates/partials/project-switcher.ejs` | Selector agrupado de espacios de trabajo multiproyecto |
+| `version-dropdown` | `templates/partials/version-dropdown.ejs` | Desplegable selector de versiones |
+| `language-switcher` | `templates/partials/language-switcher.ejs` | Selector de idioma/localización |
+| `banner` | `templates/partials/banner.ejs` | Banner de anuncios |
+| `cookie-consent` | `templates/partials/cookie-consent.ejs` | Banner de consentimiento de cookies |
 
-::: callout alert "Aislamiento en páginas sin estilo" icon:alert-circle
-Las páginas configuradas con `noStyle: true` omiten por completo las plantillas activas y se renderizan exclusivamente con `templates/no-style.ejs`.
+::: callout info "Aislamiento de páginas en blanco" icon:info
+Las páginas con `layout: blank` (o el legado `noStyle: true`) omiten por completo las plantillas activas y se renderizan con la estructura mínima `no-style.ejs`.
 :::
 
-## Orden de la cascada
+## Orden de cascada
 
-Cuando se combinan plantillas y hojas de estilo, los estilos se cargan en un orden predecible de tres etapas:
-
-1. **Núcleo y Tema**: Los estilos fundacionales y esquemas de color cargan primero.
-2. **Plantillas y Plugins**: Las reglas de disposición estructural y los recursos de plugins cargan a continuación.
-3. **CSS y JS Personalizados**: Sus archivos `customCss` y `customJs` cargan al final, teniendo siempre prioridad sobre las plantillas.
-
-Para anular las reglas por defecto de una plantilla, añada sus declaraciones en `theme.customCss`.
-
-## Localización de plantillas
-
-Las plantillas reciben el código del idioma activo durante el renderizado. Las cadenas de texto localizadas se resuelven mediante el asistente `t(key)` apoyándose en los archivos `assets/i18n/<idioma>.json`.
+1. **CSS de plantilla**: `docmd-main.css` (por defecto) o la hoja de estilos de la plantilla activa (`classic.css`, `summer.css`).
+2. **CSS de paleta y fuente**: hoja ligera única declarada mediante `PluginDescriptor.paletteCss`, cargada automáticamente solo cuando hay una paleta o fuente distinta a la predeterminada.
+3. **CSS y JS personalizados**: `theme.customCss` y `customJs` siempre se cargan en último lugar.
 
 ## Recursos relacionados
 
-- [Estilos y scripts personalizados](custom-css-js.md): Superponga reglas CSS sobre las plantillas activas.
-- [Diseño de páginas de inicio](landing-pages.md): Personalice la página principal mediante contenedores Markdown.
-- [Referencia de configuración](../configuration/overview.md): Opciones generales del sitio.
-
-## Plantillas Default, Classic y Summer (v0.11.0)
-
-`template` se configura en la raíz (`"default"`, `"classic"`, `"summer"`), mientras `theme.palette` y `theme.font` cambian las paletas declaradas por el descriptor de cada plantilla. El diseño clásico de v0.10.x se mantiene como `@docmd/template-classic`.
+- [SDK de plantillas](../api/templates.md): crea y publica tu propio paquete de plantilla con paletas personalizadas.
+- [Estilos y scripts personalizados](custom-css-js.md): aplica CSS o JS adicional sobre cualquier plantilla.
+- [Apariencia clara y oscura](light-dark-mode.md): configura `theme.appearance`.
