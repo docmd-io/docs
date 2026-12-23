@@ -48,7 +48,7 @@
   },
   "plugins": {
     "search": {
-      "semantic": true,
+      "semantic": false,
       "showConfidence": true
     },
     "seo": {
