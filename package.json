@@ -14,9 +14,6 @@
     "preview": "npx serve site"
   },
   "dependencies": {
-    "@docmd/core": "0.11.0-beta.3"
-  },
-  "allowScripts": {
-    "@docmd/engine-rust": true
+    "@docmd/core": "0.11.0"
   }
 }
