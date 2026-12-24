@@ -61,7 +61,7 @@ Use the low-level synchronous analyzers when scanning virtual files, editor buff
 
 - **`auditSourceText(code, filePath?, options?)`**: Parses JS, TS, JSX, TSX, MJS, CJS, or `.ejs` source strings and returns `AuditFinding[]`.
 - **`auditPackageJsonText(jsonText, filePath?, options?)`**: Checks `package.json` content for install lifecycle hooks (`preinstall`, `install`, `postinstall`).
-- **`auditWorkflowText(yamlText, filePath?, options?)`**: Checks GitHub Actions YAML workflows for expression injection, `write-all` permissions, and unsafe `pull_request_target` checkouts.
+- **`auditWorkflowText(yamlText, filePath?, options?)`**: Checks GitHub Actions YAML workflows for expression injection, `write-all` permissions, and untrusted checkouts inside privileged `pull_request_target`, `workflow_run`, or `issue_comment` workflows.
 
 ```ts
 import { auditSourceText } from 'lite-audit';

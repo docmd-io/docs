@@ -54,7 +54,7 @@ process.exit(report.exitCode);
 2. **Secret Scanning (`secrets`)**: Detects AWS keys, GitHub PATs, OpenAI and Anthropic keys, npm tokens, Slack tokens, Google API keys, and PEM private keys.
 3. **Zero-Telemetry Privacy Gate (`privacy`)**: Blocks `navigator.sendBeacon` and third-party tracking SDKs anywhere outside explicitly permitted `allowedTelemetryPaths`.
 4. **Supply-Chain Hardening (`supply-chain`)**: Flags `preinstall`, `install`, and `postinstall` hooks in `package.json` as well as unverified runtime `unpkg`/`jsdelivr`/plain-HTTP code downloads.
-5. **GitHub Actions Security (`actions`)**: Detects untrusted `${{ github.event.* }}` interpolation in `run:` scripts, `permissions: write-all`, and unsafe `pull_request_target` checkouts.
+5. **GitHub Actions Security (`actions`)**: Detects untrusted `${{ github.event.* }}` / `${{ github.head_ref }}` interpolation in `run:` scripts, `permissions: write-all`, and untrusted checkouts in privileged `pull_request_target`, `workflow_run`, or `issue_comment` workflows.
 
 ## Comparison
 
