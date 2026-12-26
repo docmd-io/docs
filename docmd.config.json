@@ -1,5 +1,11 @@
 {
   "template": "default",
+  "logo": {
+    "light": "assets/images/docmd-logo-dark.png",
+    "dark": "assets/images/docmd-logo-light.png",
+    "alt": "docmd",
+    "href": "https://docmd.io"
+  },
   "workspace": {
     "switcher": {
       "enabled": true,

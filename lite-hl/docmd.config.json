@@ -2,12 +2,6 @@
   "title": "lite-hl",
   "url": "https://docs.docmd.io/lite-hl",
   "src": "docs",
-  "logo": {
-    "light": "assets/images/docmd-logo-dark.png",
-    "dark": "assets/images/docmd-logo-light.png",
-    "alt": "lite-hl",
-    "href": "https://docs.docmd.io/lite-hl"
-  },
   "favicon": "assets/favicon.ico",
   "theme": {
     "appearance": "light",

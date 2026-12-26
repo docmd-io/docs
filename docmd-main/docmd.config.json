@@ -2,15 +2,7 @@
   "title": "docmd",
   "url": "https://docs.docmd.io",
   "src": ".",
-
-  "logo": {
-    "light": "assets/images/docmd-logo-dark.png",
-    "dark": "assets/images/docmd-logo-light.png",
-    "alt": "docmd",
-    "href": "https://docmd.io"
-  },
   "favicon": "assets/favicon.ico",
-
   "minify": true,
   "autoTitleFromH1": true,
   "copyCode": true,
@@ -48,7 +40,6 @@
     "/development/node-api-reference": "/api/node",
     "/development/setup": "/api/contributing"
   },
-
   "blog": {
     "enabled": true,
     "title": "Engineering Blog",
@@ -59,7 +50,6 @@
     "share": true,
     "articleList": true
   },
-
   "theme": {
     "appearance": "light",
     "palette": "default",
@@ -68,7 +58,6 @@
       "/assets/css/threads-preview.css"
     ]
   },
-
   "layout": {
     "titleSeparator": "-",
     "spa": true,
@@ -77,15 +66,43 @@
       "enabled": true,
       "position": "top",
       "left": [
-        { "text": "Docs", "url": "/" },
-        { "text": "API", "url": "/api/" },
-        { "text": "Blog", "url": "/blog/" },
-        { "text": "Cloud", "url": "https://cloud.docmd.io", "external": true }
+        {
+          "text": "Docs",
+          "url": "/"
+        },
+        {
+          "text": "API",
+          "url": "/api/"
+        },
+        {
+          "text": "Blog",
+          "url": "/blog/"
+        },
+        {
+          "text": "Cloud",
+          "url": "https://cloud.docmd.io",
+          "external": true
+        }
       ],
       "right": [
-        { "icon": "play", "url": "https://live.docmd.io", "external": true, "ariaLabel": "Live Editor" },
-        { "icon": "message-circle", "url": "https://github.com/orgs/docmd-io/discussions", "external": true, "ariaLabel": "Discussions" },
-        { "icon": "github", "url": "https://github.com/docmd-io/docmd", "external": true, "ariaLabel": "GitHub" }
+        {
+          "icon": "play",
+          "url": "https://live.docmd.io",
+          "external": true,
+          "ariaLabel": "Live Editor"
+        },
+        {
+          "icon": "message-circle",
+          "url": "https://github.com/orgs/docmd-io/discussions",
+          "external": true,
+          "ariaLabel": "Discussions"
+        },
+        {
+          "icon": "github",
+          "url": "https://github.com/docmd-io/docmd",
+          "external": true,
+          "ariaLabel": "GitHub"
+        }
       ]
     },
     "header": {
@@ -111,41 +128,88 @@
         {
           "title": "Resources",
           "links": [
-            { "text": "Installation", "url": "/getting-started/installation" },
-            { "text": "Configuration", "url": "/configuration/" },
-            { "text": "CLI Commands", "url": "/reference/cli-commands" }
+            {
+              "text": "Installation",
+              "url": "/getting-started/installation"
+            },
+            {
+              "text": "Configuration",
+              "url": "/configuration/"
+            },
+            {
+              "text": "CLI Commands",
+              "url": "/reference/cli-commands"
+            }
           ]
         },
         {
           "title": "Ecosystem",
           "links": [
-            { "text": "Engines", "url": "/engines/" },
-            { "text": "Plugins", "url": "/plugins/" },
-            { "text": "Templates", "url": "/theming/templates" },
-            { "text": "API", "url": "/api/" },
-            { "text": "Blog", "url": "/blog/" }
+            {
+              "text": "Engines",
+              "url": "/engines/"
+            },
+            {
+              "text": "Plugins",
+              "url": "/plugins/"
+            },
+            {
+              "text": "Templates",
+              "url": "/theming/templates"
+            },
+            {
+              "text": "API",
+              "url": "/api/"
+            },
+            {
+              "text": "Blog",
+              "url": "/blog/"
+            }
           ]
         },
         {
           "title": "Community",
           "links": [
-            { "text": "docmd.io", "url": "https://docmd.io", "external": true },
-            { "text": "GitHub", "url": "https://github.com/docmd-io/docmd", "external": true },
-            { "text": "Discussions", "url": "https://github.com/orgs/docmd-io/discussions", "external": true },
-            { "text": "Contributing", "url": "https://github.com/docmd-io/docmd?tab=contributing-ov-file", "external": true },
-            { "text": "Reports & Issues", "url": "https://github.com/docmd-io/docmd/issues", "external": true }
+            {
+              "text": "docmd.io",
+              "url": "https://docmd.io",
+              "external": true
+            },
+            {
+              "text": "GitHub",
+              "url": "https://github.com/docmd-io/docmd",
+              "external": true
+            },
+            {
+              "text": "Discussions",
+              "url": "https://github.com/orgs/docmd-io/discussions",
+              "external": true
+            },
+            {
+              "text": "Contributing",
+              "url": "https://github.com/docmd-io/docmd?tab=contributing-ov-file",
+              "external": true
+            },
+            {
+              "text": "Reports & Issues",
+              "url": "https://github.com/docmd-io/docmd/issues",
+              "external": true
+            }
           ]
         }
       ]
     }
   },
-
   "plugins": {
     "seo": {
       "defaultDescription": "Open-source documentation compiler. One Markdown source, one command - generates website, search, AI context, agent protocols, and knowledge formats together.",
       "aiBots": true,
-      "openGraph": { "defaultImage": "assets/images/docmd-preview-en.webp" },
-      "twitter": { "cardType": "summary_large_image" },
+      "openGraph": {
+        "defaultImage": "assets/images/docmd-preview-en.webp"
+      },
+      "twitter": {
+        "cardType": "summary_large_image"
+      },
       "breadcrumbs": true,
       "organization": {
         "name": "docmd",
@@ -156,7 +220,11 @@
         ]
       }
     },
-    "analytics": { "googleV4": { "measurementId": "G-YGLJ5HPMM3" } },
+    "analytics": {
+      "googleV4": {
+        "measurementId": "G-YGLJ5HPMM3"
+      }
+    },
     "math": {},
     "iconify": {},
     "git": {
@@ -165,13 +233,19 @@
       "maxCommits": 4
     }
   },
-
   "i18n": {
     "default": "en",
     "position": "sidebar-top",
     "locales": [
-      { "id": "en", "label": "English", "dir": "ltr" },
-      { "id": "zh", "label": "中文", "dir": "ltr",
+      {
+        "id": "en",
+        "label": "English",
+        "dir": "ltr"
+      },
+      {
+        "id": "zh",
+        "label": "中文",
+        "dir": "ltr",
         "translations": {
           "Resources": "资源",
           "Ecosystem": "生态",
@@ -191,7 +265,10 @@
           "Reports & Issues": "问题反馈"
         }
       },
-      { "id": "de", "label": "Deutsch", "dir": "ltr",
+      {
+        "id": "de",
+        "label": "Deutsch",
+        "dir": "ltr",
         "translations": {
           "Resources": "Ressourcen",
           "Ecosystem": "Ökosystem",
@@ -211,7 +288,10 @@
           "Reports & Issues": "Fehler melden"
         }
       },
-      { "id": "es", "label": "Español", "dir": "ltr",
+      {
+        "id": "es",
+        "label": "Español",
+        "dir": "ltr",
         "translations": {
           "Resources": "Recursos",
           "Ecosystem": "Ecosistema",
@@ -233,19 +313,50 @@
       }
     ]
   },
-
   "versions": {
     "current": "11",
     "position": "sidebar-top",
     "all": [
-      { "id": "11", "dir": "v11", "label": "v0.11.0" },
-      { "id": "10", "dir": "v10", "label": "v0.10.0" },
-      { "id": "09", "dir": "v09", "label": "v0.9.0" },
-      { "id": "08", "dir": "v08", "label": "v0.8.0" },
-      { "id": "07", "dir": "v07", "label": "v0.7.0" },
-      { "id": "06", "dir": "v06", "label": "v0.6.0" },
-      { "id": "05", "dir": "v05", "label": "v0.5.0" },
-      { "id": "04", "dir": "v04", "label": "v0.4.0" }
+      {
+        "id": "11",
+        "dir": "v11",
+        "label": "v0.11.0"
+      },
+      {
+        "id": "10",
+        "dir": "v10",
+        "label": "v0.10.0"
+      },
+      {
+        "id": "09",
+        "dir": "v09",
+        "label": "v0.9.0"
+      },
+      {
+        "id": "08",
+        "dir": "v08",
+        "label": "v0.8.0"
+      },
+      {
+        "id": "07",
+        "dir": "v07",
+        "label": "v0.7.0"
+      },
+      {
+        "id": "06",
+        "dir": "v06",
+        "label": "v0.6.0"
+      },
+      {
+        "id": "05",
+        "dir": "v05",
+        "label": "v0.5.0"
+      },
+      {
+        "id": "04",
+        "dir": "v04",
+        "label": "v0.4.0"
+      }
     ]
   }
 }

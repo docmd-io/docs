@@ -2,12 +2,6 @@
   "title": "embed-lite",
   "url": "https://docs.docmd.io/embed-lite",
   "src": "docs",
-  "logo": {
-    "light": "assets/images/docmd-logo-dark.png",
-    "dark": "assets/images/docmd-logo-light.png",
-    "alt": "embed-lite",
-    "href": "https://docs.docmd.io/embed-lite"
-  },
   "favicon": "assets/favicon.ico",
   "theme": {
     "appearance": "light",
