@@ -7,7 +7,7 @@
     "light": "assets/images/docmd-logo-dark.png",
     "dark": "assets/images/docmd-logo-light.png",
     "alt": "docmd",
-    "href": "/"
+    "href": "https://docmd.io"
   },
   "favicon": "assets/favicon.ico",
 
@@ -100,7 +100,7 @@
       "components": {
         "search": true,
         "themeSwitch": true,
-        "sponsor": "https://github.com/sponsors/docmd-io"
+        "sponsor": "https://docmd.io/sponsors/"
       }
     },
     "footer": {
