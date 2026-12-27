@@ -1,57 +1,86 @@
 ---
 title: "Agent-Skills"
-description: "Installiere und synchronisiere offizielle docmd-Agent-Skills für Cursor, Claude Code, GitHub Copilot, Antigravity und Windsurf mit docmd skills."
-type: reference
+description: "Lade offizielle docmd-Agent-Skills und starte Claude Code, Codex, Gemini CLI, OpenCode, Cursor, Copilot, Windsurf oder Antigravity mit einem Befehl."
+type: guide
 ---
 
-`docmd skills` (angetrieben von `@docmd/skills`) installiert kuratierte, versionsgenaue **Agent-Skills** (`SKILL.md`-Anweisungspakete) direkt in deinem Repository oder Benutzerverzeichnis, damit Coding-Agents präzise `docmd`-v0.11-Konfigurationen, Container, Plugins und Templates schreiben, ohne veraltete Syntax zu halluzinieren.
+Installiere offizielle `docmd`-**Agent-Skills** (`SKILL.md`-Anweisungspakete) und starte deinen KI-Coding-Agent mit einem Befehl über `npx docmd-skills` (funktioniert eigenständig, auch bevor `@docmd/core` installiert ist) oder `npx @docmd/core`.
 
 ![Illustration zum Workflow mit MCP und Agent-Skills](/assets/images/blog/mcp-and-agent-skills.webp){.size-large .align-centre}
 
-## Schnellinstallation
+## Einen Agent mit einem Befehl starten
+
+Führe `npx docmd-skills` mit dem Flag deines Agents aus, um `docmd`-Skills direkt im Verzeichnis dieses Agents zu installieren und ihn sofort zu starten:
 
 ```bash
-# Erkennt deinen IDE-Skills-Ordner automatisch und installiert das Kernpaket für Website-Autoren
-npx @docmd/core skills install
+# docmd-Skills installieren und deinen Coding-Agent starten
+npx docmd-skills --claude
 
-# Global für alle deine Projekte installieren
-npx @docmd/core skills install --global
+# Mit deiner eigenen Startaufgabe starten
+npx docmd-skills --claude "Richte docmd-Dokumentation für dieses Repository ein"
 
-# Alle Pakete installieren (Website-Erstellung, technisches Schreiben und Framework-Entwicklung)
-npx @docmd/core skills install --all
+# Eine leere Sitzung ohne Start-Prompt öffnen
+npx docmd-skills --claude --raw
 ```
 
-Der eigenständige Befehl `npx docmd-skills` (`v2.0.0+`) delegiert mit identischen Unterbefehlen und Flags direkt an `@docmd/skills`.
+Vordefinierte Agent-Flags (funktionieren sowohl mit `npx docmd-skills` als auch mit `npx @docmd/core`):
+
+```text
+--claude | --codex | --gemini | --opencode | --cursor | --copilot | --windsurf | --antigravity
+```
+
+| Flag | Agent | Zielverzeichnis für Skills | Verhalten |
+| :--- | :--- | :--- | :--- |
+| `--claude` | Claude Code | `.claude/skills` | Installiert Skills und startet `claude` |
+| `--codex` | OpenAI Codex CLI | `.agents/skills` | Installiert Skills und startet `codex` |
+| `--gemini` | Gemini CLI | `.gemini/skills` | Installiert Skills und startet `gemini` |
+| `--opencode` | OpenCode | `.agents/skills` | Installiert Skills und startet `opencode` |
+| `--copilot` | GitHub Copilot | `.github/skills` | Installiert Skills und startet `copilot` |
+| `--cursor` | Cursor | `.cursor/skills` | Installiert Skills einsatzbereit für Cursor |
+| `--windsurf` | Windsurf | `.windsurf/skills` | Installiert Skills einsatzbereit für Windsurf |
+| `--antigravity` | Antigravity | `.agents/skills` | Installiert Skills einsatzbereit für Antigravity |
+
+Übergib `--no-launch` (oder `--install-only`) zusammen mit einem beliebigen Terminal-Agent-Flag, um Skills zu installieren, ohne die CLI zu starten.
+
+## Einen anderen KI-Agent verwenden
+
+Wenn dein Coding-Agent oben nicht aufgeführt ist, folgt `docmd-skills` dem offenen **Agent-Skills**-Standard (`.agents/skills`) und unterstützt jedes beliebige Zielverzeichnis:
+
+```bash
+# Vorhandene Agent-Ordner automatisch erkennen oder in .agents/skills installieren
+npx docmd-skills
+
+# In ein beliebiges eigenes Agent-Skills-Verzeichnis installieren
+npx docmd-skills ./path/to/your-agent/skills
+
+# Global für alle Repositories installieren
+npx docmd-skills install --global
+```
+
+Du kannst außerdem jede MCP-kompatible IDE über `npx @docmd/core mcp` (`docmd://skills/*`) direkt mit Live-`docmd`-Skills und Dokumentation verbinden.
 
 ## Enthaltene Skill-Pakete
 
 | Paket | Flag / Filter | Zweck |
 | :--- | :--- | :--- |
-| **`docmd-skills`** *(Standard)* | `user` / `site` | Erstellen von `docmd.config.json`, Layouts, Containern (`/:::`), Cloud Relay, Workspaces und Deployments |
-| **`docmd-writer`** | `writer` | Struktur technischer Dokumentationen, klarer redaktioneller Stil, TOC-Hierarchie und KI-lesbare Schreibmuster |
+| **`docmd-skills`** *(Standard)* | `user` / `site` | Installieren von `docmd`, Erstellen von `docmd.config.json`, Layouts, Containern (`/:::`), Cloud Relay, Workspaces und Deployments |
+| **`docmd-writer`** *(Standard)* | `writer` | Struktur von Dokumentationen, klarer Schreibstil, TOC-Hierarchie und KI-lesbare Schreibmuster |
 | **`docmd-dev`** | `--dev` / `dev` | Erweitern von `docmd` mit eigenen Plugins (`definePlugin`), Templates (`defineTemplate`) und Engine-Tasks |
 
-## Automatisch erkannte Agent-Verzeichnisse
-
-Wenn du `--target` weglässt, erkennt `docmd skills install` vorhandene Agent-Ordner automatisch:
-
-- `.agents/skills`
-- `.claude/skills`
-- `.cursor/skills`
-- `.github/skills`
-- `.gemini/skills`
-- `.windsurf/skills`
-
-Mit `--target <path>` (Aliase: `-t`, `--dir`) kannst du das Zielverzeichnis explizit überschreiben.
-
-## Unterbefehle und Flags
+## Befehle und Flags
 
 | Befehl | Beschreibung |
 | :--- | :--- |
-| `docmd skills install [dir]` | Ausgewählte Skill-Pakete im erkannten oder angegebenen Verzeichnis installieren |
-| `docmd skills update` / `sync` | Installierte Skills an deine aktive `@docmd/core`-Version anpassen |
-| `docmd skills status` | Anzeigen, welche Skill-Pakete und Versionen aktuell installiert sind |
-| `docmd skills remove` / `uninstall` | Installierte `docmd`-Skill-Verzeichnisse sauber entfernen |
+| `npx docmd-skills --<agent> [prompt]` | Skills für diesen Agent installieren und ihn starten (optional mit eigener Startaufgabe) |
+| `npx docmd-skills --<agent> --raw` | Skills installieren und eine leere interaktive Sitzung öffnen |
+| `npx docmd-skills --<agent> --no-launch` | Skills für diesen Agent installieren, ohne dessen CLI zu starten |
+| `npx docmd-skills install [dir]` | Lokale Agent-Verzeichnisse automatisch erkennen oder in `[dir]` installieren |
+| `npx docmd-skills install --global` | In globale Agent-Verzeichnisse im Benutzerordner installieren (`~/.claude`, `~/.agents` usw.) |
+| `npx docmd-skills install --all` | Alle drei Pakete installieren (`docmd-skills`, `docmd-writer`, `docmd-dev`) |
+| `npx docmd-skills status` | Erkannte Agent-Verzeichnisse und installierte Skill-Versionen anzeigen |
+| `npx docmd-skills remove [dir]` | Installierte `docmd`-Skill-Verzeichnisse sauber entfernen |
+
+Alle oben genannten Befehle funktionieren auch über `npx @docmd/core skills ...` oder die Kurzform auf oberster Ebene `npx @docmd/core --claude` / `--codex` / `--gemini`.
 
 ## Weiterführend
 

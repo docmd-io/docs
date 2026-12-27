@@ -33,6 +33,22 @@ bunx @docmd/core dev
 ```
 :::
 
+## Or let your AI coding agent set it up
+
+Load official `docmd` skills and launch your agent in one command (works even before installing `@docmd/core`):
+
+```bash
+npx docmd-skills --claude
+```
+
+Predefined agent flags (or run `npx docmd-skills` for any other agent):
+
+```text
+--claude | --codex | --gemini | --opencode | --cursor | --copilot | --windsurf | --antigravity
+```
+
+See the [Agent Skills guide](./reference/skills.md) for custom starting prompts, `--raw`, global installs, and MCP setup.
+
 ## Core capabilities
 
 Every essential documentation capability ships built in. Add plugins or switch execution engines only when your project needs them.

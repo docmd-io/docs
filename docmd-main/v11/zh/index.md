@@ -33,6 +33,22 @@ bunx @docmd/core dev
 ```
 :::
 
+## 或者让你的 AI 编程代理来帮你配置
+
+一条命令加载官方 `docmd` 技能并启动你的代理（甚至无需先安装 `@docmd/core`）：
+
+```bash
+npx docmd-skills --claude
+```
+
+预定义代理参数（其他代理可直接运行 `npx docmd-skills`）：
+
+```text
+--claude | --codex | --gemini | --opencode | --cursor | --copilot | --windsurf | --antigravity
+```
+
+查看 [Agent Skills 指南](./reference/skills.md) 了解自定义初始提示词、`--raw`、全局安装以及 MCP 配置。
+
 ## 核心能力
 
 所有必备的文档能力均开箱内置，仅在项目需要时按需启用插件或切换执行引擎。

@@ -28,6 +28,12 @@
     ]
   },
   {
+    "title": "Agent Skills",
+    "path": "/reference/skills",
+    "icon": "sparkles",
+    "badge": "Nuevo"
+  },
+  {
     "title": "Redacción de contenido",
     "icon": "pencil-line",
     "collapsible": false,
@@ -476,11 +482,6 @@
         "badge": "Nuevo"
       },
       {
-        "title": "Agent Skills",
-        "path": "/reference/skills",
-        "badge": "Nuevo"
-      },
-      {
         "title": "Servidor MCP",
         "path": "/reference/mcp-server"
       },
@@ -528,6 +529,10 @@
     "icon": "package-check",
     "collapsible": true,
     "children": [
+      {
+        "title": "v0.11.2 - Lanzadores de agentes de IA y mejoras en CI",
+        "path": "/release-notes/0-11-2"
+      },
       {
         "title": "v0.11.1 - Rutas multilingües, pt-BR y Agent Skills",
         "path": "/release-notes/0-11-1"

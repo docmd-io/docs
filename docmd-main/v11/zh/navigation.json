@@ -28,6 +28,12 @@
     ]
   },
   {
+    "title": "Agent Skills",
+    "path": "/reference/skills",
+    "icon": "sparkles",
+    "badge": "新功能"
+  },
+  {
     "title": "编写内容",
     "icon": "pencil-line",
     "collapsible": false,
@@ -476,11 +482,6 @@
         "badge": "新增"
       },
       {
-        "title": "Agent Skills",
-        "path": "/reference/skills",
-        "badge": "新增"
-      },
-      {
         "title": "MCP 服务器",
         "path": "/reference/mcp-server"
       },
@@ -528,6 +529,10 @@
     "icon": "package-check",
     "collapsible": true,
     "children": [
+      {
+        "title": "v0.11.2 - 一键 AI 智能体启动与 CI 修复",
+        "path": "/release-notes/0-11-2"
+      },
       {
         "title": "v0.11.1 - 多语言路由、pt-BR 与 Agent Skills",
         "path": "/release-notes/0-11-1"

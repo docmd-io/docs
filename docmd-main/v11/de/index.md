@@ -33,6 +33,22 @@ bunx @docmd/core dev
 ```
 :::
 
+## Oder lass deinen KI-Coding-Agent alles einrichten
+
+Lade offizielle `docmd`-Skills und starte deinen Agent mit einem Befehl (funktioniert auch schon vor der Installation von `@docmd/core`):
+
+```bash
+npx docmd-skills --claude
+```
+
+Vordefinierte Agent-Flags (oder führe `npx docmd-skills` für jeden anderen Agent aus):
+
+```text
+--claude | --codex | --gemini | --opencode | --cursor | --copilot | --windsurf | --antigravity
+```
+
+Siehe den [Leitfaden zu Agent-Skills](./reference/skills.md) für eigene Start-Prompts, `--raw`, globale Installationen und die MCP-Einrichtung.
+
 ## Kernfunktionen
 
 Alle wichtigen Dokumentationsfunktionen sind bereits integriert. Ergänze Plugins oder wechsle die Execution Engine erst dann, wenn dein Projekt sie wirklich braucht.

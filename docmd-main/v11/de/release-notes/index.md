@@ -10,13 +10,13 @@ Verfolge größere Feature-Releases, Breaking Changes, Migrationsschritte und Bu
 
 ::: grids
     ::: grid
-        ::: tile "v0.11.1" url:"./0-11-1.md" icon:"package-check" badge:"Aktuell" description:"Unicode-Seitenadressen & Anker, Brasilianisches Portugiesisch (pt-BR), MkDocs Content Tabs, moderne Agent Skills + MCP-Ressourcen und lite-audit 0.1.3." /:::
+        ::: tile "v0.11.2" url:"./0-11-2.md" icon:"package-check" badge:"Aktuell" description:"Ein-Befehl-KI-Agenten-Launcher (--claude, --codex, --gemini, --cursor), versionsagnostische Skills mit @docmd/core-Bootstrap und stabiles Binary-CI." /:::
     :::
     ::: grid
-        ::: tile "v0.11.0" url:"./0-11-0.md" icon:"layers" description:"Default UI v2, 5 Seiten-Layouts, integrierter Blog & RSS, inkrementelle .docmd/-Builds, Cloud Relay, Doctor-Sicherheits-Audit und 3 Ausführungs-Engines." /:::
+        ::: tile "v0.11.1" url:"./0-11-1.md" icon:"layers" description:"Unicode-Seitenadressen & Anker, Brasilianisches Portugiesisch (pt-BR), MkDocs Content Tabs, moderne Agent Skills + MCP-Ressourcen und lite-audit 0.1.3." /:::
     :::
     ::: grid
-        ::: tile "Bestehende Projekte aktualisieren" url:"../migration/index.md" icon:"arrow-right-left" description:"Führe npx @docmd/core migrate --upgrade aus, um ältere docmd-Konfigurationen sauber auf v0.11.x zu bringen." /:::
+        ::: tile "v0.11.0" url:"./0-11-0.md" icon:"rocket" description:"Default UI v2, 5 Seiten-Layouts, integrierter Blog & RSS, inkrementelle .docmd/-Builds, Cloud Relay, Doctor-Sicherheits-Audit und 3 Ausführungs-Engines." /:::
     :::
 :::
 

@@ -14,6 +14,6 @@
     "preview": "npx serve site"
   },
   "dependencies": {
-    "@docmd/core": "0.11.1"
+    "@docmd/core": "0.11.2"
   }
 }

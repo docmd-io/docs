@@ -33,6 +33,22 @@ bunx @docmd/core dev
 ```
 :::
 
+## O deja que tu agente de programación de IA lo configure
+
+Carga las skills oficiales de `docmd` e inicia tu agente en un solo comando (funciona incluso antes de instalar `@docmd/core`):
+
+```bash
+npx docmd-skills --claude
+```
+
+Banderas de agente predefinidas (o ejecuta `npx docmd-skills` para cualquier otro agente):
+
+```text
+--claude | --codex | --gemini | --opencode | --cursor | --copilot | --windsurf | --antigravity
+```
+
+Consulta la [guía de Agent Skills](./reference/skills.md) para ver prompts iniciales personalizados, `--raw`, instalaciones globales y la configuración de MCP.
+
 ## Capacidades principales
 
 Todas las funciones esenciales de documentación vienen integradas de serie. Añade complementos o cambia de motor de ejecución solo cuando tu proyecto lo necesite.

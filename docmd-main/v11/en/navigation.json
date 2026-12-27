@@ -28,6 +28,12 @@
     ]
   },
   {
+    "title": "Agent Skills",
+    "path": "/reference/skills",
+    "icon": "sparkles",
+    "badge": "New"
+  },
+  {
     "title": "Writing Content",
     "icon": "pencil-line",
     "collapsible": false,
@@ -476,11 +482,6 @@
         "badge": "New"
       },
       {
-        "title": "Agent Skills",
-        "path": "/reference/skills",
-        "badge": "New"
-      },
-      {
         "title": "MCP Server",
         "path": "/reference/mcp-server"
       },
@@ -528,6 +529,10 @@
     "icon": "package-check",
     "collapsible": true,
     "children": [
+      {
+        "title": "v0.11.2 - One-Command AI Agent Launchers & CI Polish",
+        "path": "/release-notes/0-11-2"
+      },
       {
         "title": "v0.11.1 - Multilingual Routing, pt-BR & Agent Skills",
         "path": "/release-notes/0-11-1"

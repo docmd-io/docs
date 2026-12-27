@@ -1,57 +1,86 @@
 ---
 title: "Agent Skills"
-description: "通过 docmd skills 将官方 docmd Agent Skills 安装并同步到 Cursor、Claude Code、GitHub Copilot、Antigravity 和 Windsurf。"
-type: reference
+description: "一条命令加载官方 docmd Agent Skills 并启动 Claude Code、Codex、Gemini CLI、OpenCode、Cursor、Copilot、Windsurf 或 Antigravity。"
+type: guide
 ---
 
-`docmd skills`（由 `@docmd/skills` 驱动）可将精选且与版本精确匹配的 **Agent Skills**（`SKILL.md` 指令包）直接安装到你的项目仓库或用户主目录中，帮助编码代理准确编写 `docmd` v0.11 的配置、容器、插件和模板，避免产生过时语法幻觉。
+使用 `npx docmd-skills`（可独立运行，甚至无需先安装 `@docmd/core`）或 `npx @docmd/core`，一条命令即可安装官方 `docmd` **Agent Skills**（`SKILL.md` 指令包）并启动你的 AI 编程代理。
 
 ![MCP 与 Agent Skills 工作流示意图](/assets/images/blog/mcp-and-agent-skills.webp){.size-large .align-centre}
 
-## 快速安装
+## 一条命令启动代理
+
+使用对应代理的参数运行 `npx docmd-skills`，即可将 `docmd` 技能直接安装到该代理的目录并立即启动：
 
 ```bash
-# 自动检测你的 IDE 技能目录并安装核心站点写作技能包
-npx @docmd/core skills install
+# 安装 docmd 技能并启动你的编程代理
+npx docmd-skills --claude
 
-# 全局安装，跨所有项目生效
-npx @docmd/core skills install --global
+# 附带自定义初始任务启动
+npx docmd-skills --claude "为当前仓库配置 docmd 文档"
 
-# 安装全部技能包（站点写作、技术文档规范与框架扩展开发）
-npx @docmd/core skills install --all
+# 启动不带开场提示词的空白会话
+npx docmd-skills --claude --raw
 ```
 
-独立命令 `npx docmd-skills`（`v2.0.0+`）已直接代理至 `@docmd/skills`，支持完全一致的子命令与参数。
+预定义代理参数（`npx docmd-skills` 与 `npx @docmd/core` 均支持）：
+
+```text
+--claude | --codex | --gemini | --opencode | --cursor | --copilot | --windsurf | --antigravity
+```
+
+| 参数 | 代理 | 目标技能目录 | 行为 |
+| :--- | :--- | :--- | :--- |
+| `--claude` | Claude Code | `.claude/skills` | 安装技能并启动 `claude` |
+| `--codex` | OpenAI Codex CLI | `.agents/skills` | 安装技能并启动 `codex` |
+| `--gemini` | Gemini CLI | `.gemini/skills` | 安装技能并启动 `gemini` |
+| `--opencode` | OpenCode | `.agents/skills` | 安装技能并启动 `opencode` |
+| `--copilot` | GitHub Copilot | `.github/skills` | 安装技能并启动 `copilot` |
+| `--cursor` | Cursor | `.cursor/skills` | 安装供 Cursor 直接使用的技能 |
+| `--windsurf` | Windsurf | `.windsurf/skills` | 安装供 Windsurf 直接使用的技能 |
+| `--antigravity` | Antigravity | `.agents/skills` | 安装供 Antigravity 直接使用的技能 |
+
+在任意终端代理参数旁加上 `--no-launch`（或 `--install-only`），即可仅安装技能而不启动其 CLI。
+
+## 使用其他 AI 代理
+
+如果你的编程代理不在上述列表中，`docmd-skills` 遵循开放的 **Agent Skills** 标准（`.agents/skills`），并支持安装到任意自定义目录：
+
+```bash
+# 自动检测已有代理目录，或默认安装到 .agents/skills
+npx docmd-skills
+
+# 安装到任意自定义代理技能目录
+npx docmd-skills ./path/to/your-agent/skills
+
+# 全局安装，跨所有仓库生效
+npx docmd-skills install --global
+```
+
+你也可以通过 `npx @docmd/core mcp`（`docmd://skills/*`），将任意支持 MCP 的 IDE 直接连接到实时 `docmd` 技能与文档。
 
 ## 内置技能包
 
 | 技能包 | 参数 / 筛选名 | 用途 |
 | :--- | :--- | :--- |
-| **`docmd-skills`** *（默认）* | `user` / `site` | 编写 `docmd.config.json`、页面布局、容器语法（`/:::`）、Cloud Relay、多工作区以及部署配置 |
-| **`docmd-writer`** | `writer` | 技术文档结构设计、表达风格、目录层级以及面向 AI 可读性的写作规范 |
+| **`docmd-skills`** *（默认）* | `user` / `site` | 安装 `docmd`、编写 `docmd.config.json`、页面布局、容器语法（`/:::`）、Cloud Relay、多工作区以及部署配置 |
+| **`docmd-writer`** *（默认）* | `writer` | 文档结构设计、清晰表达、目录层级以及面向 AI 可读性的写作规范 |
 | **`docmd-dev`** | `--dev` / `dev` | 使用自定义插件（`definePlugin`）、模板（`defineTemplate`）和引擎任务扩展 `docmd` |
 
-## 自动检测的代理目录
-
-当省略 `--target` 参数时，`docmd skills install` 会自动检测项目中已存在的代理技能目录：
-
-- `.agents/skills`
-- `.claude/skills`
-- `.cursor/skills`
-- `.github/skills`
-- `.gemini/skills`
-- `.windsurf/skills`
-
-你也可以使用 `--target <path>`（别名 `-t`、`--dir`）显式指定目标安装目录。
-
-## 子命令与参数
+## 命令与参数
 
 | 命令 | 说明 |
 | :--- | :--- |
-| `docmd skills install [dir]` | 将选定的技能包安装到自动检测或指定的目录中 |
-| `docmd skills update` / `sync` | 更新已安装的技能包，使其与当前 `@docmd/core` 版本保持一致 |
-| `docmd skills status` | 查看当前已安装的技能包及其版本状态 |
-| `docmd skills remove` / `uninstall` | 彻底移除已安装的 `docmd` 技能目录 |
+| `npx docmd-skills --<agent> [prompt]` | 为该代理安装技能并启动（可附带自定义初始任务） |
+| `npx docmd-skills --<agent> --raw` | 安装技能并打开空白交互式会话 |
+| `npx docmd-skills --<agent> --no-launch` | 为该代理安装技能但不启动其 CLI |
+| `npx docmd-skills install [dir]` | 自动检测本地代理目录，或安装到 `[dir]` |
+| `npx docmd-skills install --global` | 安装到用户主目录的全局代理目录（`~/.claude`、`~/.agents` 等） |
+| `npx docmd-skills install --all` | 安装全部三个技能包（`docmd-skills`、`docmd-writer`、`docmd-dev`） |
+| `npx docmd-skills status` | 查看检测到的代理目录及已安装的技能版本 |
+| `npx docmd-skills remove [dir]` | 彻底移除已安装的 `docmd` 技能目录 |
+
+以上所有命令同样适用于 `npx @docmd/core skills ...`，或顶层快捷形式 `npx @docmd/core --claude` / `--codex` / `--gemini`。
 
 ## 相关内容
 
