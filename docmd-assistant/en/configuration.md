@@ -1,9 +1,9 @@
 ---
 title: "Configuration"
-description: "Complete options reference for docmd-assistant engine initialisation, lifecycle hooks, and dynamic runtime updates."
+description: "Complete AssistantOptions reference for docmd-assistant: providers, cross-provider thinking control, Cloud Relay, external URL security, and lifecycle hooks."
 ---
 
-`docmd-assistant` accepts a flexible `AssistantOptions` configuration object upon initialisation. All settings can also be updated dynamically at runtime.
+`docmd-assistant` is configured through the `AssistantOptions` object passed to `new DocmdAssistantEngine(options)`. Any option can also be updated dynamically at runtime with `updateOptions()` or overridden per turn.
 
 ## Options Schema Reference
 
@@ -21,112 +21,166 @@ interface AssistantOptions {
   tools?: AssistantTool[];
   temperature?: number;
   maxTokens?: number;
-  reasoning?: boolean | 'none' | 'low' | 'medium' | 'high';
+  thinking?: boolean | 'none' | 'minimal' | 'low' | 'medium' | 'high';
+  reasoning?: boolean | 'none' | 'minimal' | 'low' | 'medium' | 'high';
   headers?: Record<string, string>;
   contextWindow?: number;
-  formatToolResult?: (toolName: string, rawResult: any) => any;
-  compactHistory?: (history: ChatMessage[]) => ChatMessage[] | Promise<ChatMessage[]>;
-  transformContext?: (context: { systemPrompt: string; history: ChatMessage[]; tools?: any[]; payload?: any }) => any;
-  onPayload?: (payload: any) => void;
+  formatToolResult?: (toolName: string, args: any, result: any) => string | any;
+  compactHistory?: (history: ChatMessage[]) => ChatMessage[];
+  transformContext?: (
+    context: string,
+    turnInfo: { turn: number; query: string; toolCalls: any[] }
+  ) => string | Promise<string>;
+  onPayload?: (payload: Record<string, any>) => Record<string, any> | void;
+  fetchExternalUrls?: boolean;
 }
 ```
 
 ## Parameter Details
 
-| Field | Type | Description | Default |
-| :---- | :--- | :---------- | :------ |
-| `provider` | `string` | Target AI provider (`'openai'`, `'anthropic'`, `'gemini'`, `'deepseek'`, `'groq'`, `'minimax'`, `'ollama'`) | Dynamic |
-| `model` | `string` | Target model identifier (e.g. `'gpt-4o-mini'`, `'claude-3-5-haiku-20241022'`) | Dynamic |
-| `apiKey` | `string` | Provider API key for direct connectivity via `aiplug` | `undefined` |
-| `baseURL` | `string` | Custom base API gateway URL | `undefined` |
-| `relayUrl` | `string` | Cloud Relay endpoint URL for keyless proxy routing | `undefined` |
-| `endpoint` | `string` | Alias for `relayUrl` | `'https://api.docmd.io/v1/ai/chat'` |
-| `projectId` | `string` | Project or site identifier sent with relay requests | `undefined` |
-| `systemPrompt` | `string` | Base instructions guiding assistant identity and behaviour | System default prompt |
-| `history` | `ChatMessage[]` | Pre-populated conversation history | `[]` |
-| `tools` | `AssistantTool[]` | Initial array of registered tools | `[]` |
-| `temperature` | `number` | Sampling temperature (0.0 to 1.0) | Provider default |
-| `maxTokens` | `number` | Maximum tokens returned per response turn | Provider default |
-| `reasoning` | `boolean \| string` | Toggle extended reasoning mode (`false`, `'low'`, `'medium'`, `'high'`) | `false` |
-| `headers` | `Record<string, string>` | Custom HTTP headers sent with relay requests | `{}` |
-| `contextWindow` | `number` | Maximum characters of retrieved documentation context passed to the model per turn. `0` = uncapped (full content delivered for highest response fidelity). | `0` (uncapped) |
-| `formatToolResult` | `function` | Optional post-processing hook to condense or filter tool execution outputs before injection into turns. | `undefined` |
-| `compactHistory` | `function` | Optional conversation history compaction hook called before payload dispatch to compress older turns. | `undefined` |
-| `transformContext` | `function` | Optional context mutation hook called immediately before final request execution. | `undefined` |
-| `onPayload` | `function` | Read-only observability hook exposing the prepared outbound payload structure. | `undefined` |
+| Field | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `provider` | `string` | Dynamic | Target `aiplug@0.3.2` provider ID (for example `'openai'`, `'anthropic'`, `'gemini'`, `'coreweave'`, `'deepseek'`, `'groq'`, `'minimax'`, `'ollama'`) |
+| `model` | `string` | Dynamic | Target model identifier (for example `'gpt-4o-mini'`, `'claude-3-5-haiku-20241022'`) |
+| `apiKey` | `string` | `undefined` | Provider API key for Direct Mode via `aiplug` |
+| `baseURL` | `string` | `undefined` | Custom OpenAI-compatible gateway URL |
+| `relayUrl` | `string` | `undefined` | Cloud Relay endpoint URL for keyless static-site routing |
+| `endpoint` | `string` | `'https://api.docmd.io/v1/ai/chat'` | Alias for `relayUrl` |
+| `projectId` | `string` | `undefined` | Project or site identifier sent to Cloud Relay |
+| `systemPrompt` | `string` | Built-in prompt | Base instructions defining assistant identity, citation formatting, and tool policy |
+| `history` | `ChatMessage[]` | `[]` | Initial conversation messages |
+| `tools` | `AssistantTool[]` | `[]` | Tools registered on engine initialisation |
+| `temperature` | `number` | Provider default | Sampling temperature (`0.0` to `1.0`) |
+| `maxTokens` | `number` | Provider default | Maximum output tokens per turn |
+| `thinking` | `boolean \| string` | `false` | Cross-provider thinking/reasoning control (`false`, `true`, `'none'`, `'minimal'`, `'low'`, `'medium'`, `'high'`) |
+| `reasoning` | `boolean \| string` | `false` | Alias for `thinking` |
+| `headers` | `Record<string, string>` | `{}` | Custom HTTP headers attached to Relay requests |
+| `contextWindow` | `number` | `0` (uncapped) | Maximum characters of retrieved documentation context passed per turn (`0` delivers full context) |
+| `fetchExternalUrls` | `boolean` | `false` | Permits `read_documentation_page` to fetch public external HTTP/HTTPS URLs (always guarded against private/loopback/metadata hosts) |
+| `formatToolResult` | `function` | `undefined` | Formats or trims tool output before injecting it into model context |
+| `compactHistory` | `function` | `undefined` | Compacts earlier conversation history prior to dispatch |
+| `transformContext` | `function` | `undefined` | Transforms or synthesises retrieved context before final prompt assembly |
+| `onPayload` | `function` | `undefined` | Intercepts or inspects the outbound Relay payload before transmission |
 
 ::: callout tip "Default System Prompt"
-If no `systemPrompt` is provided, the engine applies a default prompt that enforces docmd assistant identity rules, search-first tool calling, concise Markdown output, and clickable citation links.
+When `systemPrompt` is omitted, `docmd-assistant` applies `DEFAULT_SYSTEM_PROMPT`, instructing the model to search documentation before answering, verify links before citing them, and respond with crisp Markdown.
 :::
 
-## Lifecycle Hooks Configuration
+## Cross-Provider Thinking Control
 
-Downstream plugins (such as `@docmd/plugin-ai`) and enterprise applications can register lifecycle hooks to optimise performance or enforce payload constraints without touching core engine internals:
+Starting with `v0.1.25`, `docmd-assistant` forwards `thinking` (and its `reasoning` alias) directly to `aiplug` and Cloud Relay. It defaults to `false` so documentation answers return quickly without burning hidden reasoning tokens on simple lookups.
+
+`aiplug@0.3.2` translates explicit `thinking` values safely to vendor-native wire formats across OpenAI / OpenAI-compatible (`reasoning_effort`), Anthropic (`thinking`), Google Gemini 2.5+ (`generationConfig.thinkingConfig`), DashScope / Qwen3 (`enable_thinking`), Ollama (`think`), MiniMax (`thinking`), and AWS Bedrock Converse (`additionalModelRequestFields.thinking`), without sending unsupported fields to non-reasoning models.
+
+```typescript
+// Opt in to reasoning for complex troubleshooting assistants
+const assistant = new DocmdAssistantEngine({
+  provider: 'openai',
+  model: 'o3-mini',
+  apiKey: process.env.OPENAI_API_KEY,
+  thinking: 'medium'
+});
+
+// Or enable/disable for a single turn
+await assistant.sendMessage('Compare both caching strategies', {
+  thinking: true
+});
+```
+
+## External URL Fetching (`fetchExternalUrls`)
+
+By default, `fetchExternalUrls` is `false`, confining `read_documentation_page` strictly to same-origin documentation paths. Set `fetchExternalUrls: true` to allow reading public external HTTP/HTTPS documentation links:
 
 ```typescript
 const assistant = new DocmdAssistantEngine({
-  formatToolResult: (toolName, rawResult) => {
-    // Condense tool outputs if desired
-    return rawResult;
+  relayUrl: 'https://api.docmd.io/v1/ai/chat',
+  projectId: 'docmd_your_project_id',
+  fetchExternalUrls: true
+});
+```
+
+Even when `fetchExternalUrls: true` is enabled, `docmd-assistant` blocks private RFC1918 networks, loopback interfaces, link-local addresses, CGNAT ranges, cloud metadata endpoints (`169.254.169.254`, `metadata.google.internal`), and protocol-relative (`//host`) bypasses.
+
+## Lifecycle Hooks
+
+Register non-invasive hooks to condense tool outputs, compact history, transform context, or inspect outbound Relay payloads:
+
+```typescript
+const assistant = new DocmdAssistantEngine({
+  formatToolResult: (toolName, args, result) => {
+    if (toolName === 'search_documentation' && Array.isArray(result)) {
+      return result.slice(0, 4);
+    }
+    return result;
   },
-  compactHistory: async (history) => {
-    // Compact conversation turns older than 6 turns
+  compactHistory: (history) => {
     return history.length > 8 ? history.slice(-6) : history;
   },
-  transformContext: (context) => {
-    // Inspect or mutate context prior to transmission
-    return context;
+  transformContext: async (context, { turn }) => {
+    return turn > 1 ? context.slice(0, 12000) : context;
   },
   onPayload: (payload) => {
-    // Log outbound payload for monitoring
-    console.debug('Dispatching payload:', payload);
+    console.debug('Outbound relay payload:', payload);
+    return payload;
   }
 });
 ```
 
-## Updating Options at Runtime
+## Runtime Updates and System Prompts
 
-Modify configuration options dynamically during an active session using `updateOptions()`:
+Update options or adjust system instructions dynamically during an active session:
 
 ```typescript
 assistant.updateOptions({
-  provider: 'anthropic',
-  model: 'claude-3-5-haiku-20241022',
-  temperature: 0.2
+  provider: 'coreweave',
+  model: 'meta-llama/Llama-3.3-70B-Instruct',
+  temperature: 0.2,
+  thinking: false
 });
+
+assistant.setSystemPrompt('You are a support engineer for an API platform.');
+assistant.appendSystemPrompt('Use British English and cite exact configuration keys.');
+const activePrompt = assistant.getSystemPrompt();
 ```
 
-## System Prompt Management
+## docmd Integration (`docmd.config.json`)
 
-`docmd-assistant` provides dedicated methods to update or append system instructions:
+When using `docmd-assistant` through `@docmd/plugin-ai` inside a `docmd` project, configure Cloud Relay under top-level `cloud` or self-hosted providers under `plugins.ai`:
 
-```typescript
-// Replace system prompt completely
-assistant.setSystemPrompt('You are a technical support specialist for a cloud developer platform.');
-
-// Append additional context or instructions
-assistant.appendSystemPrompt('Always respond using British English spelling and provide step-by-step code snippets.');
-
-// Retrieve current active system prompt
-const currentPrompt = assistant.getSystemPrompt();
+::: tabs
+::: tab "Cloud Relay (Recommended)" icon:cloud
+```json "docmd.config.json"
+{
+  "cloud": {
+    "projectId": "docmd_your_project_id",
+    "assistant": {
+      "enabled": true,
+      "thinking": false
+    }
+  }
+}
 ```
+::: /tab
 
-## Reasoning Mode Support
-
-For models supporting extended reasoning (such as DeepSeek-R1 or OpenAI o3-mini), set the `reasoning` option to control reasoning depth:
-
-```typescript
-const assistant = new DocmdAssistantEngine({
-  provider: 'deepseek',
-  model: 'deepseek-reasoner',
-  apiKey: process.env.DEEPSEEK_API_KEY,
-  reasoning: 'medium'
-});
+::: tab "Self-Hosted BYOK Server" icon:server
+```json "docmd.config.json"
+{
+  "plugins": {
+    "ai": {
+      "assistant": true,
+      "provider": "openai",
+      "model": "gpt-4o-mini",
+      "thinking": false
+    }
+  }
+}
 ```
+::: /tab
+::: /tabs
 
 ## Custom Relay Headers
 
-Pass custom headers when routing turns through enterprise API gateways or authenticated relay endpoints:
+Attach authentication or tenant routing headers when connecting through a private enterprise gateway:
 
 ```typescript
 const assistant = new DocmdAssistantEngine({

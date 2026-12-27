@@ -1,124 +1,45 @@
 ---
 title: "Sistema de Herramientas"
-description: "Creación, registro y ejecución de herramientas personalizadas y estándar con docmd-assistant."
+description: "Crea herramientas personalizadas y usa las herramientas estándar endurecidas de docmd-assistant con protección same-origin y SSRF."
 ---
 
-`docmd-assistant` incluye un sistema de ejecución de herramientas. Las herramientas permiten al asistente realizar búsquedas de texto completo, leer páginas de documentación, navegar por URL, copiar fragmentos de código o invocar funciones personalizadas en su aplicación.
+`docmd-assistant` ofrece un sistema extensible de herramientas para buscar documentación, leer páginas completas, navegar rutas same-origin, copiar fragmentos de código o ejecutar acciones propias de tu aplicación.
 
-## Definición de una Herramienta
-
-La definición de una herramienta requiere un nombre (`name`), una descripción (`description`), un esquema de parámetros (`parameters`) y una función de ejecución (`execute` o `handler`):
+## Definir una Herramienta Personalizada
 
 ```typescript
-import { AssistantTool } from 'docmd-assistant';
+import type { AssistantTool } from 'docmd-assistant';
 
-const weatherTool: AssistantTool = {
-  name: 'get_weather_forecast',
-  description: 'Obtiene el pronóstico del tiempo actual para una ciudad.',
+const statusTool: AssistantTool = {
+  name: 'get_service_status',
+  description: 'Obtiene el estado de salud actual de una región API.',
   parameters: {
     type: 'object',
     properties: {
-      city: { type: 'string', description: 'Nombre de la ciudad' },
-      unit: { type: 'string', enum: ['celsius', 'fahrenheit'], description: 'Unidad de temperatura' }
+      region: { type: 'string', enum: ['eu-west', 'us-east', 'ap-south'] }
     },
-    required: ['city']
+    required: ['region']
   },
-  execute: async ({ city, unit = 'celsius' }) => {
-    // Realizar llamada a API o lógica de la aplicación
-    return { city, temperature: 22, unit, condition: 'Soleado' };
+  execute: async ({ region }) => {
+    const res = await fetch(`/api/status/${encodeURIComponent(region)}`);
+    return await res.json();
   }
 };
 ```
 
-## Registro de Herramientas
-
-Registre herramientas al inicializar o dinámicamente mediante `registerTool()`:
-
-::: tabs
-== tab "Al Inicializar" icon:settings
-```typescript
-const assistant = new DocmdAssistantEngine({
-  tools: [weatherTool]
-});
-```
-== tab "Registro Dinámico" icon:plus-circle
-```typescript
-assistant.registerTool({
-  name: 'open_modal',
-  description: 'Abre un diálogo modal de interfaz de usuario',
-  parameters: {
-    type: 'object',
-    properties: {
-      modalId: { type: 'string' }
-    },
-    required: ['modalId']
-  },
-  execute: async ({ modalId }) => {
-    document.getElementById(modalId)?.classList.add('visible');
-    return { success: true };
-  }
-});
-```
-:::
-
 ## Herramientas Estándar de Documentación
 
-`docmd-assistant` exporta la función fábrica `createStandardTools()` proporcionando cuatro herramientas estándar:
+`createStandardTools(customSearch?, customReader?)` incluye cuatro herramientas preconfiguradas:
 
-| Nombre de Herramienta | Parámetros | Descripción |
-| :-------- | :--------- | :---------- |
-| `search_documentation` | `{ query: string }` | Busca en los índices de documentos o secciones DOM activas |
-| `read_documentation_page` | `{ path: string }` | Obtiene y extrae el texto completo y bloques de código de la página |
-| `navigate_to_page` | `{ path: string }` | Navega por el navegador a una URL o ancla de desplazamiento (`#section`) |
-| `copy_code_snippet` | `{ code: string }` | Copia fragmentos de código directamente al portapapeles del sistema del usuario |
+| Herramienta | Parámetros | Descripción |
+| :--- | :--- | :--- |
+| `search_documentation` | `{ query, version?, project? }` | Consulta el índice de búsqueda (con filtros opcionales de versión/proyecto) o recorre encabezados del DOM |
+| `read_documentation_page` | `{ path }` | Extrae Markdown estructurado de páginas same-origin o URLs públicas externas habilitadas |
+| `navigate_to_page` | `{ path }` | Navega a rutas same-origin validadas o desplaza suavemente a `#anchor` |
+| `copy_code_snippet` | `{ code }` | Copia código directamente al portapapeles |
 
-### Inicialización de Herramientas Estándar
+## Guardias de Seguridad Integradas
 
-```typescript
-import { DocmdAssistantEngine, createStandardTools } from 'docmd-assistant';
-
-const assistant = new DocmdAssistantEngine({
-  tools: createStandardTools(
-    // 1. Callback de búsqueda personalizado (ej. docmd-search, Algolia, Fuse.js o API de backend)
-    async (query) => {
-      const res = await fetch(`/api/search?q=${encodeURIComponent(query)}`);
-      return await res.json();
-    },
-    // 2. Callback de lectura de página personalizado (API de CMS, punto final Markdown o BD)
-    async (path) => {
-      const res = await fetch(`/api/page?path=${encodeURIComponent(path)}`);
-      const data = await res.json();
-      return { title: data.title, content: data.markdown };
-    }
-  )
-});
-```
-
-## Modos de Integración de Búsqueda
-
-`createStandardTools()` admite tres modos de integración de búsqueda:
-
-::: grid
-
-::: card "Modo Plugin docmd" icon:puzzle
-Al usarse dentro de un sitio `docmd` mediante `@docmd/plugin-ai`, la búsqueda se delega directamente a `docmd-search` (`window.docmdSearch`), buscando lotes estáticos preconstruidos.
-:::
-
-::: card "Callback de Búsqueda Personalizado" icon:search
-Proporcione una función `customSearch` para conectar motores de búsqueda externos como Algolia, Fuse.js o puntos finales de servidor.
-:::
-
-::: card "Extractor de Encabezados DOM" icon:code
-Si no se proporciona un callback personalizado, `search_documentation` recurre a un extractor DOM en el navegador que busca en encabezados `<h1>`–`<h4>` y etiquetas `<section>`.
-:::
-
-:::
-
-## Mecánica del Lector de Páginas Completo (`read_documentation_page`)
-
-Cuando los fragmentos de búsqueda resultan insuficientes, el asistente llama automáticamente a `read_documentation_page({ path })`:
-
-1. **Callback de Lectura Personalizado (`customReader`)**: Si se proporciona, el motor delega la obtención de la página a su cargador personalizado.
-2. **Alternativa DOM Estructurada**: Si no se proporciona un callback personalizado, la herramienta obtiene `window.location.origin + path` mediante `fetch()` y procesa el contenedor `<main>`, `<article>` o `[role="main"]` en Markdown estructurado. Los bloques de código con lenguaje (`pre/code`), encabezados (`#`) y listas (`-`) se conservan intactos, mientras que los elementos de navegación y cajones (`nav`, `aside`, `.toc`, `.sidebar`, `.docmd-ai-drawer`) se descartan.
-3. **Entrega de Contexto Ilimitado**: Las páginas se entregan íntegramente sin truncamiento de caracteres, garantizando que esquemas y ejemplos extensos lleguen al modelo.
-4. **Citas Hipervinculadas**: El contenido devuelto se incorpora al contexto, permitiendo al modelo generar enlaces Markdown con clic `[Título de Página](path)` en su respuesta final.
+- **Navegación Same-Origin (`resolveSafeSameOriginUrl`)**: Permite solo rutas HTTP(S) del mismo origen y anclas `#anchor`, bloqueando `javascript:`, `data:`, `vbscript:`, `//evil.com` y redirecciones externas.
+- **Defensa ante URLs protocol-relative (`//host`)**: Desde `v0.1.23`, `read_documentation_page` resuelve toda ruta frente a `window.location.origin` antes de delegar en `customReader`.
+- **Filtro SSRF (`isPrivateOrMetadataHost`)**: Incluso con `fetchExternalUrls: true`, bloquea `localhost`, rangos RFC1918, CGNAT, link-local, IPv6 ULA y endpoints de metadatos en la nube (`169.254.169.254`, `metadata.google.internal`).

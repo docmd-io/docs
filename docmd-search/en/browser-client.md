@@ -1,39 +1,42 @@
 ---
 title: "Browser Client"
-description: "Integrate semantic search into any web page. Under 3KB gzipped, no model weights, pure arithmetic scoring."
+description: "Integrate docmd-search/client into any web page. Under 3KB gzipped, zero neural network weights, progressive batch loading, and zero-allocation hybrid scoring."
 ---
 
-The browser client is a lightweight search runtime (<3KB gzipped) that loads pre-built static search index files and scores results using keyword matching and integer vector cosine similarity without web workers, WASM, or neural network model weights.
+The `docmd-search/client` browser runtime (under 3 KB gzipped) loads pre-built static index batches and evaluates hybrid BM25 keyword and Int8 cosine similarity queries directly in the browser without Web Workers, WASM modules, or client-side neural network weights.
 
-## Package Installation & Import
+## Installation and Import
 
 ::: tabs
-== tab "npm Package" icon:package
+::: tab "npm Package" icon:package
 ```bash
 npm install docmd-search
 ```
 
 ```javascript
-import { load, search, isReady } from 'docmd-search/client';
+import { load, search, isReady, getProgress, getChunkCount } from 'docmd-search/client';
 ```
-== tab "CDN Bundle" icon:globe
+::: /tab
+
+::: tab "CDN Bundle" icon:globe
 ```html
 <script src="https://unpkg.com/docmd-search/dist/client/index.js"></script>
 <script>
   const { load, search, isReady } = window.DocmdSearch;
 </script>
 ```
-:::
+::: /tab
+::: /tabs
 
-## Basic Usage Example
+## Basic Usage
 
 ```javascript
 import { load, search } from 'docmd-search/client';
 
-// Initialise index from pre-built _docmd-search directory
-await load('/assets/_docmd-search');
+// Load pre-built index from _docmd-search/
+await load('/_docmd-search');
 
-// Execute search query
+// Run a hybrid query
 const results = search('deploy kubernetes', 10);
 
 for (const result of results) {
@@ -43,9 +46,9 @@ for (const result of results) {
 
 ## Client API Reference
 
-### load(basePath, onBatchLoaded?)
+### `load(basePath, onBatchLoaded?)`
 
-Fetches index files from `basePath`. Reads `manifest.json`, loads `batches/000.json` so search is ready immediately, and streams remaining index batches asynchronously in the background.
+Fetches `manifest.json` from `basePath`, loads `batches/000.json` and `batches/000.bin` in parallel so search becomes ready immediately, and streams any remaining batches asynchronously during browser idle time (`requestIdleCallback`).
 
 ```typescript
 function load(
@@ -54,14 +57,10 @@ function load(
 ): Promise<void>
 ```
 
-**Parameters:**
-
 | Parameter | Type | Description |
-| :-------- | :--- | :---------- |
-| `basePath` | `string` | Relative or absolute URL path containing `manifest.json` and batch files |
-| `onBatchLoaded` | `function` | Callback triggered whenever a batch finishes loading |
-
-**Batch Stream Callback Example:**
+| :--- | :--- | :--- |
+| `basePath` | `string` | Relative or absolute URL directory containing `manifest.json` and `batches/` |
+| `onBatchLoaded` | `(loaded: number, total: number) => void` | Optional callback invoked after each batch loads |
 
 ```javascript
 await load('/_docmd-search', (loaded, total) => {
@@ -70,70 +69,74 @@ await load('/_docmd-search', (loaded, total) => {
 });
 ```
 
-::: callout info "Asynchronous Batch Availability"
-Search works as soon as `batches/000.json` completes loading. The `onBatchLoaded` callback lets you update loading indicators in your UI while background batches stream in.
+::: callout info "Instant Batch 0 Availability"
+Search works as soon as batch `000` finishes loading. Remaining batches merge into memory in the background without blocking user input.
 :::
 
-### search(query, topK?)
+### `search(query, topK?)`
 
-Evaluates queries against loaded index batches using hybrid scoring.
+Scores loaded chunks with a zero-allocation keyword loop followed by Int8 cosine similarity reranking.
 
 ```typescript
 function search(query: string, topK?: number): SearchResult[]
 ```
 
-**Parameters:**
-
 | Parameter | Type | Default | Description |
-| :-------- | :--- | :------ | :---------- |
-| `query` | `string` |  -  | Search query string |
+| :--- | :--- | :---: | :--- |
+| `query` | `string` | *(required)* | Search query string |
 | `topK` | `number` | `10` | Maximum results returned |
 
-**Return Value:** `SearchResult[]`
+**Return value:** `SearchResult[]`
 
 ```typescript
 interface SearchResult {
-  score: number;       // Normalised relevance score (0.0 to 1.0)
+  score: number;              // Normalised relevance score (0.0 to 1.0)
   chunk: {
-    file: string;      // Relative source document file path
-    heading?: string;  // Heading section context
-    text: string;      // Chunk text snippet
-    range: [number, number]; // Offset byte range in original source
+    file: string;             // Relative source document path
+    heading?: string;         // Heading section context
+    text: string;             // Chunk text snippet
+    range: [number, number];  // Byte offset range in original source
   };
 }
 ```
 
 ::: callout warning "Call load() First"
-Running `search()` before `load()` finishes will throw an error. Use `isReady()` to check if the index is loaded before searching.
+Calling `search()` before `load()` finishes loading batch `000` throws an error. Guard interactive inputs with `isReady()`.
 :::
 
-### isReady()
+### `isReady()`
 
-Returns `true` if at least one batch has loaded and search is ready.
+Returns `true` once at least the first batch has loaded.
 
 ```typescript
 function isReady(): boolean
 ```
 
-### getProgress()
+### `getProgress()`
 
-Returns current batch loading progress.
+Returns the count of loaded and total batches.
 
 ```typescript
 function getProgress(): { loaded: number; total: number }
 ```
 
-### getChunkCount()
+### `getChunkCount()`
 
-Returns the total count of document chunks loaded into memory.
+Returns the total number of chunks currently loaded into memory.
 
 ```typescript
 function getChunkCount(): number
 ```
 
-## HTML UI Integration Example
+### `cosineSimilarity(a, b)`
 
-A complete standalone search bar integration:
+Computes cosine similarity between two `Int8Array` vectors.
+
+```typescript
+function cosineSimilarity(a: Int8Array, b: Int8Array): number
+```
+
+## Standalone HTML Integration Example
 
 ```html
 <input type="text" id="search-input" placeholder="Loading search index..." disabled />
@@ -145,8 +148,7 @@ A complete standalone search bar integration:
   const input = document.getElementById('search-input');
   const resultsEl = document.getElementById('search-results');
 
-  // Load static search index
-  await load('/assets/_docmd-search', (loaded, total) => {
+  await load('/_docmd-search', (loaded, total) => {
     input.placeholder = `Loading index... ${Math.round((loaded / total) * 100)}%`;
   });
 
@@ -154,7 +156,6 @@ A complete standalone search bar integration:
   input.disabled = false;
   input.focus();
 
-  // Debounced input search
   let timer;
   input.addEventListener('input', () => {
     clearTimeout(timer);
@@ -162,8 +163,8 @@ A complete standalone search bar integration:
       if (!isReady()) return;
       const results = search(input.value, 8);
       resultsEl.innerHTML = results
-        .map(r => `
-          <a href="/${r.chunk.file.replace('.md', '/')}">
+        .map((r) => `
+          <a href="/${r.chunk.file.replace(/\.md$/, '/')}">
             <strong>${r.chunk.heading || r.chunk.file}</strong>
             <p>${r.chunk.text.slice(0, 120)}...</p>
           </a>
@@ -174,24 +175,20 @@ A complete standalone search bar integration:
 </script>
 ```
 
-## Hybrid Scoring System
+## Hybrid Scoring Algorithm
 
-Query ranking calculates candidate scores through a two-phase hybrid algorithm:
+Queries execute in two fast arithmetic stages over pre-lowercased chunks:
 
-### Stage 1: BM25 Term Matching
-
-Term occurrences in document text are scored with term-saturation dampening:
+1. **Zero-allocation BM25 term matching**: Counts each query term using `indexOf` loops (avoiding intermediate string splits) with saturation dampening:
 
 $$\text{keywordScore} = \sum \frac{\text{count}(t)}{\text{count}(t) + 1.5}$$
 
-### Stage 2: Vector Cosine Reranking
-
-The top keyword match vector serves as candidate reference. Cosine similarity is computed against candidate vectors, and scores are normalised to $[0, 1]$:
+2. **Int8 vector cosine reranking**: Uses the top keyword match vector as the reference vector, computes cosine similarity against candidate chunks, and blends scores into $[0, 1]$:
 
 $$\text{normalisedKw} = \frac{\text{keywordScore}}{\text{keywordScore} + 1}$$
 
 $$\text{finalScore} = (\text{normalisedKw} \times 0.6) + (\text{cosineSimilarity} \times 0.4)$$
 
-## Index Version Compatibility
+## Legacy Single-File Compatibility
 
-The client automatically detects legacy single-file search index schemas (`search-index.json`) when `manifest.json` is missing, maintaining full backward compatibility with older docmd versions.
+If `manifest.json` is not found at `basePath`, `load()` automatically falls back to reading legacy single-file `search-index.json` and `search-index.bin` bundles.

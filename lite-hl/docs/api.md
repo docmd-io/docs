@@ -1,11 +1,15 @@
 ---
 title: "API & Theming"
-description: "Options, CSS variables, and safety limits for lite-hl."
+description: "Options, return shape, CSS custom properties, and safety limits for lite-hl."
 ---
 
 # API & Theming
 
+`lite-hl` exposes a single `highlight()` function (plus a default export `{ highlight, getLanguage }` for `highlight.js`-style adapters) and a built-in CSS theme using custom properties.
+
 ## `highlight(code, options?)`
+
+Returns `{ value: string; language: string }`.
 
 ```ts
 export interface HighlightOptions {
@@ -15,8 +19,9 @@ export interface HighlightOptions {
 }
 ```
 
-* **`mimicHljs`**: Emits `hljs-*` class names compatible with standard Highlight.js stylesheets. Set to `false` for raw token class names (`keyword`, `string`, `comment`, etc.).
-* **`maxLength`**: Protects builds from freezing on giant pasted minified bundles by falling back to HTML-escaped plaintext above the character threshold.
+* **`language`**: Language hint used to select Markdown structural highlighting (`md`, `markdown`, `mkd`, `mdx`) or plaintext bypass (`plaintext`, `text`, `txt`, `none`, `raw`, `nohighlight`, `no-highlight`).
+* **`mimicHljs`**: Emits `hljs-*` class names compatible with standard `highlight.js` stylesheets. Set to `false` for raw token class names (`keyword`, `string`, `comment`, etc.).
+* **`maxLength`**: Protects builds from stalling on giant pasted minified bundles by falling back to HTML-escaped plaintext above the character threshold.
 
 ## Default Theme Stylesheet
 
@@ -26,4 +31,4 @@ Import the bundled light/dark CSS theme directly:
 import 'lite-hl/theme.css';
 ```
 
-Every token colour is exposed as a CSS custom property (`--lite-hl-comment`, `--lite-hl-string`, `--lite-hl-number`, `--lite-hl-keyword`, `--lite-hl-literal`, `--lite-hl-function`, `--lite-hl-variable`, `--lite-hl-attr`, `--lite-hl-operator`) with automatic `prefers-color-scheme: dark` support.
+Every token colour is exposed as a CSS custom property (`--lite-hl-bg`, `--lite-hl-comment`, `--lite-hl-string`, `--lite-hl-number`, `--lite-hl-keyword`, `--lite-hl-literal`, `--lite-hl-function`, `--lite-hl-variable`, `--lite-hl-attr`, `--lite-hl-operator`, `--lite-hl-punctuation`) with automatic `prefers-color-scheme: dark` support.

@@ -65,7 +65,7 @@ npx lite-audit --pr 42 --repo docmd-io/docmd
 | `--list-rules` | List all built-in rules with CWE IDs and exit. |
 | `--skip-header` | Compact TUI mode without outer header frame. |
 | `--quiet`, `-q` | Emit nothing on stdout when zero findings are detected. |
-| `--no-color` | Disable ANSI colors. |
+| `--no-color` | Disable ANSI colours. |
 
 ## GitHub Actions & Code Scanning (SARIF 2.1.0)
 
@@ -105,4 +105,4 @@ Suppress false positives on the current line or next line globally or for specif
 iconEl.innerHTML = STATIC_ICONS[name];
 ```
 
-`// audit-ignore`, `// codeql-ignore`, `// lgtm[...]`, `// eslint-disable-next-line`, and `// eslint-disable-line` are also recognized automatically.
+`// audit-ignore`, `// codeql-ignore`, `// lgtm[...]`, `// eslint-disable-next-line`, and `// eslint-disable-line` are also recognised automatically.

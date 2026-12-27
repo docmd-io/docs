@@ -1,45 +1,29 @@
 ---
 title: "Getting Started"
-description: "Install docmd-search, configure an embedding model, and index a documentation directory."
+description: "Install docmd-search, choose a curated or custom ONNX embedding model, and index a documentation directory offline."
 ---
 
-Set up offline semantic search for your documentation without third-party cloud services or API keys.
+Install `docmd-search`, choose an Int8-quantised embedding model, and build an offline hybrid search index for your documentation in under a minute with no external API keys or cloud services.
 
 ## System Requirements
 
 ::: callout info "Prerequisites"
 - **Node.js 20.0.0+**
-- ~50 MB disk space for default model weights (Int8 quantised, ~23 MB initial download)
+- ~50 MB of disk space for the default English model (`Snowflake/snowflake-arctic-embed-xs`, `~22 MB` download) or ~150 MB for the multilingual model (`~93 MB` download)
 - Works on macOS, Linux, and Windows
 :::
 
 ## Installation
 
 ::: tabs
-== tab "Global Installation" icon:globe
-```bash
-npm install -g docmd-search
-```
-
-Install global embedding engine dependencies:
-
-```bash
-npm install -g @huggingface/transformers onnxruntime-node
-```
-== tab "npx Execution" icon:zap
-```bash
-npx docmd-search ./docs
-```
-
-Global embedding dependencies (`@huggingface/transformers` and `onnxruntime-node`) must be installed on your environment path.
-== tab "Project Dependency" icon:package
+::: tab "Project Dependency" icon:package
 ```bash
 npm install -D docmd-search @huggingface/transformers onnxruntime-node
 ```
 
-Add execution scripts to `package.json`:
+Add scripts to your `package.json`:
 
-```json
+```json "package.json"
 {
   "scripts": {
     "search:index": "docmd-search ./docs",
@@ -47,75 +31,84 @@ Add execution scripts to `package.json`:
   }
 }
 ```
-:::
+::: /tab
+
+::: tab "Global Installation" icon:globe
+```bash
+npm install -g docmd-search
+npm install -g @huggingface/transformers onnxruntime-node
+```
+::: /tab
+
+::: tab "npx Execution" icon:zap
+```bash
+npx docmd-search ./docs
+```
+
+Ensure `@huggingface/transformers` and `onnxruntime-node` are resolvable in your project or global Node.js environment.
+::: /tab
+::: /tabs
 
 ## First Run
 
-Run `docmd-search` against any directory containing Markdown or HTML files:
+Run `docmd-search` against any directory containing Markdown, HTML, or plain text files:
 
 ```bash
 docmd-search ./docs
 ```
 
-### Initial Configuration Prompt
+### Selecting an Embedding Model
 
-On your first run, an interactive CLI prompt appears so you can choose an embedding model.
+On your first run, the interactive setup wizard lets you choose one of two curated `q8` ONNX models or enter a custom Hugging Face repository ID or local directory path:
 
-### Available Embedding Models
+| Model | Model ID | Dimensions | Quantised Size | Best For |
+| :--- | :--- | :---: | :---: | :--- |
+| **Arctic Embed XS (Default)** | `Snowflake/snowflake-arctic-embed-xs` | 384d | `~22 MB` | Fast English technical documentation |
+| **Granite 97M Multilingual R2** | `onnx-community/granite-embedding-97m-multilingual-r2-ONNX` | 384d | `~93 MB` | Multilingual docs (200+ languages, 52 enhanced + code, 32k context) |
+| **Bring Your Own (BYOM)** | Any Hugging Face ONNX repo ID or local path | Auto-detected | Custom | Regional or domain-specific models (for example `Xenova/bge-small-zh-v1.5`) |
 
-Choose a model based on the languages in your documentation:
-
-| Model | Dimensions | Quantised Size | Languages | Recommended For |
-| :---- | :--------- | :------------- | :-------- | :-------------- |
-| **MiniLM L6 v2** (Default) | 384 | ~23 MB | English only | Fast search for English-only docs |
-| Multilingual MiniLM L12 | 384 | ~118 MB | 50+ languages | Multilingual and i18n sites |
-| Multilingual E5 Small | 384 | ~118 MB | 100+ languages | Wide language coverage |
-| Multilingual MPNet Base | 768 | ~270 MB | 50+ languages | High-precision multilingual search |
-
-::: callout warning "Multilingual Content"
-If your documentation includes non-English text (such as Chinese, German, or Spanish), choose a multilingual model. The default English-only model will produce poor search results for non-English text.
+::: callout warning "Multilingual Documentation"
+If your site contains non-English documentation (such as German, Spanish, or Chinese), select `onnx-community/granite-embedding-97m-multilingual-r2-ONNX` or a language-specific BYOM model. The default Arctic Embed XS model is optimised for English prose and technical terms.
 :::
 
-### Model Storage & Caching
+### Zero-Network Local-First Cache
 
-The selected model downloads automatically on initial setup. Models are cached globally at `~/.docmd-search/models/` and shared across all local projects. All models run in Int8-quantised form (`q8`).
+The selected model downloads once to `~/.docmd-search/models/` and is shared across all local projects. Starting with `v0.2.1`, `docmd-search` checks `~/.docmd-search/models/<model>` on disk before contacting Hugging Face and loads directly with `local_files_only: true`. If a cache directory is missing or incomplete, it falls back seamlessly to downloading the missing files.
 
-### Configuration Persistence
+Your global preference is persisted in `~/.docmd-search/config.json`.
 
-Your settings are saved in `~/.docmd-search/config.json` so you do not need to configure them again.
-
-::: callout tip "Reconfiguring Models"
-Run `docmd-search --settings` at any time to change your global model, or pass `--model <id>` on the command line to override the model for a single run.
+::: callout tip "Changing Models Later"
+Run `docmd-search --settings` to switch your global model, or pass `--model <id>` to override it for a single run. Whenever the active model changes, `docmd-search` automatically re-indexes your files rather than mixing vectors from different models.
 :::
 
 ## Indexing Steps
 
-When indexing runs, the tool completes six steps:
+Each indexing run executes six stages:
 
-1. **Crawl**: Discovers target files (`.md`, `.txt`, `.html`) while skipping excluded patterns.
-2. **Chunk**: Splits documents into sections by heading (default: 256 tokens per chunk, 32 token overlap).
-3. **Embed**: Generates vector embeddings using the selected ONNX model.
-4. **Quantise**: Converts Float32 vectors to Int8 values (reducing memory usage by 75%).
-5. **Compress**: Applies ternary or product quantisation when chunk counts are large.
-6. **Save**: Writes multi-batch index JSON files to `_docmd-search/`.
+1. **Crawl**: Scans target files (`.md`, `.txt`, `.html`) in bounded parallel batches while respecting exclude patterns.
+2. **Chunk**: Splits documents into heading-aware sections (default: 256 tokens per chunk, 32-token overlap).
+3. **Embed**: Computes vector embeddings locally using `q8` ONNX Runtime inference (with GPU or worker-thread acceleration when available).
+4. **Quantise**: Scales Float32 embeddings to signed Int8 integers (reducing vector memory by 75%).
+5. **Compress**: Applies ternary or product quantisation automatically on large corpora.
+6. **Save**: Writes multi-batch `.json` and `.bin` index files plus an atomic `manifest.json` to `_docmd-search/`.
 
 ```
 _docmd-search/
-├── manifest.json         # Index metadata, schema version, and file timestamps
+├── manifest.json         # Index metadata, model ID, dimensions, and file records
 ├── navigation.json       # Navigation tree structure
 └── batches/
     ├── 000.json          # First batch chunk metadata
-    ├── 000.bin           # First batch vector data
+    ├── 000.bin           # First batch quantised vector data
     └── ...
 ```
 
 ::: callout info "Progressive Batch Loading"
-Search is ready as soon as `batches/000.json` and `batches/000.bin` are written. Subsequent batches load asynchronously in the background.
+Search becomes ready as soon as `batches/000.json` and `batches/000.bin` load. Subsequent batches stream in asynchronously during idle browser cycles.
 :::
 
 ## Interactive Terminal Search
 
-Once indexing completes, an interactive terminal search interface opens automatically:
+After indexing completes, `docmd-search` launches an interactive terminal search UI:
 
 ```
    ◆ Search: deploy kubernetes
@@ -125,28 +118,42 @@ Once indexing completes, an interactive terminal search interface opens automati
    3. docs/getting-started/production.md → Production Setup      0.63
 ```
 
-Press `Ctrl+C` to exit terminal search.
+Press `Ctrl+C` to exit.
 
-## Web Browser Interface
+## Web Browser Preview
 
-To launch a local web interface served by docmd:
+Launch a local browser search interface served via `docmd`:
 
 ```bash
 docmd-search ./docs --ui
 ```
 
-This starts a local development server with a web search UI, navigation tree, and theme support.
+Set `DOCMD_NO_OPEN=1` in headless or CI environments to prevent the browser tab from opening automatically.
 
 ## Incremental Re-Indexing
 
-On subsequent runs, the indexer checks file modification times (`mtime`) and file sizes against `manifest.json`. Unchanged files are skipped:
+On subsequent runs, `docmd-search` computes dirty files using a NUL-delimited Git (`-z`) and filesystem `mtime`/size union against `manifest.json`, skipping unchanged files automatically:
 
 ```bash
 docmd-search ./docs
 ```
 
-## Related Documentation
+## Next Steps
 
-- [Configuration](configuration)  -  Options for chunking, glob exclusions, and paths
-- [CLI Reference](cli)  -  Command line options and flags
-- [Programmatic API](api)  -  Node.js API methods
+::: grids
+    ::: grid
+        ::: tile "Configuration" url:"./configuration.md" icon:"settings" cta:"Configure options"
+        Customise chunk sizes, BYOM models, CI caching, and `docmd.config.json` integration.
+        :::
+    :::
+    ::: grid
+        ::: tile "CLI Reference" url:"./cli.md" icon:"terminal" cta:"Inspect flags"
+        Full list of CLI flags, model overrides, and exit codes.
+        :::
+    :::
+    ::: grid
+        ::: tile "Programmatic API" url:"./api.md" icon:"braces" cta:"Use in Node.js"
+        Integrate indexing and manifest I/O directly into build scripts and CI pipelines.
+        :::
+    :::
+:::

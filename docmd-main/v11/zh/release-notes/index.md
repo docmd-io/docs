@@ -10,10 +10,13 @@ type: reference
 
 ::: grids
     ::: grid
-        ::: tile "v0.11.0" url:"./0-11-0.md" icon:"package-check" badge:"Latest" description:"默认界面 v2、5 种页面布局、内置博客与 RSS、增量 .docmd/ 构建、Cloud Relay、doctor 安全审计与 3 种执行引擎。" /:::
+        ::: tile "v0.11.1" url:"./0-11-1.md" icon:"package-check" badge:"Latest" description:"Unicode 页面地址与锚点、巴西葡萄牙语（pt-BR）、MkDocs 内容标签迁移、现代 Agent Skills 与 MCP 资源及 lite-audit 0.1.3。" /:::
     :::
     ::: grid
-        ::: tile "升级现有项目" url:"../migration/index.md" icon:"arrow-right-left" description:"运行 npx @docmd/core migrate --upgrade 将旧版 docmd 配置平滑升级至 v0.11.0。" /:::
+        ::: tile "v0.11.0" url:"./0-11-0.md" icon:"layers" description:"默认界面 v2、5 种页面布局、内置博客与 RSS、增量 .docmd/ 构建、Cloud Relay、doctor 安全审计与 3 种执行引擎。" /:::
+    :::
+    ::: grid
+        ::: tile "升级现有项目" url:"../migration/index.md" icon:"arrow-right-left" description:"运行 npx @docmd/core migrate --upgrade 将旧版 docmd 配置平滑升级至 v0.11.x。" /:::
     :::
 :::
 

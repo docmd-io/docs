@@ -1,151 +1,128 @@
 ---
 title: "docmd-search"
-description: "Motor de búsqueda semántica offline para documentación。本地向量嵌入，浏览器就绪的索引。"
+description: "Motor offline de búsqueda híbrida BM25 y vectorial semántica para documentación. Embeddings ONNX locales, caché de modelos sin red y cliente de navegador menor de 3 KB."
 ---
 
-Motor de búsqueda semántica offline para documentación。向量嵌入在构建时使用 ONNX Runtime 在本地生成。Cliente del Navegador执行关键字匹配和整数向量余弦相似度计算——无需向云服务发送任何数据，也不向用户分发神经网络权重。
+`docmd-search` es un motor offline de búsqueda híbrida BM25 y vectorial semántica para documentación y sitios estáticos. Los embeddings vectoriales se generan localmente durante la compilación mediante ONNX Runtime con cuantización Int8, mientras que el cliente del navegador evalúa consultas en menos de un milisegundo sin llamadas a API externas, sin telemetría y sin pesos neuronales en el cliente.
 
-::: callout tip "零配置 CLI"
-在任何目录中运行 `npx docmd-search ./docs`。开箱即用，无需设置、API 密钥或手动配置文件。
+::: callout tip "CLI sin configuración"
+Ejecuta `npx docmd-search ./docs` en cualquier carpeta con archivos Markdown, HTML o texto. Funciona de inmediato sin cuentas en la nube, claves API ni configuración manual.
 :::
 
-## 使用方式
+## Modos de Uso
 
-`docmd-search` 既可以作为独立的命令行工具使用，也可以作为 [docmd](https://docmd.io) 文档站点的插件使用。
+`docmd-search` funciona como herramienta independiente de línea de comandos o como plugin para sitios de documentación creados con [docmd](https://docmd.io).
 
-::: grid
-
-::: card "独立 CLI" icon:terminal
-运行 `docmd-search ./my-folder` 索引任何目录并直接在终端中搜索。添加 `--ui` 打开本地浏览器界面。
+::: grids
+    ::: grid
+        ::: tile "CLI Independiente" url:"./cli.md" icon:"terminal" badge:"CLI" cta:"Explorar CLI"
+        Ejecuta `npx docmd-search ./docs` para indexar cualquier carpeta y buscar desde la terminal, o añade `--ui` para abrir una vista previa local en el navegador.
+        :::
+    :::
+    ::: grid
+        ::: tile "Plugin para docmd" url:"./configuration.md#integracion-con-docmd" icon:"puzzle" badge:"Plugin" cta:"Configurar plugin"
+        Activa `"semantic": true` en `docmd.config.json` para compilar índices vectoriales offline automáticamente en cada compilación del sitio.
+        :::
+    :::
 :::
 
-::: card "docmd 插件" icon:puzzle
-在 `docmd.config.js` 中添加 `semantic: true`，以在构建站点时自动构建搜索索引。
+## Modelos Integrados y BYOM
+
+`docmd-search` (`v0.2.1`) incluye dos modelos ONNX cuantizados en Int8 (`q8`) y acepta cualquier repositorio ONNX de Hugging Face o directorio local personalizado:
+
+| Opción | ID de Modelo | Tamaño (`q8`) | Dimensiones | Recomendado Para |
+| :--- | :--- | :---: | :---: | :--- |
+| **Inglés (Predeterminado)** | `Snowflake/snowflake-arctic-embed-xs` | `~22 MB` | 384d | Documentación técnica rápida en inglés |
+| **Multilingüe + Código** | `onnx-community/granite-embedding-97m-multilingual-r2-ONNX` | `~93 MB` | 384d | Documentación multilingüe (200+ idiomas, 52 mejorados + código, contexto 32k) |
+| **Modelo Propio (BYOM)** | Cualquier repo ONNX de Hugging Face o ruta local | Personalizado | Detección automática | Modelos regionales o de dominio específico (`--model` o `plugins.search.model`) |
+
+Los modelos anteriores `Xenova/*` (`Xenova/all-MiniLM-L6-v2`, `Xenova/paraphrase-multilingual-MiniLM-L12-v2`, `Xenova/multilingual-e5-small`, `Xenova/paraphrase-multilingual-mpnet-base-v2`) siguen siendo totalmente compatibles.
+
+## Características Principales
+
+::: grids
+    ::: grid
+        ::: tile "Caché Local sin Red" icon:"wifi-off" badge:"Offline"
+        Los pesos ONNX almacenados en `~/.docmd-search/models/` se cargan directamente con `local_files_only: true`, habilitando compilaciones sin conexión y cachés rápidas en CI sin consultas a Hugging Face.
+        :::
+    :::
+    ::: grid
+        ::: tile "Carga Progresiva por Lotes" icon:"zap" badge:"Rápido"
+        La búsqueda queda lista en cuanto carga el lote `000`. La indexación incremental combina Git (`-z`) y `mtime` para omitir archivos sin cambios.
+        :::
+    :::
+    ::: grid
+        ::: tile "Cliente de Navegador <3 KB" icon:"package" badge:"Ligero"
+        El cliente pesa menos de **3 KB comprimido con gzip** y ejecuta un bucle sin asignaciones para BM25 y similitud coseno Int8, sin WASM ni modelos en el navegador.
+        :::
+    :::
+    ::: grid
+        ::: tile "Compilaciones Atómicas Reanudables" icon:"refresh-cw" badge:"Fiable"
+        `manifest.json` se escribe de forma atómica y las indexaciones interrumpidas se reanudan desde el último lote completado.
+        :::
+    :::
 :::
 
-:::
-
-## 架构概览
-
-```
-构建阶段 (Node.js)                      搜索阶段 (浏览器, <3KB)
-───────────────────                     ──────────────────────────
- 爬取 Markdown 文件                      加载 manifest.json
-   → 标题感知切分                          → 加载 batches/000.json (立即搜索)
-     → ONNX 向量嵌入                         → 在后台加载其余批次
-       → Float32 → Int8 量化                 → BM25 关键字 + 余弦相似度打分
-         → 积 / 三进制压缩                     → 显示排序后的搜索结果
-           → 保存索引文件 (_docmd-search/)
-```
-
-在构建阶段，嵌入向量由你的计算机上的 ONNX Runtime 计算。Cliente del Navegador接收预先计算好的整数向量，并在本地计算词条匹配和向量得分。
-
-## 核心特性
-
-::: grid
-
-::: card "本地运行" icon:wifi-off
-所有向量嵌入均在本地使用 ONNX Runtime 生成。数据绝不出你的计算机，无需云端 API 密钥。
-:::
-
-::: card "分批快速加载" icon:zap
-首批索引加载完成后即可立即开始搜索。增量重新索引会检查修改时间，仅重新索引更改过的文件。
-:::
-
-::: card "极小客户端运行时" icon:package
-浏览器运行时体积小于 **3KB gzipped**。运行时无需神经网络权重或沉重的 WASM 模块。
-:::
-
-::: card "可断点续传构建" icon:refresh-cw
-如果索引被打断，再次运行时将从上一个完成的批次恢复。输出的索引文件即使部分完成也可正常使用。
-:::
-
-:::
-
-## Primeros Pasos
+## Inicio Rápido
 
 ::: tabs
-== tab "独立 CLI" icon:terminal
+::: tab "CLI Independiente" icon:terminal
 ```bash
-# 全局安装
-npm install -g docmd-search
+# Indexar una carpeta y abrir búsqueda interactiva en terminal
+npx docmd-search ./docs
 
-# 安装嵌入依赖项（一次性设置）
-npm install -g @huggingface/transformers onnxruntime-node
+# Indexar con el modelo multilingüe + código integrado
+npx docmd-search ./docs --model onnx-community/granite-embedding-97m-multilingual-r2-ONNX
 
-# 索引任何文件夹
-docmd-search ./my-folder
+# Usar un modelo ONNX propio de Hugging Face (BYOM)
+npx docmd-search ./docs --model Xenova/bge-small-zh-v1.5
 
-# 启动浏览器预览
-docmd-search ./my-folder --ui
+# Abrir vista previa local en el navegador
+npx docmd-search ./docs --ui
 ```
-== tab "docmd 插件" icon:puzzle
+::: /tab
+
+::: tab "Plugin para docmd" icon:puzzle
 ```bash
-# 在你的 docmd 项目仓库中
 npm install docmd-search
 ```
 
-在你的配置文件中启用语义搜索：
+Habilita la búsqueda semántica en `docmd.config.json`:
 
-```js
-// docmd.config.js
-export default {
-  plugins: {
-    search: {
-      semantic: true,  // 激活 docmd-search 索引器
+```json "docmd.config.json"
+{
+  "plugins": {
+    "search": {
+      "semantic": true,
+      "model": "onnx-community/granite-embedding-97m-multilingual-r2-ONNX"
     }
   }
-};
+}
 ```
+::: /tab
+::: /tabs
+
+## Páginas de Documentación
+
+::: grids
+    ::: grid
+        ::: tile "Primeros Pasos" url:"./getting-started.md" icon:"rocket" cta:"Empezar"
+        Instalación, selección de modelo y creación del primer índice offline.
+        :::
+    :::
+    ::: grid
+        ::: tile "Configuración" url:"./configuration.md" icon:"settings" cta:"Ver opciones"
+        Jerarquía de configuración, modelos BYOM, caché en CI y `docmd.config.json`.
+        :::
+    :::
+    ::: grid
+        ::: tile "Cómo Funciona" url:"./how-it-works.md" icon:"cpu" cta:"Ver arquitectura"
+        Enrutamiento de motores, fragmentación, cuantización Int8 y puntuación híbrida.
+        :::
+    :::
+    ::: grid
+        ::: tile "CLI, API y Cliente Web" url:"./api.md" icon:"braces" cta:"Consultar API"
+        Guías de referencia para [CLI](cli), [API Programable](api) y [Cliente del Navegador](browser-client).
+        :::
+    :::
 :::
-
-首次运行时，交互式提示将协助你选择嵌入模型。你的文档将被爬取，按标题切分为章节，生成嵌入向量，并保存到 `_docmd-search/`。
-
-## 文档目录
-
-| 页面 | 说明 |
-| :--- | :---------- |
-| [Primeros Pasos](getting-started) | 安装、首次运行与模型选择 |
-| [Configuración](configuration) | 全局、项目与命令行配置选项 |
-| [Cómo Funciona](how-it-works) | 架构、切分、量化与混合打分 |
-| [CLI 命令行参考](cli) | 命令行选项、Flag 与退出代码 |
-| [API Programable](api) | 用于自定义构建脚本的 Node.js API 方法 |
-| [Cliente del Navegador](browser-client) | Cliente del Navegador集成 API 与打分逻辑 |
-
-## 系统架构
-
-`docmd-search` 和 `docmd` 是独立的工具，旨在无缝协同工作：
-
-```
-┌─────────────────────────────────────────────────────────────────────┐
-│                        docmd-search (独立)                           │
-│                                                                     │
-│  CLI → 索引目录 → _docmd-search/ 批次 → 终端搜索                     │
-│                              │                                      │
-│                              │ --ui Flag                            │
-│                              ▼                                      │
-│                    启动 docmd 预览服务器                             │
-│                    (docmd 负责托管 Web UI)                          │
-└─────────────────────────────────────────────────────────────────────┘
-
-┌─────────────────────────────────────────────────────────────────────┐
-│                        docmd (文档引擎)                             │
-│                                                                     │
-│  配置 → 构建站点 → plugin-search 执行                                │
-│                              │                                      │
-│                              │ semantic: true                       │
-│                              ▼                                      │
-│                    运行 docmd-search 索引器                         │
-│                    (生成 _docmd-search/ 资源包)                     │
-└─────────────────────────────────────────────────────────────────────┘
-```
-
-当使用 `--ui` Flag 独立运行时：
-1. `docmd-search` 构建搜索索引。
-2. 它生成指向 `_docmd-search/` 的临时 `docmd` 配置。
-3. 它启动 `docmd` 作为本地预览服务器来显示搜索 UI。
-
-当作为插件使用时 (`semantic: true`)：
-1. `docmd` 在构建站点期间导入 `docmd-search`。
-2. 索引器将多批次 JSON 文件写入输出构建目录下的 `_docmd-search/`。
-3. Cliente del Navegador直接搜索这些预构建的索引文件。

@@ -5,7 +5,7 @@ description: "Embed lite-audit directly into build tools, diagnostic runners, cu
 
 # Programmatic API
 
-Every analyzer, diff patcher, rule helper, and output formatter in `lite-audit` is exported as a typed ES module so you can embed security and privacy scanning directly into your own CLI tools and CI scripts.
+Every analyser, diff patcher, rule helper, and output formatter in `lite-audit` is exported as a typed ES module so you can embed security and privacy scanning directly into your own CLI tools and CI scripts.
 
 ## `auditProject(options?: AuditOptions): Promise<AuditReport>`
 
@@ -55,9 +55,9 @@ export interface AuditReport {
 }
 ```
 
-## Direct In-Memory String Analyzers
+## Direct In-Memory String Analysers
 
-Use the low-level synchronous analyzers when scanning virtual files, editor buffers, or custom compiler outputs without touching disk:
+Use the low-level synchronous analysers when scanning virtual files, editor buffers, or custom compiler outputs without touching disk:
 
 - **`auditSourceText(code, filePath?, options?)`**: Parses JS, TS, JSX, TSX, MJS, CJS, or `.ejs` source strings and returns `AuditFinding[]`.
 - **`auditPackageJsonText(jsonText, filePath?, options?)`**: Checks `package.json` content for install lifecycle hooks (`preinstall`, `install`, `postinstall`).

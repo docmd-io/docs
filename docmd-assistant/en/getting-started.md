@@ -1,42 +1,47 @@
 ---
 title: "Getting Started"
-description: "Quick start guide for installing and initialising docmd-assistant in your application."
+description: "Install docmd-assistant, choose Direct Mode (aiplug 0.3.2) or Cloud Relay, configure thinking mode, and run your first streaming turn."
 ---
 
-Install `docmd-assistant` and build your first conversational turn in under two minutes.
+Install `docmd-assistant` and run your first grounded conversational turn with multi-provider routing or keyless Cloud Relay in under two minutes.
 
 ## System Requirements
 
 ::: callout info "Prerequisites"
 - **Node.js 20.0.0+**
-- Browser support: Modern web browsers (Chrome, Firefox, Safari, Edge)
+- Modern browsers (Chrome, Firefox, Safari, Edge) for client-side Relay execution
 - Works on macOS, Linux, and Windows
 :::
 
 ## Installation
 
 ::: tabs
-== tab "npm" icon:package
+::: tab "npm" icon:package
 ```bash
 npm install docmd-assistant
 ```
-== tab "pnpm" icon:zap
+::: /tab
+
+::: tab "pnpm" icon:zap
 ```bash
 pnpm add docmd-assistant
 ```
-== tab "yarn" icon:package
+::: /tab
+
+::: tab "yarn" icon:box
 ```bash
 yarn add docmd-assistant
 ```
-:::
+::: /tab
+::: /tabs
 
 ## Initialising the Engine
 
 ::: steps
 
-### Step 1  -  Create Engine Instance
+### Step 1: Create an Engine Instance
 
-Import `DocmdAssistantEngine` and pass configuration options:
+Import `DocmdAssistantEngine` and pass your provider or Cloud Relay configuration:
 
 ```typescript
 import { DocmdAssistantEngine } from 'docmd-assistant';
@@ -45,84 +50,98 @@ const assistant = new DocmdAssistantEngine({
   provider: 'openai',
   model: 'gpt-4o-mini',
   apiKey: process.env.OPENAI_API_KEY,
+  thinking: false,
   systemPrompt: 'You are an expert guide for this documentation site.'
 });
 ```
 
-### Step 2  -  Send User Message
+### Step 2: Send a Message or Stream Tokens
 
-Invoke `sendMessage()` to execute a conversation turn:
+Call `sendMessage()` for a complete reply or `sendMessageStream()` for live token deltas and status updates:
 
 ```typescript
-const response = await assistant.sendMessage('How do I configure search?');
-
-console.log('Assistant response:', response.message);
+const response = await assistant.sendMessageStream(
+  'How do I configure semantic search?',
+  {
+    onStatus: (status) => console.log(`[status] ${status.text}`),
+    onChunk: (delta) => process.stdout.write(delta),
+    onFinish: (final) => console.log('\nTokens used:', final.usage?.totalTokens)
+  }
+);
 ```
 
-### Step 3  -  Inspect Response Object
+### Step 3: Inspect Usage and History
 
-The returned response object contains the reply text and updated conversation history:
+The resolved `ChatResponse` returns the synthesised answer, updated conversation history, and preserved token usage (including OpenAI trailing empty-choices streaming usage frames via `aiplug@0.3.2`):
 
 ```typescript
 console.log('Message:', response.message);
 console.log('History length:', response.history.length);
+console.log('Usage:', response.usage);
 ```
 
 :::
 
 ## Connection Modes
 
-`docmd-assistant` supports two connection modes:
-
-::: grid
-
-::: card "Direct Mode (aiplug)" icon:zap
-Pass a provider API key (`apiKey`) or local provider options (`provider: 'ollama'`). The engine uses `aiplug` to communicate directly with the LLM provider API.
+::: grids
+    ::: grid
+        ::: tile "Direct Mode (aiplug 0.3.2)" icon:"zap" badge:"Server / Local"
+        Pass `apiKey` (or `provider: 'ollama'` locally) to connect directly to 434+ official providers including OpenAI, Anthropic, Gemini, CoreWeave Serverless Inference (`coreweave`), Groq, and DeepSeek.
+        :::
+    :::
+    ::: grid
+        ::: tile "Cloud Relay Mode" icon:"cloud" badge:"Static Sites"
+        Pass `relayUrl` (`https://api.docmd.io/v1/ai/chat`) and your `projectId` from [cloud.docmd.io](https://cloud.docmd.io) to keep encrypted BYOK API keys off client browsers.
+        :::
+    :::
 :::
 
-::: card "Cloud Relay Mode" icon:cloud
-Pass `relayUrl` or `endpoint` (e.g. `https://api.docmd.io/v1/ai/chat`) along with a `projectId`. The engine sends conversation payloads to your backend relay endpoint, keeping API keys hidden from client devices.
-:::
-
-:::
-
-### Cloud Relay Mode Example
+### Cloud Relay Example
 
 ```typescript
 import { DocmdAssistantEngine } from 'docmd-assistant';
 
 const assistant = new DocmdAssistantEngine({
   relayUrl: 'https://api.docmd.io/v1/ai/chat',
-  projectId: 'prj_my_docs_site',
-  systemPrompt: 'Assist users with questions about configuration files.'
+  projectId: 'docmd_your_project_id',
+  thinking: false,
+  systemPrompt: 'Assist readers with documentation configuration questions.'
 });
 
 const response = await assistant.sendMessage('What is the default output folder?');
 console.log(response.message);
 ```
 
-## Subscribing to Events
+### CoreWeave Serverless Inference Example
 
-Listen to real-time events for message updates, tool execution, and errors:
+With `aiplug@0.3.2`, CoreWeave Serverless Inference is available directly via `provider: 'coreweave'` (retaining backwards compatibility for `wandb` and `weights-and-biases` aliases):
 
 ```typescript
-// Triggered whenever a user or assistant message is added
-assistant.on('message', (event) => {
-  const msg = event.data;
-  console.log(`[${msg.sender.toUpperCase()}]: ${msg.content}`);
+const assistant = new DocmdAssistantEngine({
+  provider: 'coreweave',
+  model: 'meta-llama/Llama-3.3-70B-Instruct',
+  apiKey: process.env.COREWEAVE_API_KEY
+});
+```
+
+## Subscribing to Engine Events
+
+Attach listeners for messages, streaming chunks, status updates, tool executions, and errors:
+
+```typescript
+assistant.on('status', (event) => {
+  console.log('Status:', event.data.text);
 });
 
-// Triggered when a tool begins executing
 assistant.on('tool_call', (event) => {
   console.log('Executing tool:', event.data.name, event.data.args);
 });
 
-// Triggered when tool execution finishes
 assistant.on('tool_result', (event) => {
   console.log('Tool result:', event.data.result);
 });
 
-// Triggered when an error occurs
 assistant.on('error', (event) => {
   console.error('Engine error:', event.data);
 });
@@ -130,6 +149,20 @@ assistant.on('error', (event) => {
 
 ## Next Steps
 
-- [Engine Architecture](how-it-works)  -  Learn about the turn execution loop and context assembly
-- [Configuration](configuration)  -  Explore all options, model choices, and runtime updates
-- [Tool System](tools)  -  Register custom tools and documentation search helpers
+::: grids
+    ::: grid
+        ::: tile "Engine Architecture" url:"./how-it-works.md" icon:"cpu" cta:"Read architecture"
+        Multi-turn tool execution, streaming edit protocol, and Relay payloads.
+        :::
+    :::
+    ::: grid
+        ::: tile "Configuration" url:"./configuration.md" icon:"settings" cta:"Explore options"
+        `thinking` controls, `fetchExternalUrls`, lifecycle hooks, and runtime updates.
+        :::
+    :::
+    ::: grid
+        ::: tile "Tool System" url:"./tools.md" icon:"wrench" cta:"Configure tools"
+        Standard documentation tools, SSRF protection, and custom handlers.
+        :::
+    :::
+:::

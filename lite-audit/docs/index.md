@@ -46,11 +46,11 @@ const report = await auditProject({
 console.log(formatTerminal(report));
 process.exit(report.exitCode);
 ```
-:::
+::: /code-group
 
 ## Five Built-in Security & Privacy Packs
 
-1. **CodeQL-Aligned AST Rules (`codeql`)**: 19 CWE-mapped AST analyzers catching HTTP `fs` path injection, HTML5 `--!>` bad tag filters, single-pass and chained regex HTML sanitization, double HTML entity unescaping, missing backslash quote escapes, polynomial ReDoS, DOM/reflected/exception XSS, shell command injection, second-order `git` argument injection, open redirects, dynamic method calls, prototype pollution, and `Math.random()` tokens.
+1. **CodeQL-Aligned AST Rules (`codeql`)**: 19 CWE-mapped AST analysers catching HTTP `fs` path injection, HTML5 `--!>` bad tag filters, single-pass and chained regex HTML sanitisation, double HTML entity unescaping, missing backslash quote escapes, polynomial ReDoS, DOM/reflected/exception XSS, shell command injection, second-order `git` argument injection, open redirects, dynamic method calls, prototype pollution, and `Math.random()` tokens.
 2. **Secret Scanning (`secrets`)**: Detects AWS keys, GitHub PATs, OpenAI and Anthropic keys, npm tokens, Slack tokens, Google API keys, and PEM private keys.
 3. **Zero-Telemetry Privacy Gate (`privacy`)**: Blocks `navigator.sendBeacon` and third-party tracking SDKs anywhere outside explicitly permitted `allowedTelemetryPaths`.
 4. **Supply-Chain Hardening (`supply-chain`)**: Flags `preinstall`, `install`, and `postinstall` hooks in `package.json` as well as unverified runtime `unpkg`/`jsdelivr`/plain-HTTP code downloads.

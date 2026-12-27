@@ -5,11 +5,13 @@ description: "Path-traversal confinement, circular include protection, and cachi
 
 # Security & Caching
 
+`lite-template` guards file-based template includes against directory traversal and infinite recursion while keeping repeated renders fast through bounded caches.
+
 ## Path-Traversal Confinement (`options.root`)
 
-When rendering templates from disk with `include()`, pass `options.root` to prevent partial names such as `../../etc/passwd` from escaping your views directory:
+When rendering templates from disk with `include()`, pass `options.root` (a single directory path or an array of allowed directories) to prevent partial names such as `../../etc/passwd` from escaping your views directory:
 
-```js
+```ts
 await render(source, data, {
   filename: '/srv/views/layout.ejs',
   root: '/srv/views'

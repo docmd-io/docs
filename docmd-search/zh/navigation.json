@@ -1,44 +1,60 @@
 [
   {
-    "title": "Overview",
+    "title": "概览",
     "path": "/",
     "icon": "home"
   },
   {
-    "title": "Getting Started",
+    "title": "快速开始",
     "path": "/getting-started",
     "icon": "rocket"
   },
   {
-    "title": "Configuration",
+    "title": "配置说明",
     "path": "/configuration",
     "icon": "settings"
   },
   {
-    "title": "How It Works",
+    "title": "工作原理",
     "path": "/how-it-works",
     "icon": "cpu"
   },
   {
-    "title": "CLI Reference",
+    "title": "CLI 参考",
     "path": "/cli",
     "icon": "terminal"
   },
   {
-    "title": "Programmatic API",
+    "title": "程序化 API",
     "path": "/api",
     "icon": "braces"
   },
   {
-    "title": "Browser Client",
+    "title": "浏览器客户端",
     "path": "/browser-client",
     "icon": "globe"
   },
   {
-    "title": "Release Notes",
+    "title": "发布日志",
     "icon": "scroll",
     "collapsible": false,
     "children": [
+      {
+        "title": "v0.2.1",
+        "path": "/release-notes/0-2-1"
+      },
+      {
+        "title": "v0.2.0",
+        "path": "/release-notes/0-2-0"
+      },
+      {
+        "title": "v0.1.9",
+        "path": "/release-notes/0-1-9"
+      },
+      {
+        "title": "v0.1.8",
+        "path": "/release-notes/0-1-8"
+      },
       {
         "title": "v0.1.7",
         "path": "/release-notes/0-1-7"

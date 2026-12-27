@@ -1,42 +1,45 @@
 ---
 title: "Primeros Pasos"
-description: "Guía de inicio rápido para instalar e inicializar docmd-assistant en su aplicación."
+description: "Instala docmd-assistant, elige Modo Directo (aiplug 0.3.2) o Cloud Relay, configura thinking y ejecuta tu primer turno en streaming."
 ---
 
-Instale `docmd-assistant` y cree su primera interacción conversacional en menos de dos minutos.
+Instala `docmd-assistant` y ejecuta tu primera conversación fundamentada en documentación con enrutamiento multi-proveedor o Cloud Relay sin claves en menos de dos minutos.
 
 ## Requisitos del Sistema
 
 ::: callout info "Requisitos Previos"
 - **Node.js 20.0.0+**
-- Soporte de navegadores: Navegadores web modernos (Chrome, Firefox, Safari, Edge)
+- Navegadores modernos (Chrome, Firefox, Safari, Edge) para ejecución con Cloud Relay
 - Compatible con macOS, Linux y Windows
 :::
 
 ## Instalación
 
 ::: tabs
-== tab "npm" icon:package
+::: tab "npm" icon:package
 ```bash
 npm install docmd-assistant
 ```
-== tab "pnpm" icon:zap
+::: /tab
+
+::: tab "pnpm" icon:zap
 ```bash
 pnpm add docmd-assistant
 ```
-== tab "yarn" icon:package
+::: /tab
+
+::: tab "yarn" icon:box
 ```bash
 yarn add docmd-assistant
 ```
-:::
+::: /tab
+::: /tabs
 
-## Inicialización del Motor
+## Inicializar el Motor
 
 ::: steps
 
-### Paso 1 – Crear la Instancia del Motor
-
-Importe `DocmdAssistantEngine` y pase las opciones de configuración:
+### Paso 1: Crear la Instancia del Motor
 
 ```typescript
 import { DocmdAssistantEngine } from 'docmd-assistant';
@@ -45,91 +48,79 @@ const assistant = new DocmdAssistantEngine({
   provider: 'openai',
   model: 'gpt-4o-mini',
   apiKey: process.env.OPENAI_API_KEY,
-  systemPrompt: 'Usted es un guía experto para este sitio de documentación.'
+  thinking: false,
+  systemPrompt: 'Eres una guía experta para este sitio de documentación.'
 });
 ```
 
-### Paso 2 – Enviar Mensaje del Usuario
-
-Invoque `sendMessage()` para ejecutar una interacción conversacional:
+### Paso 2: Enviar Mensaje o Transmitir en Streaming
 
 ```typescript
-const response = await assistant.sendMessage('¿Cómo configuro la búsqueda?');
-
-console.log('Respuesta del asistente:', response.message);
+const response = await assistant.sendMessageStream(
+  '¿Cómo configuro la búsqueda?',
+  {
+    onStatus: (status) => console.log(`[estado] ${status.text}`),
+    onChunk: (delta) => process.stdout.write(delta),
+    onFinish: (final) => console.log('\nTokens usados:', final.usage?.totalTokens)
+  }
+);
 ```
 
-### Paso 3 – Inspeccionar el Objeto de Respuesta
+### Paso 3: Inspeccionar Uso e Historial
 
-El objeto devuelto contiene el texto de respuesta y el historial de conversación actualizado:
+Con `aiplug@0.3.2`, los frames finales de uso en streaming de OpenAI (`choices: []`) se conservan antes de emitir `finish`, garantizando métricas exactas en `response.usage`:
 
 ```typescript
-console.log('Mensaje:', response.message);
-console.log('Longitud del historial:', response.history.length);
+console.log('Respuesta:', response.message);
+console.log('Mensajes en historial:', response.history.length);
+console.log('Uso:', response.usage);
 ```
 
 :::
 
 ## Modos de Conexión
 
-`docmd-assistant` admite dos modos de conexión:
-
-::: grid
-
-::: card "Modo Directo (aiplug)" icon:zap
-Pase una clave API de proveedor (`apiKey`) u opciones locales (`provider: 'ollama'`). El motor utiliza `aiplug` para comunicarse directamente.
+::: grids
+    ::: grid
+        ::: tile "Modo Directo (aiplug 0.3.2)" icon:"zap" badge:"Servidor / Local"
+        Pasa `apiKey` (o `provider: 'ollama'` localmente) para conectar directamente con más de 434 proveedores oficiales, incluidos OpenAI, Anthropic, Gemini, CoreWeave Serverless Inference (`coreweave`), Groq y DeepSeek.
+        :::
+    :::
+    ::: grid
+        ::: tile "Modo Cloud Relay" icon:"cloud" badge:"Sitios Estáticos"
+        Pasa `relayUrl` (`https://api.docmd.io/v1/ai/chat`) y tu `projectId` de [cloud.docmd.io](https://cloud.docmd.io) para mantener las claves BYOK cifradas fuera del navegador.
+        :::
+    :::
 :::
 
-::: card "Modo Cloud Relay" icon:cloud
-Pase `relayUrl` o `endpoint` (ej. `https://api.docmd.io/v1/ai/chat`) junto con un `projectId`. El motor envía payloads a su backend relay para ocultar las claves API.
-:::
+### Ejemplo con CoreWeave Serverless Inference
 
-:::
-
-### Ejemplo de Modo Cloud Relay
+Desde `v0.1.26` (`aiplug@0.3.2`), CoreWeave Serverless Inference está disponible mediante `provider: 'coreweave'` (manteniendo compatibilidad retroactiva con los alias `wandb` y `weights-and-biases`):
 
 ```typescript
-import { DocmdAssistantEngine } from 'docmd-assistant';
-
 const assistant = new DocmdAssistantEngine({
-  relayUrl: 'https://api.docmd.io/v1/ai/chat',
-  projectId: 'prj_my_docs_site',
-  systemPrompt: 'Ayude a los usuarios con preguntas sobre archivos de configuración.'
-});
-
-const response = await assistant.sendMessage('¿Cuál es la carpeta de salida predeterminada?');
-console.log(response.message);
-```
-
-## Suscripción a Eventos
-
-Escuche eventos en tiempo real para actualizaciones de mensajes, ejecución de herramientas y errores:
-
-```typescript
-// Se activa cada vez que se añade un mensaje de usuario o asistente
-assistant.on('message', (event) => {
-  const msg = event.data;
-  console.log(`[${msg.sender.toUpperCase()}]: ${msg.content}`);
-});
-
-// Se activa cuando una herramienta comienza a ejecutarse
-assistant.on('tool_call', (event) => {
-  console.log('Ejecutando herramienta:', event.data.name, event.data.args);
-});
-
-// Se activa cuando finaliza la ejecución de la herramienta
-assistant.on('tool_result', (event) => {
-  console.log('Resultado de herramienta:', event.data.result);
-});
-
-// Se activa cuando ocurre un error
-assistant.on('error', (event) => {
-  console.error('Error del motor:', event.data);
+  provider: 'coreweave',
+  model: 'meta-llama/Llama-3.3-70B-Instruct',
+  apiKey: process.env.COREWEAVE_API_KEY
 });
 ```
 
 ## Siguientes Pasos
 
-- [Arquitectura del Motor](how-it-works) – Conozca el bucle de ejecución y ensamblaje de contexto
-- [Configuración](configuration) – Explore todas las opciones, modelos y actualizaciones en tiempo de ejecución
-- [Sistema de Herramientas](tools) – Registre herramientas personalizadas y auxiliares de búsqueda
+::: grids
+    ::: grid
+        ::: tile "Arquitectura del Motor" url:"./how-it-works.md" icon:"cpu" cta:"Leer arquitectura"
+        Bucle de herramientas multi-turno, bus de eventos y protocolo Relay.
+        :::
+    :::
+    ::: grid
+        ::: tile "Configuración" url:"./configuration.md" icon:"settings" cta:"Ver opciones"
+        Control `thinking`, `fetchExternalUrls` y hooks de ciclo de vida.
+        :::
+    :::
+    ::: grid
+        ::: tile "Sistema de Herramientas" url:"./tools.md" icon:"wrench" cta:"Configurar herramientas"
+        Herramientas estándar, protección SSRF y controladores propios.
+        :::
+    :::
+:::

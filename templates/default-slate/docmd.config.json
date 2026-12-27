@@ -3,12 +3,6 @@
   "url": "https://docs.docmd.io/templates/default-slate",
   "src": ".",
   "template": "default",
-  "logo": {
-    "light": "assets/images/docmd-logo-dark.png",
-    "dark": "assets/images/docmd-logo-light.png",
-    "alt": "Default: Slate",
-    "href": "https://docs.docmd.io/templates/default"
-  },
   "favicon": "assets/favicon.ico",
   "copyCode": true,
   "pageNavigation": true,
@@ -35,7 +29,8 @@
       "position": "header",
       "components": {
         "search": true,
-        "themeSwitch": true
+        "themeSwitch": true,
+        "sponsor": "https://docmd.io/sponsors/"
       }
     },
     "banners": {
@@ -46,7 +41,50 @@
       }
     },
     "footer": {
-      "copyright": "© 2026 docmd.io"
+      "copyright": "© 2025-present docmd.io"
+    },
+    "menubar": {
+      "enabled": true,
+      "position": "top",
+      "left": [
+        {
+          "text": "Docs",
+          "url": "/"
+        },
+        {
+          "text": "API",
+          "url": "/api/"
+        },
+        {
+          "text": "Blog",
+          "url": "/blog/"
+        },
+        {
+          "text": "Cloud",
+          "url": "https://cloud.docmd.io",
+          "external": true
+        }
+      ],
+      "right": [
+        {
+          "icon": "play",
+          "url": "https://live.docmd.io",
+          "external": true,
+          "ariaLabel": "Live Editor"
+        },
+        {
+          "icon": "message-circle",
+          "url": "https://github.com/orgs/docmd-io/discussions",
+          "external": true,
+          "ariaLabel": "Discussions"
+        },
+        {
+          "icon": "github",
+          "url": "https://github.com/docmd-io/docmd",
+          "external": true,
+          "ariaLabel": "GitHub"
+        }
+      ]
     }
   },
   "plugins": {

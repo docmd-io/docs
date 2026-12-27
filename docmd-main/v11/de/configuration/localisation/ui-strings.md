@@ -3,9 +3,29 @@ title: "UI-Strings & SEO-Lokalisierung"
 description: "Passe System-UI-Strings pro Sprache an und verstehe die automatischen hreflang-SEO-Meta-Tags in docmd."
 ---
 
-`docmd` liefert integrierte Übersetzungen für gängige Systemtexte in allen großen Sprachen mit. Sobald eine unterstützte Sprache konfiguriert wird, werden Systembeschriftungen wie Such-Platzhalter, Navigationsschaltflächen und Theme-Umschalter automatisch übersetzt.
+`docmd` enthält **13 integrierte UI-Sprachen** für alle Systembeschriftungen (Such-Platzhalter, Navigationsschaltflächen, Theme-Umschalter, TOC-Leiste, Seitenaktionen) sowie offizielle Plugin-Strings (`ai`, `git`, `search` und `threads`).
 
-Bei nicht unterstützten Sprachen oder individuellen Formulierungen fällt das System auf Englisch zurück und erlaubt eigene String-Überschreibungen pro Sprache.
+Bei weiteren Sprachen oder individuellen Formulierungen fällt `docmd` sauber auf Englisch zurück und erlaubt beliebige Überschreibungen pro Sprache.
+
+## Integrierte UI-Sprachen (13)
+
+| Locale-ID | Sprache | Schreibrichtung | Integrierte Abdeckung |
+| :--- | :--- | :--- | :--- |
+| `ar` | العربية (Arabisch) | `rtl` | UI + Core-Plugins |
+| `de` | Deutsch | `ltr` | UI + Core-Plugins |
+| `en` | English (Englisch) | `ltr` | UI + Core-Plugins (Standard-Fallback) |
+| `es` | Español (Spanisch) | `ltr` | UI + Core-Plugins |
+| `fr` | Français (Französisch) | `ltr` | UI + Core-Plugins |
+| `hi` | हिन्दी (Hindi) | `ltr` | UI + Core-Plugins |
+| `ja` | 日本語 (Japanisch) | `ltr` | UI + Core-Plugins |
+| `ko` | 한국어 (Koreanisch) | `ltr` | UI + Core-Plugins |
+| `pt-BR` | Português do Brasil (Brasilianisches Portugiesisch) | `ltr` | UI + Core-Plugins |
+| `ru` | Русский (Russisch) | `ltr` | UI + Core-Plugins |
+| `tr` | Türkçe (Türkisch) | `ltr` | UI + Core-Plugins |
+| `zh` | 简体中文 (Chinesisch vereinfacht) | `ltr` | UI + Core-Plugins |
+| `zh-TW` | 繁體中文 (Chinesisch traditionell) | `ltr` | UI + Core-Plugins |
+
+Möchtest du eine weitere Sprache beitragen? Öffne einen Pull Request mit `<locale>.json` unter `packages/ui/translations/` (und optional in den `i18n/`-Ordnern der Plugins).
 
 ## UI-Strings anpassen
 

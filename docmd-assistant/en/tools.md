@@ -1,51 +1,52 @@
 ---
 title: "Tool System"
-description: "Creating, registering, and executing custom and standard tools with docmd-assistant."
+description: "Create custom tools and use docmd-assistant standard documentation tools with same-origin navigation, protocol-relative URL checks, and SSRF protection."
 ---
 
-`docmd-assistant` includes a tool execution system. Tools allow the assistant to run full-text search, read document pages, navigate URLs, copy code snippets, or invoke custom functions in your application.
+`docmd-assistant` provides an extensible tool execution system that lets models search documentation indexes, read full pages, navigate to same-origin routes or headings, copy code snippets, or invoke custom application actions.
 
-## Defining a Tool
+## Defining a Custom Tool
 
-A tool definition requires a `name`, `description`, `parameters` schema, and an `execute` (or `handler`) function:
+Each `AssistantTool` defines a `name`, `description`, JSON Schema `parameters`, and an `execute` (or `handler`) callback:
 
 ```typescript
-import { AssistantTool } from 'docmd-assistant';
+import type { AssistantTool } from 'docmd-assistant';
 
-const weatherTool: AssistantTool = {
-  name: 'get_weather_forecast',
-  description: 'Retrieve current weather forecast for a city.',
+const statusTool: AssistantTool = {
+  name: 'get_service_status',
+  description: 'Retrieve live health status for an API region.',
   parameters: {
     type: 'object',
     properties: {
-      city: { type: 'string', description: 'City name' },
-      unit: { type: 'string', enum: ['celsius', 'fahrenheit'], description: 'Temperature unit' }
+      region: { type: 'string', enum: ['eu-west', 'us-east', 'ap-south'], description: 'Target region' }
     },
-    required: ['city']
+    required: ['region']
   },
-  execute: async ({ city, unit = 'celsius' }) => {
-    // Perform API call or application logic
-    return { city, temperature: 22, unit, condition: 'Sunny' };
+  execute: async ({ region }) => {
+    const res = await fetch(`/api/status/${encodeURIComponent(region)}`);
+    return await res.json();
   }
 };
 ```
 
 ## Registering Tools
 
-Register tools upon initialisation or dynamically via `registerTool()`:
+Register tools during construction or dynamically at runtime:
 
 ::: tabs
-== tab "At Initialisation" icon:settings
+::: tab "At Initialisation" icon:settings
 ```typescript
 const assistant = new DocmdAssistantEngine({
-  tools: [weatherTool]
+  tools: [statusTool]
 });
 ```
-== tab "Dynamic Registration" icon:plus-circle
+::: /tab
+
+::: tab "Dynamic Registration" icon:plus-circle
 ```typescript
 assistant.registerTool({
   name: 'open_modal',
-  description: 'Open a user interface modal dialog',
+  description: 'Open a user interface modal dialogue',
   parameters: {
     type: 'object',
     properties: {
@@ -59,36 +60,40 @@ assistant.registerTool({
   }
 });
 ```
-:::
+::: /tab
+::: /tabs
 
 ## Standard Documentation Tools
 
-`docmd-assistant` exports a `createStandardTools()` factory function providing four standard documentation tools:
+`createStandardTools(customSearch?, customReader?)` returns four pre-wired documentation tools:
 
 | Tool Name | Parameters | Description |
-| :-------- | :--------- | :---------- |
-| `search_documentation` | `{ query: string }` | Searches document indices or active DOM heading sections |
-| `read_documentation_page` | `{ path: string }` | Fetches and extracts full page text, code blocks, or external HTTP documentation |
-| `navigate_to_page` | `{ path: string }` | Navigates the browser to a URL or scroll anchor (`#section`) |
-| `copy_code_snippet` | `{ code: string }` | Copies code snippets directly to the user's system clipboard |
+| :--- | :--- | :--- |
+| `search_documentation` | `{ query: string, version?: string, project?: string }` | Queries your search index (with optional version/project filters) or falls back to DOM heading scanning |
+| `read_documentation_page` | `{ path: string }` | Fetches and extracts structured Markdown from same-origin pages or opted-in public external URLs |
+| `navigate_to_page` | `{ path: string }` | Navigates to a validated same-origin path or smoothly scrolls to an in-page `#anchor` |
+| `copy_code_snippet` | `{ code: string }` | Copies a snippet directly to the clipboard via `navigator.clipboard` |
 
-### Initialising Standard Tools
+### Wiring Standard Tools
 
 ```typescript
 import { DocmdAssistantEngine, createStandardTools } from 'docmd-assistant';
 
 const assistant = new DocmdAssistantEngine({
   tools: createStandardTools(
-    // 1. Custom search callback (e.g. docmd-search, Algolia, Fuse.js, or backend API)
-    async (query) => {
-      const res = await fetch(`/api/search?q=${encodeURIComponent(query)}`);
+    // 1. Custom search callback (docmd-search, MiniSearch, Algolia, or API)
+    async (query, project, version) => {
+      const params = new URLSearchParams({ q: query });
+      if (project) params.set('project', project);
+      if (version) params.set('version', version);
+      const res = await fetch(`/api/search?${params}`);
       return await res.json();
     },
-    // 2. Custom page reader callback (CMS API, local Markdown endpoint, or remote URL)
+    // 2. Custom page reader callback
     async (path) => {
       const res = await fetch(`/api/page?path=${encodeURIComponent(path)}`);
       if (!res.ok) {
-        return { exists: false, error: `Document not found (status ${res.status})`, content: 'Document not found.' };
+        return { title: 'Not Found', content: `Document not found (status ${res.status}).` };
       }
       const data = await res.json();
       return { title: data.title, content: data.markdown };
@@ -99,30 +104,40 @@ const assistant = new DocmdAssistantEngine({
 
 ## Search Integration Modes
 
-`createStandardTools()` supports three search integration modes:
-
-::: grid
-
-::: card "docmd Plugin Mode" icon:puzzle
-When used within a `docmd` site via `@docmd/plugin-ai`, search delegates directly to `docmd-search` (`window.docmdSearch`), searching pre-built static index batches.
+::: grids
+    ::: grid
+        ::: tile "docmd Plugin Mode" icon:"puzzle" badge:"Built-in"
+        Inside `@docmd/plugin-ai`, `search_documentation` delegates directly to `docmd-search` / MiniSearch (`window.docmdSearch`), supporting workspace project and version filters.
+        :::
+    :::
+    ::: grid
+        ::: tile "Custom Search Callback" icon:"search" badge:"Custom"
+        Supply `customSearch(query, project, version)` to integrate Algolia, Meilisearch, Fuse.js, or an internal search API.
+        :::
+    :::
+    ::: grid
+        ::: tile "DOM Heading Fallback" icon:"code" badge:"Zero-Config"
+        Without a custom callback, `search_documentation` scans `<h1>` through `<h4>` headings and `<section>` blocks on the current page.
+        :::
+    :::
 :::
 
-::: card "Custom Search Callback" icon:search
-Provide a `customSearch` function to connect external search engines like Algolia, Fuse.js, or server endpoints.
-:::
+## Security Guards in Built-In Tools
 
-::: card "DOM Heading Scraper" icon:code
-If no custom search callback is provided, `search_documentation` falls back to an in-browser DOM scraper that searches `<h1>`–`<h4>` headings and `<section>` tags on the active page.
-:::
+Starting with `v0.1.22` and `v0.1.23`, standard tools ship strict defence-in-depth helpers that are also exported for custom integrations:
 
-:::
+### Same-Origin Navigation Guard (`resolveSafeSameOriginUrl`)
 
-## Full Page Reader Mechanics (`read_documentation_page`)
+`navigate_to_page` validates every target path before mutating `window.location.href` or scrolling to an anchor. It permits strictly same-origin HTTP/HTTPS routes and `#anchor` hashes, rejecting `javascript:`, `data:`, `vbscript:`, protocol-relative `//evil.com` URLs, and cross-origin phishing redirects.
 
-The assistant executes `read_documentation_page({ path })` to inspect the full contents of relevant documents:
+### Protocol-Relative and SSRF Guard (`read_documentation_page` & `isPrivateOrMetadataHost`)
 
-1. **Custom Reader Callback (`customReader`)**: If provided, the engine delegates page fetching to your custom loader. The loader can handle relative documentation paths as well as external HTTP/HTTPS reference URLs (subject to cloud relay permissions).
-2. **Grounded Verification**: If the document or URL cannot be located (404 status or fetch failure), the reader returns an explicit error payload, preventing the model from hallucinating non-existent pages.
-3. **Structured DOM Parser Fallback**: When no custom callback is supplied, the tool fetches `window.location.origin + path` using `fetch()` and parses the `<main>`, `<article>`, or `[role="main"]` container into structured Markdown. Fenced code blocks with language tags (`pre/code`), headings (`#`), and lists (`-`) are preserved while chrome elements (`nav`, `aside`, `.toc`, `.sidebar`, `.docmd-ai-drawer`) are stripped.
-4. **Uncapped Content Delivery**: Pages are delivered in full without legacy character truncation, ensuring complete configuration schemas and code samples reach the model for accurate synthesis.
-5. **Hyperlinked Citations**: Returned page content is incorporated into context, allowing the model to generate clickable Markdown links `[Page Title](path)` in its final answer.
+`read_documentation_page` enforces three security checks even when a `customReader` callback is registered:
+
+1. **Origin resolution before delegation**: Resolves every input (including protocol-relative paths such as `//internal.example.com/secret`) against `window.location.origin` before checking whether the target is external.
+2. **Opt-in external fetching**: External origins are rejected unless `fetchExternalUrls: true` is configured on the engine (`engine.isFetchExternalUrlsEnabled()`). External browser fetches automatically send `credentials: 'omit'` and `referrerPolicy: 'no-referrer'`.
+3. **Private, loopback, and metadata blocking**: `isPrivateOrMetadataHost()` blocks `localhost`, `*.localhost`, `*.local`, `*.internal`, `127.0.0.0/8`, `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, CGNAT `100.64.0.0/10`, IPv6 loopback/ULA/link-local/IPv4-mapped ranges, and cloud metadata endpoints (`169.254.169.254`, `metadata.google.internal`).
+
+### Structured DOM Extraction
+
+When no `customReader` is supplied, `read_documentation_page` parses `<main>`, `<article>`, or `[role="main"]` into structured Markdown (preserving headings, lists, and language-tagged fenced code blocks while stripping navigation chrome) and caps extracted output at 8,000 characters for predictable token usage.

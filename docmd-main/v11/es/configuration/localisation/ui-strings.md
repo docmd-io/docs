@@ -3,9 +3,29 @@ title: "Cadenas de interfaz y localización SEO"
 description: "Personaliza las cadenas de la interfaz del sistema por idioma y comprende las etiquetas meta hreflang automáticas para SEO en docmd."
 ---
 
-`docmd` incluye traducciones integradas para las cadenas habituales del sistema en los principales idiomas. Al configurar un idioma compatible, etiquetas como el marcador de búsqueda, los botones de navegación y el selector de tema se traducen de forma automática.
+`docmd` incluye **13 idiomas de interfaz integrados** que traducen etiquetas del sistema (marcadores de búsqueda, botones de navegación, selector de tema, barra de TOC y acciones de página) así como cadenas de los plugins oficiales (`ai`, `git`, `search` y `threads`).
 
-Para idiomas no incluidos o redacciones personalizadas, el sistema recurre al inglés permitiendo sobrescribir cualquier cadena por idioma.
+Para cualquier otro idioma o redacción personalizada, `docmd` recurre limpiamente al inglés y permite sobrescribir cualquier cadena por idioma.
+
+## Idiomas de interfaz integrados (13)
+
+| ID de idioma | Idioma | Dirección | Cobertura integrada |
+| :--- | :--- | :--- | :--- |
+| `ar` | العربية (Árabe) | `rtl` | Interfaz + plugins oficiales |
+| `de` | Deutsch (Alemán) | `ltr` | Interfaz + plugins oficiales |
+| `en` | English (Inglés) | `ltr` | Interfaz + plugins oficiales (respaldo) |
+| `es` | Español | `ltr` | Interfaz + plugins oficiales |
+| `fr` | Français (Francés) | `ltr` | Interfaz + plugins oficiales |
+| `hi` | हिन्दी (Hindi) | `ltr` | Interfaz + plugins oficiales |
+| `ja` | 日本語 (Japonés) | `ltr` | Interfaz + plugins oficiales |
+| `ko` | 한국어 (Coreano) | `ltr` | Interfaz + plugins oficiales |
+| `pt-BR` | Português do Brasil (Portugués brasileño) | `ltr` | Interfaz + plugins oficiales |
+| `ru` | Русский (Ruso) | `ltr` | Interfaz + plugins oficiales |
+| `tr` | Türkçe (Turco) | `ltr` | Interfaz + plugins oficiales |
+| `zh` | 简体中文 (Chino simplificado) | `ltr` | Interfaz + plugins oficiales |
+| `zh-TW` | 繁體中文 (Chino tradicional) | `ltr` | Interfaz + plugins oficiales |
+
+¿Quieres añadir otro idioma? Abre un pull request agregando `<locale>.json` en `packages/ui/translations/` (y opcionalmente en las carpetas `i18n/` de los plugins).
 
 ## Personalización de cadenas de interfaz
 

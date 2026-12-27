@@ -1,129 +1,84 @@
 ---
-title: "配置参考"
-description: "DocmdAssistantEngine 引擎初始化、生命周期钩子及动态运行时选项完整参考。"
+title: "配置说明"
+description: "docmd-assistant 完整 AssistantOptions 参考：厂商路由、跨厂商 thinking 思考控制、Cloud Relay、外部 URL 安全策略与生命周期钩子。"
 ---
 
-`docmd-assistant` 在初始化时接收灵活的 `AssistantOptions` 配置对象。所有参数亦可在运行时动态更新。
+`docmd-assistant` 通过 `AssistantOptions` 对象进行初始化配置，所有选项均可随时调用 `updateOptions()` 或在单轮对话中动态覆盖。
 
-## 配置结构定义
+## 参数详解
+
+| 字段 | 类型 | 默认值 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `provider` | `string` | 动态 | `aiplug@0.3.2` 目标厂商 ID (如 `'openai'`、`'anthropic'`、`'gemini'`、`'coreweave'`、`'deepseek'`、`'groq'`、`'minimax'`、`'ollama'`) |
+| `model` | `string` | 动态 | 目标模型标识 (如 `'gpt-4o-mini'`、`'claude-3-5-haiku-20241022'`) |
+| `apiKey` | `string` | `undefined` | 通过 `aiplug` 直连厂商的 API 密钥 |
+| `baseURL` | `string` | `undefined` | 自定义 OpenAI 兼容网关地址 |
+| `relayUrl` | `string` | `undefined` | 用于无密钥静态站点转发的 Cloud Relay 地址 |
+| `endpoint` | `string` | `'https://api.docmd.io/v1/ai/chat'` | `relayUrl` 的别名 |
+| `projectId` | `string` | `undefined` | Cloud Relay 项目或站点标识 |
+| `systemPrompt` | `string` | 内置提示词 | 定义助手角色、检索策略与引用格式的系统提示词 |
+| `history` | `ChatMessage[]` | `[]` | 初始对话历史 |
+| `tools` | `AssistantTool[]` | `[]` | 初始化时注册的工具列表 |
+| `temperature` | `number` | 厂商默认 | 采样温度 (`0.0` 到 `1.0`) |
+| `maxTokens` | `number` | 厂商默认 | 单轮最大输出 token 数 |
+| `thinking` | `boolean \| string` | `false` | 跨厂商思考/推理控制 (`false`、`true`、`'none'`、`'minimal'`、`'low'`、`'medium'`、`'high'`) |
+| `reasoning` | `boolean \| string` | `false` | `thinking` 的别名 |
+| `headers` | `Record<string, string>` | `{}` | 附加到 Relay 请求的自定义 HTTP 请求头 |
+| `contextWindow` | `number` | `0` (不限制) | 每轮传递给模型的文档上下文最大字符数 |
+| `fetchExternalUrls` | `boolean` | `false` | 允许 `read_documentation_page` 读取公开外部 HTTP/HTTPS 链接 (始终受 SSRF 防护约束) |
+| `formatToolResult` | `function` | `undefined` | 注入上下文前格式化或精简工具输出 |
+| `compactHistory` | `function` | `undefined` | 发送前压缩较早的对话轮次 |
+| `transformContext` | `function` | `undefined` | 在最终组装提示词前转换检索上下文 |
+| `onPayload` | `function` | `undefined` | 发送前拦截或观测外发 Relay 请求载荷 |
+
+## 跨厂商 `thinking` 控制
+
+从 `v0.1.25` 起，`docmd-assistant` 将 `thinking` (及别名 `reasoning`) 直接透传至 `aiplug` 与 Cloud Relay。默认关闭 (`false`)，确保普通文档问答低延迟返回。
+
+`aiplug@0.3.2` 会将显式配置安全转换为各厂商原生参数，支持 OpenAI (`reasoning_effort`)、Anthropic (`thinking`)、Google Gemini 2.5+ (`generationConfig.thinkingConfig`)、DashScope/Qwen3 (`enable_thinking`)、Ollama (`think`)、MiniMax (`thinking`) 与 AWS Bedrock Converse。
 
 ```typescript
-interface AssistantOptions {
-  provider?: string;
-  model?: string;
-  apiKey?: string;
-  baseURL?: string;
-  relayUrl?: string;
-  endpoint?: string;
-  projectId?: string;
-  systemPrompt?: string;
-  history?: ChatMessage[];
-  tools?: AssistantTool[];
-  temperature?: number;
-  maxTokens?: number;
-  reasoning?: boolean | 'none' | 'low' | 'medium' | 'high';
-  headers?: Record<string, string>;
-  contextWindow?: number;
-  formatToolResult?: (toolName: string, rawResult: any) => any;
-  compactHistory?: (history: ChatMessage[]) => ChatMessage[] | Promise<ChatMessage[]>;
-  transformContext?: (context: { systemPrompt: string; history: ChatMessage[]; tools?: any[]; payload?: any }) => any;
-  onPayload?: (payload: any) => void;
+const assistant = new DocmdAssistantEngine({
+  provider: 'openai',
+  model: 'o3-mini',
+  apiKey: process.env.OPENAI_API_KEY,
+  thinking: 'medium'
+});
+```
+
+## 外部 URL 读取 (`fetchExternalUrls`)
+
+默认值为 `false`。即使显式启用 `fetchExternalUrls: true`，引擎仍会严格拦截私有 RFC1918 网段、回环地址、CGNAT、链路本地地址、云元数据端点 (`169.254.169.254`) 以及协议相对 (`//host`) 绕过。
+
+## 在 `docmd.config.json` 中集成
+
+::: tabs
+::: tab "Cloud Relay (推荐)" icon:cloud
+```json "docmd.config.json"
+{
+  "cloud": {
+    "projectId": "docmd_your_project_id",
+    "assistant": {
+      "enabled": true,
+      "thinking": false
+    }
+  }
 }
 ```
+::: /tab
 
-## 参数详细说明
-
-| 字段 | 类型 | 说明 | 默认值 |
-| :--- | :--- | :--- | :----- |
-| `provider` | `string` | 目标 AI 提供商（`'openai'`、`'anthropic'`、`'gemini'`、`'deepseek'`、`'groq'`、`'minimax'`、`'ollama'`） | 动态适配 |
-| `model` | `string` | 模型标识符（如 `'gpt-4o-mini'`、`'claude-3-5-haiku-20241022'`） | 动态适配 |
-| `apiKey` | `string` | 直接通过 `aiplug` 访问提供商接口所需的 API 密钥 | `undefined` |
-| `baseURL` | `string` | 自定义基础 API 网关 URL | `undefined` |
-| `relayUrl` | `string` | 免密钥代理路由的 Cloud Relay 云中继端点 | `undefined` |
-| `endpoint` | `string` | `relayUrl` 的等价别名 | `'https://api.docmd.io/v1/ai/chat'` |
-| `projectId` | `string` | 发送给中继接口的项目或站点标识符 | `undefined` |
-| `systemPrompt` | `string` | 指导助手角色设定与交互行为的基础提示词 | 系统默认提示词 |
-| `history` | `ChatMessage[]` | 预先加载的对话历史消息 | `[]` |
-| `tools` | `AssistantTool[]` | 初始注册的工具列表 | `[]` |
-| `temperature` | `number` | 采样温度（0.0 至 1.0） | 提供商默认 |
-| `maxTokens` | `number` | 每轮回答返回的最大 Token 数 | 提供商默认 |
-| `reasoning` | `boolean \| string` | 深度思考模式控制（`false`、`'low'`、`'medium'`、`'high'`） | `false` |
-| `headers` | `Record<string, string>` | 发往中继接口的自定义 HTTP 请求头 | `{}` |
-| `contextWindow` | `number` | 传入模型单轮文档上下文最大字符上限。`0` 表示不截断。 | `0`（不截断） |
-| `formatToolResult` | `function` | 工具执行结果注入 Prompt 前的格式化与过滤钩子。 | `undefined` |
-| `compactHistory` | `function` | 报文发送前的历史轮次自动压缩钩子。 | `undefined` |
-| `transformContext` | `function` | 最终请求分发前的上下文变更钩子。 | `undefined` |
-| `onPayload` | `function` | 只读观测钩子，用于监视即将发送的请求载荷结构。 | `undefined` |
-
-::: callout tip "默认系统提示词"
-若未指定 `systemPrompt`，引擎将自动载入内置系统提示词，强制要求遵循搜索优先原则与输出精准的 Markdown 引用。
-:::
-
-## 生命周期钩子应用示例
-
-下游插件（如 `@docmd/plugin-ai`）或独立项目可注册生命周期钩子：
-
-```typescript
-const assistant = new DocmdAssistantEngine({
-  formatToolResult: (toolName, rawResult) => {
-    return rawResult;
-  },
-  compactHistory: async (history) => {
-    return history.length > 8 ? history.slice(-6) : history;
-  },
-  transformContext: (context) => {
-    return context;
-  },
-  onPayload: (payload) => {
-    console.debug('即将发送载荷:', payload);
+::: tab "自托管 BYOK 服务" icon:server
+```json "docmd.config.json"
+{
+  "plugins": {
+    "ai": {
+      "assistant": true,
+      "provider": "openai",
+      "model": "gpt-4o-mini",
+      "thinking": false
+    }
   }
-});
+}
 ```
-
-## 运行时动态更新配置
-
-```typescript
-assistant.updateOptions({
-  provider: 'anthropic',
-  model: 'claude-3-5-haiku-20241022',
-  temperature: 0.2
-});
-```
-
-## 系统提示词管理
-
-```typescript
-// 完全重写提示词
-assistant.setSystemPrompt('您是专业的技术支持专家。');
-
-// 追加补充指令
-assistant.appendSystemPrompt('请始终使用简洁的语言并提供代码示例。');
-
-// 获取当前生效提示词
-const currentPrompt = assistant.getSystemPrompt();
-```
-
-## 深度推理模式支持
-
-针对支持推理思考的模型（如 DeepSeek-R1 或 OpenAI o3-mini）：
-
-```typescript
-const assistant = new DocmdAssistantEngine({
-  provider: 'deepseek',
-  model: 'deepseek-reasoner',
-  apiKey: process.env.DEEPSEEK_API_KEY,
-  reasoning: 'medium'
-});
-```
-
-## 自定义中继请求头
-
-```typescript
-const assistant = new DocmdAssistantEngine({
-  relayUrl: 'https://internal-ai-gateway.company.com/v1/chat',
-  headers: {
-    'Authorization': 'Bearer my_enterprise_token',
-    'X-Custom-Tenant-ID': 'tenant_12345'
-  }
-});
-```
+::: /tab
+::: /tabs

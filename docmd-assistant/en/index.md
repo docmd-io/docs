@@ -1,109 +1,148 @@
 ---
 title: "docmd-assistant"
-description: "Universal headless AI Assistant engine with multi-provider LLM support and extensible tool execution."
+description: "Headless, UI-agnostic RAG AI assistant engine powered by aiplug 0.3.2 with cross-provider thinking controls, extensible tools, SSRF guards, and Cloud Relay support."
 ---
 
-Universal UI-agnostic AI Assistant engine for documentation tools, web applications, and developer platforms. Powered by the `aiplug` multi-provider runtime, `docmd-assistant` manages message history, tool execution, and provider connections without forcing a specific user interface or cloud backend.
+`docmd-assistant` is a headless, UI-agnostic RAG assistant engine for documentation sites, web applications, and developer platforms. Powered by the `aiplug@0.3.2` multi-provider runtime (434+ official cloud and local providers including OpenAI, Anthropic, Gemini, CoreWeave Serverless Inference, Groq, DeepSeek, and Ollama), it manages conversation history, streaming tool calls, cross-provider thinking controls, and secure relay routing without imposing any frontend framework or cloud backend.
 
-::: callout info "Pure Logic Engine"
-`docmd-assistant` contains no rendering code or UI components. It runs conversation logic, tool calls, and event emissions, leaving UI rendering to your web framework or component library.
+::: callout info "Pure Headless Engine"
+`docmd-assistant` ships zero UI components or framework dependencies. It runs conversation turns, streaming deltas, tool invocations, and security guards while leaving rendering to your own UI or `@docmd/plugin-ai`.
 :::
 
 ## Key Features
 
-::: grid
-
-::: card "Multi-Provider Support" icon:cpu
-Connect directly to AI providers including OpenAI, Anthropic, Gemini, DeepSeek, Groq, MiniMax, and Ollama, or route requests through custom HTTP gateways.
+::: grids
+    ::: grid
+        ::: tile "434+ Official Providers (aiplug 0.3.2)" icon:"cpu" badge:"Multi-Provider"
+        Connect directly to OpenAI, Anthropic, Google Gemini, CoreWeave Serverless Inference (`coreweave`), Groq, DeepSeek, MiniMax, Bedrock, and Ollama with preserved OpenAI streaming usage frames and multiline SSE handling.
+        :::
+    :::
+    ::: grid
+        ::: tile "Cross-Provider Thinking Control" icon:"brain" badge:"Fast Default"
+        Toggle reasoning depth uniformly with `thinking: false | true | 'none' | 'minimal' | 'low' | 'medium' | 'high'`. Defaults to `false` so documentation replies stay fast unless explicitly opted in.
+        :::
+    :::
+    ::: grid
+        ::: tile "Hardened Tool Execution" icon:"shield-check" badge:"Secure"
+        Built-in documentation tools enforce same-origin navigation, block protocol-relative (`//host`) bypasses, reject loopback/RFC1918/metadata SSRF hosts, and redact bearer tokens from logged URLs.
+        :::
+    :::
+    ::: grid
+        ::: tile "Direct & Cloud Relay Modes" icon:"cloud" badge:"Flexible"
+        Run in **Direct Mode** with server-side or local provider credentials, or **Cloud Relay Mode** (`cloud.docmd.io`) to keep encrypted BYOK API keys completely off static sites.
+        :::
+    :::
 :::
 
-::: card "Extensible Tool System" icon:wrench
-Define client-side and server-side tools using JSON Schema parameter definitions. The engine executes tool handlers automatically when requested by the model.
-:::
-
-::: card "Framework Agnostic" icon:layers
-Runs anywhere JavaScript or TypeScript executes: React, Vue, Svelte, Angular, Vanilla JS, Node.js services, and desktop apps.
-:::
-
-::: card "Dual Connection Modes" icon:refresh-cw
-Operate in **Direct Mode** using local provider API keys, or **Relay Mode** by routing requests through a secure Cloud Relay API.
-:::
-
-:::
-
-## Overview
+## Architecture Overview
 
 ```
-Application Layer (React, Vue, Svelte, CLI, Custom UI)
+Application Layer (React, Vue, Svelte, CLI, @docmd/plugin-ai)
                            │
-                           │ sendMessage("How do I setup search?")
+                           │ sendMessage() / sendMessageStream()
                            ▼
-┌─────────────────────────────────────────────────────────┐
-│                 DocmdAssistantEngine                    │
-│                                                         │
-│  History Manager   •   System Prompt   •   Tool Registry│
-│                                                         │
-│             Turn Execution & Event Emitter              │
-└──────────────────────────┬──────────────────────────────┘
+┌──────────────────────────────────────────────────────────┐
+│                  DocmdAssistantEngine                    │
+│                                                          │
+│  History Manager  •  System Prompt  •  Tool Registry     │
+│  Thinking Control (false by default) • Security Guards   │
+└──────────────────────────┬───────────────────────────────┘
                            │
              ┌─────────────┴─────────────┐
              ▼                           ▼
-      Direct Mode (aiplug)        Relay Mode (HTTP)
-    ┌──────────────────────┐    ┌───────────────────┐
-    │ OpenAI, Anthropic,   │    │ Cloud Relay API   │
-    │ Gemini, Ollama, etc. │    │ /v1/ai/chat       │
-    └──────────────────────┘    └───────────────────┘
+     Direct Mode (aiplug)        Relay Mode (HTTP)
+   ┌───────────────────────┐   ┌────────────────────┐
+   │ 434+ providers        │   │ Cloud Relay API    │
+   │ OpenAI, Anthropic,    │   │ /v1/ai/chat        │
+   │ Gemini, CoreWeave,    │   │ (Encrypted BYOK)   │
+   │ Ollama, etc.          │   └────────────────────┘
+   └───────────────────────┘
 ```
 
 ## Quick Start
 
 ::: tabs
-== tab "Direct Mode (aiplug)" icon:zap
+::: tab "Direct Mode (aiplug)" icon:zap
 ```typescript
 import { DocmdAssistantEngine } from 'docmd-assistant';
 
-// Initialise assistant engine with direct provider API key
 const assistant = new DocmdAssistantEngine({
   provider: 'openai',
   model: 'gpt-4o-mini',
   apiKey: process.env.OPENAI_API_KEY,
-  systemPrompt: 'You are an expert technical guide for this documentation site.'
+  thinking: false, // Default: fast responses without reasoning overhead
+  systemPrompt: 'You are a technical documentation assistant.'
 });
 
-const res = await assistant.sendMessage('How do I install dependencies?');
+const res = await assistant.sendMessage('How do I configure semantic search?');
 console.log(res.message);
 ```
-== tab "Cloud Relay Mode" icon:cloud
+::: /tab
+
+::: tab "Cloud Relay Mode" icon:cloud
 ```typescript
 import { DocmdAssistantEngine } from 'docmd-assistant';
 
-// Initialise assistant engine using Cloud Relay endpoint
 const assistant = new DocmdAssistantEngine({
   relayUrl: 'https://api.docmd.io/v1/ai/chat',
-  projectId: 'prj_my_docs_site'
+  projectId: 'docmd_your_project_id',
+  thinking: false
 });
 
 const res = await assistant.sendMessage('What is the default port?');
 console.log(res.message);
 ```
-:::
+::: /tab
+
+::: tab "docmd Site Config" icon:puzzle
+Enable the built-in assistant on any static `docmd` site via `docmd.config.json`:
+
+```json "docmd.config.json"
+{
+  "cloud": {
+    "projectId": "docmd_your_project_id",
+    "assistant": {
+      "enabled": true,
+      "thinking": false
+    }
+  }
+}
+```
+::: /tab
+::: /tabs
 
 ## Ecosystem Integration
 
-`docmd-assistant` functions as a standalone library and powers conversational AI across the `docmd` ecosystem:
+`docmd-assistant` works standalone in any JavaScript or TypeScript project and powers the conversational layer across the `docmd` ecosystem:
 
 | Package | Role in Ecosystem |
-| :------ | :---------------- |
-| **`docmd-assistant`** | Universal headless AI engine and tool execution runtime |
-| **`@docmd/plugin-ai`** | Official `docmd` plugin providing embedded chat UI drawers and documentation search integration |
-| **`docmd-search`** | Offline semantic search engine providing local indexing for documentation sites |
+| :--- | :--- |
+| **`docmd-assistant`** | Headless RAG assistant engine, streaming tool loop, and security guards |
+| **`aiplug`** (`^0.3.2`) | Lightweight runtime unifying 434+ official AI providers with cross-provider thinking and streaming usage preservation |
+| **`@docmd/plugin-ai`** | Official `docmd` plugin wiring the docked chat popover and Cloud Relay into static sites |
+| **`docmd-search`** | Offline hybrid BM25 and semantic vector search engine supplying grounded retrieval |
 
-## Documentation Index
+## Documentation Pages
 
-| Page | Description |
-| :--- | :---------- |
-| [Getting Started](getting-started) | Installation, setup, and first conversation turn |
-| [Engine Architecture](how-it-works) | Turn execution pipeline, context assembly, and event bus |
-| [Configuration](configuration) | Initialisation parameters, runtime updates, and system prompts |
-| [Tool System](tools) | Creating custom tools, standard tools, and page readers |
-| [Programmatic API](api) | `DocmdAssistantEngine` class reference and type definitions |
+::: grids
+    ::: grid
+        ::: tile "Getting Started" url:"./getting-started.md" icon:"rocket" cta:"Start here"
+        Install `docmd-assistant`, configure Direct or Cloud Relay mode, and stream your first turn.
+        :::
+    :::
+    ::: grid
+        ::: tile "Engine Architecture" url:"./how-it-works.md" icon:"cpu" cta:"Read architecture"
+        Multi-turn tool loop, streaming edit protocol, Relay payloads, and rollback safety.
+        :::
+    :::
+    ::: grid
+        ::: tile "Configuration" url:"./configuration.md" icon:"settings" cta:"Explore options"
+        Full `AssistantOptions` schema, `thinking` controls, `fetchExternalUrls`, and lifecycle hooks.
+        :::
+    :::
+    ::: grid
+        ::: tile "Tool System & API" url:"./tools.md" icon:"wrench" cta:"Build tools"
+        Standard documentation tools, SSRF/same-origin guards, and the full [Programmatic API](api).
+        :::
+    :::
+:::

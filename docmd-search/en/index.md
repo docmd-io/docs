@@ -1,28 +1,29 @@
 ---
 title: "docmd-search"
-description: "Offline semantic search engine for documentation. Local embeddings, browser-ready indexes."
+description: "Offline hybrid BM25 and semantic vector search engine for documentation. Local ONNX embeddings, zero-network model caching, and a sub-3KB browser client."
 ---
 
-Offline semantic search engine for documentation. Vector embeddings are generated locally at build time using ONNX Runtime. The browser client performs keyword matching and integer vector cosine similarity  -  sending no data to cloud services and shipping no neural network weights to the user.
+`docmd-search` is an offline hybrid BM25 and semantic vector search engine for documentation and static sites. Vector embeddings are generated locally at build time using ONNX Runtime and Int8 quantisation, while the browser client runs sub-millisecond keyword and cosine similarity ranking with zero external API calls, zero telemetry, and no client-side neural network weights.
 
 ::: callout tip "Zero-Config CLI"
-Run `npx docmd-search ./docs` in any directory. Works out of the box with no setup, API keys, or manual config files.
+Run `npx docmd-search ./docs` against any Markdown, HTML, or text folder. It works out of the box with no cloud accounts, API keys, or manual config files.
 :::
 
 ## Ways to Use It
 
-`docmd-search` works as a standalone command-line tool or as a plugin for [docmd](https://docmd.io) documentation sites.
+`docmd-search` works both as a standalone command-line tool and as the semantic search plugin for [docmd](https://docmd.io) documentation sites.
 
-::: grid
-
-::: card "Standalone CLI" icon:terminal
-Run `docmd-search ./my-folder` to index any directory and search directly from your terminal. Add `--ui` to open a local browser interface.
-:::
-
-::: card "docmd plugin" icon:puzzle
-Add `semantic: true` to your `docmd.config.js` to build search indexes automatically when building your site.
-:::
-
+::: grids
+    ::: grid
+        ::: tile "Standalone CLI" url:"./cli.md" icon:"terminal" badge:"CLI" cta:"Explore CLI"
+        Run `npx docmd-search ./docs` to index any folder and search interactively from your terminal, or pass `--ui` for a local browser preview.
+        :::
+    :::
+    ::: grid
+        ::: tile "docmd Plugin" url:"./configuration.md#docmd-integration" icon:"puzzle" badge:"Plugin" cta:"Configure plugin"
+        Set `"semantic": true` inside `docmd.config.json` to compile offline vector indexes automatically during every site build.
+        :::
+    :::
 :::
 
 ## Overview
@@ -30,91 +31,122 @@ Add `semantic: true` to your `docmd.config.js` to build search indexes automatic
 ```
 Build time (Node.js)                    Search time (Browser, <3KB)
 ───────────────────                     ──────────────────────────
- Crawl markdown files                    Load manifest.json
-   → Heading-aware chunking                → Load batches/000.json (search immediately)
-     → ONNX vector embedding                 → Load remaining batches in background
-       → Float32 → Int8 quantisation           → BM25 keyword + cosine scoring
-         → Product / ternary compression         → Display ranked search results
-           → Save index files (_docmd-search/)
+ Crawl markdown files (parallel)         Load manifest.json
+   → Heading-aware chunking                → Load batches/000.json (search ready)
+     → Local-first ONNX embedding            → Stream remaining batches in background
+       → Float32 → Int8 quantisation           → Zero-alloc BM25 + cosine scoring
+         → Ternary / PQ compression              → Display ranked search results
+           → Atomic index write (_docmd-search/)
 ```
 
-At build time, embeddings are calculated using ONNX Runtime on your computer. The browser client receives pre-computed integer vectors and calculates term matching and vector scores locally.
+At build time, `docmd-search` computes vector embeddings locally on your machine or CI runner using cached `q8` ONNX weights. In the browser, the runtime loads pre-computed integer vectors and combines BM25 keyword saturation with cosine similarity locally.
+
+## Curated Models and BYOM
+
+`docmd-search` (`v0.2.1`) ships two curated Int8-quantised (`q8`) ONNX defaults and accepts any custom Hugging Face ONNX repository or local model directory:
+
+| Option | Model ID | Size (`q8`) | Dimensions | Best For |
+| :--- | :--- | :---: | :---: | :--- |
+| **English (Default)** | `Snowflake/snowflake-arctic-embed-xs` | `~22 MB` | 384d | Fast English technical documentation |
+| **Multilingual + Code** | `onnx-community/granite-embedding-97m-multilingual-r2-ONNX` | `~93 MB` | 384d | Multilingual docs (200+ languages, 52 enhanced + code, 32k context) |
+| **Bring Your Own (BYOM)** | Any Hugging Face ONNX repo ID or local path | Custom | Auto-detected | Regional or domain-specific models (`--model` or `plugins.search.model`) |
+
+Legacy `Xenova/*` models (`Xenova/all-MiniLM-L6-v2`, `Xenova/paraphrase-multilingual-MiniLM-L12-v2`, `Xenova/multilingual-e5-small`, `Xenova/paraphrase-multilingual-mpnet-base-v2`) remain supported for backwards compatibility.
 
 ## Key Features
 
-::: grid
-
-::: card "Runs Locally" icon:wifi-off
-All vector embeddings are generated on your machine using ONNX Runtime. No data leaves your computer and no cloud API keys are needed.
-:::
-
-::: card "Fast Batch Loading" icon:zap
-Search is ready as soon as the first batch loads. Incremental re-indexing checks modification times and only re-indexes changed files.
-:::
-
-::: card "Tiny Client Runtime" icon:package
-The browser runtime is under **3KB gzipped**. It runs without neural network weights or heavy WASM modules.
-:::
-
-::: card "Resumable Builds" icon:refresh-cw
-If indexing is interrupted, it resumes from the last completed batch. Output index files stay usable even if partial.
-:::
-
+::: grids
+    ::: grid
+        ::: tile "Zero-Network Local Cache" icon:"wifi-off" badge:"Offline"
+        Cached ONNX weights in `~/.docmd-search/models/` load directly with `local_files_only: true`, enabling air-gapped builds and fast CI cache hits with zero Hugging Face network calls.
+        :::
+    :::
+    ::: grid
+        ::: tile "Progressive Batch Loading" icon:"zap" badge:"Fast"
+        Search becomes interactive as soon as batch `000` loads. Incremental builds combine Git status (`-z`) and `mtime` checks so unchanged files are skipped.
+        :::
+    :::
+    ::: grid
+        ::: tile "Sub-3KB Browser Client" icon:"package" badge:"Lightweight"
+        The browser runtime is under **3 KB gzipped** with a zero-allocation keyword and integer cosine hot loop. No WASM runtimes or model weights are shipped to readers.
+        :::
+    :::
+    ::: grid
+        ::: tile "Resumable Atomic Builds" icon:"refresh-cw" badge:"Reliable"
+        Manifest updates write atomically and interrupted indexing runs resume from the last completed batch while keeping partial indexes searchable.
+        :::
+    :::
 :::
 
 ## Quick Start
 
 ::: tabs
-== tab "Standalone CLI" icon:terminal
+::: tab "Standalone CLI" icon:terminal
 ```bash
-# Install globally
-npm install -g docmd-search
+# Index any folder and launch interactive terminal search
+npx docmd-search ./docs
 
-# Install embedding dependencies (one-time setup)
-npm install -g @huggingface/transformers onnxruntime-node
+# Index with the built-in multilingual + code model
+npx docmd-search ./docs --model onnx-community/granite-embedding-97m-multilingual-r2-ONNX
 
-# Index any folder
-docmd-search ./my-folder
+# Bring your own Hugging Face ONNX model
+npx docmd-search ./docs --model Xenova/bge-small-zh-v1.5
 
-# Launch browser preview
-docmd-search ./my-folder --ui
+# Index and launch a local browser preview
+npx docmd-search ./docs --ui
 ```
-== tab "docmd plugin" icon:puzzle
+::: /tab
+
+::: tab "docmd Plugin" icon:puzzle
 ```bash
-# In your docmd project repository
 npm install docmd-search
 ```
 
-Enable semantic search in your config file:
+Enable semantic search in `docmd.config.json`:
 
-```js
-// docmd.config.js
-export default {
-  plugins: {
-    search: {
-      semantic: true,  // Activates the docmd-search indexer
+```json "docmd.config.json"
+{
+  "plugins": {
+    "search": {
+      "semantic": true,
+      "model": "Snowflake/snowflake-arctic-embed-xs"
     }
   }
-};
+}
 ```
-:::
+::: /tab
+::: /tabs
 
-On your first run, a interactive prompt helps you select an embedding model. Your documentation is crawled, split into sections by heading, embedded, and saved to `_docmd-search/`.
+On your first CLI run, an interactive wizard prompts you to choose between the English default, the Multilingual + Code model, or a custom BYOM model ID. Documents are crawled, split by heading, embedded locally, and written to `_docmd-search/`.
 
 ## Documentation Pages
 
-| Page | Description |
-| :--- | :---------- |
-| [Getting Started](getting-started) | Installation, first run, and model selection |
-| [Configuration](configuration) | Global, project, and command-line configuration options |
-| [How It Works](how-it-works) | Architecture, chunking, quantisation, and hybrid scoring |
-| [CLI Reference](cli) | Command-line options, flags, and exit codes |
-| [Programmatic API](api) | Node.js API methods for custom build scripts |
-| [Browser Client](browser-client) | Browser client integration API and scoring logic |
+::: grids
+    ::: grid
+        ::: tile "Getting Started" url:"./getting-started.md" icon:"rocket" cta:"Start here"
+        Install `docmd-search`, select a curated or custom model, and generate your first index.
+        :::
+    :::
+    ::: grid
+        ::: tile "Configuration" url:"./configuration.md" icon:"settings" cta:"View options"
+        Four-tier config precedence, BYOM models, CI caching, and `docmd.config.json` setup.
+        :::
+    :::
+    ::: grid
+        ::: tile "How It Works" url:"./how-it-works.md" icon:"cpu" cta:"Read architecture"
+        Capability-first engine routing, chunking, Int8 quantisation, and hybrid scoring.
+        :::
+    :::
+    ::: grid
+        ::: tile "CLI, API & Browser Client" url:"./api.md" icon:"braces" cta:"Inspect API"
+        Reference guides for the [CLI](cli), [Programmatic Node.js API](api), and [Browser Client](browser-client).
+        :::
+    :::
+:::
 
 ## Architecture
 
-`docmd-search` and `docmd` are independent tools designed to work seamlessly together:
+`docmd-search` and `docmd` are independent packages built to compose cleanly:
 
 ```
 ┌─────────────────────────────────────────────────────────────────────┐
@@ -131,7 +163,7 @@ On your first run, a interactive prompt helps you select an embedding model. You
 ┌─────────────────────────────────────────────────────────────────────┐
 │                        docmd (documentation engine)                 │
 │                                                                     │
-│  Config → Build site → plugin-search execution                      │
+│  docmd.config.json → Build site → @docmd/plugin-search              │
 │                              │                                      │
 │                              │ semantic: true                       │
 │                              ▼                                      │
@@ -139,13 +171,3 @@ On your first run, a interactive prompt helps you select an embedding model. You
 │                    (Generates _docmd-search/ asset bundle)          │
 └─────────────────────────────────────────────────────────────────────┘
 ```
-
-When running standalone with the `--ui` flag:
-1. `docmd-search` builds the search index.
-2. It generates a temporary `docmd` config pointing to `_docmd-search/`.
-3. It starts `docmd` as a local preview server to display the search UI.
-
-When used as a plugin (`semantic: true`):
-1. `docmd` imports `docmd-search` during site builds.
-2. The indexer writes multi-batch JSON files into `_docmd-search/` in the output build directory.
-3. The browser client searches these pre-built index files directly.

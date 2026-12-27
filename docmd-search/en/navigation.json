@@ -40,6 +40,22 @@
     "collapsible": false,
     "children": [
       {
+        "title": "v0.2.1",
+        "path": "/release-notes/0-2-1"
+      },
+      {
+        "title": "v0.2.0",
+        "path": "/release-notes/0-2-0"
+      },
+      {
+        "title": "v0.1.9",
+        "path": "/release-notes/0-1-9"
+      },
+      {
+        "title": "v0.1.8",
+        "path": "/release-notes/0-1-8"
+      },
+      {
         "title": "v0.1.7",
         "path": "/release-notes/0-1-7"
       },

@@ -1,11 +1,11 @@
 ---
 title: "aiplug"
-description: "Lightweight runtime unifying 430+ official AI providers behind a single OpenAI-compatible SDK, CLI, and local server."
+description: "Lightweight runtime unifying 430+ official AI providers behind one OpenAI-compatible SDK, CLI, and local HTTP gateway."
 ---
 
 # aiplug
 
-`aiplug` is a lightweight TypeScript runtime that connects your application to over 430 official cloud and local AI providers (OpenAI, Anthropic, Google Gemini, Groq, Ollama, Bedrock, DeepSeek, MiniMax, and more) through one consistent interface. It powers BYOK and local LLM execution inside `docmd-assistant`, and works cleanly as a standalone library or local OpenAI-compatible gateway.
+`aiplug` is a lightweight TypeScript transport layer and OpenAI-compatible HTTP gateway that connects applications to 430+ official cloud and local AI providers through one consistent interface. It ships with native wire adapters for OpenAI, Anthropic, Google Gemini, Amazon Bedrock (SigV4 Converse), Ollama, and MiniMax, alongside 434 official providers (829 registered routes with aliases) across 14 categories and a single runtime dependency (`yaml`).
 
 ## Installation
 
@@ -13,17 +13,19 @@ description: "Lightweight runtime unifying 430+ official AI providers behind a s
 npm install aiplug
 ```
 
+Requires Node.js `>=18.17.0`.
+
 ## Quick Start
 
-```js
+```ts
 import { AIPlug } from 'aiplug';
 
-const client = AIPlug.fromModel('groq/llama-3.3-70b-versatile', {
-  apiKey: process.env.GROQ_API_KEY
+const client = AIPlug.fromModel('anthropic/claude-sonnet-4-5', {
+  apiKey: process.env.ANTHROPIC_API_KEY
 });
 
 const reply = await client.chat({
-  messages: [{ role: 'user', content: 'Summarise docmd in one sentence.' }]
+  messages: [{ role: 'user', content: 'Summarise aiplug in one sentence.' }]
 });
 
 console.log(reply.message.content);
@@ -31,7 +33,8 @@ console.log(reply.message.content);
 
 ## Key Capabilities
 
-* **Lazy Provider Loading**: Transports are resolved dynamically from the built-in registry on first use, keeping startup fast.
-* **Normalised Streaming**: Unified `stream()` and `streamText()` async iterators across SSE and NDJSON providers, with isolated per-stream UTF-8 decoding.
-* **Automatic Failover & Middleware**: Compose fallback chains with `AIPlug.fallback([...])` and intercept requests with `client.use(middleware)`.
-* **Auto-Detection**: `AIPlug.detect()` scans environment variables, `.env` files, AWS profiles, and local runtimes (Ollama, LM Studio, vLLM, llama.cpp) in parallel without returning raw credentials.
+* **430+ Official Providers, One Interface**: Strictly targets documented vendor APIs and local runtimes with zero unofficial scrapers. Transports load lazily from the built-in registry on first use to keep startup fast.
+* **Normalised Streaming**: Unified `stream()` and `streamText()` async iterators across SSE, NDJSON, and Bedrock EventStream, with preserved final OpenAI streaming usage frames and multiline SSE framing.
+* **Cross-Provider Thinking Control**: Configure reasoning effort or token budgets once with `thinking` across OpenAI, Anthropic, Google Gemini, Amazon Bedrock, Ollama, MiniMax, and DashScope/Qwen3 without breaking non-reasoning models.
+* **Automatic Failover & Middleware**: Compose multi-provider resilience chains with `AIPlug.fallback([...])` and intercept requests via `client.use(middleware)`.
+* **Auto-Detection & Introspection**: `AIPlug.detect()` scans environment variables, `.env` files, AWS profiles, and local runtimes (`Ollama`, `LM Studio`, `vLLM`, `llama.cpp`) without exposing raw credentials.

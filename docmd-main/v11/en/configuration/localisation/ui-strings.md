@@ -3,9 +3,29 @@ title: "UI Strings & SEO Localisation"
 description: "Customise system UI strings per locale and understand automated hreflang SEO meta tags in docmd."
 ---
 
-`docmd` ships with built-in translations for common system strings across major languages. When configuring a supported locale, system labels, such as search placeholders, navigation buttons, and theme mode toggles, translate automatically.
+`docmd` ships with **13 built-in UI locales** covering system labels (search placeholders, navigation buttons, theme toggles, TOC docks, page actions) as well as official plugin strings (`ai`, `git`, `search`, and `threads`).
 
-For unsupported languages or custom phrasing, the system falls back to English while allowing custom string overrides per locale.
+For any other language or custom phrasing, `docmd` falls back cleanly to English while allowing per-locale overrides.
+
+## Built-in UI Languages (13)
+
+| Locale ID | Language | Direction | Built-in Coverage |
+| :--- | :--- | :--- | :--- |
+| `ar` | العربية (Arabic) | `rtl` | UI + core plugins |
+| `de` | Deutsch (German) | `ltr` | UI + core plugins |
+| `en` | English | `ltr` | UI + core plugins (default fallback) |
+| `es` | Español (Spanish) | `ltr` | UI + core plugins |
+| `fr` | Français (French) | `ltr` | UI + core plugins |
+| `hi` | हिन्दी (Hindi) | `ltr` | UI + core plugins |
+| `ja` | 日本語 (Japanese) | `ltr` | UI + core plugins |
+| `ko` | 한국어 (Korean) | `ltr` | UI + core plugins |
+| `pt-BR` | Português do Brasil (Brazilian Portuguese) | `ltr` | UI + core plugins |
+| `ru` | Русский (Russian) | `ltr` | UI + core plugins |
+| `tr` | Türkçe (Turkish) | `ltr` | UI + core plugins |
+| `zh` | 简体中文 (Simplified Chinese) | `ltr` | UI + core plugins |
+| `zh-TW` | 繁體中文 (Traditional Chinese) | `ltr` | UI + core plugins |
+
+Want to contribute another locale? Open a pull request adding `<locale>.json` to `packages/ui/translations/` (and optionally the plugin `i18n/` folders).
 
 ## Customising UI Strings
 

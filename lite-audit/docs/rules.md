@@ -1,11 +1,11 @@
 ---
 title: "Built-in Rules"
-description: "Complete catalog of the 24 built-in CodeQL-aligned AST, secret, privacy, supply-chain, and GitHub Actions rules."
+description: "Complete catalogue of the 24 built-in CodeQL-aligned AST, secret, privacy, supply-chain, and GitHub Actions rules."
 ---
 
 # Built-in Rules
 
-`lite-audit` includes **24 built-in rules** organized into five packs: `codeql`, `secrets`, `privacy`, `supply-chain`, and `actions`.
+`lite-audit` includes **24 built-in rules** organised into five packs: `codeql`, `secrets`, `privacy`, `supply-chain`, and `actions`.
 
 ## CodeQL-Aligned JS/TS/EJS AST Pack (`codeql`)
 
@@ -29,7 +29,7 @@ description: "Complete catalog of the 24 built-in CodeQL-aligned AST, secret, pr
 | `js/server-side-unvalidated-url-redirection` | MEDIUM | CWE-601 | Dynamic `Location` redirect headers without `//evil.com` protocol-relative or hostname allowlist validation. |
 | `js/unvalidated-dynamic-method-call` | HIGH | CWE-470 | Dynamic `handlers[req.action]()` invocation without `Object.hasOwn()` guard against `Object.prototype` methods. |
 | `js/prototype-pollution` | HIGH | CWE-1321 | Dynamic `target[key] = val` writes inside object merge/path loops without rejecting `__proto__`, `constructor`, and `prototype`. |
-| `js/insecure-randomness` | MEDIUM | CWE-338 | `Math.random()` initializing nonces, tokens, secrets, salts, CSRF values, or session identifiers. |
+| `js/insecure-randomness` | MEDIUM | CWE-338 | `Math.random()` initialising nonces, tokens, secrets, salts, CSRF values, or session identifiers. |
 
 ## Secrets, Privacy, Supply-Chain & Actions Packs
 

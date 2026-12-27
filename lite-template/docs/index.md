@@ -5,7 +5,7 @@ description: "Zero-dependency async EJS-compatible template engine with LRU cach
 
 # lite-template
 
-`lite-template` is a lightweight, zero-dependency asynchronous template engine compatible with familiar EJS syntax. It powers HTML rendering across `docmd`, and works independently in any Node.js, browser, or Edge project.
+`lite-template` is a lightweight, zero-dependency asynchronous template engine compatible with familiar EJS syntax. It compiles directly to reusable `AsyncFunction` templates with native `await` support and recursive file includes for Node.js, browsers, and edge runtimes.
 
 ## Installation
 
@@ -15,7 +15,7 @@ npm install lite-template
 
 ## Quick Start
 
-```js
+```ts
 import { render, compile } from 'lite-template';
 
 const html = await render('<h1><%= title %></h1>', {
@@ -36,7 +36,8 @@ const out = await template({ name: 'Ada' });
 | `<%- expr %>` | Evaluates `expr` once and inserts raw HTML without escaping. |
 | `<% code %>` | Executes arbitrary JavaScript (supports `await`, loops, and conditionals). |
 | `<%_ code %>` | Executes JavaScript and trims preceding spaces and tabs on the same line. |
-| `<%# note %>` | Template comment — omitted from output. |
+| `<%# note %>` | Template comment omitted from rendered output. |
+| `<%%` / `%%>` | Emits literal `<%` or `%>` delimiters without interpreting them as template tags. |
 | `-%>` / `_%>` | Trims one trailing newline (`-%>`) or all following whitespace (`_%>`). |
 
 ## Why `lite-template`?
@@ -44,4 +45,4 @@ const out = await template({ name: 'Ada' });
 * **Zero Dependencies**: Ships pure ESM TypeScript with no external runtime packages.
 * **Single Evaluation**: Expressions inside `<%= %>` and `<%- %>` execute strictly once, avoiding duplicate work on async calls and nested `include()` partials.
 * **Built-in Caching**: Compiled template functions use a 512-entry LRU cache, and included files use mtime-validated caching by default.
-* **Static Fast-Path**: Templates without `<%` tags skip `AsyncFunction` compilation altogether.
+* **Static Fast-Path**: Templates without `<%` tags or `%%>` escapes skip `AsyncFunction` compilation altogether.

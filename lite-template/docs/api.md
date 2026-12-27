@@ -5,11 +5,13 @@ description: "API reference for compile(), render(), escapeHtml(), and clearCach
 
 # API & Options
 
+`lite-template` exports `render`, `compile`, `escapeHtml`, and `clearCache` as both named exports and properties on the default export.
+
 ## `render(template, data?, options?)`
 
 Compiles (or retrieves from cache) an EJS-style template string and renders it asynchronously with the supplied `data`.
 
-```js
+```ts
 import { render } from 'lite-template';
 
 const html = await render(
@@ -26,7 +28,7 @@ const html = await render(
 
 Returns a reusable async function `(data?) => Promise<string>`.
 
-```js
+```ts
 import { compile } from 'lite-template';
 
 const fn = compile('<li><%= item %></li>');
@@ -46,5 +48,5 @@ const output = await fn({ item: 'First' });
 
 ## Helpers
 
-* `escapeHtml(value)` — Fast single-pass HTML escaper (`&`, `<`, `>`, `"`, `'`) with a zero-allocation fast-path when no special characters are present.
-* `clearCache()` — Flushes both the compiled template cache and the partial file cache.
+* **`escapeHtml(value)`**: Fast single-pass HTML escaper (`&`, `<`, `>`, `"`, `'`) with a zero-allocation fast-path when no special characters are present.
+* **`clearCache()`**: Flushes both the compiled template cache and the partial file cache.

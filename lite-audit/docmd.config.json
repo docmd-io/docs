@@ -3,15 +3,78 @@
   "url": "https://docs.docmd.io/lite-audit",
   "src": "docs",
   "favicon": "assets/favicon.ico",
+  "template": "default",
+  "copyCode": true,
+  "pageNavigation": true,
   "theme": {
-    "appearance": "light",
+    "appearance": "system",
     "palette": "default",
     "codeHighlight": true
   },
   "layout": {
     "titleSeparator": "-",
+    "spa": true,
+    "breadcrumbs": true,
+    "menubar": {
+      "enabled": true,
+      "position": "top",
+      "left": [
+        {
+          "text": "Docs",
+          "url": "/"
+        },
+        {
+          "text": "API",
+          "url": "/api/"
+        },
+        {
+          "text": "Blog",
+          "url": "/blog/"
+        },
+        {
+          "text": "Cloud",
+          "url": "https://cloud.docmd.io",
+          "external": true
+        }
+      ],
+      "right": [
+        {
+          "icon": "play",
+          "url": "https://live.docmd.io",
+          "external": true,
+          "ariaLabel": "Live Editor"
+        },
+        {
+          "icon": "message-circle",
+          "url": "https://github.com/orgs/docmd-io/discussions",
+          "external": true,
+          "ariaLabel": "Discussions"
+        },
+        {
+          "icon": "github",
+          "url": "https://github.com/docmd-io/lite-audit",
+          "external": true,
+          "ariaLabel": "GitHub"
+        }
+      ]
+    },
+    "header": {
+      "enabled": true
+    },
+    "sidebar": {
+      "collapsible": true,
+      "defaultCollapsed": false
+    },
+    "optionsMenu": {
+      "position": "header",
+      "components": {
+        "search": true,
+        "themeSwitch": true,
+        "sponsor": "https://docmd.io/sponsors/"
+      }
+    },
     "footer": {
-      "copyright": "© 2026 docmd.io"
+      "copyright": "© 2025-present docmd.io"
     }
   },
   "plugins": {
@@ -21,6 +84,5 @@
     "seo": {
       "defaultDescription": "Ultra lightweight, CodeQL-aligned AST security, secret, privacy, and supply-chain scanner for JavaScript and TypeScript."
     }
-  },
-  "template": "default"
+  }
 }

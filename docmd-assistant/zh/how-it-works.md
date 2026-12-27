@@ -1,118 +1,50 @@
 ---
 title: "引擎架构"
-description: "docmd-assistant 引擎架构、执行管道与事件模型的技术解析。"
+description: "docmd-assistant 技术解析：多轮工具执行循环、aiplug 0.3.2 流式用量保留、Cloud Relay 载荷、事件总线与安全边界。"
 ---
 
-`docmd-assistant` 作为一个解耦的 Headless 执行引擎运行。它将对话状态管理、系统 Prompt 合成、多模型通信与客户端工具执行分离，独立于用户界面渲染。
+`docmd-assistant` 将对话状态管理、系统提示词组装、多厂商模型传输、工具调度与安全净化彻底与 UI 渲染层解耦。
 
-## 架构概览
-
-```
-                                ┌─────────────────────────────┐
-                                │          应用层             │
-                                │ (React, Vue, CLI, Custom UI)│
-                                └──────────────┬──────────────┘
-                                               │ sendMessage()
-                                               ▼
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                                  DocmdAssistantEngine                                  │
-│                                                                                        │
-│  ┌───────────────────────┐   ┌───────────────────────┐   ┌──────────────────────────┐  │
-│  │     历史记录状态       │   │    系统 Prompt 管理器 │   │        工具注册表        │  │
-│  └───────────────────────┘   └───────────────────────┘   └──────────────────────────┘  │
-│                                                                                        │
-│                               对话轮次处理管道                                         │
-└────────────────────────────────────────┬───────────────────────────────────────────────┘
-                                         │
-                    ┌────────────────────┴────────────────────┐
-                    │                                         │
-                    ▼                                         ▼
-        ┌────────────────────────┐             ┌────────────────────────┐
-        │        直接模式        │             │        中继模式        │
-        │  (aiplug LLM Adapter)  │             │   (Cloud Relay API)    │
-        └────────────────────────┘             └────────────────────────┘
-```
-
-## 对话轮次步骤
-
-当调用 `sendMessage(text)` 时，引擎按以下五个步骤处理对话轮次：
+## 对话轮次执行流程
 
 ::: steps
 
-### 第 1 步  -  用户消息接收
+### 第 1 步: 接收用户消息
 
-输入的字符串被追加到内部历史记录中作为用户消息，并触发一个 `'message'` 事件。
+将用户输入写入内部历史并触发 `'message'` 事件。如果后续因网络或厂商错误失败，引擎会自动原子回滚该条待处理消息，保持历史状态一致。
 
-### 第 2 步  -  上下文组装
+### 第 2 步: 组装上下文与钩子
 
-引擎将当前生效的系统 Prompt、历史消息和已注册的工具定义合并为一个对话 Payload。
+整合系统提示词、历史消息 (可经 `compactHistory` 压缩)、已注册工具定义以及解析后的 `thinking` 设置 (默认 `false`)。
 
-### 第 3 步  -  执行路由
+### 第 3 步: 传输路由
 
-- **直接模式**: 如果检测到 `apiKey` 或本地 Provider 设置，`docmd-assistant` 初始化一个 `aiplug` 适配器以直接与 Provider 通信。
-- **中继模式**: 如果使用 `relayUrl` 或 `endpoint`，引擎将包含用户查询、页面 URL、页面标题和对话历史记录的 JSON Payload 以 POST 方式发送到中继端点。
+- **直连模式 (`aiplug@0.3.2`)**: 通过 `createLLMAdapter()` 直连 434+ 官方厂商 (含 CoreWeave Serverless Inference `coreweave`)，保留 OpenAI 流式尾部空 `choices` 用量帧，并支持上限 1 MiB 的多行 SSE `data:` 重组。
+- **Cloud Relay 模式**: 将 `projectId`、`thinking`、页面上下文 (`pageUrl`、`pageTitle`) 与历史记录 POST 至中继端点。
 
-### 第 4 步  -  工具执行循环
+### 第 4 步: 自主多轮工具循环
 
-如果模型返回一个工具调用请求（例如 `search_documentation`），`docmd-assistant` 执行已注册的工具处理函数，触发 `'tool_call'` 和 `'tool_result'` 事件，并将结果传回以完成对话轮次。
+当模型请求调用工具 (`search_documentation`、`read_documentation_page` 等) 时，引擎最多自动执行 6 轮工具交互，触发 `'tool_call'`、`'tool_result'` 并通过 `onChunk(delta, { replace, turn, isFinal })` 通知流式更新。
 
-### 第 5 步  -  响应发送
+### 第 5 步: 净化与输出
 
-助手的回复文本追加到历史记录中作为助手消息，并由 `'message'` 事件总线触发。
+输出前对 Markdown 内容进行安全净化 (保留四反引号嵌套代码块并脱敏日志 URL 中的敏感令牌)，再写入历史并触发 `'message'` 事件。
 
 :::
 
-## 事件总线参考
+## 事件总线
 
-`docmd-assistant` 包含一个内置的事件总线。使用 `on(event, listener)` 附加监听器：
+| 事件类型 | 触发时机 | 数据结构 |
+| :--- | :--- | :--- |
+| `'message'` | 用户或助手消息写入历史 | `ChatMessage` |
+| `'chunk'` | 收到实时流式文本增量 | `{ delta, meta }` |
+| `'status'` | 引擎状态变化 (如检索文档中) | `StreamStatus` |
+| `'tool_call'` | 开始执行工具 | `{ name, args, callId? }` |
+| `'tool_result'` | 工具返回执行结果 | `{ name, args, result, callId? }` |
+| `'error'` | 厂商、Relay 或工具异常 | 错误对象 |
+| `'clear'` | 历史记录被清空 | `null` |
 
-| 事件类型 | 触发时机 | 数据 Payload 模式 |
-| :--------- | :------------- | :------------------ |
-| `'message'` | 用户或助手消息追加到历史记录时 | `ChatMessage` 对象 |
-| `'tool_call'` | 引擎开始执行工具时 | `{ name: string, args: any }` |
-| `'tool_result'`| 工具处理函数完成执行时 | `{ name: string, args: any, result: any }` |
-| `'error'` | 发生错误或中继失败时 | 错误对象或详细信息 |
-| `'clear'` | 对话历史记录重置时 | `null` |
+## 安全边界
 
-```typescript
-// 订阅引擎事件
-assistant.on('message', (event) => {
-  console.log(`来自 ${event.data.sender} 的消息:`, event.data.content);
-});
-
-assistant.on('tool_result', (event) => {
-  console.log(`工具 ${event.data.name} 返回结果:`, event.data.result);
-});
-```
-
-## 中继模式下发送的上下文数据
-
-在中继模式下运行时，`docmd-assistant` 自动捕获并在每个请求中包含浏览器上下文详细信息：
-
-```json
-{
-  "projectId": "prj_my_docs_site",
-  "siteId": "prj_my_docs_site",
-  "message": "如何配置搜索？",
-  "pageUrl": "https://docs.example.com/setup",
-  "pageTitle": "安装与配置",
-  "history": [
-    { "sender": "user", "text": "你好" },
-    { "sender": "assistant", "text": "你好！今天有什么我可以帮你的吗？" }
-  ],
-  "systemPrompt": "你是 docmd 助手...",
-  "reasoning": false
-}
-```
-
-::: callout info "自动页面上下文"
-捕获 `pageUrl` 和 `pageTitle` 允许服务端中继提供针对特定页面的解答，无需在客户端应用中进行手动上下文配置。
-:::
-
-## 错误处理与降级机制
-
-引擎可以优雅地捕获网络错误、身份验证失败和工具执行异常：
-
-- **工具执行错误**: 被捕获并通过 `'error'` 触发，不会导致对话进程崩溃。错误对象被返回给模型上下文，以便助手可以解释问题或使用替代参数重试。
-- **中继错误**: 干净地处理，并通过 `'error'` 触发包含详细信息的错误消息。
-- **未配置的中继状态**: 如果云端中继返回 `{ unconfigured: true }`，引擎返回一个带有 `unconfigured: true` 的结构化 `ChatResponse` 对象，允许客户端 UI 显示引导式的配置说明。
+- **凭证隔离**: 在静态站点使用 Cloud Relay 时，API 密钥不会出现在任何前端资源中；日志和外发 URL 中的 Bearer Token 与 API Key 参数会被自动清除。
+- **同源与 SSRF 防护**: `resolveSafeSameOriginUrl()` 校验导航目标，协议相对 URL (`//host`) 会在调用 `customReader` 前先按 `window.location.origin` 解析，`isPrivateOrMetadataHost()` 全面拦截内网与云元数据地址。

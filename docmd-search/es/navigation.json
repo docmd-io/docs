@@ -1,44 +1,60 @@
 [
   {
-    "title": "Overview",
+    "title": "Visión General",
     "path": "/",
     "icon": "home"
   },
   {
-    "title": "Getting Started",
+    "title": "Primeros Pasos",
     "path": "/getting-started",
     "icon": "rocket"
   },
   {
-    "title": "Configuration",
+    "title": "Configuración",
     "path": "/configuration",
     "icon": "settings"
   },
   {
-    "title": "How It Works",
+    "title": "Cómo Funciona",
     "path": "/how-it-works",
     "icon": "cpu"
   },
   {
-    "title": "CLI Reference",
+    "title": "Referencia CLI",
     "path": "/cli",
     "icon": "terminal"
   },
   {
-    "title": "Programmatic API",
+    "title": "API Programable",
     "path": "/api",
     "icon": "braces"
   },
   {
-    "title": "Browser Client",
+    "title": "Cliente del Navegador",
     "path": "/browser-client",
     "icon": "globe"
   },
   {
-    "title": "Release Notes",
+    "title": "Notas de Versión",
     "icon": "scroll",
     "collapsible": false,
     "children": [
+      {
+        "title": "v0.2.1",
+        "path": "/release-notes/0-2-1"
+      },
+      {
+        "title": "v0.2.0",
+        "path": "/release-notes/0-2-0"
+      },
+      {
+        "title": "v0.1.9",
+        "path": "/release-notes/0-1-9"
+      },
+      {
+        "title": "v0.1.8",
+        "path": "/release-notes/0-1-8"
+      },
       {
         "title": "v0.1.7",
         "path": "/release-notes/0-1-7"

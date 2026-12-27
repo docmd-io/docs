@@ -529,6 +529,10 @@
     "collapsible": true,
     "children": [
       {
+        "title": "v0.11.1 - Mehrsprachiges Routing, pt-BR & Agent Skills",
+        "path": "/release-notes/0-11-1"
+      },
+      {
         "title": "v0.11.0 - Default UI v2, Layouts, Blog & Inkrementelle Builds",
         "path": "/release-notes/0-11-0"
       }

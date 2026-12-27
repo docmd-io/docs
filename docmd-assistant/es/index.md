@@ -1,109 +1,112 @@
 ---
 title: "docmd-assistant"
-description: "具有多 Provider LLM 支持和可扩展工具执行的通用 Headless AI 助手引擎。"
+description: "Motor headless de asistente IA RAG impulsado por aiplug 0.3.2 con control multi-proveedor de thinking, herramientas extensibles, guardias SSRF y soporte Cloud Relay."
 ---
 
-面向文档工具、Web 应用程序和开发者平台的通用 UI 无关 AI 助手引擎。由 `aiplug` 多 Provider 运行时驱动，`docmd-assistant` 管理消息历史记录、工具执行和 Provider 连接，而无需强制绑定特定的用户界面或云端后端。
+`docmd-assistant` es un motor headless de asistente IA RAG independiente de la interfaz para sitios de documentación, aplicaciones web y plataformas para desarrolladores. Impulsado por `aiplug@0.3.2` (más de 434 proveedores oficiales en la nube y locales, incluidos OpenAI, Anthropic, Gemini, CoreWeave Serverless Inference, Groq, DeepSeek y Ollama), gestiona historial, llamadas a herramientas en streaming, control de `thinking` y enrutamiento seguro mediante Cloud Relay sin imponer ningún framework visual.
 
-::: callout info "纯逻辑引擎"
-`docmd-assistant` 不包含任何渲染代码或 UI 组件。它运行对话逻辑、工具调用和事件广播，将 UI 渲染交由你的 Web 框架或组件库处理。
+::: callout info "Motor Headless Puro"
+`docmd-assistant` no incluye componentes de interfaz ni dependencias de frameworks. Ejecuta turnos conversacionales, streaming, herramientas y guardias de seguridad, dejando el renderizado a tu propia interfaz o a `@docmd/plugin-ai`.
 :::
 
-## 核心特性
+## Características Principales
 
-::: grid
-
-::: card "多 Provider 支持" icon:cpu
-直接连接到 AI Provider（包括 OpenAI, Anthropic, Gemini, DeepSeek, Groq, MiniMax 和 Ollama），或通过自定义 HTTP 网关路由请求。
+::: grids
+    ::: grid
+        ::: tile "434+ Proveedores Oficiales (aiplug 0.3.2)" icon:"cpu" badge:"Multi-Proveedor"
+        Conecta directamente con OpenAI, Anthropic, Google Gemini, CoreWeave Serverless Inference (`coreweave`), Groq, DeepSeek, MiniMax, Bedrock y Ollama, conservando los frames de uso en streaming de OpenAI y eventos SSE multilínea.
+        :::
+    :::
+    ::: grid
+        ::: tile "Control Multi-Proveedor de Thinking" icon:"brain" badge:"Rápido por Defecto"
+        Controla la profundidad de razonamiento de forma uniforme con `thinking: false | true | 'none' | 'minimal' | 'low' | 'medium' | 'high'`. Desactivado por defecto (`false`) para respuestas rápidas.
+        :::
+    :::
+    ::: grid
+        ::: tile "Ejecución de Herramientas Endurecida" icon:"shield-check" badge:"Seguro"
+        Las herramientas estándar imponen navegación same-origin, bloquean omisiones protocol-relative (`//host`), rechazan hosts SSRF internos/loopback/metadata y ocultan tokens Bearer en URLs registradas.
+        :::
+    :::
+    ::: grid
+        ::: tile "Modo Directo y Cloud Relay" icon:"cloud" badge:"Flexible"
+        Funciona en **Modo Directo** con claves del servidor o modelos locales, o en **Modo Cloud Relay** (`cloud.docmd.io`) para mantener claves BYOK cifradas fuera del navegador.
+        :::
+    :::
 :::
 
-::: card "可扩展的Sistema de Herramientas" icon:wrench
-使用 JSON Schema 参数定义客户端和服务器端工具。当模型请求时，引擎会自动执行工具处理程序。
-:::
-
-::: card "框架无关" icon:layers
-运行在支持 JavaScript 或 TypeScript 的任何地方：React, Vue, Svelte, Angular, Vanilla JS, Node.js 服务和桌面应用。
-:::
-
-::: card "双连接模式" icon:refresh-cw
-在**直接模式**下使用本地 Provider API 密钥，或在**中继模式**下通过安全的 Cloud Relay API 路由请求。
-:::
-
-:::
-
-## 架构概览
-
-```
-应用层 (React, Vue, Svelte, CLI, 自定义 UI)
-                           │
-                           │ sendMessage("如何配置搜索？")
-                           ▼
-┌─────────────────────────────────────────────────────────┐
-│                 DocmdAssistantEngine                    │
-│                                                         │
-│  历史管理器   •   系统 Prompt   •   工具注册表        │
-│                                                         │
-│             轮次执行与事件广播器                        │
-└──────────────────────────┬──────────────────────────────┘
-                           │
-             ┌─────────────┴─────────────┐
-             ▼                           ▼
-       直接模式 (aiplug)           中继模式 (HTTP)
-    ┌──────────────────────┐    ┌───────────────────┐
-    │ OpenAI, Anthropic,   │    │ Cloud Relay API   │
-    │ Gemini, Ollama 等    │    │ /v1/ai/chat       │
-    └──────────────────────┘    └───────────────────┘
-```
-
-## Primeros Pasos
+## Inicio Rápido
 
 ::: tabs
-== tab "直接模式 (aiplug)" icon:zap
+::: tab "Modo Directo (aiplug)" icon:zap
 ```typescript
 import { DocmdAssistantEngine } from 'docmd-assistant';
 
-// 使用直接 Provider API 密钥初始化助手引擎
 const assistant = new DocmdAssistantEngine({
   provider: 'openai',
   model: 'gpt-4o-mini',
   apiKey: process.env.OPENAI_API_KEY,
-  systemPrompt: '你是本文档站点的专家技术指南。'
+  thinking: false,
+  systemPrompt: 'Eres un asistente técnico de documentación.'
 });
 
-const res = await assistant.sendMessage('如何安装依赖项？');
+const res = await assistant.sendMessage('¿Cómo configuro la búsqueda semántica?');
 console.log(res.message);
 ```
-== tab "云端中继模式" icon:cloud
+::: /tab
+
+::: tab "Modo Cloud Relay" icon:cloud
 ```typescript
 import { DocmdAssistantEngine } from 'docmd-assistant';
 
-// 使用 Cloud Relay 端点初始化助手引擎
 const assistant = new DocmdAssistantEngine({
   relayUrl: 'https://api.docmd.io/v1/ai/chat',
-  projectId: 'prj_my_docs_site'
+  projectId: 'docmd_your_project_id',
+  thinking: false
 });
 
-const res = await assistant.sendMessage('默认端口是什么？');
+const res = await assistant.sendMessage('¿Cuál es el puerto predeterminado?');
 console.log(res.message);
 ```
+::: /tab
+
+::: tab "Configuración docmd" icon:puzzle
+Activa el asistente integrado en `docmd.config.json`:
+
+```json "docmd.config.json"
+{
+  "cloud": {
+    "projectId": "docmd_your_project_id",
+    "assistant": {
+      "enabled": true,
+      "thinking": false
+    }
+  }
+}
+```
+::: /tab
+::: /tabs
+
+## Páginas de Documentación
+
+::: grids
+    ::: grid
+        ::: tile "Primeros Pasos" url:"./getting-started.md" icon:"rocket" cta:"Empezar"
+        Instalación, Modo Directo o Cloud Relay y primer turno en streaming.
+        :::
+    :::
+    ::: grid
+        ::: tile "Arquitectura del Motor" url:"./how-it-works.md" icon:"cpu" cta:"Ver arquitectura"
+        Bucle multi-turno de herramientas, bus de eventos, Relay y reversión atómica.
+        :::
+    :::
+    ::: grid
+        ::: tile "Configuración" url:"./configuration.md" icon:"settings" cta:"Ver opciones"
+        Esquema completo `AssistantOptions`, `thinking`, `fetchExternalUrls` y hooks.
+        :::
+    :::
+    ::: grid
+        ::: tile "Herramientas y API" url:"./tools.md" icon:"wrench" cta:"Crear herramientas"
+        Herramientas estándar de documentación, guardias SSRF y [API Programable](api).
+        :::
+    :::
 :::
-
-## 生态系统集成
-
-`docmd-assistant` 既作为一个独立的库使用，又为整个 `docmd` 生态系统中的对话式 AI 提供动力：
-
-| 软件包 | 生态系统中的角色 |
-| :------ | :---------------- |
-| **`docmd-assistant`** | 通用 Headless AI 引擎和工具执行运行时 |
-| **`@docmd/plugin-ai`** | 官方 `docmd` 插件，提供嵌入式聊天 UI 抽屉和文档搜索集成 |
-| **`docmd-search`** | 离线语义搜索引擎，为文档站点提供本地索引 |
-
-## 文档目录索引
-
-| 页面 | 说明 |
-| :--- | :---------- |
-| [Primeros Pasos](getting-started) | 安装、设置与首次对话轮次 |
-| [Arquitectura del Motor](how-it-works) | 轮次执行管道、上下文组装与事件总线 |
-| [Configuración](configuration) | 初始化参数、运行时更新与系统 Prompt |
-| [Sistema de Herramientas](tools) | 创建自定义工具、标准工具与页面读取器 |
-| [API Programable](api) | `DocmdAssistantEngine` 类参考与类型定义 |

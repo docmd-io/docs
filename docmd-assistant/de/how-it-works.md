@@ -1,118 +1,50 @@
 ---
 title: "Engine-Architektur"
-description: "Technische Aufschlüsselung der docmd-assistant Engine-Architektur, Ausführungspipeline und des Event-Modells."
+description: "Technischer Überblick über docmd-assistant: Multi-Turn-Tool-Schleife, aiplug 0.3.2 Streaming-Usage, Cloud-Relay-Payloads, Event-Bus und Sicherheitsgrenzen."
 ---
 
-`docmd-assistant` arbeitet als entkoppelte Headless-Engine. Sie trennt die Verwaltung des Konversationsstatus, die System-Prompt-Synthese, die Multi-Provider-Modellkommunikation und die Client-Tool-Ausführung von der Benutzeroberfläche.
+`docmd-assistant` trennt Gesprächszustand, System-Prompt-Aufbau, Multi-Provider-Transport, Tool-Orchestrierung und Sicherheitsbereinigung vollständig von der Benutzeroberfläche.
 
-## Architektur-Übersicht
-
-```
-                                ┌─────────────────────────────┐
-                                │       Anwendungsschicht     │
-                                │ (React, Vue, CLI, Custom UI)│
-                                └──────────────┬──────────────┘
-                                               │ sendMessage()
-                                               ▼
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                                  DocmdAssistantEngine                                  │
-│                                                                                        │
-│  ┌───────────────────────┐   ┌───────────────────────┐   ┌──────────────────────────┐  │
-│  │    Verlaufs-Status    │   │ System-Prompt-Manager │   │    Werkzeug-Registrie   │  │
-│  └───────────────────────┘   └───────────────────────┘   └──────────────────────────┘  │
-│                                                                                        │
-│                             Turn-Verarbeitungspipeline                                 │
-└────────────────────────────────────────┬───────────────────────────────────────────────┘
-                                         │
-                    ┌────────────────────┴────────────────────┐
-                    │                                         │
-                    ▼                                         ▼
-        ┌────────────────────────┐             ┌────────────────────────┐
-        │      Direkt-Modus      │             │      Relay-Modus       │
-        │  (aiplug LLM Adapter)  │             │   (Cloud Relay API)    │
-        └────────────────────────┘             └────────────────────────┘
-```
-
-## Schritte einer Konversationsrunde
-
-Wenn `sendMessage(text)` aufgerufen wird, verarbeitet die Engine die Runde in fünf Schritten:
+## Ablauf einer Gesprächsrunde
 
 ::: steps
 
-### Schritt 1 – Erfassung der Benutzernachricht
+### Schritt 1: Benutzernachricht aufnehmen
 
-Der Eingabestring wird als Benutzernachricht an den internen Verlauf angehängt und ein Event `'message'` wird ausgelöst.
+Die Eingabe wird im Verlauf gespeichert und über `'message'` ausgelöst. Schlägt die Runde fehl, rollt die Engine die ausstehende Nachricht atomar zurück.
 
-### Schritt 2 – Kontext-Zusammenstellung
+### Schritt 2: Kontext und Hooks vorbereiten
 
-Die Engine kombiniert den aktiven System-Prompt, den Nachrichtenverlauf und die registrierten Werkzeugdefinitionen zu einem Konversations-Payload.
+System-Prompt, Verlauf (optional komprimiert über `compactHistory`), Tool-Schemas und `thinking` (`false` als Standard) werden gebündelt.
 
-### Schritt 3 – Ausführungs-Routing
+### Schritt 3: Transport-Routing
 
-- **Direkt-Modus**: Wenn ein `apiKey` oder ein lokaler Provider erkannt wird, initialisiert `docmd-assistant` einen `aiplug`-Adapter für die direkte Kommunikation.
-- **Relay-Modus**: Wenn `relayUrl` oder `endpoint` verwendet wird, sendet die Engine einen JSON-Payload mit der Abfrage, Seiten-URL, Seitentitel und Verlauf per POST an den Relay-Endpunkt.
+- **Direktmodus (`aiplug@0.3.2`)**: Nutzt `createLLMAdapter()` für 434+ offizielle Anbieter inklusive CoreWeave Serverless Inference (`coreweave`), bewahrt abschließende OpenAI-Streaming-Usage-Frames und setzt mehrzeilige SSE-`data:`-Blöcke sicher zusammen (1-MiB-Limit).
+- **Cloud-Relay-Modus**: Sendet `projectId`, `thinking`, Seitenkontext (`pageUrl`, `pageTitle`) und Verlauf per POST an den Relay-Endpunkt.
 
-### Schritt 4 – Werkzeug-Ausführungsschleife
+### Schritt 4: Autonome Multi-Turn-Tool-Schleife
 
-Wenn das Modell einen Werkzeugaufruf anfordert (wie `search_documentation`), führt `docmd-assistant` den registrierten Werkzeug-Handler aus, löst `'tool_call'`- und `'tool_result'`-Events aus und gibt das Ergebnis zurück.
+Bei Tool-Aufrufen (z. B. `search_documentation` und `read_documentation_page`) führt die Engine bis zu 6 Runden aus, meldet `'tool_call'` und `'tool_result'` und aktualisiert das Streaming über `onChunk(delta, { replace, turn, isFinal })`.
 
-### Schritt 5 – Antwort-Ausgabe
+### Schritt 5: Bereinigung und Ausgabe
 
-Der Antworttext des Assistenten wird an den Verlauf angehängt und über den `'message'`-Eventbus ausgegeben.
+Markdown-Antworten werden bereinigt (mit Erhalt von Vier-Backtick-Codeblöcken und Token-Schwärzung in URLs), im Verlauf gespeichert und über `'message'` ausgegeben.
 
 :::
 
-## Eventbus-Referenz
+## Event-Bus
 
-`docmd-assistant` enthält einen integrierten Eventbus. Registrieren Sie Listener mit `on(event, listener)`:
+| Event | Auslöser | Nutzdaten |
+| :--- | :--- | :--- |
+| `'message'` | Benutzer- oder Assistentennachricht hinzugefügt | `ChatMessage` |
+| `'chunk'` | Streaming-Delta empfangen | `{ delta, meta }` |
+| `'status'` | Statuswechsel (z. B. `Thinking...`) | `StreamStatus` |
+| `'tool_call'` | Tool-Ausführung gestartet | `{ name, args, callId? }` |
+| `'tool_result'` | Tool-Ergebnis vorliegend | `{ name, args, result, callId? }` |
+| `'error'` | Provider-, Relay- oder Tool-Fehler | Fehlerobjekt |
+| `'clear'` | Verlauf gelöscht | `null` |
 
-| Event-Typ | Ausgelöst wenn | Daten-Payload-Schema |
-| :--------- | :------------- | :------------------ |
-| `'message'` | Benutzer- oder Assistentennachricht hinzugefügt wird | `ChatMessage`-Objekt |
-| `'tool_call'` | Engine die Ausführung eines Werkzeugs startet | `{ name: string, args: any }` |
-| `'tool_result'`| Werkzeug-Handler die Ausführung beendet | `{ name: string, args: any, result: any }` |
-| `'error'` | Ein Fehler oder Relay-Fehlschlag auftritt | Fehlerobjekt oder Details |
-| `'clear'` | Konversationsverlauf zurückgesetzt wird | `null` |
+## Sicherheitsgrenzen
 
-```typescript
-// Subskription von Engine-Events
-assistant.on('message', (event) => {
-  console.log(`Nachricht von ${event.data.sender}:`, event.data.content);
-});
-
-assistant.on('tool_result', (event) => {
-  console.log(`Werkzeug ${event.data.name} lieferte:`, event.data.result);
-});
-```
-
-## Im Relay-Modus gesendete Kontextdaten
-
-Im Relay-Modus erfasst `docmd-assistant` automatisch Kontextdetails des Browsers bei jeder Anfrage:
-
-```json
-{
-  "projectId": "prj_my_docs_site",
-  "siteId": "prj_my_docs_site",
-  "message": "Wie konfiguriere ich die Búsqueda?",
-  "pageUrl": "https://docs.example.com/setup",
-  "pageTitle": "Setup & Konfiguration",
-  "history": [
-    { "sender": "user", "text": "Hallo" },
-    { "sender": "assistant", "text": "Hallo! Wie kann ich Ihnen heute helfen?" }
-  ],
-  "systemPrompt": "Sie sind docmd Assistent...",
-  "reasoning": false
-}
-```
-
-::: callout info "Automatischer Seitenkontext"
-Das Erfassen von `pageUrl` und `pageTitle` ermöglicht seitenbezogene Antworten auf Server-Seite ohne manuelle Client-Konfiguration.
-:::
-
-## Fehlerbehandlung & Fallbacks
-
-Die Engine fängt Netzwerkfehler, Authentifizierungsfehler und Ausführungs-Exceptions ab:
-
-- **Werkzeug-Ausführungsfehler**: Werden abgefangen und über `'error'` ausgegeben, ohne den Prozess abzubrechen. Ein Fehlerobjekt wird an das Modell zurückgegeben.
-- **Relay-Fehler**: Werden sauber behandelt und mit aussagekräftigen Fehlermeldungen ausgegeben.
-- **Nicht-konfigurierter Relay-Status**: Wenn ein Cloud-Relay `{ unconfigured: true }` zurückgibt, liefert die Engine ein `ChatResponse`-Objekt mit `unconfigured: true`.
+- **Schlüsselisolation**: Im Cloud-Relay-Modus landen niemals API-Schlüssel im HTML- oder JS-Bundle; Bearer-Tokens und API-Key-Parameter werden aus geloggten URLs entfernt.
+- **Same-Origin- und SSRF-Schutz**: `resolveSafeSameOriginUrl()` prüft Navigationsziele, protokollrelative URLs (`//host`) werden vor `customReader` gegen `window.location.origin` aufgelöst, und `isPrivateOrMetadataHost()` blockiert interne Netzwerke sowie Cloud-Metadata-Endpunkte.

@@ -1,45 +1,29 @@
 ---
 title: "Erste Schritte"
-description: "Installation docmd-search，配置向量嵌入模型，并对文档目录进行索引。"
+description: "Installiere docmd-search, wähle ein kuratiertes oder eigenes ONNX-Embedding-Modell und indiziere deine Dokumentation vollständig offline."
 ---
 
-为你的文档设置离线语义搜索，无需第三方云服务或 API 密钥。
+Installiere `docmd-search`, wähle ein Int8-quantisiertes Embedding-Modell und erstelle in weniger als einer Minute einen hybriden Offline-Suchindex ohne API-Schlüssel oder Cloud-Dienste.
 
-## Systemanforderungen
+## Systemvoraussetzungen
 
-::: callout info "前置条件"
+::: callout info "Voraussetzungen"
 - **Node.js 20.0.0+**
-- ~50 MB 磁盘空间用于默认模型权重 (Int8 量化，~23 MB 初始下载)
-- 支持 macOS, Linux 和 Windows
+- Etwa 50 MB Speicherplatz für das englische Standardmodell (`Snowflake/snowflake-arctic-embed-xs`, `~22 MB` Download) oder ca. 150 MB für das mehrsprachige Modell (`~93 MB` Download)
+- Lauffähig unter macOS, Linux und Windows
 :::
 
 ## Installation
 
 ::: tabs
-== tab "全局Installation" icon:globe
-```bash
-npm install -g docmd-search
-```
-
-Installation全局嵌入引擎依赖项：
-
-```bash
-npm install -g @huggingface/transformers onnxruntime-node
-```
-== tab "npx 执行" icon:zap
-```bash
-npx docmd-search ./docs
-```
-
-全局嵌入依赖项 (`@huggingface/transformers` 和 `onnxruntime-node`) 必须已Installation在你的环境变量路径中。
-== tab "项目依赖" icon:package
+::: tab "Projektabhängigkeit" icon:package
 ```bash
 npm install -D docmd-search @huggingface/transformers onnxruntime-node
 ```
 
-将执行脚本添加到 `package.json`：
+Füge Skripte zu `package.json` hinzu:
 
-```json
+```json "package.json"
 {
   "scripts": {
     "search:index": "docmd-search ./docs",
@@ -47,106 +31,91 @@ npm install -D docmd-search @huggingface/transformers onnxruntime-node
   }
 }
 ```
-:::
+::: /tab
 
-## 首次运行
+::: tab "Globale Installation" icon:globe
+```bash
+npm install -g docmd-search
+npm install -g @huggingface/transformers onnxruntime-node
+```
+::: /tab
 
-对任何包含 Markdown 或 HTML 文件的目录运行 `docmd-search`：
+::: tab "Ausführung per npx" icon:zap
+```bash
+npx docmd-search ./docs
+```
+
+Stelle sicher, dass `@huggingface/transformers` und `onnxruntime-node` im Projekt oder global aufgelöst werden können.
+::: /tab
+::: /tabs
+
+## Erster Durchlauf
+
+Starte `docmd-search` für einen Ordner mit Markdown-, HTML- oder Textdateien:
 
 ```bash
 docmd-search ./docs
 ```
 
-### 初始配置提示
+### Auswahl des Embedding-Modells
 
-在首次运行时，会弹出交互式 CLI 提示，供你选择向量嵌入模型。
+Beim ersten Start bietet der interaktive Assistent die zwei kuratierten `q8`-ONNX-Modelle oder die Eingabe einer benutzerdefinierten Hugging-Face-Repo-ID bzw. eines lokalen Pfads an:
 
-### 可用的向量嵌入模型
+| Modell | Modell-ID | Dimensionen | Größe (`q8`) | Empfohlen für |
+| :--- | :--- | :---: | :---: | :--- |
+| **Arctic Embed XS (Standard)** | `Snowflake/snowflake-arctic-embed-xs` | 384d | `~22 MB` | Schnelle englische technische Dokumentation |
+| **Granite 97M Multilingual R2** | `onnx-community/granite-embedding-97m-multilingual-r2-ONNX` | 384d | `~93 MB` | Mehrsprachige Dokumentation (200+ Sprachen, 52 erweitert + Code, 32k Kontext) |
+| **Eigenes Modell (BYOM)** | Beliebige Hugging-Face-ONNX-ID oder lokaler Pfad | Automatisch | Variabel | Sprach- oder domänenspezifische Modelle (z. B. `Xenova/bge-small-zh-v1.5`) |
 
-根据你文档中的语言选择适合的模型：
-
-| 模型 | 维数 | 量化后体积 | 语言支持 | 推荐使用场景 |
-| :---- | :--------- | :------------- | :-------- | :-------------- |
-| **MiniLM L6 v2** (默认) | 384 | ~23 MB | 仅限英文 | 纯英文文档的高速检索 |
-| Multilingual MiniLM L12 | 384 | ~118 MB | 50+ 种语言 | 多语言和 i18n 国际化站点 |
-| Multilingual E5 Small | 384 | ~118 MB | 100+ 种语言 | 广谱语言覆盖场景 |
-| Multilingual MPNet Base | 768 | ~270 MB | 50+ 种语言 | 高精度多语言检索场景 |
-
-::: callout warning "多语言内容提示"
-如果你的文档包含非英文文本（如中文、德文或西班牙文），请选择多语言模型。默认的纯英文模型在非英文文本上的搜索效果较差。
+::: callout warning "Mehrsprachige Inhalte"
+Für deutsch-, spanisch- oder chinesischsprachige Dokumentationen solltest du `onnx-community/granite-embedding-97m-multilingual-r2-ONNX` oder ein sprachspezifisches BYOM-Modell auswählen. Arctic Embed XS ist gezielt auf englische Inhalte optimiert.
 :::
 
-### 模型存储与缓存
+### Lokaler Modell-Cache ohne Netzwerkzugriff
 
-选定的模型在初始设置时会自动下载。模型保存在全局路径 `~/.docmd-search/models/`，并在所有本地项目中共享。所有模型均以 Int8 量化形式 (`q8`) 运行。
+Modelle werden einmalig unter `~/.docmd-search/models/` gespeichert und projektübergreifend wiederverwendet. Ab `v0.2.1` prüft `docmd-search` zuerst den lokalen Cache und lädt vorhandene Gewichte mit `local_files_only: true` ganz ohne Netzwerkanfragen. Bei unvollständigem Cache erfolgt automatisch ein Fallback auf den Download.
 
-### 配置持久化
+Die globale Auswahl wird in `~/.docmd-search/config.json` gesichert.
 
-你的设置保存在 `~/.docmd-search/config.json` 中，因此无需重新配置。
-
-::: callout tip "重新配置模型"
-随时运行 `docmd-search --settings` 即可更改全局模型，或在命令行上传递 `--model <id>` 以在单次运行中覆盖模型。
+::: callout tip "Modell später wechseln"
+Rufe jederzeit `docmd-search --settings` auf oder überschreibe das Modell einmalig per `--model <id>`. Bei einem Modellwechsel indiziert `docmd-search` automatisch sauber neu.
 :::
 
-## 索引构建步骤
+## Schritte der Indizierung
 
-运行索引时，该工具会完成六个步骤：
+1. **Crawling**: Durchsucht Zielordner parallel anhand der `include`- und `exclude`-Regeln.
+2. **Chunking**: Zerlegt Dokumente entlang von Markdown-Überschriften (Standard: 256 Tokens pro Chunk, 32 Tokens Überlappung).
+3. **Embedding**: Berechnet Vektoren lokal mit `q8` ONNX Runtime.
+4. **Quantisierung**: Komprimiert Float32-Vektoren auf signierte Int8-Werte (75 % weniger Speicher).
+5. **Kompression**: Aktiviert bei großen Korpora automatisch ternäre oder Produkt-Kompression.
+6. **Speichern**: Schreibt Batch-Dateien und ein atomares `manifest.json` nach `_docmd-search/`.
 
-1. **爬取 (Crawl)**: 发现目标文件 (`.md`, `.txt`, `.html`)，同时跳过排除规则中设置的模式。
-2. **切分 (Chunk)**: 按标题将文档切割为章节 (默认：每个分块 256 个 Token，32 个 Token 重叠)。
-3. **嵌入 (Embed)**: 使用选定的 ONNX 模型生成向量嵌入。
-4. **量化 (Quantise)**: 将 Float32 向量转换为 Int8 值 (降低 75% 内存占用)。
-5. **压缩 (Compress)**: 当分块数量巨大时应用三进制或积量化。
-6. **保存 (Save)**: 将多批次索引 JSON 文件写入 `_docmd-search/`。
+## Interaktive Suche & Browser-Vorschau
 
-```
-_docmd-search/
-├── manifest.json         # 索引元数据、模式版本与文件时间戳
-├── navigation.json       # 导航树结构
-└── batches/
-    ├── 000.json          # 第一批文本块元数据
-    ├── 000.bin           # 第一批向量数据
-    └── ...
-```
-
-::: callout info "渐进式批次加载"
-一旦 `batches/000.json` 和 `batches/000.bin` 写入完成，搜索即可正常使用。后续批次会在后台异步加载。
-:::
-
-## 终端交互式搜索
-
-索引构建完成后，终端交互式搜索界面将自动打开：
-
-```
-   ◆ 搜索: deploy kubernetes
-
-   1. docs/deployment/kubernetes.md → Deploying to Kubernetes    0.94
-   2. docs/deployment/docker.md → Container Orchestration        0.71
-   3. docs/getting-started/production.md → Production Setup      0.63
-```
-
-按 `Ctrl+C` 退出终端搜索。
-
-## Web 浏览器界面
-
-启动由 docmd 托管的本地 Web 界面：
+Nach dem Indizieren startet direkt die Terminalsuche. Für eine lokale Browser-Oberfläche nutze:
 
 ```bash
 docmd-search ./docs --ui
 ```
 
-这将启动带 Web 搜索 UI、导航树和主题支持的本地开发服务器。
+Mit `DOCMD_NO_OPEN=1` bleibt die Vorschau im Headless- oder CI-Betrieb ohne automatisches Browserfenster.
 
-## 增量重新索引
+## Nächste Schritte
 
-在后续运行中，索引器会针对 `manifest.json` 检查文件的修改时间 (`mtime`) 和文件大小。跳过未修改的文件：
-
-```bash
-docmd-search ./docs
-```
-
-## 相关文档
-
-- [Konfiguration](configuration)  -  分块、Glob 排除项和路径选项
-- [CLI 命令行参考](cli)  -  命令行选项与 Flag
-- [Programmierbare API](api)  -  Node.js API 方法
+::: grids
+    ::: grid
+        ::: tile "Konfiguration" url:"./configuration.md" icon:"settings" cta:"Konfigurieren"
+        Chunk-Größen, BYOM-Modelle, CI-Cache und `docmd.config.json`.
+        :::
+    :::
+    ::: grid
+        ::: tile "CLI-Referenz" url:"./cli.md" icon:"terminal" cta:"Flags ansehen"
+        Alle Optionen, Umgebungsvariablen und Exit-Codes im Überblick.
+        :::
+    :::
+    ::: grid
+        ::: tile "Programmierbare API" url:"./api.md" icon:"braces" cta:"Node.js-API nutzen"
+        Indizierung und Manifest-I/O direkt in Build-Skripten steuern.
+        :::
+    :::
+:::

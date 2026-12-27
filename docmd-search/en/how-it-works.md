@@ -1,162 +1,164 @@
 ---
 title: "How It Works"
-description: "Architecture deep-dive: engine adapter, file discovery, heading-aware chunking, ONNX embedding, vector compression, multi-batch indexing, and hybrid browser search."
+description: "Architecture deep dive for docmd-search: capability-first engine routing, local-first ONNX embedding, Int8 quantisation, atomic multi-batch indexes, and zero-allocation browser search."
 ---
 
-`docmd-search` works in two distinct phases: a **build-time** pipeline running on Node.js, and a lightweight **search-time** client running in the browser.
+`docmd-search` splits offline semantic search into two phases: a **build-time** Node.js pipeline that produces compact quantised vector batches, and a **search-time** browser client under 3 KB gzipped that scores queries locally using BM25 and cosine similarity.
 
 ## Architecture Overview
 
 ```
-┌─────────────────────────────────────────────────────────┐
-│                 BUILD TIME (Node.js)                    │
-│                                                         │
-│   Crawl → Chunk → Embed (ONNX) → Quantise → Compress    │
-│              │                      │                   │
-│              └──────────────────────┘                   │
-│                        │                                │
-│               Engine Adapter (Rust → JS → built-in)     │
-│                        │                                │
-│                        ▼                                │
-│                _docmd-search/                           │
-│                ├── manifest.json                        │
-│                ├── navigation.json                      │
-│                └── batches/ (000.json + 000.bin)        │
-└─────────────────────────────────────────────────────────┘
-                         │
-                    Deploy / Host
-                         │
-┌─────────────────────────────────────────────────────────┐
-│               SEARCH TIME (Browser, <3KB)               │
-│                                                         │
-│  Load manifest → Load batches/000.json → Search ready   │
-│                → Stream remaining batches in background │
-│                → BM25 term scoring + Cosine similarity  │
-│                → Ranked search results                  │
-└─────────────────────────────────────────────────────────┘
+┌───────────────────────────────────────────────────────────────────┐
+│                      BUILD TIME (Node.js)                         │
+│                                                                   │
+│  Parallel Crawl → Chunk → Embed (Local-First ONNX) → Quantise     │
+│                     │                                    │        │
+│                     └────────────────────────────────────┘        │
+│                                      │                            │
+│        Capability-First Engine (Rust → Python → JS → built-in)    │
+│                                      │                            │
+│                                      ▼                            │
+│                            _docmd-search/                         │
+│                            ├── manifest.json (atomic write)       │
+│                            ├── navigation.json                    │
+│                            └── batches/ (000.json + 000.bin)      │
+└───────────────────────────────────────────────────────────────────┘
+                                       │
+                                 Deploy / Host
+                                       │
+┌───────────────────────────────────────────────────────────────────┐
+│                    SEARCH TIME (Browser, <3KB)                    │
+│                                                                   │
+│  Load manifest → Load batches/000.json + 000.bin → Search ready   │
+│                → Stream remaining batches via requestIdleCallback │
+│                → Zero-alloc BM25 scoring + Int8 cosine reranking  │
+│                → Ranked search results                            │
+└───────────────────────────────────────────────────────────────────┘
 ```
 
-## Engine Adapter Integration
+## Capability-First Engine Routing
 
-`docmd-search` uses an **engine adapter** (`src/engine.ts`) to assign CPU-heavy work (such as text chunking and vector quantisation) to the fastest available engine:
+`docmd-search` routes CPU-intensive text chunking and vector quantisation through an engine adapter (`src/engine.ts`) that probes capabilities once and caches the fallback chain:
 
 | Priority | Engine | Selection Condition |
-| :------- | :----- | :------------------ |
-| 1 | **Rust Engine** | `@docmd/engine-rust` binary installed in system `node_modules` |
-| 2 | **JS Engine** | `@docmd/engine-js` module present (within docmd environment) |
-| 3 | **Built-in Fallback** | Native TypeScript/JavaScript fallback engine |
+| :---: | :--- | :--- |
+| 1 | **Rust Engine** | `@docmd/engine-rust` native binary installed in `node_modules` |
+| 2 | **Python Engine** | `@docmd/engine-python` persistent Python 3 worker available |
+| 3 | **JS Engine** | `@docmd/engine-js` module available inside a `docmd` workspace |
+| 4 | **Built-in Fallback** | Inline TypeScript/JavaScript engine (always available) |
+
+Before dispatching a task, `runTask()` calls `engine.supports(type)` so unsupported tasks skip straight to the next cached fallback without paying an IPC or N-API round-trip.
 
 ::: callout info "Runs Standalone"
-`docmd-search` does not require `docmd` or native binary engines. When running standalone (`npx docmd-search ./docs`), the built-in fallback engine handles all chunking and vector processing automatically.
+`docmd-search` does not require `docmd` or native engine packages. When invoked standalone with `npx docmd-search ./docs`, the built-in fallback handles chunking, quantisation, and similarity automatically.
 :::
 
-### Delegated Engine Functions
+### Delegated Engine Tasks
 
-| Operation | Purpose |
-| :-------- | :------ |
-| `search:chunk` | Splits documents into overlapping chunks by heading structure |
-| `search:quantize` | Quantises Float32 vectors to Int8 arrays |
-| `search:cosine` | Batch vector dot product and similarity scoring |
-
-ONNX Runtime model execution runs inside Node.js using `onnxruntime-node`. Native engine providers handle text splitting and post-processing tasks.
+| Task | Purpose |
+| :--- | :--- |
+| `search:chunk` | Splits a single document into heading-aware overlapping chunks |
+| `search:chunkBatch` | Batches multiple documents into one engine call to minimise IPC overhead |
+| `search:quantize` | Scales Float32 embedding arrays to signed Int8 arrays |
+| `search:cosine` | Computes batch cosine similarity scores |
 
 ## Build-Time Pipeline Details
 
-### 1. File Discovery (Crawl)
+### 1. Parallel File Discovery and Dirty-File Detection
 
-The crawler scans target directories for files matching `include` patterns while respecting `exclude` rules. Default file extensions: `.md`, `.txt`, `.html`.
+The crawler walks target directories with bounded concurrency, matching `include` globs and skipping `exclude` patterns (default extensions: `.md`, `.txt`, `.html`).
 
-During incremental builds, the crawler checks file modification times (`mtime`) and file sizes against records stored in `manifest.json`. Unchanged files are skipped.
+During incremental runs, `docmd-search` computes the union of:
+- Dirty paths reported by NUL-delimited Git status (`-z`), safely handling spaces and non-ASCII filenames.
+- Files whose `mtime` or byte size changed relative to `manifest.json`.
+
+Unchanged files reuse existing batches unless the configured `model` has changed, in which case a full re-index runs automatically.
 
 ### 2. Heading-Aware Chunking
 
-Documents are split into sections along Markdown heading markers (`#`, `##`, `###`):
+Documents split along Markdown headings (`#` through `######`):
 
-- Headings mark section boundaries.
-- Chunk sizes follow the configured `chunkSize` (default: 256 tokens).
-- Neighbouring chunks share `chunkOverlap` tokens (default: 32 tokens) to preserve context across section splits.
-- Chunks record relative file paths, heading contexts, and byte offset ranges.
+- Headings start new chunks and are recorded as section metadata.
+- Chunk length respects `chunkSize` (default: 256 tokens).
+- Adjacent chunks retain `chunkOverlap` tokens (default: 32 tokens) to avoid splitting phrases across boundaries.
+- Each chunk stores its relative `file`, optional `heading`, raw `text`, and source byte `range`.
 
-### 3. ONNX Vector Embedding
+### 3. Local-First ONNX Vector Embedding
 
-Text chunks pass into the ONNX Runtime model to produce dense vector representations:
+Text chunks are embedded locally using `@huggingface/transformers` and `onnxruntime-node` in Int8-quantised (`q8`) mode:
 
-::: callout info "Local ONNX Runtime"
-ONNX Runtime processes models locally without cloud APIs or CUDA requirements. Models download once and are saved in `~/.docmd-search/models/`.
-:::
+- **Zero-network warm loads**: Before requesting remote files, `createModelManager()` checks `~/.docmd-search/models/<org>/<model>` for `config.json` and `onnx/`. When present, it loads with `local_files_only: true` and makes zero network requests. Partial or corrupt caches fall back automatically to remote download.
+- **Model pooling and auto-detected dimensions**: Curated Arctic Embed XS and Granite 97M Multilingual R2 use `cls` pooling; legacy and custom BYOM models default to `mean` pooling and auto-detect output vector dimensionality from the runtime tensor across both sequential and worker-thread execution.
+- **Hardware acceleration**: ONNX Runtime automatically enables GPU execution providers (Apple Metal / CUDA / DirectML) when detected and tunes CPU threading to available cores.
 
-Models run in **Int8-quantised form** (`q8`). Quantised models take ~75% less disk space than 32-bit float models with minimal retrieval impact.
+### 4. Vector Quantisation and Compression
 
-The ONNX execution environment configures CPU threading based on physical core counts to maximise SIMD throughput.
+Each Float32 embedding vector (for example, 384 dimensions × 4 bytes = 1,536 bytes) is quantised per vector to signed 8-bit integers (`Int8`, 384 bytes per chunk), reducing storage by 75%. For larger documentation corpora, `docmd-search` automatically applies ternary or product compression (`getCompressionType()`).
 
-### 4. Vector Quantisation
+### 5. Atomic Multi-Batch Storage
 
-Raw embedding vectors (384 dimensions × 4 bytes = 1,536 bytes per chunk) are quantised to signed 8-bit integers (`Int8`), reducing memory usage to 384 bytes per chunk.
-
-### 5. Multi-Batch Index Storage
-
-Index files are written into batches under `_docmd-search/`:
+Chunks and binary vectors are written to `_docmd-search/batches/` and committed via an atomic `manifest.json` write:
 
 ```
 _docmd-search/
-├── manifest.json         # Index schema version, model ID, file timestamps
-├── navigation.json       # Structural navigation tree
+├── manifest.json         # Schema version, model ID, dimensions, batch count, file records
+├── navigation.json       # Navigation tree metadata
 └── batches/
-    ├── 000.json          # First batch chunk metadata
-    ├── 000.bin           # First batch quantised vector data
+    ├── 000.json          # Batch 0 chunk text and metadata
+    ├── 000.bin           # Batch 0 quantised binary vectors
     └── ...
 ```
 
-## Search-Time Client Runtime
+## Search-Time Browser Runtime
 
-The browser client bundle is under **3KB gzipped** and contains no neural network model weights.
+The browser client (`docmd-search/client`) weighs under **3 KB gzipped** and ships zero model weights or WASM binaries.
 
-### Asynchronous Loading Strategy
+### Progressive Loading
 
-1. **Manifest Fetch**: Loads `manifest.json` to inspect batch counts and vector dimensions.
-2. **Initial Batch Load**: Loads `batches/000.json` and `batches/000.bin` so search is ready immediately.
-3. **Background Streaming**: Asynchronously fetches remaining batches during idle browser cycles (`requestIdleCallback`).
+1. **Manifest fetch**: Loads `manifest.json` to inspect `dimensions` and `batchCount`.
+2. **Instant batch 0**: Fetches `batches/000.json` and `batches/000.bin` in parallel and marks the index ready immediately.
+3. **Background streaming**: Loads remaining batches during browser idle time (`requestIdleCallback`), pre-lowercasing chunk text once on load.
 
-### Hybrid Scoring Strategy
+### Zero-Allocation Hybrid Scoring
 
-Queries are scored using a two-stage hybrid ranking strategy:
+Search queries run through a two-stage hybrid algorithm without allocating temporary split arrays in the keyword hot loop:
 
-#### Stage 1: BM25 Term Matching
+#### Stage 1: BM25 Term Saturation
 
-The query is tokenised into terms, and candidate chunks are scored using term frequency saturation:
+Each query term is counted via `indexOf` loops over pre-lowercased chunks and dampened with BM25-style saturation:
 
 $$\text{keywordScore} = \sum \frac{\text{count}(t)}{\text{count}(t) + 1.5}$$
 
-#### Stage 2: Vector Cosine Reranking
+#### Stage 2: Int8 Cosine Reranking
 
-Candidate chunks undergo cosine similarity reranking against the top match's vector. Scores are normalised to $[0, 1]$:
+The highest-scoring keyword match's Int8 vector serves as the semantic anchor. Cosine similarity is calculated against candidate vectors and blended with the normalised keyword score in $[0, 1]$:
 
 $$\text{normalisedKw} = \frac{\text{keywordScore}}{\text{keywordScore} + 1}$$
 
 $$\text{finalScore} = (\text{normalisedKw} \times 0.6) + (\text{cosineSimilarity} \times 0.4)$$
 
-## Index File Format Schema
+## Index Schema Reference
 
-### manifest.json Schema
+### manifest.json
 
-```json
+```json "manifest.json"
 {
   "version": 3,
-  "model": "Xenova/all-MiniLM-L6-v2",
+  "model": "Snowflake/snowflake-arctic-embed-xs",
   "dimensions": 384,
   "status": "complete",
   "totalChunks": 1247,
   "batchCount": 3,
   "files": {
-    "docs/index.md": { "mtime": 1714500000, "size": 2048 },
-    "docs/guide.md": { "mtime": 1714500100, "size": 4096 }
+    "docs/index.md": { "mtime": 1766300000000, "size": 2048 },
+    "docs/guide.md": { "mtime": 1766300100000, "size": 4096 }
   }
 }
 ```
 
-### batch-NNN.json Schema
+### batches/000.json
 
-```json
+```json "batches/000.json"
 {
   "batchId": 0,
   "dimensions": 384,
@@ -169,7 +171,6 @@ $$\text{finalScore} = (\text{normalisedKw} \times 0.6) + (\text{cosineSimilarity
       "text": "Run docmd-search...",
       "range": [0, 256]
     }
-  ],
-  "vectors": "..."
+  ]
 }
 ```

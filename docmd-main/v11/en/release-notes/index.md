@@ -10,10 +10,13 @@ Track major feature releases, breaking changes, migration steps, and build-speed
 
 ::: grids
     ::: grid
-        ::: tile "v0.11.0" url:"./0-11-0.md" icon:"package-check" badge:"Latest" description:"Default UI v2, 5 page layouts, built-in blog & RSS, incremental .docmd/ builds, Cloud Relay, doctor security audit, and 3 execution engines." /:::
+        ::: tile "v0.11.1" url:"./0-11-1.md" icon:"package-check" badge:"Latest" description:"Unicode page addresses & anchors, Brazilian Portuguese (pt-BR), MkDocs content tabs, modern Agent Skills + MCP resources, and lite-audit 0.1.3." /:::
     :::
     ::: grid
-        ::: tile "Upgrade Existing Projects" url:"../migration/index.md" icon:"arrow-right-left" description:"Run npx @docmd/core migrate --upgrade to bring older docmd configurations cleanly up to v0.11.0." /:::
+        ::: tile "v0.11.0" url:"./0-11-0.md" icon:"layers" description:"Default UI v2, 5 page layouts, built-in blog & RSS, incremental .docmd/ builds, Cloud Relay, doctor security audit, and 3 execution engines." /:::
+    :::
+    ::: grid
+        ::: tile "Upgrade Existing Projects" url:"../migration/index.md" icon:"arrow-right-left" description:"Run npx @docmd/core migrate --upgrade to bring older docmd configurations cleanly up to v0.11.x." /:::
     :::
 :::
 
